@@ -24,12 +24,51 @@ marina-sergeevna-idu-mish-pokazhi:
 remarka-danya-snimaet-ryukzak-s:
   speaker: Ремарка
   text: Даня снимает рюкзак с крючка за дверью и кладёт на лавку.
-misha-vot-on-ya-pereodevat-sya:
+danya-da-poshutili-my:
+  speaker: Даня
+  text: '[[Да пошутили мы, чего сразу жаловаться?]]'
+ty-locker-w-facts:
+  speaker: Ты
+  text: Марина Сергеевна, это уже второй день — вчера Миша тоже до звонка ждал форму.
+marina-locker-w-stay:
+  speaker: Марина Сергеевна
+  text: Поняла. Даня, после урока задержись на минуту.
+remarka-locker-w-misha-hurries:
+  speaker: Ремарка
+  text: '[[Миша быстро достаёт форму из рюкзака]] и поглядывает на часы у двери.'
+ty-locker-w-wait-door:
+  speaker: Ты
+  text: Миш, я у двери зала тебя подожду, зайдём вместе.
+misha-locker-w-wait-ok:
   speaker: Миша
-  text: Вот он. Я переодеваться.
+  text: Спасибо, Кость. Я только кеды зашнурую.
+ty-locker-w-hold-spot:
+  speaker: Ты
+  text: Я зайду в зал и займу место в строю. Догоняй.
+misha-locker-w-hold-ok:
+  speaker: Миша
+  text: Ага, сейчас выбегу.
+ty-locker-w-soften:
+  speaker: Ты
+  text: Ладно, главное, что рюкзак уже на лавке.
+danya-locker-w-smirk:
+  speaker: Даня
+  text: Ну вот, сам же понял, что ничего такого.
+marina-locker-w-ask-yesterday:
+  speaker: Марина Сергеевна
+  text: 'Миш, [[вчера тоже такое было]]?'
+ty-locker-w-confirm:
+  speaker: Ты
+  text: Да, вчера он тоже форму искал, пока вы не позвали на разминку.
+marina-locker-w-noted:
+  speaker: Марина Сергеевна
+  text: Спасибо, что сказали. Даня, чужие вещи трогать нельзя — ни в шутку, ни как квест.
+remarka-locker-w-misha-decides:
+  speaker: Ремарка
+  text: Ты молчишь. Миша забирает форму и сам отвечает учительнице, что вчера тоже пришлось ждать.
 ty-mish-poydyom-vmeste-k:
   speaker: Ты
-  text: Миш, пойдём вместе к Марине Сергеевне?
+  text: Миш, пойдём вместе к Марине Сергеевне или позвать её сюда?
 misha-pozovyosh-eyo-syuda-a:
   speaker: Миша
   text: Позовёшь её сюда? А то если они его сейчас принесут, я опять пропущу.
@@ -38,7 +77,48 @@ ty-aga-seychas:
   text: Ага, сейчас.
 remarka-ty-nahodish-marinu-sergeevnu:
   speaker: Ремарка
-  text: Ты находишь Марину Сергеевну у спортзала. Она идёт с тобой к раздевалке.
+  text: Ты находишь Марину Сергеевну у спортзала и приводишь к раздевалке. Даня как раз [[перекладывает рюкзак на верхнюю полку]].
+ty-locker-w-act1-show:
+  speaker: Ты
+  text: Вот, Марина Сергеевна, он наверху. Миша оставлял его на лавке.
+marina-locker-w-act1-down:
+  speaker: Марина Сергеевна
+  text: Даня, сними рюкзак и отдай Мише сейчас же.
+vera-locker-w-two-min:
+  speaker: Вера
+  text: '[[До звонка две минуты]]. Мы в зал!'
+ty-locker-w-act1-shoes:
+  speaker: Ты
+  text: Миш, переобувайся спокойно, я подожду у двери.
+misha-locker-w-act1-shoes-ok:
+  speaker: Миша
+  text: Спасибо. Сейчас, минута.
+ty-locker-w-act1-warn:
+  speaker: Ты
+  text: Марина Сергеевна, я скажу, что Миша переодевается и сейчас подойдёт.
+marina-locker-w-act1-warn-ok:
+  speaker: Марина Сергеевна
+  text: Хорошо, я не буду отмечать опоздание.
+remarka-locker-w-act1-leave:
+  speaker: Ремарка
+  channel: scene
+  caption: После разминки · у скамейки
+  text: Ты уходишь переодеваться. После разминки Миша садится рядом и вполголоса говорит.
+misha-locker-w-act1-angry:
+  speaker: Миша
+  text: '[[Даня теперь весь день будет злиться]], что учительницу позвали.'
+ty-locker-w-act1-support:
+  speaker: Ты
+  text: Он сам взял твой рюкзак. Если снова начнёт — зови сразу, не один останешься.
+misha-locker-w-act1-relief:
+  speaker: Миша
+  text: Ладно. Спасибо, что сходил.
+ty-locker-w-act1-shrug:
+  speaker: Ты
+  text: Да забей, главное, сегодня на урок успели.
+remarka-locker-w-act1-quiet:
+  speaker: Ремарка
+  text: Миша кивает и отворачивается к мячу. О завтрашней физкультуре он больше не спрашивает.
 ty-mish-davay-doigraem-tak:
   speaker: Ты
   text: Миш, давай доиграем. Так быстрее рюкзак получишь.
@@ -47,7 +127,49 @@ misha-a-mne-kogda-pereodet-sya:
   text: А мне когда переодеться?
 remarka-zvenit-zvonok-ryukzak-snova:
   speaker: Ремарка
-  text: Звенит звонок. Рюкзак снова лежит на лавке. Команда уже поделилась на пары, пока Миша переодевался.
+  text: Звенит звонок. Рюкзак снова лежит на лавке. [[Команда уже поделилась на пары]], пока Миша переодевался.
+ty-locker-w-alt-explain:
+  speaker: Ты
+  channel: scene
+  caption: В спортзале
+  text: Марина Сергеевна, Миша не виноват — Даня не отдавал его рюкзак с формой до звонка.
+marina-locker-w-alt-ok:
+  speaker: Марина Сергеевна
+  text: Поняла, замечание снимаю. Разберёмся после урока.
+remarka-locker-w-alt-alone:
+  speaker: Ремарка
+  text: Миша заходит в зал. [[Все уже стоят в парах, он один у края площадки]].
+ty-locker-w-alt-pair:
+  speaker: Ты
+  text: Миш, иди к нам с Верой в тройку!
+misha-locker-w-alt-pair-ok:
+  speaker: Миша
+  text: Иду!
+ty-locker-w-alt-apologise:
+  speaker: Ты
+  channel: scene
+  caption: После урока
+  text: Миш, прости — зря я предложил подыгрывать Дане. Больше не стану.
+misha-locker-w-alt-apologise-ok:
+  speaker: Миша
+  text: Ладно, спасибо, что хоть учительнице объяснил.
+remarka-locker-w-alt-quiet:
+  speaker: Ремарка
+  channel: scene
+  caption: После урока · у шкафчиков
+  text: Ты молчишь, и Мише ставят опоздание. После урока Даня хохочет в коридоре.
+danya-locker-w-alt-boast:
+  speaker: Даня
+  text: 'Классно мы тебя [[вчера и сегодня погоняли]], а?'
+ty-locker-w-alt-stepin:
+  speaker: Ты
+  text: Хватит, Дань. Забирать форму перед уроком — вообще не смешно.
+danya-locker-w-alt-back:
+  speaker: Даня
+  text: Да ладно, всё, не трогаю.
+remarka-locker-w-alt-walkaway:
+  speaker: Ремарка
+  text: Ты отворачиваешься к своему шкафчику. Миша забирает сумку и уходит в коридор один.
 misha-kost-ty-slyshal-kuda:
   speaker: Миша
   channel: scene
@@ -57,7 +179,19 @@ misha-ya-uchitelya-sam-pozval:
   speaker: Миша
   channel: scene
   caption: После урока · у спортзала
-  text: Я учительницу сам позвал. На разминку уже не успел.
+  text: '[[Я учительницу сам позвал. На разминку уже не успел.]]'
+ty-locker-w-stay-own:
+  speaker: Ты
+  text: Прости, я зря ушёл. В следующий раз сразу зови меня, пойдём вместе.
+misha-locker-w-stay-own-ok:
+  speaker: Миша
+  text: Ладно. Просто обидно было одному бегать.
+ty-locker-w-stay-brush:
+  speaker: Ты
+  text: Ну главное, что форму всё-таки нашёл.
+remarka-locker-w-stay-brush:
+  speaker: Ремарка
+  text: Миша пожимает плечами и уходит вперёд.
 remarka-ty-idyosh-k-sportzalu:
   speaker: Ремарка
   channel: scene
@@ -71,6 +205,21 @@ ty-marina-sergeevna-u-mishi:
 marina-sergeevna-poydyom-pokazhesh:
   speaker: Марина Сергеевна
   text: Пойдём, покажешь.
+misha-locker-w-rejoin-rush:
+  speaker: Миша
+  text: 'Спасибо! [[Боюсь, на разминку уже не успею]].'
+ty-locker-w-rejoin-wait:
+  speaker: Ты
+  text: Я предупрежу Марину Сергеевну и подожду тебя у двери.
+misha-locker-w-rejoin-wait-ok:
+  speaker: Миша
+  text: Супер, я мигом!
+ty-locker-w-rejoin-class:
+  speaker: Ты
+  text: Я пойду с учительницей в зал и скажу, что ты сейчас добежишь.
+marina-locker-w-rejoin-class-ok:
+  speaker: Марина Сергеевна
+  text: Хорошо, Миша, не торопись, разминку начнём через две минуты.
 danya-mish-on-za-dver-yu:
   speaker: Даня
   text: Миш, он за дверью на крючке. Сейчас сниму.
@@ -89,21 +238,6 @@ ty-mish-formu-nashyol:
 misha-aga-vsyo-tut-dogonyu:
   speaker: Миша
   text: Идите, я переоденусь и догоню вас.
-vera-dan-uzhe-pora-pereodevat-sya:
-  speaker: Вера
-  text: Дань, уже пора переодеваться.
-remarka-danya-stavit-ryukzak-ryadom:
-  speaker: Ремарка
-  text: Даня снимает рюкзак с крючка за дверью и ставит рядом с Мишей. [[Миша достаёт форму]].
-vera-ya-v-zal-vy:
-  speaker: Вера
-  text: Я в зал. Вы идёте?
-remarka-v-razdevalke-zvonit-zvonok:
-  speaker: Ремарка
-  text: Миша успевает переодеться. Звонок звенит, когда вы уже заходите в зал.
-remarka-ty-uspevaesh-pereodetsya:
-  speaker: Ремарка
-  text: Ты успеваешь переодеться и выходишь в зал. Звонок звенит уже в дверях.
 ty-gde-moy-ryukzak-ya:
   speaker: Ты
   text: Где мой рюкзак? Я оставил его на лавке.
@@ -125,6 +259,48 @@ danya-ladno-za-dver-yu-na:
 remarka-ty-snimaesh-ryukzak-forma:
   speaker: Ремарка
   text: Ты снимаешь рюкзак. Форма внутри.
+danya-locker-s-tomorrow:
+  speaker: Даня
+  text: '[[Ну ты и зануда, завтра ещё дальше уберу.]]'
+misha-asks-vera-to-wait:
+  speaker: Ты
+  channel: scene
+  text: Вер, подождёшь меня у двери?
+vera-gets-ball:
+  speaker: Вера
+  text: Конечно. [[Ты расскажешь Марине Сергеевне, что это уже второй день?]]
+ty-locker-s-act0-tell:
+  speaker: Ты
+  text: Да, подойду к ней до разминки, пока всё свежее.
+marina-locker-s-act0-tell-ok:
+  speaker: Марина Сергеевна
+  text: Хорошо, что сказал сразу. Я поговорю с Даней после урока.
+ty-locker-s-act0-later:
+  speaker: Ты
+  text: Сейчас хочу просто спокойно размяться. Скажу после урока, если захочу.
+vera-locker-s-act0-later-ok:
+  speaker: Вера
+  text: Как тебе удобнее. Если что, я подтвержу.
+remarka-locker-s-act0-fast:
+  speaker: Ремарка
+  channel: scene
+  caption: У двери спортзала
+  text: Ты молча переодеваешься и успеваешь в зал прямо со звонком.
+marina-locker-s-act0-breath:
+  speaker: Марина Сергеевна
+  text: '[[Миш, всё в порядке? Бегом бежал.]]'
+ty-locker-s-act0-brief:
+  speaker: Ты
+  text: У меня второй день прячут рюкзак с формой перед уроком. Еле успел забрать.
+marina-locker-s-act0-brief-ok:
+  speaker: Марина Сергеевна
+  text: Спасибо, что сказал. Разберёмся сразу после звонка.
+ty-locker-s-act0-ok:
+  speaker: Ты
+  text: Да, всё нормально, просто задержался.
+remarka-locker-s-act0-ok:
+  speaker: Ремарка
+  text: Ты встаёшь в строй. Форма у тебя, но с Даней пока никто не говорил.
 ty-ver-poydyom-vmeste-k:
   speaker: Ты
   text: Вер, пойдём вместе к Марине Сергеевне?
@@ -136,6 +312,48 @@ marina-sergeevna-vy-ko-mne:
   channel: scene
   caption: У спортзала
   text: Вы ко мне? Заходите.
+vera-locker-s-act1-whisper:
+  speaker: Вера
+  text: '[[Я видела, как Даня унёс рюкзак за дверь. Сказать с тобой?]]'
+ty-locker-s-act1-direct:
+  speaker: Ты
+  text: Марина Сергеевна, Даня взял мой рюкзак с формой и требует пройти квест. Вчера было то же самое.
+marina-locker-s-act1-return:
+  speaker: Марина Сергеевна
+  text: Идём к раздевалке. Даня возвращает рюкзак. [[Тебе дать пару минут спокойно переодеться?]]
+ty-locker-s-act1-calm:
+  speaker: Ты
+  text: Да, спасибо. Я быстро переоденусь и выйду на разминку.
+remarka-locker-s-act1-calm:
+  speaker: Ремарка
+  text: Ты спокойно переодеваешься без спешки и выходишь в зал.
+ty-locker-s-act1-vera:
+  speaker: Ты
+  text: Вер, подождёшь меня у двери, зайдём вдвоём?
+vera-locker-s-act1-vera-ok:
+  speaker: Вера
+  text: Конечно, я тут.
+ty-locker-s-act1-together:
+  speaker: Ты
+  text: Марина Сергеевна, у меня забрали рюкзак с формой. Вера видела, что он лежал на лавке.
+vera-locker-s-act1-confirm:
+  speaker: Вера
+  text: Да, Даня унёс его за дверь и сказал, что вернёт после квеста.
+marina-locker-s-act1-plan:
+  speaker: Марина Сергеевна
+  text: Рюкзак возвращаем прямо сейчас. [[Как сделаем, чтобы на следующей физре вещи не трогали?]]
+ty-locker-s-act1-hook:
+  speaker: Ты
+  text: Можно я, если снова начнут, оставлю рюкзак у вас в тренерской?
+marina-locker-s-act1-hook-ok:
+  speaker: Марина Сергеевна
+  text: Конечно. И с Даней я сегодня поговорю отдельно.
+ty-locker-s-act1-talk:
+  speaker: Ты
+  text: Поговорите с Даней после урока, пожалуйста, не при всём классе.
+marina-locker-s-act1-talk-ok:
+  speaker: Марина Сергеевна
+  text: Договорились. При всех разбирать не стану, но правила напомню чётко.
 ty-ladno-odin-raund-potom:
   speaker: Ты
   text: Ладно, один раунд. Потом сразу отдаёшь.
@@ -150,39 +368,46 @@ ty-ya-formu-zhdal-danya:
   text: Я форму ждал. Даня взял рюкзак и сказал пройти квест.
 marina-sergeevna-spasibo-chto-skazal:
   speaker: Марина Сергеевна
-  text: Спасибо, что сказал. Присоединяйся к ребятам. После урока я подойду.
+  text: Спасибо, что сказал. Присоединяйся к ребятам. [[После урока я подойду]].
+ty-locker-s-fu-stay:
+  speaker: Ты
+  channel: scene
+  caption: После урока
+  text: Марина Сергеевна, вчера он тоже рюкзак прятал — я не хотел, чтобы это стало привычкой.
+marina-locker-s-fu-stay-ok:
+  speaker: Марина Сергеевна
+  text: Правильно, что сказал про оба дня. Я решу это с Даней сегодня.
+ty-locker-s-fu-vera:
+  speaker: Ты
+  text: Вер, побудешь рядом после звонка, когда Марина Сергеевна подойдёт?
+vera-locker-s-fu-vera-ok:
+  speaker: Вера
+  text: Обязательно, расскажем вместе.
 remarka-na-etom-dubl-zakanchivaetsya:
   speaker: Ремарка
   channel: scene
   text: Вера кидает тебе пас, и ты включаешься в игру.
+vera-locker-s-pause-offer:
+  speaker: Вера
+  text: 'В паузе между сетами Вера подходит ближе: «[[Если захочешь сказать учительнице после звонка — я пойду с тобой]].»'
+ty-locker-s-pause-after:
+  speaker: Ты
+  text: Давай после звонка подойдём вдвоём. Не хочу завтра снова искать форму.
+vera-locker-s-pause-after-ok:
+  speaker: Вера
+  text: Пошли сразу после свистка.
+ty-locker-s-pause-own:
+  speaker: Ты
+  text: Сегодня просто доиграю и пойду домой. Если повторится — сразу скажу.
+remarka-locker-s-pause-own:
+  speaker: Ремарка
+  text: Вера кивает. Вы доигрываете матч, а когда говорить с учительницей, остаётся за тобой.
 ty-dan-ostavlyay-ego-na:
   speaker: Ты
   text: Дань, оставляй его на лавке, ладно? Я по всей раздевалке бегал.
 danya-ladno:
   speaker: Даня
   text: Ладно.
-kostya-waits-at-bench:
-  speaker: Ты
-  channel: scene
-  text: Миш, я тут. Подожду с тобой.
-kostya-offers-to-wait:
-  speaker: Ты
-  channel: scene
-  text: Миш, у двери тебя подождать?
-misha-ties-shoes:
-  speaker: Миша
-  text: Ага. Я только кеды зашнурую.
-misha-points-out-bag:
-  speaker: Ты
-  channel: scene
-  text: Вер, ты же видела — рюкзак на этой лавке лежал, пока Даня не забрал?
-misha-asks-vera-to-wait:
-  speaker: Ты
-  channel: scene
-  text: Вер, подождёшь меня у двери?
-vera-gets-ball:
-  speaker: Вера
-  text: Конечно. Я пока мяч возьму.
 misha-changes-shoes:
   speaker: Ремарка
   channel: scene

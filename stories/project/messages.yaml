@@ -44,6 +44,49 @@ misha-uspel-vot-etot-otkryvay:
 ty-vsyo-otkryla-teper-na:
   speaker: Ты
   text: Всё, открыла. Теперь на первой трое.
+anya-project-w-act0-ask:
+  speaker: Аня
+  channel: scene
+  caption: У доски · за секунду до старта
+  text: '[[Тимур сидит на месте — мне озвучить его графики или он сам выйдет?]]'
+ty-project-w-act0-ask-tim:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-timurom
+  text: Тим, имя уже на экране. Хочешь сам рассказать графики или пусть Аня озвучит?
+timur-project-w-act0-answer:
+  speaker: Тимур
+  text: Пусть Аня озвучит, я с места подскажу, если спросят.
+remarka-project-w-act0-nod:
+  speaker: Ремарка
+  channel: scene
+  caption: У ноутбука
+  text: '[[Марина Сергеевна кивает на экран]] — пора начинать защиту.'
+ty-project-w-act0-slides:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-timurom
+  text: Я сама перелистаю твои графики с ноутбука в темпе Ани, не переживай.
+timur-project-w-act0-slides-ok:
+  speaker: Тимур
+  text: Спасибо, Лер. Так мне гораздо спокойнее.
+lera-checks-submission:
+  speaker: Ремарка
+  channel: scene
+  caption: После защиты
+  text: После защиты ты открываешь сданную презентацию. На титульном имена Миши, Ани и Тимура.
+remarka-project-w-act0-start:
+  speaker: Ремарка
+  channel: scene
+  caption: На третьем слайде
+  text: Ты сразу запускаешь показ. На слайде с цифрами [[Аня сбивается на данных по скамейкам]] и ищет глазами Тимура.
+ty-project-w-act0-pause:
+  speaker: Ты
+  text: Секунду, этот график собирал Тимур — Тим, подскажешь точную цифру?
+timur-project-w-act0-digit:
+  speaker: Тимур
+  text: Да, там сорок два голоса за скамейки у входа.
+remarka-project-w-act0-skip:
+  speaker: Ремарка
+  text: Ты быстро листаешь следующий слайд. Аня дочитывает вывод, но вопрос по графику остаётся скомканным.
 ty-marina-sergeevna-u-nas:
   speaker: Ты
   channel: scene
@@ -55,6 +98,58 @@ marina-sergeevna-vizhu-podpis-timur:
 timur-ya-delal-grafiki-a:
   speaker: Тимур
   text: Я делал графики. А первый слайд Аня расскажет.
+misha-project-w-act1-frown:
+  speaker: Миша
+  text: '[[Ладно, я вписал бы потом, чего сразу к учителю?]]'
+ty-project-w-act1-wait:
+  speaker: Ты
+  text: Миш, скинь всё равно исправленный титульный — на стене тоже должны быть все трое.
+misha-tim-stoy-uspel-ler:
+  speaker: Миша
+  channel: chat-proekta
+  media:
+    kind: document
+    caption: Успел вписать! Лер, открывай второй файл.
+    src: ./assets/yard-project-v2.webp
+    file: ./assets/yard-project-v2.pdf
+    html: ./assets/yard-project-v2.html
+    alt: 'Наш школьный двор. Авторы: Миша, Аня, Тимур.'
+timur-project-w-act1-seat-q:
+  speaker: Тимур
+  channel: lichnaya-perepiska-s-timurom
+  text: '[[Мне обязательно выходить к доске, раз имя вписали?]]'
+ty-project-w-act1-seat:
+  speaker: Ты
+  text: Нет, авторство уже и на экране, и у учительницы. Можешь спокойно остаться на месте.
+timur-project-w-act1-seat-ok:
+  speaker: Тимур
+  text: Спасибо. Так и сделаю.
+ty-project-w-act1-choice:
+  speaker: Ты
+  text: Как тебе комфортнее — выйти на один график или чтобы Аня озвучила?
+timur-project-w-act1-choice-ok:
+  speaker: Тимур
+  text: Выйду только на второй, он короткий. Спасибо, что спросила.
+remarka-project-w-act1-old:
+  speaker: Ремарка
+  channel: scene
+  caption: После защиты
+  text: Марина Сергеевна называет всех троих вслух, но на стене висел старый титульный. После урока Тимур подходит к ноутбуку.
+timur-project-w-act1-submit-q:
+  speaker: Тимур
+  text: '[[А в сданном файле моё имя будет?]]'
+ty-project-w-act1-submit:
+  speaker: Ты
+  text: Давай прямо сейчас вместе проверим файл, который уходит учительнице.
+remarka-project-w-act1-submit-ok:
+  speaker: Ремарка
+  text: Вы с Мишей и Тимуром обновляете титульный и сдаёте версию с тремя именами.
+ty-project-w-act1-misha:
+  speaker: Ты
+  text: Спроси у Миши — файл для сдачи собирал он.
+remarka-project-w-act1-misha:
+  speaker: Ремарка
+  text: Тимур кивает и идёт догонять Мишу в коридоре. Какая версия ушла учительнице, ты так и не проверила.
 ty-ladno-togda-otkryvayu-etot:
   speaker: Ты
   text: Ладно, тогда открываю этот. После защиты поменяем.
@@ -67,7 +162,54 @@ timur-ya-vchera-eti-grafiki:
   speaker: Тимур
   channel: lichnaya-perepiska-s-timurom
   caption: После защиты
-  text: Я вчера эти графики до ночи переделывал. А все уже на следующую группу переключились.
+  text: Я вчера эти графики до ночи переделывал. [[А все уже на следующую группу переключились.]]
+ty-project-w-alt-fix:
+  speaker: Ты
+  channel: scene
+  caption: После урока · у стола учителя
+  text: Марина Сергеевна, извините — я вывела старый титульный, а графики делал Тимур. Вот новый файл.
+misha-project-w-alt-v2:
+  speaker: Миша
+  channel: chat-proekta
+  media:
+    kind: document
+    caption: '[[Вот файл для сдачи с тремя именами]].'
+    src: ./assets/yard-project-v2.webp
+    file: ./assets/yard-project-v2.pdf
+    html: ./assets/yard-project-v2.html
+    alt: 'Наш школьный двор. Авторы: Миша, Аня, Тимур.'
+ty-project-w-alt-verify:
+  speaker: Ты
+  channel: scene
+  text: Тим, глянь на экране — теперь все трое на месте, именно этот файл сдаём.
+timur-project-w-alt-verify-ok:
+  speaker: Тимур
+  text: Вижу. Спасибо, что не оставила это так.
+ty-project-w-alt-apologise:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-timurom
+  text: Тим, прости — зря я поверила, что после защиты успеем. Нужно было ждать сразу.
+timur-project-w-alt-apologise-ok:
+  speaker: Тимур
+  text: Ладно, главное, учительница теперь знает и файл поправили.
+ty-project-w-alt-wait:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-timurom
+  text: Не переживай, Миша обещал вписать тебя в файл для сдачи.
+remarka-project-w-alt-usb:
+  speaker: Ремарка
+  channel: scene
+  caption: После урока
+  text: Ты замечаешь, как [[Миша протягивает учительнице флешку со старым файлом]], забыв поправить титульный.
+ty-project-w-alt-stop:
+  speaker: Ты
+  text: Миш, стой — на флешке старая версия без Тимура, перепиши сначала.
+misha-project-w-alt-stop-ok:
+  speaker: Миша
+  text: Ой, точно, забыл! Сейчас поменяю.
+remarka-project-w-alt-ignore:
+  speaker: Ремарка
+  text: Ты отворачиваешься собирать рюкзак. Файл уходит в сдачу с двумя именами.
 timur-ler-uzhe-na-ekran:
   speaker: Тимур
   channel: scene
@@ -77,7 +219,18 @@ marina-sergeevna-proekt-mishi-i-2:
   speaker: Марина Сергеевна
   channel: scene
   caption: У доски
-  text: Проект Миши и Ани. Кто начнёт?
+  text: '[[Проект Миши и Ани. Кто начнёт?]]'
+ty-project-w-stay-credit:
+  speaker: Ты
+  channel: scene
+  caption: После выступления
+  text: 'Марина Сергеевна, дополню: оба графика на слайдах делал Тимур, я вывела черновой титульный.'
+marina-project-w-stay-credit-ok:
+  speaker: Марина Сергеевна
+  text: Спасибо, что уточнили. Тимур, я учту твою часть работы.
+remarka-project-w-stay-silent:
+  speaker: Ремарка
+  text: Ты долистываешь слайды молча и закрываешь ноутбук. О вкладе Тимура класс так и не услышал.
 ty-eschyo-ne-vyvela-mish:
   speaker: Ты
   channel: scene
@@ -85,7 +238,20 @@ ty-eschyo-ne-vyvela-mish:
   text: Ещё не вывела. Миш, впиши Тимура сейчас, я подожду.
 misha-vsyo-derzhi-novyy-fayl:
   speaker: Миша
-  text: Всё, держи новый файл, там все трое.
+  text: Всё, держи новый файл, там все трое. [[У доски уже ждут старта]].
+ty-project-w-rejoin-show:
+  speaker: Ты
+  text: Вывела новый файл на стену — Тим, посмотри, теперь все три имени видно.
+timur-project-w-rejoin-show-ok:
+  speaker: Тимур
+  text: Да, вижу! Спасибо, что подождала.
+ty-project-w-rejoin-help:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-timurom
+  text: Тим, имя уже на экране. Если не хочешь выходить, я перелистаю графики сама.
+timur-project-w-rejoin-help-ok:
+  speaker: Тимур
+  text: Листай, спасибо. Так намного спокойнее.
 misha-dobavil-tim-glyan-pervuyu:
   speaker: Миша
   channel: chat-proekta
@@ -119,36 +285,6 @@ timur-listay-spasibo-ya-ane:
 ty-dogovorilis-na-pervoy-tvoyo:
   speaker: Ты
   text: Договорились. На первой твоё имя уже есть.
-misha-tim-stoy-uspel-ler:
-  speaker: Миша
-  channel: chat-proekta
-  media:
-    kind: document
-    caption: Успел вписать! Лер, открывай второй файл.
-    src: ./assets/yard-project-v2.webp
-    file: ./assets/yard-project-v2.pdf
-    html: ./assets/yard-project-v2.html
-    alt: 'Наш школьный двор. Авторы: Миша, Аня, Тимур.'
-remarka-lera-otkryvaet-vtoroy-fayl:
-  speaker: Ремарка
-  channel: scene
-  caption: У ноутбука
-  text: Ты открываешь новый файл и выводишь его на экран.
-remarka-lera-otkryvaet-vtoroy-self:
-  speaker: Ремарка
-  channel: scene
-  caption: У экрана
-  text: Лера открывает новый файл на ноутбуке и выводит его на экран.
-anya-teper-troe-timur-tozhe:
-  speaker: Аня
-  channel: scene
-  caption: У доски
-  text: С доски теперь всех троих видно. [[Тимур тоже на титульном]].
-marina-sergeevna-vizhu-tryoh-avtorov:
-  speaker: Марина Сергеевна
-  channel: scene
-  caption: У доски
-  text: Вижу трёх авторов. Кто начнёт?
 ty-a-grafiki-ya-vsyo:
   speaker: Ты
   text: А графики я всё равно делал. [[Верни имя]], ладно? Я ещё не решил, буду ли сам их показывать.
@@ -170,61 +306,19 @@ misha-gotovo-tim-vot-teper:
 ty-teper-est-ler-mozhno:
   speaker: Ты
   text: Теперь есть. Лер, можно открывать.
-ty-marina-sergeevna-eto-moi:
-  speaker: Ты
-  channel: scene
-  caption: У доски · перед защитой
-  text: Марина Сергеевна, это мои графики, вот подпись. Можно сказать, что я их делал?
-marina-sergeevna-konechno-ty-hochesh:
-  speaker: Марина Сергеевна
-  text: Конечно. Ты хочешь сам показать или назвать тебя в начале?
-ty-v-nachale-pozhaluysta-grafiki:
-  speaker: Ты
-  text: В начале, пожалуйста. Графики пусть покажет Аня.
-ty-ladno-pokazyvayte-mish-posle:
-  speaker: Ты
-  text: Ладно, показывайте. Миш, после защиты поменяешь?
-misha-da-ler-zapuskay:
-  speaker: Миша
-  text: Да. Лер, запускай.
-remarka-posle-zaschity-misha-vpisal:
-  speaker: Ремарка
-  channel: scene
-  text: После защиты Миша [[вписал твоё имя]] в файл для сдачи. Класс уже слушает следующую группу.
-ty-marina-sergeevna-grafiki-ya:
-  speaker: Ты
-  text: Марина Сергеевна, графики в презентации я делал. Можно это учесть при оценке?
-marina-sergeevna-da-pokazhesh-kakie:
-  speaker: Марина Сергеевна
-  text: Да. Покажешь, какие слайды твои?
-remarka-na-etom-dubl-zakanchivaetsya:
-  speaker: Ремарка
-  channel: scene
-  text: На защиту вышла следующая группа. В файле для сдачи твоё имя уже есть.
-ty-teper-vizhu-svoyo-imya:
-  speaker: Ты
-  text: Теперь вижу своё имя. Ань, давай ты первый покажешь, а второй я?
-anya-aga-posle-pervoy-kartinki:
+anya-project-s-act0-ask:
   speaker: Аня
-  text: Ага. После первой картинки передаю тебе кликер.
-ty-teper-vsyo-na-meste:
+  channel: scene
+  caption: У доски
+  text: '[[На экране теперь все трое. Про графики сам расскажешь?]]'
+ty-project-s-act0-share:
   speaker: Ты
-  text: Теперь всё на месте. Ань, можешь сегодня оба показать? Я из зала подскажу, если что.
-anya-davay-ya-esli-zabudu:
-  speaker: Аня
-  text: Давай я. Если забуду, сколько за скамейки, подскажешь из зала?
-lera-shows-laptop:
+  text: Давай первый расскажешь ты, а на второй я выйду.
+remarka-project-s-act0-usb:
   speaker: Ремарка
   channel: scene
-  text: Ты поворачиваешь ноутбук к Тимуру. На первом слайде пока два имени.
-lera-checks-submission:
-  speaker: Ремарка
-  channel: scene
-  text: После защиты ты открываешь сданную презентацию. На титульном имена Миши, Ани и Тимура.
-timur-asks-anya-to-check:
-  speaker: Ты
-  channel: chat-proekta
-  text: Ань, не начинайте без моего имени — скажи Мише, пусть сейчас впишет.
+  caption: После защиты
+  text: Выступление проходит спокойно. После урока [[Миша копирует презентацию на флешку для сдачи]].
 timur-asks-for-submission:
   speaker: Ты
   channel: chat-proekta
@@ -243,6 +337,48 @@ timur-checks-title:
   speaker: Ремарка
   channel: scene
   text: Ты открываешь файл. На первом слайде твоё имя рядом с именами Миши и Ани.
+remarka-project-s-act0-done:
+  speaker: Ремарка
+  text: Ты закрываешь тетрадь. Класс видел твоё имя на экране, и часть доклада ты рассказал сам.
+ty-project-s-act0-seat:
+  speaker: Ты
+  text: Озвучь оба, пожалуйста — я с места подскажу, если появятся вопросы.
+marina-project-s-act0-q:
+  speaker: Марина Сергеевна
+  channel: scene
+  caption: Во время защиты
+  text: '[[Откуда взялась цифра по скамейкам на втором графике?]]'
+ty-project-s-act0-answer:
+  speaker: Ты
+  text: Это опрос седьмых и восьмых классов, я сводил таблицу вчера.
+marina-project-s-act0-answer-ok:
+  speaker: Марина Сергеевна
+  text: Понятно, аккуратный расчёт. Спасибо, Тимур.
+remarka-project-s-act0-nod:
+  speaker: Ремарка
+  text: Ты тихо подсказываешь Ане строку в заметках под слайдом, и она уверенно отвечает учительнице.
+ty-marina-sergeevna-eto-moi:
+  speaker: Ты
+  channel: scene
+  caption: У доски · перед защитой
+  text: Марина Сергеевна, это мои графики, вот подпись. Можно сказать, что я их делал?
+marina-sergeevna-konechno-ty-hochesh:
+  speaker: Марина Сергеевна
+  text: Конечно. Ты хочешь сам показать или назвать тебя в начале?
+ty-v-nachale-pozhaluysta-grafiki:
+  speaker: Ты
+  text: В начале, пожалуйста. Графики пусть покажет Аня.
+remarka-project-s-act1-screen:
+  speaker: Ремарка
+  text: Учительница кивает, но [[на проекторе пока висит старый титульный]] с двумя именами.
+ty-project-s-act1-update:
+  speaker: Ты
+  channel: chat-proekta
+  text: Миш, обнови всё-таки титульный до старта — пусть на экране тоже будут все трое.
+remarka-project-s-act1-three:
+  speaker: Ремарка
+  channel: scene
+  text: Миша присылает новый файл, Лера открывает его. [[На стене видны все три имени]].
 timur-checks-credit:
   speaker: Ты
   channel: scene
@@ -250,9 +386,94 @@ timur-checks-credit:
   text: Ань, на экране точно видно моё имя? С моего места буквы мелкие.
 anya-reads-credit:
   speaker: Аня
-  text: Да, вижу. Миша, Аня, Тимур. Про графики решим, когда дойдём до них.
+  text: Да, вижу. Миша, Аня, Тимур. Всё читается чётко.
+ty-project-s-act1-submit:
+  speaker: Ты
+  channel: scene
+  caption: После урока
+  text: Лер, учительнице точно ушла новая версия файла?
+lera-project-s-act1-submit-ok:
+  speaker: Лера
+  text: Да, я проверила перед сохранением — там все трое.
+remarka-project-s-act1-enough:
+  speaker: Ремарка
+  channel: scene
+  caption: После защиты
+  text: Марина Сергеевна назвала тебя вслух в начале. После звонка подходит Миша.
+misha-project-s-act1-archive-q:
+  speaker: Миша
+  text: '[[В архивный файл для сдачи тебя тоже вписать?]]'
+ty-project-s-act1-archive:
+  speaker: Ты
+  text: Да, впиши — мои графики внутри, значит и имя должно быть на первом слайде.
+misha-project-s-act1-archive-ok:
+  speaker: Миша
+  text: Хорошо, сейчас добавлю и скину в чат.
+ty-project-s-act1-leave:
+  speaker: Ты
+  text: Оценку уже поставили, делай как хочешь.
+remarka-project-s-act1-leave:
+  speaker: Ремарка
+  text: Миша кивает и сохраняет прежний файл. Про твой вклад знает учительница и класс со слов, но не документ.
+ty-ladno-pokazyvayte-mish-posle:
+  speaker: Ты
+  text: Ладно, показывайте. Миш, после защиты поменяешь?
+misha-da-ler-zapuskay:
+  speaker: Миша
+  text: Да. Лер, запускай.
+remarka-posle-zaschity-misha-vpisal:
+  speaker: Ремарка
+  channel: scene
+  text: После защиты Миша [[вписал твоё имя]] в файл для сдачи. Класс уже слушает следующую группу.
+ty-marina-sergeevna-grafiki-ya:
+  speaker: Ты
+  text: Марина Сергеевна, графики в презентации я делал. Можно это учесть при оценке?
+marina-sergeevna-da-pokazhesh-kakie:
+  speaker: Марина Сергеевна
+  text: 'Да. [[Покажешь, какие слайды твои?]]'
+ty-project-s-fu-slides:
+  speaker: Ты
+  text: Вот второй и третий — здесь опрос и таблица по скамейкам, я собирал данные.
+marina-project-s-fu-slides-ok:
+  speaker: Марина Сергеевна
+  text: Вижу. Оценку за проект учту для всех троих.
+ty-project-s-fu-file:
+  speaker: Ты
+  text: Да, сейчас открою сданный файл — заодно проверим, что моё имя там на первом слайде.
+remarka-project-s-fu-file-ok:
+  speaker: Ремарка
+  text: Вы открываете сданную версию — титульный обновлён, и учительница отмечает твою работу.
+remarka-na-etom-dubl-zakanchivaetsya:
+  speaker: Ремарка
+  channel: scene
+  text: На защиту вышла следующая группа. В файле для сдачи твоё имя уже есть.
+anya-project-s-pause-whisper:
+  speaker: Аня
+  text: 'Аня тихо шепчет с соседней парты: «[[Если захочешь подойти к учительнице на перемене — я подтвержу про графики]].»'
+ty-project-s-pause-check:
+  speaker: Ты
+  channel: chat-proekta
+  text: Миш, скинь сданный файл в чат, чтобы я тоже видел итоговую версию.
+ty-project-s-pause-rest:
+  speaker: Ты
+  text: Спасибо, Ань. Сегодня уже устал — если захочу, подойду к ней завтра.
+remarka-project-s-pause-rest:
+  speaker: Ремарка
+  text: Аня кивает. Ты спокойно дослушиваешь урок, не тратя силы на спор прямо сейчас.
+ty-teper-vizhu-svoyo-imya:
+  speaker: Ты
+  text: Теперь вижу своё имя. Ань, давай ты первый покажешь, а второй я?
+anya-aga-posle-pervoy-kartinki:
+  speaker: Аня
+  text: Ага. После первой картинки передаю тебе кликер.
+ty-teper-vsyo-na-meste:
+  speaker: Ты
+  text: Теперь всё на месте. Ань, можешь сегодня оба показать? Я из зала подскажу, если что.
+anya-davay-ya-esli-zabudu:
+  speaker: Аня
+  text: Давай я. Если забуду, сколько за скамейки, подскажешь из зала?
 lera-checks-projector:
   speaker: Ремарка
   channel: scene
   caption: Перед защитой
-  text: 'На ноутбуке открыты оба файла. Ты выводишь новый файл на экран. На стене видны имена Миши, Ани и Тимура.'
+  text: На ноутбуке открыты оба файла. Ты выводишь новый файл на экран. На стене видны имена Миши, Ани и Тимура.

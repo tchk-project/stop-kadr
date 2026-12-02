@@ -16,39 +16,193 @@ scenes:
     continuation: true
     question: Аня попросила не говорить, где она. Что сделаешь?
     choices:
-      pressure-act-0: Аня просила не говорить, где она. Отвечу Лёше без подробностей.
+      pressure-act-0: Аня просила не говорить про остановку. Отвечу Лёше без подробностей.
+      pressure-act-1: Сначала подтвержу Ане, что сохраню остановку в тайне, и побуду с ней на связи.
       alternative: Саму остановку я не назову. Скажу только, что она ещё не уехала.
-      pressure-act-1: Лёша ищет её через меня. Побуду с Аней на связи.
       ignore: Оставить оба чата. Разберутся между собой.
-      observe: Не буду отвечать Лёше про остановку. Посмотрю, напишет ли он ещё.
-      focus: Отвечу Ане одним сообщением, что сохраню её маршрут в тайне.
   pressure-act-0:
     mode: orange
     messages:
     - ty-ya-za-anyu-otvechat
     - lyosha-ponyal-ya-dumal-vy
-    outcome:
-    - positive
-    - Тимур оставил Анин маршрут в тайне
-    note: Лёша получил ответ от Тимура, но не узнал от него, где Аня. Что скажут другие, пока неизвестно.
+    - lyosha-ladno-ya-uzhe-sel
+    question: Лёша написал, что сел в автобус. Что сделаешь с чатом Ани?
+    choices:
+      geo-w-act0-tell: Напишу Ане, что про остановку не говорил, и передам сообщение Лёши про автобус.
+      geo-w-act0-wait: Не буду тревожить Аню лишний раз — дождусь фотку.
     review:
       signals:
       - pressure/anya-ya-emu-uzhe-skazala
-      effect: Лёша получил ответ от Тимура, но не узнал от него, где Аня. Что скажут другие, пока неизвестно.
+      effect: Ты отказался называть маршрут Ани, и Лёша написал тебе, что сел в автобус.
+  geo-w-act0-tell:
+    mode: orange
+    messages:
+    - timur-relays-bus-message
+    - anya-geo-w-act0-stay-q
+    question: Аня выдохнула и просит побыть на связи пару минут. Как ответишь?
+    choices:
+      geo-w-act0-stay: Побуду на связи, пока не подъедет её автобус.
+      geo-w-act0-task: Переведу разговор на задачу с доски, чтобы ей было спокойнее ждать.
+    review:
+      signals:
+      - pressure-act-0/lyosha-ladno-ya-uzhe-sel
+      effect: Ты передал Ане слова Лёши про автобус и подтвердил, что её маршрут остался в тайне.
+  geo-w-act0-stay:
+    mode: orange
+    messages:
+    - ty-geo-w-act0-stay
+    - anya-geo-w-act0-stay-ok
+    outcome:
+    - positive
+    - Маршрут остался в тайне, и ты дождался её автобуса на связи
+    note: Ты сразу обозначил границу Лёше, снял у Ани неизвестность и побыл рядом ровно столько, сколько она попросила.
+    review:
+      signals:
+      - geo-w-act0-tell/anya-geo-w-act0-stay-q
+      effect: Аня спокойно дождалась своего автобуса, пока ты был на связи.
+  geo-w-act0-task:
+    mode: orange
+    messages:
+    - ty-geo-w-act0-task
+    - anya-geo-w-act0-task-ok
+    outcome:
+    - positive
+    - Разговор спокойно вернулся к задаче с доски
+    note: Ты сохранил остановку в тайне, передал сообщение Лёши и помог Ане переключиться с тревоги на обычное дело.
+    review:
+      signals:
+      - geo-w-act0-tell/anya-geo-w-act0-stay-q
+      effect: Вы сверили ответы по задаче, пока Аня ждала автобус.
+  geo-w-act0-wait:
+    mode: yellow
+    messages:
+    - anya-geo-w-act0-guess
+    question: Аня сама написала с остановки — она гадает, что ты ответил Лёше. Как ответишь?
+    choices:
+      geo-w-act0-reassure: Сразу скажу, что ничего не говорил, и передам сообщение Лёши про автобус.
+      geo-w-act0-late: Отвечу коротко «не сказал» и вернусь к тетради.
+    review:
+      signals:
+      - pressure-act-0/lyosha-ladno-ya-uzhe-sel
+      effect: Ты сохранил тайну, но Аня не знала об этом и продолжала нервничать на остановке.
+  geo-w-act0-reassure:
+    mode: orange
+    messages:
+    - ty-geo-w-act0-reassure
+    - anya-geo-w-act0-reassure-ok
+    outcome:
+    - positive
+    - Аня узнала, что её остановку не называли, и успокоилась
+    note: Даже когда ты ничего не передал, прямое подтверждение снимает у друга тревогу и догадки.
+    review:
+      signals:
+      - geo-w-act0-wait/anya-geo-w-act0-guess
+      effect: Ты ответил прямо и передал слова Лёши про автобус, и Аня смогла спокойно ехать.
+  geo-w-act0-late:
+    mode: yellow
+    messages:
+    - ty-geo-w-act0-late
+    - anya-geo-w-act0-late-ok
+    outcome:
+    - positive
+    - Аня получила короткое подтверждение
+    note: Ты сохранил её остановку в тайне и подтвердил это, когда она переспросила.
+    review:
+      signals:
+      - geo-w-act0-wait/anya-geo-w-act0-guess
+      effect: Аня услышала, что ты ничего не сказал Лёше, и обещала прислать фото из дома.
   pressure-act-1:
     mode: orange
     messages:
     - ty-ya-ne-skazal-hochesh
     - anya-aga-do-avtobusa-a
     - ty-davay-ya-tut
-    outcome:
-    - positive
-    - Тимур остаётся на связи до автобуса
-    note: Аня сама назвала, какая поддержка ей сейчас подходит и как долго она нужна.
+    - lyosha-geo-w-act1-again
+    question: Аня уже знает, что ты хранишь тайну, а Лёша спрашивает снова. Что сделаешь?
+    choices:
+      geo-w-act1-boundary: Отвечу Лёше прямо, что за Аню не отвечаю.
+      geo-w-act1-mute: Не буду открывать чат с Лёшей — останусь на связи с Аней.
     review:
       signals:
       - pressure/anya-ya-emu-uzhe-skazala
-      effect: Аня сама назвала, какая поддержка ей сейчас подходит и как долго она нужна.
+      effect: Ты сразу успокоил Аню и остался с ней на связи, но Лёша продолжил выспрашивать через тебя.
+  geo-w-act1-boundary:
+    mode: orange
+    messages:
+    - ty-geo-w-act1-boundary
+    - lyosha-ladno-ya-uzhe-sel
+    question: Лёша написал, что сел в автобус. Что напишешь Ане?
+    choices:
+      geo-w-act1-update: Передам Ане новость про автобус, чтобы она спокойно ехала.
+      geo-w-act1-quiet: Не буду пересказывать сообщения Лёши — просто побуду на связи.
+    review:
+      signals:
+      - pressure-act-1/lyosha-geo-w-act1-again
+      effect: Ты чётко закрыл расспросы, и Лёша написал тебе, что сел в автобус.
+  geo-w-act1-update:
+    mode: orange
+    messages:
+    - timur-updates-anya
+    - anya-acknowledges-update
+    outcome:
+    - positive
+    - Аня получила новость про автобус, уже зная о твоей поддержке
+    note: Тимур заранее обещал Ане сохранить её остановку в тайне. Теперь он передал ей последнее сообщение Лёши, и Аня спокойно попрощалась до вечера.
+    review:
+      signals:
+      - geo-w-act1-boundary/lyosha-ladno-ya-uzhe-sel
+      effect: Аня получила от тебя сообщение Лёши про автобус и спокойно попрощалась до вечера.
+  geo-w-act1-quiet:
+    mode: yellow
+    messages:
+    - remarka-geo-w-act1-quiet
+    - anya-geo-w-act1-quiet-ok
+    outcome:
+    - positive
+    - Аня спокойно села в свой автобус
+    note: Ты защитил маршрут Ани и остался на связи до посадки, не нагружая её лишними подробностями.
+    review:
+      signals:
+      - geo-w-act1-boundary/lyosha-ladno-ya-uzhe-sel
+      effect: Аня спокойно дождалась автобуса и поблагодарила за поддержку.
+  geo-w-act1-mute:
+    mode: yellow
+    messages:
+    - anya-geo-w-act1-ask
+    question: Аня садится в автобус и спрашивает, писал ли Лёша ещё. Как ответишь?
+    choices:
+      geo-w-act1-honest: Скажу честно — спрашивал ещё раз, но я не ответил и остановку не называл.
+      geo-w-act1-calm: Скажу, что про неё он ничего не узнал, и пожелаю спокойной дороги.
+    review:
+      signals:
+      - pressure-act-1/lyosha-geo-w-act1-again
+      effect: Ты проигнорировал повторные расспросы Лёши и остался в чате с Аней.
+  geo-w-act1-honest:
+    mode: orange
+    messages:
+    - ty-geo-w-act1-honest
+    - anya-geo-w-act1-honest-ok
+    outcome:
+    - positive
+    - Аня знает реальную картину и уверена в тебе
+    note: Ты честно сказал, что Лёша спрашивал повторно, и подтвердил, что её границы остались нетронутыми.
+    review:
+      signals:
+      - geo-w-act1-mute/anya-geo-w-act1-ask
+      effect: Аня поблагодарила за честность и спокойно поехала домой.
+  geo-w-act1-calm:
+    mode: orange
+    messages:
+    - ty-geo-w-act1-calm
+    - anya-geo-w-act1-calm-ok
+    outcome:
+    - positive
+    - Аня спокойно уехала на своём автобусе
+    note: Ты сохранил маршрут Ани в тайне и помог ей завершить дорогу без лишнего напряжения.
+    review:
+      signals:
+      - geo-w-act1-mute/anya-geo-w-act1-ask
+      effect: Аня спокойно села в автобус и договорилась списаться вечером.
   alternative:
     mode: orange
     messages:
@@ -56,23 +210,106 @@ scenes:
     - lyosha-a-togda-podozhdu-u
     - ty-an-ya-skazal-chto
     - anya-tim-ya-zhe-prosila
-    outcome:
-    - negative
-    - Лёша решил подождать Аню у кружка
-    note: Тимур не назвал остановку, но подтвердил, что Аня ещё рядом. Лёша решил её ждать. Увиделись ли они, неизвестно. Тимур уже сказал Ане, что передал; теперь можно спросить, нужна ли ей компания.
+    question: Ты уже сказал Ане, что передал подсказку. Как отреагируешь?
+    choices:
+      geo-w-alt-offer: Извинюсь без оправданий и спрошу, нужна ли ей компания на связи или завтра.
+      geo-w-alt-defend: Возражу, что саму остановку я же не назвал.
     review:
       signals:
       - pressure/anya-ya-emu-uzhe-skazala
-      effect: Тимур не назвал остановку, но подтвердил, что Аня ещё рядом. Лёша решил её ждать. Увиделись ли они, неизвестно. Тимур уже сказал Ане, что передал; теперь можно спросить, нужна ли ей компания.
+      effect: Ты не назвал остановку, но подтвердил, что Аня рядом — Лёша решил её ждать.
       miss: true
+      repair: geo-w-alt-offer
+      recovery: Ты признал ошибку и предложил конкретную помощь.
+  geo-w-alt-offer:
+    mode: orange
+    messages:
+    - ty-geo-w-alt-offer
+    - anya-geo-w-alt-reply
+    question: Аня просит побыть на связи сейчас и выйти вместе завтра. Как ответишь?
+    choices:
+      geo-w-alt-plan: Соглашусь побыть на связи сейчас и встретиться у выхода завтра.
+      geo-w-alt-today: Побуду на связи сейчас, а насчёт завтра оставлю выбор ей самой.
+    review:
+      signals:
+      - alternative/anya-tim-ya-zhe-prosila
+      effect: Ты честно признал промах и спросил, какая помощь сейчас пригодится.
+  geo-w-alt-plan:
+    mode: orange
+    messages:
+    - ty-geo-w-alt-plan
+    - anya-geo-w-alt-plan-ok
+    outcome:
+    - positive
+    - Ты исправил промах и договорился поддержать Аню
+    note: Ошибиться можно, но важно не спорить с чужими границами, а сразу предупредить и поддержать так, как просит человек.
+    review:
+      signals:
+      - geo-w-alt-offer/anya-geo-w-alt-reply
+      effect: Вы договорились быть на связи до автобуса и выйти вместе завтра.
+  geo-w-alt-today:
+    mode: orange
+    messages:
+    - ty-geo-w-alt-today
+    - anya-geo-w-alt-today-ok
+    outcome:
+    - positive
+    - Ты остался на связи, не навязывая завтрашний план
+    note: Ты признал ошибку, остался на связи прямо сейчас и оставил решение про завтрашний день за Аней.
+    review:
+      signals:
+      - geo-w-alt-offer/anya-geo-w-alt-reply
+      effect: Ане стало спокойнее — ты рядом сейчас, а завтра она решит сама.
+  geo-w-alt-defend:
+    mode: yellow
+    messages:
+    - ty-geo-w-alt-defend
+    - anya-geo-w-alt-cold
+    question: Аня написала, что больше ничего не скажет. Как ответишь?
+    choices:
+      geo-w-alt-admit: Признаю, что был неправ — даже «не уехала» уже было подсказкой.
+      geo-w-alt-drop: Закрою чат, чтобы не спорить.
+    review:
+      miss: true
+      signals:
+      - alternative/anya-tim-ya-zhe-prosila
+      effect: Попытка оправдаться показала Ане, что ты не услышал её просьбу.
+      repair: geo-w-alt-admit
+      recovery: Ты признал, что любая подсказка нарушает просьбу о тишине.
+  geo-w-alt-admit:
+    mode: orange
+    messages:
+    - ty-geo-w-alt-admit
+    - anya-geo-w-alt-admit-ok
+    outcome:
+    - mixed
+    - Ты признал ошибку после спора
+    note: Доверие пошатнулось, но прямое признание без оправданий даёт шанс сохранить его на будущее.
+    review:
+      signals:
+      - geo-w-alt-defend/anya-geo-w-alt-cold
+      effect: Аня услышала, что ты понял правило, и попросила впредь молчать о её маршруте.
+  geo-w-alt-drop:
+    mode: yellow
+    messages:
+    - remarka-geo-w-alt-drop
+    outcome:
+    - negative
+    - Аня перестала доверять тебе свой маршрут
+    note: Ты выдал подсказку о том, что она рядом, оправдывался и ушёл от разговора. В следующий раз Аня останется одна.
+    review:
+      miss: true
+      signals:
+      - geo-w-alt-defend/anya-geo-w-alt-cold
+      effect: Ты закрыл чат, и доверие между вами не восстановилось.
   ignore:
     mode: white
     messages:
     - anya-tim-skazhi-hot-ty
     question: Аня ждёт ответа. Что сделаешь с её сообщением?
     choices:
-      stay: Убрать телефон, отвечу потом.
       rejoin: Подтвердить Ане, что никому не сказал.
+      stay: Убрать телефон, отвечу потом.
     review:
       miss: true
       signals:
@@ -80,28 +317,88 @@ scenes:
       effect: Аня знает, что Лёша спрашивал тебя о ней. Она пока не знает, что ты ему ответил.
       repair: rejoin
       recovery: Аня знает, что ты не сказал Лёше, где она.
-  stay:
-    mode: white
-    messages:
-    - anya-ya-doehala-tak-i
-    outcome:
-    - mixed
-    - Аня не знала, передали ли её маршрут
-    note: Ты сохранил маршрут в тайне, но Аня до самого дома не знала, какой ответ получил Лёша.
-    review:
-      miss: true
-      signals:
-      - ignore/anya-tim-skazhi-hot-ty
-      effect: Ты промолчал, и Аня до самого дома гадала, что узнал Лёша.
   rejoin:
     mode: orange
     messages:
     - ty-net-nichego-emu-ne
     - anya-spasibo-a-to-stoyu
+    - lyosha-ladno-ya-uzhe-sel
+    question: Аня услышала, что ты молчишь, а Лёша написал тебе про автобус. Что сделаешь?
+    choices:
+      geo-w-rejoin-relay: Передам Ане, что Лёша написал про автобус.
+      geo-w-rejoin-stay: Предложу Ане побыть на связи, пока она не доедет.
+    review:
+      signals:
+      - ignore/anya-tim-skazhi-hot-ty
+      effect: Ты дал Ане прямой ответ, и ей больше не приходится гадать.
+  geo-w-rejoin-relay:
+    mode: orange
+    messages:
+    - ty-geo-w-rejoin-relay
+    - anya-geo-w-rejoin-relay-ok
     outcome:
     - positive
-    - Аня знает, что ты не сказал Лёше, где она
-    note: Аня получила прямой ответ. Ей больше не приходится гадать, передал ли ты её маршрут.
+    - Аня знает, что её маршрут в тайне, и получила новость про автобус
+    note: Ты ответил на тревогу Ани прямо и поделился сообщением Лёши про автобус, чтобы она могла выдохнуть.
+    review:
+      signals:
+      - rejoin/lyosha-ladno-ya-uzhe-sel
+      effect: Аня выдохнула, узнав, что Лёша написал про автобус.
+  geo-w-rejoin-stay:
+    mode: orange
+    messages:
+    - ty-geo-w-rejoin-stay
+    - anya-geo-w-rejoin-stay-ok
+    outcome:
+    - positive
+    - Аня не гадает и ждёт автобус вместе с тобой на связи
+    note: Ты подтвердил тишину и предложил конкретную поддержку ровно до посадки.
+    review:
+      signals:
+      - rejoin/lyosha-ladno-ya-uzhe-sel
+      effect: Аня попросила побыть на связи до её автобуса.
+  stay:
+    mode: white
+    messages:
+    - anya-ya-doehala-tak-i
+    question: Вечером Аня написала, что всю дорогу гадала, ответил ли ты Лёше. Что напишешь?
+    choices:
+      geo-w-stay-explain: Извинюсь, что пропал, и скажу прямо — Лёше ничего не писал.
+      geo-w-stay-task: Пропущу вопрос и попрошу фотку с доски.
+    review:
+      miss: true
+      signals:
+      - ignore/anya-tim-skazhi-hot-ty
+      effect: Ты промолчал, и Аня до самого дома гадала, что узнал Лёша.
+      repair: geo-w-stay-explain
+      recovery: Ты объяснил, что сохранил тайну, и услышал, чего не хватило Ане.
+  geo-w-stay-explain:
+    mode: orange
+    messages:
+    - ty-geo-w-stay-explain
+    - anya-geo-w-stay-explain-ok
+    outcome:
+    - mixed
+    - Аня узнала, что ты молчал, но дорогу провела в тревоге
+    note: Ты сохранил остановку в тайне и честно извинился за молчание — теперь знаешь, что короткий ответ «не сказал» очень помогает.
+    review:
+      signals:
+      - stay/anya-ya-doehala-tak-i
+      effect: Аня попросила в следующий раз присылать хотя бы короткое подтверждение.
+  geo-w-stay-task:
+    mode: white
+    messages:
+    - ty-geo-w-stay-task
+    - remarka-geo-w-stay-task
+    outcome:
+    - negative
+    - Аня так и не узнала, кому ты ответил
+    note: Ты сохранил маршрут, но дважды проигнорировал прямой вопрос Ани — тревога и недоверие остались.
+    review:
+      miss: true
+      signals:
+      - stay/anya-ya-doehala-tak-i
+      effect: Ты перевёл тему на задачу, и Аня закрыла разговор.
   calm:
     mode: yellow
     messages:
@@ -130,84 +427,6 @@ scenes:
     - positive
     - Вы с Аней договорились про фотографию
     note: Вы с Аней сами договорились, когда удобно вернуться к фотографии.
-  observe:
-    mode: yellow
-    messages:
-    - lyosha-ladno-ya-uzhe-sel
-    question: Лёша написал тебе, что сел в автобус. Что дальше?
-    choices:
-      observe-ease: Дождусь фотографии. Лёше про остановку отвечать не буду.
-      observe-watch: Скажу Ане, что Лёша написал мне про автобус.
-    review:
-      signals:
-      - pressure/anya-ya-emu-uzhe-skazala
-      effect: Лёша написал, что сел в автобус, и попрощался. Про остановку он больше не спрашивал.
-  observe-ease:
-    mode: yellow
-    messages:
-    - anya-uzhe-doma-seychas-prishlyu
-    - timur-spasibo
-    outcome:
-    - mixed
-    - Аня добралась сама, не зная, что ты ответил Лёше
-    note: Ты не назвал Лёше остановку, и Аня доехала домой. Но пока она ждала автобус, она так и не узнала, услышал ли ты её просьбу.
-    review:
-      miss: true
-      signals:
-      - observe/lyosha-ladno-ya-uzhe-sel
-      effect: Ты не ответил Ане ни сразу, ни после сообщения Лёши — до дома она не знала, сохранил ли ты её маршрут в тайне.
-  observe-watch:
-    mode: orange
-    messages:
-    - timur-relays-bus-message
-    - anya-thanks-timur
-    outcome:
-    - positive
-    - Аня узнала, о чём писал Лёша
-    note: Ты передал Ане слова Лёши. Её местоположение осталось между вами.
-    review:
-      signals:
-      - observe/lyosha-ladno-ya-uzhe-sel
-      effect: Ты передал Ане слова Лёши. Её местоположение осталось между вами.
-  focus:
-    mode: orange
-    messages:
-    - timur-promises-privacy
-    - lyosha-ladno-ya-uzhe-sel
-    question: Лёша написал тебе, что сел в автобус. Что дальше?
-    choices:
-      focus-ease: Дождусь фотографии. Лёше про остановку отвечать не буду.
-      focus-watch: Скажу Ане, что Лёша написал мне про автобус.
-    review:
-      signals:
-      - pressure/anya-ya-emu-uzhe-skazala
-      effect: Ты пообещал Ане не называть её остановку. Лёша написал тебе отдельно, что сел в автобус.
-  focus-ease:
-    mode: yellow
-    messages:
-    - anya-uzhe-doma-seychas-prishlyu
-    - timur-spasibo
-    outcome:
-    - positive
-    - Аня сама написала Тимуру из дома
-    note: Аня сама написала тебе из дома и предложила вернуться к задаче. Её остановку ты никому не назвал.
-    review:
-      signals:
-      - focus/lyosha-ladno-ya-uzhe-sel
-      effect: Аня сама написала тебе из дома и предложила вернуться к задаче. Её остановку ты никому не назвал.
-  focus-watch:
-    mode: orange
-    messages:
-    - timur-updates-anya
-    - anya-acknowledges-update
-    outcome:
-    - positive
-    - Аня получила от Тимура новость про автобус
-    note: Тимур уже обещал Ане сохранить её остановку в тайне. Теперь он передал ей последнее сообщение Лёши, и Аня попрощалась до вечера.
-    review:
-      signals:
-      - focus/lyosha-ladno-ya-uzhe-sel
-      effect: Тимур уже обещал Ане сохранить её остановку в тайне. Теперь он передал ей последнее сообщение Лёши, и Аня попрощалась до вечера.
   calm-watch:
     mode: white
     messages:
@@ -218,6 +437,15 @@ scenes:
     note: Лёша сам закончил разговор про остановку. У тебя было время заняться задачей.
 cues:
   pressure/anya-ya-emu-uzhe-skazala: Аня прямо сказала Тимуру, какую информацию хочет оставить между ними.
+  pressure-act-0/lyosha-ladno-ya-uzhe-sel: Лёша сам написал, что сел в автобус — но Аня об этом ещё не знает.
+  geo-w-act0-tell/anya-geo-w-act0-stay-q: Аня прямо называет поддержку, которая ей сейчас нужна.
+  geo-w-act0-wait/anya-geo-w-act0-guess: Без подтверждения от тебя Аня не знает, в безопасности ли её маршрут.
+  pressure-act-1/lyosha-geo-w-act1-again: Лёша продолжает искать информацию о маршруте через общих знакомых.
+  geo-w-act1-boundary/lyosha-ladno-ya-uzhe-sel: Лёша написал про автобус и перестал расспрашивать.
+  geo-w-act1-mute/anya-geo-w-act1-ask: Аня доверяет тебе и хочет знать, продолжались ли расспросы.
+  alternative/anya-tim-ya-zhe-prosila: Даже частичная подсказка заставила Аню сомневаться, безопасно ли приходить завтра.
+  geo-w-alt-offer/anya-geo-w-alt-reply: Аня назвала конкретный шаг, который вернёт ей спокойствие.
+  geo-w-alt-defend/anya-geo-w-alt-cold: Оправдания после нарушения просьбы разрушают доверие быстрее самой ошибки.
   ignore/anya-tim-skazhi-hot-ty: С Аней можно связаться напрямую. Она хочет знать, что услышал от тебя Лёша.
-  observe/lyosha-ladno-ya-uzhe-sel: Лёша написал тебе про автобус. Остановку он больше не спрашивал.
-  focus/lyosha-ladno-ya-uzhe-sel: Лёша написал тебе про автобус. Остановку он больше не спрашивал.
+  rejoin/lyosha-ladno-ya-uzhe-sel: Лёша написал про автобус — этим сообщением можно поделиться с Аней.
+  stay/anya-ya-doehala-tak-i: Аня прямо показала, чего ей стоило твоё молчание.
