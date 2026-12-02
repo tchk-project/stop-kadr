@@ -67,7 +67,7 @@ class BrowserReliabilityTest(unittest.TestCase):
         choice.click()
         expect(page).to_have_url(re.compile(r"#witness-pay$"))
         result = page.locator("#witness-pay")
-        expect(result).to_contain_text("Я просил со мной выйти")
+        expect(result).to_contain_text("Я не просил платить")
         cue = result.locator(".review a").last
         cue.click()
         expect(page.locator(":target")).to_contain_text("Побудешь со мной")
@@ -193,7 +193,7 @@ class BrowserReliabilityTest(unittest.TestCase):
             expect(self.page.locator("#witness-start em").first).to_have_text(label + " · ")
 
     def test_saved_ending_retry(self):
-        url = self.base + "focus.html?case=money&role=witness#focus-ease"
+        url = self.base + "focus.html?case=money&role=witness#meet"
         self.retry("**/game/stories/money.js*", url=url)
         expect(self.page.locator("#outcome-title")).to_be_visible()
         self.assertEqual(self.page.url, url)
@@ -202,14 +202,15 @@ class BrowserReliabilityTest(unittest.TestCase):
         page = self.page
         page.goto(self.base + "focus.html?case=money&role=witness#pressure")
         page.get_by_role("button", name=re.compile("Закрою чат")).click()
-        page.get_by_role("button", name=re.compile("Уберу телефон и пойду домой")).click()
+        page.get_by_role("button", name=re.compile("Уберу телефон и пойду к выходу")).click()
+        page.get_by_role("button", name=re.compile("Сброшу сообщение и пойду домой")).click()
         expect(page.locator("#outcome-title")).to_be_visible()
         outcome = page.locator("#outcome-title").inner_text()
         ending_url = page.url
         page.locator("button.inspect").click()
         page.get_by_role("button", name="Дальше", exact=True).click()
         review = page.locator(".decision-review")
-        expect(review.locator(".chosen-answer")).to_contain_text("Уберу телефон и пойду домой")
+        expect(review.locator(".chosen-answer")).to_contain_text("Уберу телефон и пойду к выходу")
         second_step = review.inner_text()
         self.retry("**/game/stories/money.js*")
         expect(review).to_have_text(second_step, use_inner_text=True)
@@ -416,8 +417,14 @@ class BrowserReliabilityTest(unittest.TestCase):
         expect(page.locator(".tour-backdrop")).to_be_visible()
         expect(page.locator('.tour-card[data-step="2"] .tour-badge')).to_have_text("Шаг 2 из 3")
         expect(page.locator(".choices.tour-target")).to_be_visible()
-        # Clicking a choice completes Step 2; let's pick 'pay' which goes directly to an ending with review!
+        # Clicking a choice completes Step 2; play all 3 decisions of the pay arc to reach an ending.
         page.get_by_role("button", name=re.compile("Предложу заплатить")).click()
+        page.locator(".tape-skip").click()
+        expect(page.locator(".tour-card")).to_have_count(0)
+        page.get_by_role("button", name=re.compile("ничего переводить не буду")).click()
+        page.locator(".tape-skip").click()
+        expect(page.locator(".tour-card")).to_have_count(0)
+        page.get_by_role("button", name=re.compile("Позову тренера к раздевалке")).click()
         page.locator(".tape-skip").click()
         # Step 3 appears under the review button in the ending.
         expect(page.locator('.tour-card[data-step="3"]')).to_be_visible()

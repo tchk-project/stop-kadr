@@ -17,75 +17,8 @@ scenes:
     question: До звонка ещё есть время. Что ты сделаешь?
     choices:
       check: Отвечу Саше в личке и спрошу, где он сейчас.
-      ignore: Да сами разберутся. [[Закрою чат]].
       pay: Предложу заплатить за Сашу. Может, отстанут.
-      observe: Может, разговор вернётся к подарку. Пока почитаю чат секции.
-      focus: Перечитаю сообщение Саши в личке — посмотрю, напишет ли он ещё.
-  ignore:
-    mode: white
-    messages:
-    - remarka-ty-zakryl-chat-posle
-    - sasha-mish-ty-uzhe-ushyol
-    question: Саша всё ещё ждёт ответа. Как поступишь теперь?
-    choices:
-      back-in: Всё-таки отвечу. Спрошу, куда к нему подойти.
-      silence: Уберу телефон и пойду домой.
-    review:
-      miss: true
-      signals:
-      - pressure/danya-togda-s-tebya-dvesti
-      - pressure/sasha-mish-oni-vchera-tozhe
-      effect: Ты закрыл чат. Саша остался у кабинета и написал ещё раз, потому что не знал, придёшь ли ты.
-      repair: back-in
-      recovery: Позже ты всё-таки ответил, спросил, куда подойти, и побыл рядом.
-  silence:
-    mode: white
-    messages:
-    - sasha-ya-trenera-u-kabineta
-    - sasha-ya-dumal-ty-hot
-    outcome:
-    - negative
-    - Саша дождался тренера. Ты ушёл, не ответив
-    note: Саша дождался тренера у кабинета, и они вышли вместе. Уже потом он написал, что так и не понял, стоило ли ждать ещё и тебя.
-    review:
-      miss: true
-      signals:
-      - ignore/sasha-mish-ty-uzhe-ushyol
-      effect: Ты ушёл домой. Саша сам дождался тренера. До последнего он не знал, стоит ли ждать ещё и тебя.
-  back-in:
-    mode: orange
-    messages:
-    - ty-sash-ya-tut-zrya
-    - sasha-k-kabinetu-geografii-ya
-    - ty-aga-uzhe-na-lestnitse
-    question: Ты подошёл. В коридоре показались Вера с тренером.
-    choices:
-      together: Посижу с Сашей, как он просил.
-  together:
-    mode: yellow
-    messages:
-    - sasha-spasibo-chto-prishyol-ya
-    - remarka-vy-sidite-u-kabineta
-    outcome:
-    - positive
-    - Саша дождался помощи вместе с тобой
-    note: По просьбе Саши Вера позвала тренера. Ты вернулся к переписке, пришёл к кабинету и остался рядом. Саша сам рассказал тренеру про вчера.
-  pay:
-    mode: orange
-    messages:
-    - ty-dan-davay-ya-za
-    - danya-mish-ya-zhe-skazal
-    - sasha-ya-ne-prosil-platit
-    outcome:
-    - mixed
-    - Даня по-прежнему требует двести. Саша ещё раз просит выйти вместе
-    note: В чате секции ты предложил деньги, и Даня снова потребовал двести. В личке Саша спросил ещё раз, выйдешь ли ты с ним.
-    review:
-      miss: true
-      signals:
-      - pressure/danya-togda-s-tebya-dvesti
-      - pressure/sasha-mish-oni-vchera-tozhe
-      effect: Ты предложил заплатить в чате секции. Даня по-прежнему требует двести. В личке Саше пришлось снова спросить, выйдешь ли ты с ним.
+      ignore: Да сами разберутся. [[Закрою чат]].
   check:
     mode: orange
     messages:
@@ -95,30 +28,210 @@ scenes:
     question: Саше перекрыли выход. Тренер в нескольких шагах. Что сделаешь?
     choices:
       call: Сразу скажу тренеру, у какой двери Саша.
-      send-vera: Попрошу Веру отвести тренера к Саше. Сам останусь с ним на связи.
+      meet-at-door: Расскажу тренеру и пойду к раздевалке вместе с ним.
       doubt: Наверняка просто пугает на словах. Не полезу, уберу телефон.
-      meet-at-door: Саша ждёт меня. Расскажу тренеру и подойду к двери вместе с ним.
     review:
       signals:
       - pressure/danya-togda-s-tebya-dvesti
       - pressure/sasha-mish-oni-vchera-tozhe
-      effect: Ты согласился подождать и спросил, где Саша. Так ты узнал, что происходит у раздевалки.
+      effect: Ты согласился подождать и спросил, где Саша. Так ты узнал, что выход у раздевалки перекрыт.
+  call:
+    mode: red
+    messages:
+    - ty-sasha-u-razdevalki-danya
+    - trener-da-u-razdevalki-ponyal
+    - remarka-cherez-minutu-chat
+    - danya-kto-stukach
+    - sasha-vsyo-ya-vyshel-trener
+    question: Саша уже вышел с тренером, а Даня провоцирует тебя в общем чате. Что сделаешь?
+    choices:
+      meet: Отвечу Саше, что жду его у зала. В перепалку с Даней в чате не полезу.
+      call-argue: Отвечу Дане в общем чате, что это я позвал тренера — пусть знает.
+    review:
+      signals:
+      - check/sasha-u-razdevalki-danya-vstal
+      - check/remarka-ty-u-sportzala-v
+      effect: Ты сразу назвал тренеру точную дверь. Тренер пришёл к раздевалке, и Саша смог выйти.
+  meet:
+    mode: yellow
+    messages:
+    - ty-aga-ya-u-zala
+    - sasha-idu-slushay-davay-zavtra
+    - remarka-chat-zatih
+    outcome:
+    - positive
+    - Саша вышел, а провокация в чате затихла сама
+    note: Ты позвал тренера к нужной двери, поддержал Сашу и не дал втянуть себя в разборку про «стукача». Помощь человеку при угрозе — не донос, а безопасность.
+    review:
+      signals:
+      - call/danya-kto-stukach
+      - call/sasha-vsyo-ya-vyshel-trener
+      effect: Ты ответил другу вместо того, чтобы спорить с агрессором в чате, и конфликт не разгорелся дальше.
+  call-argue:
+    mode: orange
+    messages:
+    - ty-da-eto-ya-pozval
+    - kostya-geroy-nashelsya
+    - danya-zapomnim-mish
+    - vera-zaskrin-ne-spor
+    question: Даня с Костей переключились на тебя и угрожают в чате. Как поступишь?
+    choices:
+      call-argue-stop: Сделаю скрин угроз, выйду из спора и пойду к Саше с тренером.
+      call-argue-fight: Продолжу отвечать им в чате — не хочу выглядеть слабым.
+    review:
+      miss: true
+      signals:
+      - call/danya-kto-stukach
+      - call/sasha-vsyo-ya-vyshel-trener
+      effect: Ответ в общем чате дал Дане повод подключить Костю и перевести давление на тебя.
+      repair: call-argue-stop
+      recovery: Ты вовремя вышел из перепалки, сохранил скриншот угроз и передал его тренеру.
+  call-argue-stop:
+    mode: red
+    messages:
+    - ty-ver-spasibo-skrin-est
+    - remarka-skrin-u-trenera
+    outcome:
+    - positive
+    - Угрозы зафиксированы, ты вышел из перепалки и пришёл к другу
+    note: Агрессору нужна публика и спор. Скриншот и выход из чата к взрослому лишают его рычага и защищают обоих.
+    review:
+      signals:
+      - call-argue/vera-zaskrin-ne-spor
+      effect: Ты сохранил доказательства и пошёл к Саше и тренеру вместо продолжения ссоры.
+  call-argue-fight:
+    mode: orange
+    messages:
+    - ty-ne-boyus-vas
+    - remarka-spor-v-chate-razgorelsya
+    outcome:
+    - mixed
+    - Саша вышел с тренером, но спор в чате разгорелся против тебя
+    note: Саша в безопасности, но перепалка на весь чат только подкинула Дане и Косте зрителей, а друг прождал тебя у зала один.
+    review:
+      miss: true
+      signals:
+      - call-argue/vera-zaskrin-ne-spor
+      effect: Вместо скрина и выхода из чата ты втянулся в публичный спор, и давление усилилось.
+  meet-at-door:
+    mode: red
+    messages:
+    - ty-trener-sasha-u-razdevalki
+    - remarka-vy-podhodite-vmeste-trener
+    - danya-sash-a-den-gi
+    - remarka-sasha-ostanovilsya-guby-shevel-nulis
+    - trener-dver-svobodna-ya-zdes
+    question: Саша замер у двери и не может выговорить ни слова. Что предложишь?
+    choices:
+      meet-at-door-next-0: Предложу выйти вместе и подожду, пока Саша даст знак — без спешки.
+      meet-at-door-next-1: Скажу, что можем посидеть на скамейке рядом с тренером.
+    review:
+      signals:
+      - check/sasha-u-razdevalki-danya-vstal
+      - check/remarka-ty-u-sportzala-v
+      effect: Ты привёл тренера прямо к раздевалке, и он освободил проход.
+  meet-at-door-next-0:
+    mode: orange
+    messages:
+    - misha-poydyom-so-mnoy
+    - remarka-sasha-kivaet-ty-podstraivaesh
+    - sasha-menya-paralizovalo
+    question: На улице Саша признаётся, что ему стыдно за замирание. Что ответишь?
+    choices:
+      meet-support-calm: Скажу прямо, что это не трусость — так реагирует нервная система, и мы спокойно решим всё завтра.
+      meet-brush-off: Отшучусь — «да забей, подумаешь, проехали уже».
+    review:
+      signals:
+      - meet-at-door/remarka-sasha-ostanovilsya-guby-shevel-nulis
+      - meet-at-door/trener-dver-svobodna-ya-zdes
+      effect: Ты не стал торопить Сашу, и он смог ответить кивком и выйти вместе с тобой.
+  meet-support-calm:
+    mode: yellow
+    messages:
+    - ty-eto-ne-trusost
+    - remarka-sasha-vydyhaet
+    outcome:
+    - positive
+    - Ты поддержал друга и снял лишний стыд за замирание
+    note: В резкой ситуации тело может замереть само — это не трусость. Спокойные слова рядом помогают не замкнуться и перейти к решению задачи.
+    review:
+      signals:
+      - meet-at-door-next-0/sasha-menya-paralizovalo
+      effect: Ты прямо назвал замирание нормальной реакцией стресса, и Саша смог спокойно обсудить план на завтра.
+  meet-brush-off:
+    mode: white
+    messages:
+    - ty-da-zabey-proehali
+    - remarka-sasha-zamolchal
+    outcome:
+    - mixed
+    - Вы вышли в безопасности, но Саша замкнулся со стыдом
+    note: Помочь выйти получилось, но фраза «забей» прозвучала как закрытие темы — Саше было важно услышать, что замирание не делает его трусом.
+    review:
+      miss: true
+      signals:
+      - meet-at-door-next-0/sasha-menya-paralizovalo
+      effect: Ты отмахнулся от слов Саши, и он остался переживать стыд в одиночку.
+  meet-at-door-next-1:
+    mode: orange
+    messages:
+    - misha-mogu-posidet-ryadom
+    - remarka-sasha-pokazyvaet-na-skam-yu
+    - trener-eto-pervyy-raz
+    - remarka-sasha-molchit-smotrit
+    question: Тренер спрашивает про вчера, а Саша молчит и смотрит на тебя. Как поступишь?
+    choices:
+      meet-let-sasha: Тихо спрошу Сашу, хочет ли он, чтобы я сказал про вчера, или расскажет сам.
+      meet-talk-over: Сам быстро выложу тренеру всё, что знаю, и перескажу чат за Сашу.
+    review:
+      signals:
+      - meet-at-door/remarka-sasha-ostanovilsya-guby-shevel-nulis
+      - meet-at-door/trener-dver-svobodna-ya-zdes
+      effect: Вы сели рядом с тренером, и у Саши появилось время отдышаться.
+  meet-let-sasha:
+    mode: yellow
+    messages:
+    - ty-sash-skazat-za-tebya
+    - remarka-sasha-kivaet-treneru
+    outcome:
+    - positive
+    - Вы вместе и спокойно передали тренеру факты
+    note: Даже когда помогаешь другу, важно сохранять за ним право голоса. Короткий вопрос дал Саше опору и контроль.
+    review:
+      signals:
+      - meet-at-door-next-1/trener-eto-pervyy-raz
+      effect: Ты спросил согласие Саши, прежде чем говорить за него, и он сам открыл переписку тренеру.
+  meet-talk-over:
+    mode: orange
+    messages:
+    - ty-sam-vse-rasskazhu-trener
+    - remarka-sasha-napryagsya
+    outcome:
+    - mixed
+    - Тренер в курсе, но Саша напрягся, что за него всё решили
+    note: Помощь сработала, но когда говоришь за друга без вопроса, у него пропадает ощущение контроля — лучше сначала коротко спросить.
+    review:
+      miss: true
+      signals:
+      - meet-at-door-next-1/trener-eto-pervyy-raz
+      effect: Ты начал рассказывать всё сам, не спросив Сашу, как ему сейчас удобнее.
   doubt:
     mode: white
     messages:
     - sasha-mish-skazhi-treneru-pozhaluysta
-    - remarka-ty-snova-vidish-soobschenie
-    question: Саша прямо попросил позвать тренера.
+    - remarka-trener-uhodit
+    question: Саша снова просит помощи, а тренер уже закрывает дверь. Что сделаешь?
     choices:
-      late-call: Подойду к тренеру и покажу сообщение.
+      late-call: Сам догоню тренера у двери и покажу сообщение Саши.
+      doubt-send-vera: Попрошу Веру догнать тренера, а сам останусь с Сашей на связи.
     review:
       miss: true
       signals:
       - check/sasha-u-razdevalki-danya-vstal
       - check/remarka-ty-u-sportzala-v
-      effect: Ты решил, что это пустые слова, и убрал телефон. Саша всё ещё не мог выйти и был вынужден попросить о помощи ещё раз.
+      effect: Ты решил, что угроза пустая, и убрал телефон. Саше пришлось просить помощи ещё раз.
       repair: late-call
-      recovery: Потом ты показал тренеру сообщение и назвал место. Тренер подошёл к Саше.
+      recovery: Ты всё-таки догнал тренера и показал сообщение, и Сашу вывели.
   late-call:
     mode: red
     messages:
@@ -126,53 +239,290 @@ scenes:
     - ty-posmotrite-sasha-u-razdevalki
     - trener-ponyal-idu-tuda
     - sasha-on-prishyol-ya-s
-    outcome:
-    - positive
-    - Ты позвал тренера после второй просьбы Саши
-    note: Саше пришлось попросить ещё раз. Когда ты показал сообщение и назвал место, тренер смог прийти. Вернуться к разговору имело смысл, даже если в первый раз ты отмахнулся.
-  call:
-    mode: red
-    messages:
-    - ty-sasha-u-razdevalki-danya
-    - trener-da-u-razdevalki-ponyal
-    - sasha-vsyo-ya-vyshel-trener
-    question: Саша вышел и сам написал, что рядом тренер. Что ответишь?
+    question: Саша вышел, но думает, что ты ему не поверил. Что напишешь?
     choices:
-      meet: «Ага, я у зала». Подожду, как он попросил.
+      late-call-honest: Признаюсь честно, что зря засомневался, и предложу дойти до крыльца вместе.
+      late-call-excuse: Напишу, что просто не видел телефон — главное же, что всё обошлось.
     review:
       signals:
-      - check/sasha-u-razdevalki-danya-vstal
-      - check/remarka-ty-u-sportzala-v
-      effect: Ты назвал тренеру дверь, у которой стоит Саша. Тренер сразу понял, куда идти.
-  meet:
+      - doubt/sasha-mish-skazhi-treneru-pozhaluysta
+      - doubt/remarka-trener-uhodit
+      effect: Ты успел остановить тренера до ухода и показал ему переписку.
+  late-call-honest:
     mode: yellow
     messages:
-    - ty-aga-ya-u-zala
-    - sasha-idu-slushay-davay-zavtra
+    - ty-zrya-zasomnevalsya
+    - sasha-ladno-zhdu-u-kryltsa
     outcome:
     - positive
-    - Саша вышел и сам договорился с тобой о встрече
-    note: Как только Саша написал о перекрытой двери, ты позвал тренера к раздевалке. Саша вышел с тренером, а с тобой договорился встретиться у зала.
+    - Помощь пришла, а честный ответ сохранил доверие
+    note: Ошибиться и промедлить можно — важно вовремя включиться и честно признать это перед другом, не прячась за отговоркой.
     review:
       signals:
-      - call/sasha-vsyo-ya-vyshel-trener
-      effect: Саша уже вышел и попросил дождаться его у зала. Ты ответил, где будешь.
-  send-vera:
+      - late-call/sasha-on-prishyol-ya-s
+      effect: Ты не стал выкручиваться, признал промедление и пошёл встречать Сашу.
+  late-call-excuse:
+    mode: white
+    messages:
+    - ty-ne-videl-telefon
+    - remarka-sasha-videl-prochitano
+    outcome:
+    - mixed
+    - Тренер вывел Сашу, но между вами осталась неловкость
+    note: Саша в безопасности, но отговорка при прочитанных сообщениях подорвала доверие.
+    review:
+      miss: true
+      signals:
+      - late-call/sasha-on-prishyol-ya-s
+      effect: Ты прикрылся отговоркой вместо честного ответа, и Саша ушёл один.
+  doubt-send-vera:
     mode: red
     messages:
     - ty-ver-otvedi-trenera-k
     - vera-ponyala-my-idyom
     - ty-sash-trener-uzhe-idyot
     - sasha-vizhu-ih-da-vyshel
-    outcome:
-    - positive
-    - Вера привела тренера, а Саша знал, что помощь идёт
-    note: О закрытом выходе тебе написал Саша. Ты попросил Веру проводить тренера, а сам остался с Сашей на связи. Когда они дошли, Саша написал, что вышел.
+    question: Вера привела тренера, Саша вышел и спрашивает, в школе ли ты ещё. Что сделаешь?
+    choices:
+      send-vera-meet: Напишу, что жду его у крыльца — дойдём до остановки вместе.
+      send-vera-leave: Раз тренер уже рядом, уберу телефон и пойду на автобус.
     review:
       signals:
-      - check/sasha-u-razdevalki-danya-vstal
-      - check/remarka-ty-u-sportzala-v
-      effect: Вера отвела тренера к нужной двери, а ты остался с Сашей на связи.
+      - doubt/sasha-mish-skazhi-treneru-pozhaluysta
+      - doubt/remarka-trener-uhodit
+      effect: Ты подключил Веру, чтобы догнать тренера, а сам остался на связи с Сашей.
+  send-vera-meet:
+    mode: yellow
+    messages:
+    - ty-zhdu-u-kryltsa-poydem
+    - remarka-vy-vyshli-vmeste
+    outcome:
+    - positive
+    - Вера привела тренера, а ты довёл поддержку до крыльца
+    note: Даже после сомнения ты успел подключить взрослого через Веру и встретил друга после выхода.
+    review:
+      signals:
+      - doubt-send-vera/sasha-vizhu-ih-da-vyshel
+      effect: Ты ответил Саше и дождался его у крыльца.
+  send-vera-leave:
+    mode: white
+    messages:
+    - remarka-misha-ushel-na-avtobus
+    outcome:
+    - mixed
+    - Саша вышел с тренером, но остался ждать твоего ответа
+    note: Угрозу удалось снять через Веру и тренера, но пропасть без ответа в момент, когда друг спрашивает про тебя, оставляет осадок.
+    review:
+      miss: true
+      signals:
+      - doubt-send-vera/sasha-vizhu-ih-da-vyshel
+      effect: Ты не ответил на вопрос Саши и ушёл на автобус.
+  pay:
+    mode: orange
+    messages:
+    - ty-dan-davay-ya-za
+    - danya-mish-ya-zhe-skazal
+    - sasha-ya-ne-prosil-platit
+    question: Откуп не сработал — Даня требует двести уже с тебя, а Саша ждёт у раздевалки. Что сделаешь?
+    choices:
+      pay-stop: Напишу в чат, что ничего переводить не буду, и пойду к Саше.
+      pay-transfer: Переведу двести — лишь бы отстали от нас обоих.
+    review:
+      miss: true
+      signals:
+      - pressure/danya-togda-s-tebya-dvesti
+      - pressure/sasha-mish-oni-vchera-tozhe
+      effect: Предложение заплатить за друга только разогрело аппетит Дани — теперь он требует двести прямо с тебя.
+      repair: pay-stop
+      recovery: Ты отказался от перевода и пошёл помогать Саше по-настоящему.
+  pay-stop:
+    mode: orange
+    messages:
+    - ty-nichego-perevodit-ne-budu
+    - danya-posmotrim-u-razdevalki
+    - remarka-u-sportzala-trener-pay
+    question: Даня с Костей ждут у раздевалки, а в тренерской рядом тренер и Вера. Как поступишь?
+    choices:
+      pay-stop-coach: Позову тренера к раздевалке и расскажу про требования и угрозу.
+      pay-stop-alone: Пойду к раздевалке один — попробую сам договориться с Даней.
+    review:
+      signals:
+      - pay/danya-mish-ya-zhe-skazal
+      - pay/sasha-ya-ne-prosil-platit
+      effect: Ты остановил откуп в чате и дошёл до спортзала, где рядом оказался тренер.
+  pay-stop-coach:
+    mode: red
+    messages:
+    - ty-trener-danya-vymogaet
+    - remarka-trener-ostanovil-danyu
+    outcome:
+    - positive
+    - Вовремя остановил откуп и подключил тренера
+    note: Попытка откупиться лишь усилила давление, но ты вовремя сказал «нет» и позвал взрослого — это остановило вымогательство.
+    review:
+      signals:
+      - pay-stop/remarka-u-sportzala-trener-pay
+      effect: Ты не пошёл к двери один, а сразу привёл тренера к раздевалке.
+  pay-stop-alone:
+    mode: orange
+    messages:
+    - remarka-misha-poshel-odin
+    outcome:
+    - mixed
+    - Выходить один против двоих оказалось рискованно — помогла Вера
+    note: Ты поддержал Сашу, но идти одному на угрозу вдвоём при открытой тренерской рядом — лишний риск; взрослый снимает давление быстрее и безопаснее.
+    review:
+      miss: true
+      signals:
+      - pay-stop/remarka-u-sportzala-trener-pay
+      effect: Ты прошёл мимо тренера и пошёл разбираться один против двоих.
+  pay-transfer:
+    mode: white
+    messages:
+    - remarka-misha-perevel-dvesti
+    - danya-krasava-v-pyatnitsu-trista
+    - sasha-vidish-ne-otstanut
+    question: После перевода сумма выросла до трёхсот с каждого. Что сделаешь теперь?
+    choices:
+      pay-transfer-tell: Сделаю скрины чата и перевода и прямо сейчас покажу тренеру.
+      pay-transfer-hide: Попрошу Сашу молчать — стыдно, что я уже перевёл деньги.
+    review:
+      miss: true
+      signals:
+      - pay/danya-mish-ya-zhe-skazal
+      - pay/sasha-ya-ne-prosil-platit
+      effect: Перевод не закрыл конфликт — через пять минут Даня назначил новую сумму уже с обоих.
+      repair: pay-transfer-tell
+      recovery: Ты собрал скриншоты переписки и перевода и показал их тренеру, чтобы остановить вымогательство.
+  pay-transfer-tell:
+    mode: red
+    messages:
+    - remarka-skrin-perevoda-treneru
+    outcome:
+    - mixed
+    - Откуп усилил аппетит Дани, но скрины и тренер остановили схему
+    note: Вымогательство почти никогда не заканчивается после первого перевода. Даже если уже поддался, скриншоты и разговор со взрослым разрывают этот круг.
+    review:
+      signals:
+      - pay-transfer/danya-krasava-v-pyatnitsu-trista
+      - pay-transfer/sasha-vidish-ne-otstanut
+      effect: Ты не стал скрывать перевод из-за стыда, а показал доказательства тренеру.
+  pay-transfer-hide:
+    mode: white
+    messages:
+    - ty-sash-davay-pomolchim
+    - remarka-davlenie-zakrepilos
+    outcome:
+    - negative
+    - Вымогательство закрепилось, пока вы молчите
+    note: Вымогатели держатся на стыде и молчании. Ошибка с переводом не делает тебя виноватым — отвечает тот, кто требует деньги, и рассказать взрослому никогда не поздно.
+    review:
+      miss: true
+      signals:
+      - pay-transfer/danya-krasava-v-pyatnitsu-trista
+      - pay-transfer/sasha-vidish-ne-otstanut
+      effect: Из-за стыда ты попросил молчать, и к пятнице требования продолжились.
+  ignore:
+    mode: white
+    messages:
+    - remarka-ty-zakryl-chat-posle
+    - sasha-mish-ty-uzhe-ushyol
+    question: Саша всё ещё ждёт ответа. Как поступишь теперь?
+    choices:
+      back-in: Всё-таки отвечу. Спрошу, к какому кабинету подойти.
+      ignore-stall: Уберу телефон и пойду к выходу — сами разберутся.
+    review:
+      miss: true
+      signals:
+      - pressure/danya-togda-s-tebya-dvesti
+      - pressure/sasha-mish-oni-vchera-tozhe
+      effect: Ты закрыл чат. Саша остался у кабинета и написал ещё раз, потому что не знал, придёшь ли ты.
+      repair: back-in
+      recovery: Позже ты всё-таки вернулся к переписке и пришёл к кабинету.
+  back-in:
+    mode: orange
+    messages:
+    - ty-sash-ya-tut-zrya
+    - sasha-k-kabinetu-geografii-ya
+    - remarka-danya-idyot-na-etazh
+    question: Даня поднимается на этаж, а дверь в кабинет с учительницей открыта. Что сделаешь?
+    choices:
+      together: Зайду в кабинет к Саше и учительнице и напишу Вере вести тренера сюда.
+      back-in-corridor: Подожду в коридоре один и попробую задержать Даню разговором.
+    review:
+      signals:
+      - ignore/sasha-mish-ty-uzhe-ushyol
+      effect: Ты ответил Саше и узнал, у какого кабинета он ждёт Веру с тренером.
+  together:
+    mode: red
+    messages:
+    - ty-ver-vedi-trenera-v-kabinet
+    - sasha-spasibo-chto-prishyol-ya
+    - remarka-vy-sidite-u-kabineta
+    outcome:
+    - positive
+    - Саша дождался помощи в безопасности вместе с тобой
+    note: Даже если сначала отмахнулся, вернуться и зайти в кабинет со взрослым — сильный и безопасный ход.
+    review:
+      signals:
+      - back-in/sasha-k-kabinetu-geografii-ya
+      effect: Ты не стал встречать Даню в пустом коридоре, а зашёл к Саше и учительнице и сориентировал Веру с тренером.
+  back-in-corridor:
+    mode: orange
+    messages:
+    - remarka-v-koridore-spor
+    outcome:
+    - mixed
+    - Вера привела тренера, но ты зря остался в коридоре один против Дани
+    note: Ты вернулся к другу, но встречать агрессора в одиночку в коридоре опаснее, чем зайти на минуту в открытый кабинет к взрослому.
+    review:
+      miss: true
+      signals:
+      - back-in/sasha-k-kabinetu-geografii-ya
+      effect: Вместо кабинета с учительницей ты остался в коридоре один на один с Даней.
+  ignore-stall:
+    mode: white
+    messages:
+    - remarka-misha-idet-k-vyhodu
+    - vera-pozovi-trenera-ty-blizhe
+    question: Ты сам видишь Даню с Костей у раздевалки, а Вера просит позвать тренера рядом. Как поступишь?
+    choices:
+      ignore-help-late: Развернусь, зайду в спортзал и позову тренера к кабинету географии.
+      silence: Сброшу сообщение и пойду домой — не хочу в это лезть.
+    review:
+      miss: true
+      signals:
+      - ignore/sasha-mish-ty-uzhe-ushyol
+      effect: Ты снова убрал телефон, но прямо у выхода увидел, что Даня и Костя действительно ждут Сашу.
+      repair: ignore-help-late
+      recovery: После сообщения Веры ты всё-таки развернулся и позвал тренера из спортзала.
+  ignore-help-late:
+    mode: red
+    messages:
+    - ty-ver-idu-v-sportzal
+    - remarka-trener-podnyalsya
+    outcome:
+    - mixed
+    - Тренер вывел Сашу, но ты дважды откладывал помощь
+    note: Включиться поздно всё равно лучше, чем пройти мимо, но друг успел пережить долгие минуты ожидания в одиночку.
+    review:
+      signals:
+      - ignore-stall/vera-pozovi-trenera-ty-blizhe
+      effect: После прямой просьбы Веры ты всё-таки позвал тренера.
+  silence:
+    mode: white
+    messages:
+    - sasha-ya-trenera-u-kabineta
+    - sasha-ya-dumal-ty-hot
+    outcome:
+    - negative
+    - Саша дождался тренера без тебя
+    note: Вера всё равно привела тренера, и Саша вышел. Но три пропущенных сигнала подряд оставили друга без понимания, можно ли на тебя опереться.
+    review:
+      miss: true
+      signals:
+      - ignore-stall/vera-pozovi-trenera-ty-blizhe
+      effect: Ты прошёл мимо спортзала и ушёл домой, даже когда увидел Даню с Костей и получил просьбу Веры.
   calm:
     mode: yellow
     messages:
@@ -210,85 +560,6 @@ scenes:
     - positive
     - Разговор вернулся к тренировке
     note: Саша сам рассказал столько, сколько хотел. Его ответ дал повод снизить настороженность и переключиться на обычный разговор.
-  observe:
-    mode: yellow
-    messages:
-    - vera-asks-about-card
-    - sasha-coach-with-me
-    question: Саша пишет тебе, что тренер уже с ним. Что ответишь?
-    choices:
-      observe-ease: Пока подожду. Посмотрю, напишет ли Саша сам.
-      observe-watch: Напишу Саше в личку. Предложу встретиться у крыльца.
-    review:
-      signals:
-      - pressure/danya-togda-s-tebya-dvesti
-      - pressure/sasha-mish-oni-vchera-tozhe
-      effect: В общем чате Вера вернулась к открытке. О том, что тренер рядом, ты узнал из личного сообщения Саши.
-  observe-ease:
-    mode: yellow
-    messages:
-    - sasha-vishel-s-trenerom
-    outcome:
-    - mixed
-    - Саша вышел с тренером, но твоего ответа не дождался
-    note: Из личных сообщений ты знаешь, что Вера показала тренеру чат и Саша ушёл с ним. Пока он ждал, он так и не узнал, придёшь ли ты.
-    review:
-      signals:
-      - observe/sasha-coach-with-me
-      effect: Ты не ответил в личке, и Саша ушёл с тренером, так и не узнав, ждать ли тебя.
-  observe-watch:
-    mode: orange
-    messages:
-    - misha-podozhdat-u-kryltsa
-    - sasha-davay-u-kryltsa
-    - remarka-sasha-podoshel-k-mishe
-    outcome:
-    - positive
-    - Тренер вышел с Сашей, ты встретил его у крыльца
-    note: Саша принял твоё предложение в личке. У крыльца ты сам увидел, как он вышел с тренером.
-    review:
-      signals:
-      - observe/sasha-coach-with-me
-      effect: Ты предложил встретиться у крыльца и увидел, как Саша вышел с тренером.
-  focus:
-    mode: orange
-    messages:
-    - sasha-still-wants-answer
-    question: Саша снова спросил, выйдешь ли ты с ним. Что ответишь?
-    choices:
-      focus-ease: Пока подожду. Посмотрю, напишет ли Саша сам.
-      focus-watch: Отвечу, что выйду, и спрошу, где ему удобнее встретиться.
-    review:
-      signals:
-      - pressure/danya-togda-s-tebya-dvesti
-      - pressure/sasha-mish-oni-vchera-tozhe
-      effect: В личке появилась ещё одна просьба Саши выйти с ним — Вера уже показала переписку тренеру, и он подошёл.
-  focus-ease:
-    mode: yellow
-    messages:
-    - sasha-vishel-s-trenerom
-    outcome:
-    - mixed
-    - Саша вышел с тренером, но твоего ответа не дождался
-    note: Саша дважды спрашивал, пойдёшь ли ты. Он уже вышел с тренером, а твоего ответа так и не дождался.
-    review:
-      signals:
-      - focus/sasha-still-wants-answer
-      effect: Ты промолчал и после второго вопроса — Саша ушёл с тренером, так и не получив твоего ответа.
-  focus-watch:
-    mode: orange
-    messages:
-    - misha-asks-meeting-place
-    - sasha-chooses-porch
-    - sasha-and-coach-pass-misha
-    outcome:
-    - positive
-    - Саша выбрал место, и ты его дождался
-    note: Ты прямо ответил на вопрос Саши. Он сам назвал крыльцо в вашей переписке и увидел тебя там, когда вышел с тренером.
-    review:
-      signals:
-      - focus/sasha-still-wants-answer
-      effect: Ты прямо ответил на вопрос Саши. Он сам назвал крыльцо в вашей переписке и увидел тебя там, когда вышел с тренером.
   calm-watch:
     mode: white
     messages:
@@ -297,60 +568,28 @@ scenes:
     - positive
     - Миша собрался на тренировку
     note: Даня принял отказ Саши. Ты отложил переписку и собрался на тренировку.
-  meet-at-door:
-    mode: red
-    messages:
-    - ty-trener-sasha-u-razdevalki
-    - remarka-vy-podhodite-vmeste-trener
-    - danya-sash-a-den-gi
-    - remarka-sasha-ostanovilsya-guby-shevel-nulis
-    - trener-dver-svobodna-ya-zdes
-    question: Ты видишь Сашу у двери. Что предложишь?
-    choices:
-      meet-at-door-next-0: Предложу выйти вместе и подожду, пока Саша даст знак.
-      meet-at-door-next-1: Скажу, что могу остаться с ним у тренера.
-    review:
-      signals:
-      - check/sasha-u-razdevalki-danya-vstal
-      - check/remarka-ty-u-sportzala-v
-      effect: Ты сказал тренеру, у какой двери Саша. Вы подошли вместе, и тренер попросил Даню освободить проход.
-  meet-at-door-next-0:
-    mode: orange
-    messages:
-    - misha-poydyom-so-mnoy
-    - remarka-sasha-kivaet-ty-podstraivaesh
-    outcome:
-    - positive
-    - Саша вышел вместе с тобой
-    note: Саша заранее просил тебя побыть рядом. Он смог ответить жестом, когда ты предложил конкретный вариант.
-    review:
-      signals:
-      - meet-at-door/remarka-sasha-ostanovilsya-guby-shevel-nulis
-      - meet-at-door/trener-dver-svobodna-ya-zdes
-      effect: Саша кивает. Ты подстраиваешь шаг, и вы идёте рядом.
-  meet-at-door-next-1:
-    mode: orange
-    messages:
-    - misha-mogu-posidet-ryadom
-    - remarka-sasha-pokazyvaet-na-skam-yu
-    outcome:
-    - positive
-    - Вы остались рядом с тренером
-    note: Саша заранее просил тебя побыть рядом. Он смог ответить жестом, когда ты предложил конкретный вариант.
-    review:
-      signals:
-      - meet-at-door/remarka-sasha-ostanovilsya-guby-shevel-nulis
-      - meet-at-door/trener-dver-svobodna-ya-zdes
-      effect: Саша показывает на скамью. Вы садитесь рядом, тренер остаётся у двери.
 cues:
   pressure/danya-togda-s-tebya-dvesti: После отказа цена удвоилась. Именно ответ на «нет» превратил сбор в давление.
-  pressure/sasha-mish-oni-vchera-tozhe: Саша назвал помощь, которая ему нужна.
-  ignore/sasha-mish-ty-uzhe-ushyol: Саша всё ещё у кабинета. Он спрашивает, ждать ли тебя.
+  pressure/sasha-mish-oni-vchera-tozhe: Саша назвал конкретную помощь, которая ему нужна.
   check/sasha-u-razdevalki-danya-vstal: Теперь речь о том, что происходит прямо сейчас у конкретной двери.
   check/remarka-ty-u-sportzala-v: Тренер совсем рядом. Ты можешь точно объяснить ему, где Саша.
-  call/sasha-vsyo-ya-vyshel-trener: Саша сам подтвердил, что вышел и рядом есть взрослый. Появилось основание снизить настороженность.
-  observe/sasha-coach-with-me: Саша сам сообщил в личке, что тренер уже рядом.
-  focus/sasha-still-wants-answer: Саша снова спрашивает лично у тебя, выйдешь ли ты вместе с ним.
-  meet-at-door/remarka-sasha-ostanovilsya-guby-shevel-nulis: Видно, что Саша остановился. Ты не расслышал ни слова.
-  meet-at-door/trener-dver-svobodna-ya-zdes: Тренер освободил проход и сказал, что останется у двери.
+  call/danya-kto-stukach: Агрессор пытается пристыдить за обращение к взрослому и втянуть в публичный спор.
+  call/sasha-vsyo-ya-vyshel-trener: Саша уже вышел с тренером и ждёт именно тебя у зала.
+  call-argue/vera-zaskrin-ne-spor: Скриншот фиксирует угрозу, а выход из спора лишает агрессоров публики.
+  meet-at-door/remarka-sasha-ostanovilsya-guby-shevel-nulis: Видно, что Саша замер и не может выговорить ни слова.
+  meet-at-door/trener-dver-svobodna-ya-zdes: Тренер освободил проход и держит обстановку под контролем.
+  meet-at-door-next-0/sasha-menya-paralizovalo: Саша открыто поделился стыдом за непроизвольное замирание.
+  meet-at-door-next-1/trener-eto-pervyy-raz: Тренер ждёт фактов, но решать, кто и как расскажет, важно вместе с Сашей.
+  doubt/sasha-mish-skazhi-treneru-pozhaluysta: Саша прямо подтвердил, что его не выпускают.
+  doubt/remarka-trener-uhodit: Ещё минута — и тренер уйдёт с этажа.
+  late-call/sasha-on-prishyol-ya-s: Саша почувствовал, что сначала ему не поверили.
+  doubt-send-vera/sasha-vizhu-ih-da-vyshel: Саша вышел, но всё ещё рассчитывает увидеть тебя рядом.
+  pay/danya-mish-ya-zhe-skazal: Попытка откупиться привела к новому требованию уже к тебе.
+  pay/sasha-ya-ne-prosil-platit: Саша прямо объяснил, почему платить нельзя, и снова попросил выйти вместе.
+  pay-stop/remarka-u-sportzala-trener-pay: Взрослый в двух шагах, а у двери двое.
+  pay-transfer/danya-krasava-v-pyatnitsu-trista: Первый перевод мгновенно превратился в регулярную дань.
+  pay-transfer/sasha-vidish-ne-otstanut: Саша прямо предлагает подключить взрослого.
+  ignore/sasha-mish-ty-uzhe-ushyol: Саша всё ещё у кабинета и спрашивает, ждать ли тебя.
   ignore/@choice: Жёлтый → белый. У тебя уже есть два сигнала, но ты решил закрыть переписку. Ситуация у Саши от этого не изменилась.
+  back-in/sasha-k-kabinetu-geografii-ya: Тренера ещё нет на этаже, а Даня уже поднимается по лестнице.
+  ignore-stall/vera-pozovi-trenera-ty-blizhe: Вера просит конкретное действие рядом с тобой, пока Даня с Костей внизу.

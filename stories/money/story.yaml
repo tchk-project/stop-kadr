@@ -14,6 +14,7 @@ roles:
 cast:
 - Вера
 - Даня
+- Костя
 - Мама Саши
 - Марина Сергеевна
 - Миша
@@ -26,6 +27,12 @@ channels:
   lichnaya-perepiska-s-sashey:
     kind: private
     title: Личная переписка с Сашей
+  lichnaya-perepiska-s-veroy:
+    kind: private
+    title: Личная переписка с Верой
+  lichnaya-perepiska-s-daney:
+    kind: private
+    title: Личная переписка с Даней
   scene:
     kind: scene
     title: ''

@@ -1,3 +1,4 @@
+# === ОБЩИЕ СТАРТОВЫЕ РЕПЛИКИ ===
 danya-rebyat-po-sotke-na:
   speaker: Даня
   channel: chat-sektsii
@@ -6,6 +7,9 @@ danya-rebyat-po-sotke-na:
 sasha-ya-v-etot-raz:
   speaker: Саша
   text: '[[Я в этот раз пас]].'
+sasha-ya-v-etot-raz-2:
+  speaker: Ты
+  text: Я в этот раз пас.
 danya-togda-s-tebya-dvesti:
   speaker: Даня
   channel: chat-sektsii
@@ -14,6 +18,330 @@ sasha-mish-oni-vchera-tozhe:
   speaker: Саша
   channel: lichnaya-perepiska-s-sashey
   text: Миш, они вчера тоже ждали у раздевалки. [[Побудешь со мной]] после уроков?
+sasha-mish-oni-vchera-tozhe-2:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-mishey
+  text: Миш, они вчера тоже ждали у раздевалки. [[Побудешь со мной]] после уроков?
+
+# === СПОКОЙНЫЙ ДУБЛЬ (ОБЩИЕ) ===
+danya-ok-sash-vycherknul-ver:
+  speaker: Даня
+  channel: chat-sektsii
+  text: Ок, Саш, вычеркнул. Вер, сколько там вышло?
+danya-ok-sash-vycherknul-ver-2:
+  speaker: Даня
+  channel: chat-sektsii
+  text: Ок, Саш, вычеркнул. Вер, сколько там вышло?
+vera-sem-sot-na-otkrytku-hvatit:
+  speaker: Вера
+  text: Семьсот, на мяч и открытку хватит.
+sasha-otkrytku-potom-prinesite-na:
+  speaker: Саша
+  text: Открытку потом принесите на треню, я подпишу.
+danya-aga-zahvachu:
+  speaker: Даня
+  text: Ага, захвачу.
+vera-kuplyu-otkrytku:
+  speaker: Вера
+  text: Куплю открытку завтра, на тренировке все подпишем.
+danya-prinesu-ruchku:
+  speaker: Даня
+  text: Я маркер принесу, чтоб не мазало.
+ty-sash-ya-pro-sbor:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-sashey
+  text: Саш, я про сбор — всё норм?
+sasha-aga-ya-na-butsy:
+  speaker: Саша
+  text: Ага, я просто на бутсы коплю. Даня нормально воспринял.
+ty-uvidimsya-myach-tol-ko-ne:
+  speaker: Ты
+  text: Увидимся, мяч только не забудь.
+sasha-uzhe-v-ryukzake:
+  speaker: Саша
+  text: Уже в рюкзаке.
+ty-mozhno-ya-prosto-podpishu:
+  speaker: Ты
+  channel: chat-sektsii
+  text: Можно я просто открытку подпишу?
+vera-konechno-na-trene-dam:
+  speaker: Вера
+  text: Конечно, на трене дам!
+pack-training-kit:
+  speaker: Ремарка
+  channel: scene
+  text: Ты откладываешь телефон и спокойно собираешь сумку на тренировку.
+
+# === WITNESS: ВЕТКА CHECK (3–4 ШАГА) ===
+ty-da-podozhdu-ty-gde:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-sashey
+  text: Да, подожду. Ты где сейчас?
+sasha-u-razdevalki-danya-vstal:
+  speaker: Саша
+  text: У раздевалки. Даня встал у двери и говорит, что [[не выпустит]], пока не переведу.
+remarka-ty-u-sportzala-v:
+  speaker: Ремарка
+  channel: scene
+  text: Ты у спортзала. В открытой тренерской [[тренер и Вера]].
+
+# --- witness / check -> call -> meet / call-argue ---
+ty-sasha-u-razdevalki-danya:
+  speaker: Ты
+  channel: scene
+  text: Тренер, Саша у раздевалки — Даня перекрыл выход и требует с него деньги.
+trener-da-u-razdevalki-ponyal:
+  speaker: Тренер
+  text: У раздевалки? Понял, иду туда прямо сейчас.
+remarka-cherez-minutu-chat:
+  speaker: Ремарка
+  channel: scene
+  text: Через минуту телефон вибрирует — сначала общий чат, потом личка от Саши.
+danya-kto-stukach:
+  speaker: Даня
+  channel: chat-sektsii
+  text: 'Народ, кто-то [[стуканул тренеру]]. Миш, это ты был?'
+sasha-vsyo-ya-vyshel-trener:
+  speaker: Саша
+  channel: lichnaya-perepiska-s-sashey
+  text: Всё, я вышел, тренер рядом. [[Подождёшь меня]] у зала?
+ty-aga-ya-u-zala:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-sashey
+  text: Ага, я у зала. Иду тебе навстречу.
+sasha-idu-slushay-davay-zavtra:
+  speaker: Саша
+  text: Иду. Спасибо, что не стал в чате с ним ругаться — выдыхаю наконец.
+remarka-chat-zatih:
+  speaker: Ремарка
+  channel: scene
+  text: Вы встречаетесь у зала. В общем чате Дане никто не отвечает, и спор гаснет сам.
+ty-da-eto-ya-pozval:
+  speaker: Ты
+  channel: chat-sektsii
+  text: Да, это я позвал тренера. Нечего было дверь перекрывать.
+kostya-geroy-nashelsya:
+  speaker: Костя
+  text: О, герой нашёлся. После завтрашней трени поговорим.
+danya-zapomnim-mish:
+  speaker: Даня
+  text: Запомним, Миш. Вдвоём не спрячетесь.
+vera-zaskrin-ne-spor:
+  speaker: Вера
+  channel: lichnaya-perepiska-s-veroy
+  text: 'Миш, не корми их в чате! [[Заскринь угрозу]] и иди к Саше с тренером, я уже иду туда же.'
+ty-ver-spasibo-skrin-est:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-veroy
+  text: Понял, скрин сделал. Выхожу из чата и иду к Саше.
+remarka-skrin-u-trenera:
+  speaker: Ремарка
+  channel: scene
+  text: Ты делаешь скриншот, закрываешь спор и приходишь к залу. Тренер видит переписку и сразу фиксирует угрозу.
+ty-ne-boyus-vas:
+  speaker: Ты
+  channel: chat-sektsii
+  text: Поговорим, я вас не боюсь. Хватит тут понты кидать.
+remarka-spor-v-chate-razgorelsya:
+  speaker: Ремарка
+  channel: scene
+  text: Перепалка в чате тянется ещё десять минут. Саша прождал тебя у зала и ушёл домой с тренером, а конфликт в чате только разросся.
+
+# --- witness / check -> meet-at-door (3–4 шага + чёрный у Саши) ---
+ty-trener-sasha-u-razdevalki:
+  speaker: Ты
+  channel: scene
+  text: Тренер, Саша у раздевалки, Даня не выпускает его из-за денег. Пойдёмте, я покажу!
+remarka-vy-podhodite-vmeste-trener:
+  speaker: Ремарка
+  channel: scene
+  text: Вы подходите вместе. Тренер громко просит Даню отойти от двери.
+danya-sash-a-den-gi:
+  speaker: Даня
+  text: Саш, а деньги?
+remarka-sasha-ostanovilsya-guby-shevel-nulis:
+  speaker: Ремарка
+  channel: scene
+  text: Саша [[остановился, губы шевельнулись]], но ты не расслышал ни слова.
+trener-dver-svobodna-ya-zdes:
+  speaker: Тренер
+  text: '[[Дверь свободна, я здесь]]. Разбираться будем спокойно.'
+misha-poydyom-so-mnoy:
+  speaker: Ты
+  channel: scene
+  text: Саш, пойдём со мной к выходу. Не торопись, я подожду.
+remarka-sasha-kivaet-ty-podstraivaesh:
+  speaker: Ремарка
+  channel: scene
+  text: Саша кивает. Вы идёте к крыльцу, и только на улице он переводит дыхание.
+sasha-menya-paralizovalo:
+  speaker: Саша
+  text: 'Блин, [[меня вообще парализовало]] перед ними. Стыдно жесть, как трус стоял.'
+ty-eto-ne-trusost:
+  speaker: Ты
+  text: Это вообще не трусость — от резкого наезда замирают многие. Главное, мы вышли. Завтра спокойно решим с тренером.
+remarka-sasha-vydyhaet:
+  speaker: Ремарка
+  channel: scene
+  text: Саша выдыхает и выпрямляет плечи. Вы доходите до остановки, обсуждая, что сказать завтра тренеру.
+ty-da-zabey-proehali:
+  speaker: Ты
+  text: Да забей, подумаешь, проехали уже.
+remarka-sasha-zamolchal:
+  speaker: Ремарка
+  channel: scene
+  text: Саша замолкает и всю дорогу до остановки смотрит в асфальт. Помочь выйти удалось, но со стыдом за замирание он остался один.
+misha-mogu-posidet-ryadom:
+  speaker: Ты
+  channel: scene
+  text: Саш, давай сядем тут на скамейку рядом с тренером, я побуду с тобой.
+remarka-sasha-pokazyvaet-na-skam-yu:
+  speaker: Ремарка
+  channel: scene
+  text: Саша показывает на скамью. Вы садитесь, дыхание у него выравнивается.
+trener-eto-pervyy-raz:
+  speaker: Тренер
+  text: 'Саш, это первый раз такое или [[уже было вчера]]?'
+remarka-sasha-molchit-smotrit:
+  speaker: Ремарка
+  channel: scene
+  text: Саша ещё с трудом подбирает слова и вопросительно смотрит на тебя.
+ty-sash-skazat-za-tebya:
+  speaker: Ты
+  text: Саш, хочешь я скажу про вчера, или расскажешь сам?
+remarka-sasha-kivaet-treneru:
+  speaker: Ремарка
+  channel: scene
+  text: Саша коротко кивает и открывает переписку на телефоне. Вы вместе спокойно передаёте тренеру факты.
+ty-sam-vse-rasskazhu-trener:
+  speaker: Ты
+  text: Да они вчера уже ждали его у раздевалки, я сейчас вам весь чат перескажу!
+remarka-sasha-napryagsya:
+  speaker: Ремарка
+  channel: scene
+  text: Тренер обещает разобраться, но Саша хмурится и убирает телефон — ему не хватило вопроса, готов ли он, чтобы за него говорили.
+
+# --- witness / check -> doubt -> late-call / doubt-send-vera (4 шага) ---
+sasha-mish-skazhi-treneru-pozhaluysta:
+  speaker: Саша
+  channel: lichnaya-perepiska-s-sashey
+  text: Миш, он реально не пускает. [[Скажи тренеру, пожалуйста]].
+remarka-trener-uhodit:
+  speaker: Ремарка
+  channel: scene
+  text: Ты снова смотришь в экран. В коридоре [[тренер уже закрывает тренерскую]], рядом с ним стоит Вера.
+remarka-misha-pokazal-perepisku:
+  speaker: Ремарка
+  channel: scene
+  text: Ты догоняешь тренера у двери и показываешь переписку с Сашей.
+ty-posmotrite-sasha-u-razdevalki:
+  speaker: Ты
+  text: Посмотрите, Саша у раздевалки, Даня перекрыл дверь!
+trener-ponyal-idu-tuda:
+  speaker: Тренер
+  text: Понял, иду туда немедленно.
+sasha-on-prishyol-ya-s:
+  speaker: Саша
+  channel: lichnaya-perepiska-s-sashey
+  text: Он пришёл, я вышел. [[Думал, ты мне не поверил]].
+ty-zrya-zasomnevalsya:
+  speaker: Ты
+  text: Прости, зря сначала засомневался. Подожди у крыльца, дойдём вместе.
+sasha-ladno-zhdu-u-kryltsa:
+  speaker: Саша
+  text: Ладно, спасибо что всё-таки позвал. Жду у крыльца.
+ty-ne-videl-telefon:
+  speaker: Ты
+  text: Да я просто телефон не видел, главное же что вышел.
+remarka-sasha-videl-prochitano:
+  speaker: Ремарка
+  channel: scene
+  text: Над прошлым сообщением давно горят две галочки «прочитано». Саша пишет сухое «ок» и идёт домой один.
+ty-ver-otvedi-trenera-k:
+  speaker: Ты
+  channel: scene
+  text: Вер, догони тренера, отведи его к раздевалке! Даня не выпускает Сашу, я пока ему напишу.
+vera-ponyala-my-idyom:
+  speaker: Вера
+  text: Поняла, догоняю его!
+ty-sash-trener-uzhe-idyot:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-sashey
+  text: Саш, держись, Вера уже ведёт тренера к раздевалке.
+sasha-vizhu-ih-da-vyshel:
+  speaker: Саша
+  text: Вижу их! Вышел, спасибо. [[Ты ещё в школе]]?
+ty-zhdu-u-kryltsa-poydem:
+  speaker: Ты
+  text: Да, жду тебя у крыльца — дойдём до остановки вместе.
+remarka-vy-vyshli-vmeste:
+  speaker: Ремарка
+  channel: scene
+  text: Саша подходит к крыльцу. После задержки ты всё-таки довёл помощь до конца и не бросил друга одного.
+remarka-misha-ushel-na-avtobus:
+  speaker: Ремарка
+  channel: scene
+  text: Ты решаешь, что раз тренер рядом, то дело закрыто, и идёшь на автобус. Саша ещё пять минут ждёт твоего ответа у выхода.
+
+# === WITNESS: ВЕТКА PAY (БЫЛА 1 ШАГ -> СТАЛА 3 ШАГА!) ===
+ty-dan-davay-ya-za:
+  speaker: Ты
+  channel: chat-sektsii
+  text: Дань, давай я за него сотку докину, и закроем тему?
+danya-mish-ya-zhe-skazal:
+  speaker: Даня
+  text: 'Миш, я же сказал — двести. А раз ты такой щедрый, [[гони двести за него сам]] сегодня.'
+sasha-ya-ne-prosil-platit:
+  speaker: Саша
+  channel: lichnaya-perepiska-s-sashey
+  text: Я не просил платить! Если скинешь — завтра с нас обоих потребуют. Я у раздевалки, [[выйдешь со мной]]?
+ty-nichego-perevodit-ne-budu:
+  speaker: Ты
+  channel: chat-sektsii
+  text: Ничего переводить не буду. Сбор добровольный.
+danya-posmotrim-u-razdevalki:
+  speaker: Даня
+  text: Ну посмотрим сейчас у раздевалки.
+remarka-u-sportzala-trener-pay:
+  speaker: Ремарка
+  channel: scene
+  text: Ты идёшь к спортзалу. В тренерской [[тренер и Вера]], а Саша пишет в личку, что Даня с Костей уже у двери раздевалки.
+ty-trener-danya-vymogaet:
+  speaker: Ты
+  text: Тренер, пойдёмте к раздевалке — Даня с Костей требуют с нас деньги за отказ и не пускают Сашу.
+remarka-trener-ostanovil-danyu:
+  speaker: Ремарка
+  channel: scene
+  text: Тренер сразу выходит в коридор. Даня с Костей расходятся, Саша выходит целым и жмёт тебе руку — вовремя остановил откуп и подключил взрослого.
+remarka-misha-poshel-odin:
+  speaker: Ремарка
+  channel: scene
+  text: Ты подходишь к раздевалке один. Даня и Костя сразу переходят на крик и теснят вас обоих, пока шум не слышит Вера и не зовёт тренера.
+remarka-misha-perevel-dvesti:
+  speaker: Ремарка
+  channel: scene
+  text: Ты переводишь двести рублей, чтобы закрыть конфликт. Через пять минут в чате снова пиликает уведомление.
+danya-krasava-v-pyatnitsu-trista:
+  speaker: Даня
+  channel: chat-sektsii
+  text: 'Красава, Миш. В пятницу ещё на мячи скинемся — [[с тебя и Саши по триста]].'
+sasha-vidish-ne-otstanut:
+  speaker: Саша
+  channel: lichnaya-perepiska-s-sashey
+  text: Видишь? Они не отстанут. [[Надо показать тренеру]] или родителям, пока дальше не пошло.
+remarka-skrin-perevoda-treneru:
+  speaker: Ремарка
+  channel: scene
+  text: Ты делаешь скриншот чата и чека перевода и идёшь с Сашей к тренеру. Деньги сразу не вернуть, но вымогательство удаётся остановить в этот же день.
+ty-sash-davay-pomolchim:
+  speaker: Ты
+  text: Давай пока помолчим — стыдно признаваться, что я уже перевёл.
+remarka-davlenie-zakrepilos:
+  speaker: Ремарка
+  channel: scene
+  text: Вы никому не говорите. К пятнице Даня снова пишет в чат про «триста с каждого» — он понял, что схема работает, пока вы молчите.
+
+# === WITNESS: ВЕТКА IGNORE (3 ШАГА) ===
 remarka-ty-zakryl-chat-posle:
   speaker: Ремарка
   channel: scene
@@ -21,365 +349,236 @@ remarka-ty-zakryl-chat-posle:
 sasha-mish-ty-uzhe-ushyol:
   speaker: Саша
   channel: lichnaya-perepiska-s-sashey
-  text: Миш, ты уже ушёл? [[Я пока у кабинета сижу]].
+  text: Миш, ты уже ушёл? [[Я пока у кабинета сижу]], они внизу у раздевалки.
+ty-sash-ya-tut-zrya:
+  speaker: Ты
+  text: Саш, я тут, зря чат закрыл. К какому кабинету подойти?
+sasha-k-kabinetu-geografii-ya:
+  speaker: Саша
+  text: К кабинету географии на втором. Вера пошла за тренером, но её [[пока нет]].
+remarka-danya-idyot-na-etazh:
+  speaker: Ремарка
+  channel: scene
+  text: Ты поднимаешься на второй этаж. Снизу с лестницы слышен голос Дани — он идёт сюда. Дверь в кабинет географии открыта, внутри учительница и Саша.
+ty-ver-vedi-trenera-v-kabinet:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-veroy
+  text: Вер, мы с Сашей внутри кабинета географии с учительницей, ведите тренера прямо сюда.
+sasha-spasibo-chto-prishyol-ya:
+  speaker: Саша
+  channel: scene
+  text: Спасибо, что пришёл. Я уже думал, один тут останусь.
+remarka-vy-sidite-u-kabineta:
+  speaker: Ремарка
+  channel: scene
+  text: Даня заглядывает в дверь, видит учительницу и уходит. Через минуту приходят Вера с тренером, и вы спокойно выходите вместе.
+remarka-v-koridore-spor:
+  speaker: Ремарка
+  channel: scene
+  text: Ты остаёшься в коридоре один напротив Дани. Разговор сразу переходит в толкотню словами, пока не подходят Вера с тренером — зайти к взрослому в кабинет было бы безопаснее.
+remarka-misha-idet-k-vyhodu:
+  speaker: Ремарка
+  channel: scene
+  text: Ты убираешь телефон и спускаешься к выходу. У раздевалки Даня и Костя смотрят на лестницу. В кармане вибрирует сообщение от Веры.
+vera-pozovi-trenera-ty-blizhe:
+  speaker: Вера
+  channel: lichnaya-perepiska-s-veroy
+  text: 'Миш, Саша сказал, вы договорились выйти! [[Тренер в спортзале]], ты внизу ближе — позовёшь его к кабинету географии?'
+ty-ver-idu-v-sportzal:
+  speaker: Ты
+  text: Иду в спортзал прямо сейчас, позову!
+remarka-trener-podnyalsya:
+  speaker: Ремарка
+  channel: scene
+  text: Ты разворачиваешься и зовёшь тренера. Он поднимается на второй этаж и выводит Сашу, хотя Саша так и не понял, почему ты дважды пропадал.
 sasha-ya-trenera-u-kabineta:
   speaker: Саша
   channel: lichnaya-perepiska-s-sashey
   caption: Позже
-  text: Я тренера у кабинета дождался. Мы вместе вышли.
+  text: Я тренера у кабинета дождался, Вера привела. Мы вместе вышли.
 sasha-ya-dumal-ty-hot:
   speaker: Саша
   text: Я думал, ты хоть напишешь, [[ждать тебя или нет]].
-ty-sash-ya-tut-zrya:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-sashey
-  text: Саш, я тут. Зря сразу не ответил. Куда подойти?
-sasha-k-kabinetu-geografii-ya:
-  speaker: Саша
-  text: К кабинету географии. Я Веру попросил тренера позвать. Посидишь со мной?
-ty-aga-uzhe-na-lestnitse:
-  speaker: Ты
-  text: Ага, уже на лестнице.
-sasha-spasibo-chto-prishyol-ya:
-  speaker: Саша
-  channel: scene
-  caption: У кабинета
-  text: Спасибо, что пришёл. Я ему сам расскажу про вчера.
-remarka-vy-sidite-u-kabineta:
-  speaker: Ремарка
-  text: Вы сидите у кабинета. Тренер придвигает стул и слушает Сашу.
-ty-dan-davay-ya-za:
-  speaker: Ты
-  channel: chat-sektsii
-  text: Дань, давай я за него сотку докину?
-danya-mish-ya-zhe-skazal:
-  speaker: Даня
-  text: Миш, я же сказал — двести.
-sasha-ya-ne-prosil-platit:
-  speaker: Саша
-  channel: lichnaya-perepiska-s-sashey
-  text: Я не просил платить. [[Я просил со мной выйти]], а не скидываться за меня.
-ty-da-podozhdu-ty-gde:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-sashey
-  caption: после последнего звонка
-  text: Да, подожду. Ты где сейчас?
-sasha-u-razdevalki-danya-vstal:
-  speaker: Саша
-  text: У раздевалки. Даня встал в дверях. Говорит, без двухсот [[не выпустит]].
-remarka-ty-u-sportzala-v:
-  speaker: Ремарка
-  channel: scene
-  caption: У тренерской
-  text: Ты у спортзала. [[В открытой тренерской тренер и Вера]] собирают мячи.
-sasha-mish-skazhi-treneru-pozhaluysta:
-  speaker: Саша
-  channel: lichnaya-perepiska-s-sashey
-  text: Миш, скажи тренеру, пожалуйста. Я правда выйти не могу.
-remarka-ty-snova-vidish-soobschenie:
-  speaker: Ремарка
-  channel: scene
-  text: Ты снова видишь сообщение. Тренер всё ещё у спортзала.
-ty-posmotrite-sasha-u-razdevalki:
-  speaker: Ты
-  text: Посмотрите, Саша у раздевалки. Его не выпускают.
-trener-ponyal-idu-tuda:
-  speaker: Тренер
-  text: Понял, иду туда.
-sasha-on-prishyol-ya-s:
-  speaker: Саша
-  channel: lichnaya-perepiska-s-sashey
-  text: Он пришёл. Я с ним.
-ty-sasha-u-razdevalki-danya:
-  speaker: Ты
-  channel: scene
-  caption: У тренерской
-  text: Саша у раздевалки. Даня его не выпускает и требует деньги. Вы можете сейчас подойти?
-trener-da-u-razdevalki-ponyal:
-  speaker: Тренер
-  text: Да. У раздевалки, понял.
-sasha-vsyo-ya-vyshel-trener:
-  speaker: Саша
-  channel: lichnaya-perepiska-s-sashey
-  text: Всё, я вышел. [[Тренер со мной]]. Дождёшься меня у зала?
-ty-aga-ya-u-zala:
-  speaker: Ты
-  text: Ага, я у зала.
-sasha-idu-slushay-davay-zavtra:
-  speaker: Саша
-  text: Иду. Слушай, давай завтра тоже вместе после трени?
-ty-ver-otvedi-trenera-k:
-  speaker: Ты
-  channel: scene
-  caption: У тренерской
-  text: Вер, отведи тренера к раздевалке, пожалуйста. Сашу там не выпускают.
-vera-ponyala-my-idyom:
-  speaker: Вера
-  text: Поняла. Мы идём.
-ty-sash-trener-uzhe-idyot:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-sashey
-  text: Саш, тренер уже идёт к тебе. Я тут.
-sasha-vizhu-ih-da-vyshel:
-  speaker: Саша
-  text: Вижу их. [[Да, вышел]]. Спасибо.
-danya-ok-sash-vycherknul-ver:
-  speaker: Даня
-  text: Ок, Саш, [[вычеркнул]]. Вер, сколько у нас тогда?
-vera-sem-sot-na-otkrytku-hvatit:
-  speaker: Вера
-  text: Семьсот. На открытку хватит.
-sasha-otkrytku-potom-prinesite-na:
-  speaker: Саша
-  text: Открытку потом принесите на тренировку, я тоже подпишу.
-danya-aga-zahvachu:
-  speaker: Даня
-  text: Ага, захвачу.
-ty-sash-ya-pro-sbor:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-sashey
-  text: Саш, я про сбор. Всё ок?
-sasha-aga-ya-na-butsy:
-  speaker: Саша
-  text: Ага. Я на бутсы коплю. [[Даня понял]]. Увидимся на трене?
-ty-uvidimsya-myach-tol-ko-ne:
-  speaker: Ты
-  text: Увидимся! Мяч только не забудь.
-sasha-uzhe-v-ryukzake:
-  speaker: Саша
-  text: Уже в рюкзаке :)
-trener-pro-podarok-uvidel-sash:
-  speaker: Тренер
-  channel: lichnaya-perepiska-s-trenerom
-  caption: После звонка
-  text: Саш, Вера показала мне, что Даня про двести написал. [[Я у твоего кабинета]]. Хочешь, вместе выйдем? Могу и подождать тут с тобой.
-sasha-accepts-walk:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-trenerom
-  text: Да, пойдёмте вместе. Я сейчас рюкзак возьму.
-remarka-trener-i-sasha-vmeste:
-  speaker: Ремарка
-  channel: scene
-  caption: У выхода из школы
-  text: Вы с тренером вместе выходите из школы. У крыльца он ждёт, пока ты застегнёшь куртку.
-ty-trener-sasha-u-razdevalki:
-  speaker: Ты
-  channel: scene
-  caption: У тренерской
-  text: Тренер, Саша пишет, что Даня его из раздевалки не выпускает. Пойдёмте вместе? Саша меня ждёт.
-remarka-vy-podhodite-vmeste-trener:
-  speaker: Ремарка
-  channel: scene
-  caption: У раздевалки
-  text: Вы подходите вместе. Тренер просит Даню освободить дверь.
-danya-sash-a-den-gi:
-  speaker: Даня
-  text: Саш! А деньги?
-remarka-sasha-ostanovilsya-guby-shevel-nulis:
-  speaker: Ремарка
-  text: Саша остановился. [[Губы шевельнулись]], но ты ничего не расслышал.
-trener-dver-svobodna-ya-zdes:
-  speaker: Тренер
-  text: '[[Дверь свободна. Я здесь побуду.]]'
-trener-vsyo-spokoyno-ya-zdes:
-  speaker: Тренер
-  text: Всё спокойно, Саш. Я в коридоре, [[я здесь побуду]].
-remarka-sasha-kivaet-ty-podstraivaesh:
-  speaker: Ремарка
-  text: Саша кивает. Ты подстраиваешь шаг, и вы идёте рядом.
-remarka-sasha-pokazyvaet-na-skam-yu:
-  speaker: Ремарка
-  text: Саша показывает на скамью. Вы садитесь рядом, тренер остаётся у двери.
-sasha-ya-v-etot-raz-2:
-  speaker: Саша
-  text: Я в этот раз пас.
-sasha-mish-oni-vchera-tozhe-2:
-  speaker: Саша
-  channel: lichnaya-perepiska-s-mishey
-  text: Миш, они [[вчера]] тоже ждали у раздевалки. Побудешь со мной после уроков?
-ty-marina-sergeevna-s-menya:
-  speaker: Ты
-  channel: scene
-  caption: У учительской
-  text: Марина Сергеевна, с меня деньги требуют. Говорят, после уроков будут ждать. Можно у вас побыть?
-marina-sergeevna-konechno-davay-zdes:
-  speaker: Марина Сергеевна
-  text: Конечно. Давай здесь сядем. Кому позвонить, чтобы тебя встретили?
-ty-ya-sam-mame-napishu:
-  speaker: Ты
-  text: Я сам маме напишу. Вы пока со мной побудете?
-marina-sergeevna-da-ya-zdes:
-  speaker: Марина Сергеевна
-  text: Да, я здесь.
-remarka-u-uchitel-skoy-ty-nahodish:
-  speaker: Ремарка
-  channel: scene
-  caption: У учительской
-  text: У учительской ты находишь Марину Сергеевну и просишь разрешения подождать рядом.
-ty-mam-smozhesh-menya-vstretit:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-mamoy
-  text: Мам, сможешь меня встретить? У меня деньги требуют. Написали, что после уроков будут ждать. Я у учительской, с дежурной.
-mama-sashi-da-podozhdi-u:
-  speaker: Мама Саши
-  text: Да. Подожди у учительской, я за тобой туда зайду. Напишу, как буду в школе.
-ty-davay-sto-kak-vnachale:
-  speaker: Ты
-  channel: chat-sektsii
-  text: Давай сто, как вначале? Только не ждите меня после уроков.
-danya-sto-segodnya-pro-zavtra:
-  speaker: Даня
-  text: Сто сегодня. [[Про завтра я ничего не обещал]].
-remarka-pered-poslednim-zvonkom-ty:
-  speaker: Ремарка
-  channel: scene
-  caption: Перед звонком · в классе
-  text: До последнего звонка несколько минут. Деньги всё ещё у тебя в кармане. Интересно, будут ли ждать после уроков?
-ty-marina-sergeevna-u-menya:
-  speaker: Ты
-  channel: scene
-  caption: В классе
-  text: Марина Сергеевна, у меня требуют деньги и обещали ждать после уроков. Можно я пока здесь побуду?
-marina-sergeevna-konechno-ostanus-s:
-  speaker: Марина Сергеевна
-  text: Конечно. Останусь с тобой, давай решим, кого позвать.
-remarka-na-etom-dubl-zakanchivaetsya:
-  speaker: Ремарка
-  channel: scene
-  text: Ты остаёшься в классе. Марина Сергеевна рядом, у своего стола.
-danya-ok-sash-vycherknul-ver-2:
-  speaker: Даня
-  text: Ок, Саш, вычеркнул. Вер, сколько у нас тогда?
-ty-mozhno-ya-prosto-podpishu:
-  speaker: Ты
-  text: Можно я просто подпишу?
-vera-konechno-na-trene-dam:
-  speaker: Вера
-  text: Конечно. Я принесу открытку на треню. И ручку захвачу.
+
+# === SELF (САША): ВЕТКА MEET-AT-DOOR (3 ШАГА + ЧЁРНЫЙ + ПОСЛЕВКУСИЕ БЕЗ СТЫДА!) ===
 ty-mish-vstret-menya-u:
   speaker: Ты
   channel: lichnaya-perepiska-s-mishey
-  text: Миш, после звонка я останусь в классе с Мариной Сергеевной. Можешь прийти за мной с тренером?
+  text: Миш, я останусь в классе с Мариной Сергеевной. Придёшь с тренером к нам?
 misha-da-ya-s-trenerom:
   speaker: Миша
-  text: Да. Тренер рядом, мы вместе к вам в класс зайдём.
-danya-sash-a-den-gi-2:
-  speaker: Даня
-  channel: scene
-  caption: После звонка · у двери класса
-  text: Саш! А деньги?
-remarka-ya-sobiralsya-skazat-chto:
-  speaker: Ремарка
-  text: Я собирался сказать, что мы уходим. Даже знал, какими словами. А сейчас стою и не могу их выговорить.
-misha-ya-zdes-trener-tozhe:
-  speaker: Миша
-  text: '[[Я здесь. Тренер тоже. Пойдём со мной?]]'
-remarka-misha-zhdyot-u-otkrytoy:
-  speaker: Ремарка
-  text: Миша ждёт у открытой двери. Я ловлю его взгляд.
-remarka-ty-kivaesh-misha-zhdyot:
-  speaker: Ремарка
-  text: Ты киваешь. Миша ждёт, пока ты поравняешься с ним. Вы выходите вдвоём.
-remarka-misha-ponimaet-zhest-vy:
-  speaker: Ремарка
-  text: Миша понимает жест. Вы подходите к тренеру, и он остаётся с вами.
-sasha-vishel-s-trenerom:
-  speaker: Саша
-  channel: lichnaya-perepiska-s-sashey
-  text: Миш, я уже с тренером вышел. Не знал, ждать тебя или нет.
-misha-podozhdat-u-kryltsa:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-sashey
-  text: Саш, у крыльца тебя подождать?
-sasha-davay-u-kryltsa:
-  speaker: Саша
-  text: Давай. Мы с тренером сейчас выйдем.
-remarka-sasha-podoshel-k-mishe:
-  speaker: Ремарка
-  channel: scene
-  caption: У крыльца
-  text: Ты ждёшь у крыльца. Саша выходит с тренером и подходит к тебе.
-sasha-asks-coach-to-wait:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-trenerom
-  text: Давайте пока здесь. Я Мишу хочу дождаться.
-coach-waits-with-sasha:
-  speaker: Тренер
-  text: Хорошо, я с тобой.
-sasha-asks-misha-to-come:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-mishey
-  text: Миш, зайдёшь за мной в класс? Я здесь с тренером.
-vera-kuplyu-otkrytku:
-  speaker: Вера
-  channel: chat-sektsii
-  text: Я тогда открытку куплю. В четверг кто захочет, подпишет.
-danya-prinesu-ruchku:
-  speaker: Даня
-  text: Я ручку принесу.
-remarka-misha-pokazal-perepisku:
-  speaker: Ремарка
-  channel: scene
-  caption: У тренерской
-  text: Ты подходишь к тренеру и показываешь ему сообщение Саши.
-misha-poydyom-so-mnoy:
-  speaker: Ты
-  channel: scene
-  text: Я здесь. Тренер тоже. Пойдём со мной?
-misha-mogu-posidet-ryadom:
-  speaker: Ты
-  channel: scene
-  text: Хочешь остаться с тренером? Я могу посидеть с тобой.
-vera-asks-about-card:
-  speaker: Вера
-  channel: chat-sektsii
-  text: Ребят, а на открытке когда расписываться?
-sasha-coach-with-me:
-  speaker: Саша
-  channel: lichnaya-perepiska-s-sashey
-  caption: После звонка
-  text: Миш, Вера показала тренеру чат, и он сам подошёл. [[Я уже с ним]]. Собираемся выходить.
-sasha-still-wants-answer:
-  speaker: Саша
-  channel: lichnaya-perepiska-s-sashey
-  caption: После звонка
-  text: Вера показала тренеру переписку, он ко мне подошёл. Миш, [[ты всё-таки выйдешь с нами]]?
-sasha-rereads-threat:
-  speaker: Ремарка
-  channel: chat-sektsii
-  text: Ты листаешь чат до сообщения про двести. Даня его оставил как есть.
-misha-asks-meeting-place:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-sashey
-  text: Да, Саш. Где тебя дождаться?
-sasha-chooses-porch:
-  speaker: Саша
-  text: У крыльца, ладно? Мы с тренером уже идём.
-sasha-and-coach-pass-misha:
-  speaker: Ремарка
-  channel: scene
-  caption: У крыльца
-  text: Саша выходит с тренером и машет тебе. Ты ждёшь, пока он застегнёт куртку.
-sasha-walk-in-silence:
-  speaker: Ремарка
-  channel: scene
-  caption: У выхода из школы
-  text: Ты идёшь рядом с тренером до крыльца. Он придерживает дверь, пока ты поправляешь рюкзак.
-misha-comes-to-class:
-  speaker: Миша
-  text: Да, сейчас подойду.
-misha-joins-sasha-and-coach:
-  speaker: Ремарка
-  channel: scene
-  caption: В классе
-  text: Тренер садится рядом с тобой. Через пару минут Миша заглядывает в дверь и машет вам.
+  text: Да, я с тренером. Подойдём вместе к вам в класс.
 sasha-waits-in-class:
   speaker: Ремарка
   channel: scene
-  caption: После звонка · в классе
-  text: Марина Сергеевна ещё в классе с тобой, когда приходят Миша и тренер. Даню слышно из коридора.
-pack-training-kit:
+  text: Марина Сергеевна остаётся с тобой в классе. После звонка приходят Миша и тренер.
+danya-sash-a-den-gi-2:
+  speaker: Даня
+  text: Саш, а деньги?
+remarka-ya-sobiralsya-skazat-chto:
   speaker: Ремарка
   channel: scene
-  caption: Перед тренировкой
-  text: Ты откладываешь телефон и собираешь сумку на тренировку. Форма, бутсы, бутылка — всё на месте.
+  text: Я собирался сказать, что мы уходим. Даже знал, какими словами. А сейчас стою и не могу их выговорить.
+trener-vsyo-spokoyno-ya-zdes:
+  speaker: Тренер
+  text: Всё спокойно, я здесь. Даня, освободи проход.
+misha-ya-zdes-trener-tozhe:
+  speaker: Миша
+  text: '[[Я здесь, тренер тоже]]. Выходим или останемся тут?'
+remarka-misha-zhdyot-u-otkrytoy:
+  speaker: Ремарка
+  channel: scene
+  text: Миша ждёт у открытой двери и смотрит на тебя.
+remarka-ty-kivaesh-misha-zhdyot:
+  speaker: Ремарка
+  channel: scene
+  text: Ты киваешь. Миша ждёт, пока ты поравняешься с ним, и вы выходите на крыльцо. Горло постепенно отпускает.
+misha-menya-samogo-tryaslo:
+  speaker: Миша
+  text: 'Ты как? [[Меня самого трясло]], когда он полез. Расскажешь тренеру про вчера или пока домой?'
+ty-menya-paralizovalo-no-ne-molchu:
+  speaker: Ты
+  text: Честно — меня вообще парализовало, слова застряли. Но завтра я тренеру про вчера расскажу, молчать не буду.
+misha-uvazhayu-sash:
+  speaker: Миша
+  text: Я с тобой подойду, если захочешь. Такое бывает у многих, в этом нет ничего постыдного.
+ty-da-norm-prosto-ustal:
+  speaker: Ты
+  text: Да нормально всё, просто устал. Не хочу об этом.
+remarka-styd-ostalsya-vnutri:
+  speaker: Ремарка
+  channel: scene
+  text: Вы спокойно доходите до остановки, но ты прокручиваешь сцену в голове и злишься на себя, что замер — хотя это непроизвольная реакция, в которой нет трусости.
+remarka-misha-ponimaet-zhest-vy:
+  speaker: Ремарка
+  channel: scene
+  text: Миша понимает твой жест. Вы подходите к тренеру в коридоре, дыхание постепенно выравнивается.
+trener-mozhesh-pokazat-ekran:
+  speaker: Тренер
+  text: 'Саш, не торопись. [[Можешь сказать сейчас]] или просто показать переписку на экране — как тебе легче?'
+remarka-sasha-pokazal-ekran:
+  speaker: Ремарка
+  channel: scene
+  text: Говорить ещё тяжело, поэтому ты молча открываешь чат и протягиваешь тренеру телефон. Тренер читает сообщения и кивает — всё ясно без лишних слов.
+ty-pozvonim-mame-snachala:
+  speaker: Ты
+  text: Давайте сначала позвоню маме, чтобы дойти домой, а завтра спокойно всё разберём.
+trener-horosho-ya-ryadom:
+  speaker: Тренер
+  text: Договорились. Звони, я побуду здесь с вами до крыльца.
+
+# === SELF (САША): ВЕТКА ALTERNATIVE (ТОРГ -> 3 ШАГА) ===
+ty-davay-sto-kak-vnachale:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-daney
+  text: Давай сто, как вначале договаривались, и закроем тему.
+danya-sto-segodnya-pro-zavtra:
+  speaker: Даня
+  text: '[[Сто сегодня, про завтра не обещаю]]. После шестого у раздевалки.'
+remarka-pered-poslednim-zvonkom-ty:
+  speaker: Ремарка
+  channel: scene
+  text: Перед последним звонком ты остаёшься в классе. У доски Марина Сергеевна.
+ty-marina-sergeevna-u-menya:
+  speaker: Ты
+  channel: scene
+  text: Марина Сергеевна, с меня требуют деньги за отказ от сбора и написали, что будут ждать у раздевалки.
+marina-sergeevna-konechno-ostanus-s:
+  speaker: Марина Сергеевна
+  text: 'Хорошо, что сказал. Я останусь с тобой. [[Позвоним маме]] или позовём вашего тренера?'
+ty-mam-vstret-i-mish-trenera:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-mamoy
+  text: Мам, встреть меня, пожалуйста, у входа — тут после уроков наезд из-за сбора, я с Мариной Сергеевной.
+mama-sashi-edu-uzhe:
+  speaker: Мама Саши
+  text: Уже выхожу, через десять минут буду. Держись рядом с учительницей.
+remarka-sasha-predupredil-mishu:
+  speaker: Ремарка
+  channel: scene
+  text: Ты также пишешь Мише, чтобы предупредил тренера. И семья, и школа в курсе — торг с Даней больше не имеет силы.
+ty-provozhite-do-kryltsa:
+  speaker: Ты
+  channel: scene
+  text: Проводите меня, пожалуйста, до крыльца — дома я сам спокойно расскажу вечером.
+marina-sergeevna-konechno-poydem:
+  speaker: Марина Сергеевна
+  text: Конечно, пойдём вместе. И если завтра снова напишет — сразу показывай.
+remarka-klass-opustel:
+  speaker: Ремарка
+  channel: scene
+  text: Класс пустеет. Марина Сергеевна собирает тетради и спрашивает, ждёшь ли ты кого-то — через пять минут она запирает кабинет.
+danya-my-na-pervom-etazhe:
+  speaker: Даня
+  channel: lichnaya-perepiska-s-daney
+  text: '[[Мы на первом этаже]], долго ещё будешь сидеть?'
+remarka-sasha-pokazal-marine:
+  speaker: Ремарка
+  channel: scene
+  text: Ты подходишь к столу и показываешь Марине Сергеевне экран с сообщением Дани. Она тут же звонит тренеру и просит тебя набрать маме.
+remarka-sasha-proskochil-odin:
+  speaker: Ремарка
+  channel: scene
+  text: Ты говоришь «никого не жду» и уходишь через запасной выход. Сегодня проскочил, но вечером Даня снова пишет про завтра — без опоры на взрослого угроза не исчезла.
+
+# === SELF (САША): ВЕТКА SELF-ADULT (3 ШАГА) ===
+ty-marina-sergeevna-s-menya:
+  speaker: Ты
+  channel: scene
+  text: Марина Сергеевна, с меня в чате секции требуют деньги за отказ и написали, что будут ждать после уроков.
+marina-sergeevna-konechno-davay-zdes:
+  speaker: Марина Сергеевна
+  text: 'Спасибо, что сразу подошёл. Оставайся со мной у учительской. [[Даня ещё пишет]] в чат?'
+danya-kuda-propal-zhdem:
+  speaker: Даня
+  channel: chat-sektsii
+  text: Саш, ты куда пропал? Ждём у раздевалки.
+ty-mam-smozhesh-menya-vstretit:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-mamoy
+  text: Мам, сможешь меня встретить у крыльца? В чате секции требуют деньги и ждут после уроков, я с Мариной Сергеевной. Скрины сделал.
+mama-sashi-da-podozhdi-u:
+  speaker: Мама Саши
+  text: Да, уже выхожу. Подожди у учительской с Мариной Сергеевной.
+misha-skazat-treneru-self:
+  speaker: Миша
+  channel: lichnaya-perepiska-s-mishey
+  text: 'Саш, ты где? Я с тренером у зала, [[сказать тренеру]], что Даня тебя ищет?'
+ty-da-skazhi-treneru-skriny:
+  speaker: Ты
+  text: Да, скажи тренеру — я у учительской, жду маму. Скрины чата сохранил.
+remarka-vse-v-kurse:
+  speaker: Ремарка
+  channel: scene
+  text: Тренер идёт к раздевалке, мама встречает тебя на крыльце, а скрины уже на руках. Ситуация полностью под контролем.
+ty-ya-v-bezopasnosti-sam-zavtra:
+  speaker: Ты
+  text: Я в безопасности с учительницей, мама уже едет. С тренером сам завтра поговорю.
+misha-ponyal-derzhis:
+  speaker: Миша
+  text: Понял, рад что ты в порядке. Если что — пиши!
+ty-pozovite-trenera-syuda:
+  speaker: Ты
+  channel: scene
+  text: Позовите, пожалуйста, нашего тренера сюда — я покажу ему переписку.
+remarka-trener-prishel-k-uchitelskoy:
+  speaker: Ремарка
+  channel: scene
+  text: Через три минуты приходит тренер и внимательно читает сообщения в твоём телефоне.
+trener-ya-pogovoryu-s-daney:
+  speaker: Тренер
+  text: 'Саш, ты всё сделал правильно. [[Я сейчас поговорю с Даней]]. Позвонишь маме или подождёшь тут с Мариной Сергеевной?'
+ty-pozvonyu-mame-rasskazhu:
+  speaker: Ты
+  text: Позвоню маме, чтобы знала, что произошло, и спокойно дойду домой.
+remarka-sasha-pozvonil-mame:
+  speaker: Ремарка
+  channel: scene
+  text: Мама поддерживает тебя и приходит к крыльцу. Ты не остался с этой историей один дома, а в школе вопрос уже взял на себя тренер.
+ty-podozhdu-tut-napishu-mishe:
+  speaker: Ты
+  text: Подожду здесь с Мариной Сергеевной и напишу Мише, что тренер уже разбирается.
+remarka-misha-vydohnul:
+  speaker: Ремарка
+  channel: scene
+  text: Миша отвечает «отлично, я у зала», а тренер возвращается и провожает вас обоих до крыльца.

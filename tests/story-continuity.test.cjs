@@ -156,10 +156,18 @@ test('a personal pause is visibly permitted and the card describes what the chil
     const button = story.alternative.links.find(([target])=>target==='pause');
     assert.ok(button, id);
     assert.doesNotMatch(button[1],/закончить этот дубль/i,id);
-    assert.equal(story.pause.outcome[0],id==='stairs'?'positive':'open',id);
-    assert.match(story.pause.note,/можно/i,id);
     assert.doesNotMatch(story.pause.lines.at(-1).parts.text,/дубль заканчивается/i,id);
     assert.ok(!decisions.pause.miss,id);
+    if (story.pause.outcome) {
+      assert.equal(story.pause.outcome[0],id==='stairs'?'positive':'open',id);
+      assert.match(story.pause.note,/можно/i,id);
+    } else {
+      assert.ok(story.pause.links.length >= 2, id);
+      for (const [child] of story.pause.links) {
+        assert.ok(story[child].outcome, `${id}/${child}`);
+        assert.match(story[child].note,/можно/i,`${id}/${child}`);
+      }
+    }
   }
   const stairs=build('stairs','self').story.pause;
   assert.match(stairs.note,/побыть с Тимуром.*освободила проход/);
