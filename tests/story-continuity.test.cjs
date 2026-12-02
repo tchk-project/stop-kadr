@@ -278,3 +278,16 @@ test('Misha can play from the gym or explain why he missed the warm-up', () => {
   assert.equal(story['follow-up'].lines[0].speaker,'Ты');
   assert.match(story['follow-up'].lines[0].parts.text,/Даня взял рюкзак/);
 });
+
+test('the chest emergency uses natural everyday symptom descriptions in both roles', () => {
+  for (const role of ['witness', 'self']) {
+    const {story} = build('chest', role);
+    const pressureText = story.pressure.lines.map(line => line.parts.text).join(' ');
+    assert.match(pressureText, /масла кипящего налили/i, role);
+    assert.match(pressureText, /два шага пройти не могу/i, role);
+    assert.match(pressureText, /в руку и ключицу стреляет/i, role);
+    const reportText = story['call-report'].lines.map(line => line.parts.text).join(' ');
+    assert.match(reportText, /жжёт|зажгло/i, role);
+    assert.match(reportText, /ключиц/i, role);
+  }
+});
