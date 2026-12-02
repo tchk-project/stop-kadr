@@ -286,8 +286,24 @@ test('the chest emergency uses natural everyday symptom descriptions in both rol
     assert.match(pressureText, /масла кипящего налили/i, role);
     assert.match(pressureText, /два шага пройти не могу/i, role);
     assert.match(pressureText, /в руку и ключицу стреляет/i, role);
+    const callText = story.call.lines.map(line => line.parts.text).join(' ');
+    assert.match(callText, /45 лет/i, role);
     const reportText = story['call-report'].lines.map(line => line.parts.text).join(' ');
     assert.match(reportText, /жжёт|зажгло/i, role);
     assert.match(reportText, /ключиц/i, role);
+    assert.match(reportText, /сознани/i, role);
+  }
+});
+
+test('medical waiting arcs introduce helpers before naming them and keep abdomen wording clean', () => {
+  const speechSelf = build('speech', 'self').story['call-time'];
+  assert.ok(speechSelf.lines.some(line => /Саша/.test(line.parts.text)));
+  const visionSelf = build('vision', 'self').story['call-time'];
+  assert.ok(visionSelf.lines.some(line => /Вера/.test(line.parts.text)));
+  const abdomenWitness = build('abdomen', 'witness').story;
+  for (const step of ['call', 'call-now']) {
+    for (const [, label] of abdomenWitness[step].links) {
+      assert.doesNotMatch(label, /\bНазву\b/);
+    }
   }
 });
