@@ -17,44 +17,199 @@ scenes:
     - sistema-kostya-dobavil-anyu-v-2
     - kostya-an-nas-pyatero-na
     continuation: true
-    question: Ты помнишь вчерашний разговор. Что ответишь?
+    question: Аня вчера просила её не добавлять, но Костя снова вернул её в беседу. Что ответишь?
     choices:
-      pressure-act-0: Аня вчера объяснила, зачем вышла. Напомню про это Косте.
+      pressure-act-0: Аня вчера объяснила, зачем вышла. Напомню про это Косте в беседе.
       pressure-act-1: Не знаю, хочет ли она помощи в общем чате. Спрошу лично.
       alternative: Нам правда не хватает шестого. Попрошу Аню остаться на турнир.
-      ignore: Заняться турнирной сеткой. С добавлением сами разберутся.
-      observe: Может, Костя сам заглянет во вчерашний чат. Пока дочитаю.
-      focus: Предложу поискать шестого среди тех, кто сам хочет играть.
+      ignore: Займусь турнирной сеткой — с добавлением сами разберутся.
   pressure-act-0:
     mode: orange
     messages:
     - ty-kost-anya-vchera-sama
     - kostya-a-tochno-an-ponyal
-    - sistema-anya-vyshla-iz-besedy
-    outcome:
-    - positive
-    - Костя ищет шестого. Аня вышла из чата
-    note: Ты напомнила о просьбе, которую все видели. Костя продолжает собирать команду и ищет другого игрока.
+    - danya-ona-vsegda-slivaetsya
+    question: Костя отступил, но Даня бросает вдогонку «Аня вечно сливается». Как отреагируешь?
+    choices:
+      invite-w-back-anya: Остановлю ярлык — у неё утром тренировка, она предупредила заранее.
+      invite-w-ignore-danya: Пропущу реплику Дани мимо ушей и перейду к выбору карты.
     review:
       signals:
       - pressure/anya-ya-sama-vyshla-ot
       - pressure/kostya-an-nas-pyatero-na
-      effect: Ты напомнила о вчерашней просьбе Ани, и Костя переключился на поиск шестого игрока.
+      effect: Ты напомнила Косте о вчерашней просьбе Ани, но Даня решил прицепиться к её отказу.
+  invite-w-back-anya:
+    mode: yellow
+    messages:
+    - lera-back-anya-firm
+    - misha-suggest-timur
+    question: Миша нашёл Тимура на шестое место и спрашивает, написать ли Ане в личку. Что сделаешь?
+    choices:
+      invite-w-dm-luck: Напишу Ане коротко в личку, что вопрос закрыт, и пожелаю удачи на тренировке.
+      invite-w-no-ping: Не буду тревожить её лишним уведомлением — она сама спокойно выйдет.
+    review:
+      signals:
+      - pressure-act-0/danya-ona-vsegda-slivaetsya
+      effect: Ты спокойно остановила насмешку Дани, и Миша предложил Тимура.
+  invite-w-dm-luck:
+    mode: yellow
+    messages:
+    - sistema-anya-vyshla-iz-besedy
+    - lera-wishes-good-luck
+    - anya-says-goodnight
+    outcome:
+    - positive
+    - Шестого нашли, а вы с Аней тепло попрощались перед сном
+    note: Аня вышла из беседы, а короткое сообщение в личку дало ей уверенность, что на неё никто не держит зла.
+    review:
+      signals:
+      - invite-w-back-anya/misha-suggest-timur
+      effect: После выхода Ани из беседы ты пожелала ей удачи на тренировке.
+  invite-w-no-ping:
+    mode: yellow
+    messages:
+    - sistema-anya-vyshla-iz-besedy
+    - remarka-lera-quiet-exit
+    outcome:
+    - positive
+    - Команда собралась без давления, а Аня спокойно ушла спать
+    note: Ты защитила право на отказ в общем чате и не стала дергать подругу перед сном.
+    review:
+      signals:
+      - invite-w-back-anya/misha-suggest-timur
+      effect: Аня спокойно вышла из беседы, а шестым стал Тимур.
+  invite-w-ignore-danya:
+    mode: orange
+    messages:
+    - lera-ignore-danya-invite
+    - kostya-tries-ping-anya-again
+    question: Костя снова тегает Аню («если передумаешь к одиннадцати — напиши»). Как поступишь?
+    choices:
+      invite-w-close-firmly: Прямо скажу Косте не дёргать её — она уже вышла и спит.
+      invite-w-stay-muted: Промолчу и займусь картой.
+    review:
+      signals:
+      - pressure-act-0/danya-ona-vsegda-slivaetsya
+      effect: Без чёткой границы Костя продолжил звать Аню на ночь.
+  invite-w-close-firmly:
+    mode: yellow
+    messages:
+    - lera-close-topic-firmly
+    - remarka-kostya-gets-hint
+    outcome:
+    - positive
+    - Костя наконец услышал и переключился на поиск другого игрока
+    note: Повторить границу спокойно и прямо помогло закрыть ночные уговоры.
+    review:
+      signals:
+      - invite-w-ignore-danya/kostya-tries-ping-anya-again
+      effect: Ты окончательно остановила пинги в сторону Ани.
+  invite-w-stay-muted:
+    mode: white
+    messages:
+    - remarka-pings-continue
+    outcome:
+    - mixed
+    - Сначала ты напомнила про отказ, но обсуждение «почему Аня не играет» затянулось
+    note: Одно короткое слово в защиту друга быстро останавливает перемывание его отказа.
+    review:
+      miss: true
+      signals:
+      - invite-w-ignore-danya/kostya-tries-ping-anya-again
+      effect: Ты промолчала, пока ребята продолжали обсуждать Аню в чате.
   pressure-act-1:
     mode: orange
     messages:
     - ty-an-videla-tebya-opyat
     - anya-ne-nado-poka-ya
-    - ty-ladno-do-zavtra
-    outcome:
-    - positive
-    - Аня сама решила, нужна ли помощь
-    note: Ты спросила в личке, и Аня сама сказала, что просто выйдет без вмешательства в общий чат.
+    - kostya-adds-third-time
+    question: Аня вышла, но через минуту Костя добавил её уже в третий раз! Что сделаешь?
+    choices:
+      invite-w-stop-third: Остановлю Костю прямо в беседе — третий раз после отказа это уже перебор.
+      invite-w-ask-anya-again: Переспрошу Аню в личке, что именно написать ребятам.
     review:
       signals:
       - pressure/anya-ya-sama-vyshla-ot
       - pressure/kostya-an-nas-pyatero-na
-      effect: Ты уточнила у Ани в личке, и она сама выбрала, как поступить.
+      effect: Сначала ты уточнила у Ани в личке, но Костя перешёл границу и добавил её в третий раз.
+  invite-w-stop-third:
+    mode: orange
+    messages:
+    - lera-stop-kostya-third
+    - misha-backs-lera-admin
+    question: Миша как админ ограничивает автодобавление в беседу. Напишешь Ане, что теперь тихо?
+    choices:
+      invite-w-tell-safe: Да, коротко напишу в личку, что автодобавление закрыли, и пожелаю спокойной ночи.
+      invite-w-let-sleep: Не буду будить новым уведомлением — сама увидит тишину утром.
+    review:
+      signals:
+      - pressure-act-1/kostya-adds-third-time
+      effect: Ты твёрдо остановила третье добавление, и Миша закрыл настройки беседы.
+  invite-w-tell-safe:
+    mode: yellow
+    messages:
+    - lera-tell-anya-safe
+    - remarka-anya-sleeps-well
+    outcome:
+    - positive
+    - Автодобавление закрыто, и Аня спокойно уснула
+    note: Ты сначала спросила подругу, а когда ситуация обострилась — твёрдо остановила нарушение и предупредила её.
+    review:
+      signals:
+      - invite-w-stop-third/misha-backs-lera-admin
+      effect: Ты сообщила Ане, что автодобавление закрыто, и пожелала ей доброй ночи.
+  invite-w-let-sleep:
+    mode: yellow
+    messages:
+    - lera-leave-anya-sleeping
+    - remarka-quiet-protection
+    outcome:
+    - positive
+    - Настройки закрыли без лишних уведомлений для Ани
+    note: Граница защищена технически, и телефон Ани больше не жужжит ночью.
+    review:
+      signals:
+      - invite-w-stop-third/misha-backs-lera-admin
+      effect: Ты закрыла вопрос через админа, не тревожа Аню лишними сообщениями.
+  invite-w-ask-anya-again:
+    mode: orange
+    messages:
+    - lera-dm-anya-again
+    - anya-tired-reply
+    question: Аня устало просит передать ребятам, что она спит, и попросить Мишу закрыть добавление. Сделаешь сразу?
+    choices:
+      invite-w-do-request: Сразу напишу в беседе и попрошу Мишу закрыть добавление без ссылки.
+      invite-w-morning: Отложу до утра — не хочу сейчас спорить с Костей.
+    review:
+      signals:
+      - pressure-act-1/kostya-adds-third-time
+      effect: Аня прямо сказала, какая помощь ей нужна прямо сейчас.
+  invite-w-do-request:
+    mode: yellow
+    messages:
+    - lera-follow-anya-request
+    - remarka-done-by-request
+    outcome:
+    - positive
+    - По просьбе Ани Миша закрыл добавление, и ночь прошла тихо
+    note: Ты услышала точную просьбу подруги и довела её до решения через настройки беседы.
+    review:
+      signals:
+      - invite-w-ask-anya-again/anya-tired-reply
+      effect: Ты сразу передала просьбу Ани и помогла закрыть автодобавление.
+  invite-w-morning:
+    mode: white
+    messages:
+    - remarka-still-hesitating
+    outcome:
+    - mixed
+    - Ты спросила, чем помочь, но отложила реальное действие до утра
+    note: Когда друг прямо назвал конкретную помощь, важно не тянуть с ней до следующего дня.
+    review:
+      miss: true
+      signals:
+      - invite-w-ask-anya-again/anya-tired-reply
+      effect: Ты отложила разговор на утро, и телефон Ани продолжал жужжать.
   alternative:
     mode: orange
     messages:
@@ -62,24 +217,108 @@ scenes:
     - anya-ya-vchera-uzhe-prosila
     - sistema-anya-vyshla-iz-besedy
     - anya-ler-ty-zhe-videla
-    outcome:
-    - negative
-    - Ане снова пришлось объяснять, почему она вышла
-    note: Ты хотела собрать команду на вечер, но после уговоров Ане снова пришлось объясняться. Можно написать ей в личку, что зря настаивала, а шестого поискать среди желающих.
+    question: Аня расстроена, что после Кости уговаривать её начала ещё и ты. Как поступишь?
+    choices:
+      invite-w-alt-apologise: Извинюсь перед Аней честно — зря начала давить ради команды.
+      invite-w-alt-guilt: Продолжу уговаривать — «ну один матч, неужели команду не жалко?».
     review:
+      miss: true
       signals:
       - pressure/anya-ya-sama-vyshla-ot
       - pressure/kostya-an-nas-pyatero-na
-      effect: Ты уговорила не выходить ради состава, и Ане пришлось повторять отказ ещё раз.
+      effect: Ты уговорила не выходить ради состава, и Ане снова пришлось объясняться.
+      repair: invite-w-alt-apologise
+      recovery: Ты признала, что зря давила, и извинилась перед Аней.
+  invite-w-alt-apologise:
+    mode: orange
+    messages:
+    - lera-apologise-and-fix
+    - anya-accepts-apology-invite
+    question: Аня просит написать Косте в беседе, чтобы больше её не добавлял. Сделаешь?
+    choices:
+      invite-w-alt-fix-chat: Сразу напишу в беседе, что была неправа, и попрошу искать шестого без Ани.
+      invite-w-alt-skip-chat: Скажу ей просто выйти ещё раз, а ребятам объясню завтра.
+    review:
+      signals:
+      - alternative/anya-ler-ty-zhe-videla
+      effect: Аня приняла твоё извинение и попросила остановить добавления в беседе.
+  invite-w-alt-fix-chat:
+    mode: yellow
+    messages:
+    - lera-fix-in-chat
+    - remarka-honest-fix-invite
+    outcome:
+    - positive
+    - Ты признала ошибку и остановила давление в беседе
+    note: Извиниться лично и исправить ситуацию там, где ты сама добавила давления, полностью восстанавливает доверие.
+    review:
+      signals:
+      - invite-w-alt-apologise/anya-accepts-apology-invite
+      effect: Ты остановила Костю в общем чате и помогла искать другого игрока.
+  invite-w-alt-skip-chat:
+    mode: white
+    messages:
+    - lera-forgot-group-note
+    - remarka-kostya-pings-again
+    outcome:
+    - mixed
+    - В личке ты извинилась, но в беседе Костя продолжил тегать Аню
+    note: Извинение без действия оставило Аню снова отбиваться самой.
+    review:
       miss: true
+      signals:
+      - invite-w-alt-apologise/anya-accepts-apology-invite
+      effect: Ты не написала в общий чат, и уведомления для Ани продолжились.
+  invite-w-alt-guilt:
+    mode: orange
+    messages:
+    - lera-justify-team
+    - anya-calls-out-guilt
+    question: Аня прямо отвечает «не дави на жалость, сон перед тренировкой — не каприз». Как отреагируешь?
+    choices:
+      invite-w-alt-late-stop: Признаю, что перегнула с давлением на жалость, извинюсь и закрою вопрос в чате.
+      invite-w-alt-drop: Отложу телефон — сама виновата, что команда не собралась.
+    review:
+      miss: true
+      signals:
+      - alternative/anya-ler-ty-zhe-videla
+      effect: Вместо извинения ты начала давить на чувство вины за команду.
+      repair: invite-w-alt-late-stop
+      recovery: Ты всё-таки признала давление на жалость и остановила уговоры.
+  invite-w-alt-late-stop:
+    mode: orange
+    messages:
+    - lera-realise-guilt-trip
+    - remarka-late-respect-invite
+    outcome:
+    - mixed
+    - С опозданием ты услышала Аню и остановила давление
+    note: Давить на чувство вины («неужели команду не жалко») — плохая опора для дружбы. Хорошо, что ты вовремя остановилась.
+    review:
+      signals:
+      - invite-w-alt-guilt/anya-calls-out-guilt
+      effect: Ты признала нечестный приём и сказала ребятам искать шестого.
+  invite-w-alt-drop:
+    mode: white
+    messages:
+    - remarka-anya-blocks-chat
+    outcome:
+    - negative
+    - Давление «ради команды» сломало доверие подруги
+    note: Ни один ночной турнир не важнее здоровья и права друга сказать «нет».
+    review:
+      miss: true
+      signals:
+      - invite-w-alt-guilt/anya-calls-out-guilt
+      effect: Ты так и не признала давление, и Аня отключила чат навсегда.
   ignore:
     mode: white
     messages:
     - anya-ler-menya-uzhe-vtoroy
-    question: Аню снова добавили в беседу. Как ответишь на её просьбу?
+    question: Аню вернули во второй раз, и она просит передать команде, что точно не играет. Как поступишь?
     choices:
-      stay: Отложить ответ — сначала соберём сетку.
-      rejoin: Ответить в турнирном чате по просьбе Ани.
+      rejoin: Передам в беседе по просьбе Ани, что она точно не играет.
+      stay: Отложу ответ — сначала соберём сетку.
     review:
       miss: true
       signals:
@@ -87,29 +326,87 @@ scenes:
       - pressure/kostya-an-nas-pyatero-na
       effect: Аню снова вернули в беседу, и она попросила тебя передать ребятам её ответ.
       repair: rejoin
-      recovery: Костя ищет другого игрока.
-  stay:
-    mode: white
-    messages:
-    - anya-ya-vere-napisala-ona
-    outcome:
-    - mixed
-    - Ане пришлось обратиться к Вере
-    note: Пока ты отложила ответ, Аня попросила Веру передать команде, что точно не играет.
-    review:
-      miss: true
-      signals:
-      - ignore/anya-ler-menya-uzhe-vtoroy
-      effect: Ты не ответила Ане, и ей пришлось просить о помощи Веру.
+      recovery: Ты передала отказ Ани в беседе, и Костя стал искать другого игрока.
   rejoin:
     mode: orange
     messages:
     - ty-kost-anya-tochno-ne
     - kostya-ladno-dan-u-tebya
+    question: Костя ворчит, что «Аня даже не заходит отписаться сама». Ответишь?
+    choices:
+      invite-w-defend-rejoin: Напомню спокойно, что она вчера всё ясно сказала и не обязана повторять трижды.
+      invite-w-skip-rejoin: Не буду спорить с Костей — главное, переключился на поиск шестого.
+    review:
+      signals:
+      - ignore/anya-ler-menya-uzhe-vtoroy
+      effect: Ты передала просьбу Ани, но Костя попытался выставить её невежливой.
+  invite-w-defend-rejoin:
+    mode: yellow
+    messages:
+    - lera-defend-no-obligation
+    - remarka-rejoin-clear-invite
     outcome:
     - positive
-    - Костя ищет другого игрока
-    note: Ты передала именно то, о чём попросила Аня, и Костя стал искать другого игрока.
+    - Костя ищет другого игрока, и право Ани на одно «нет» защищено
+    note: Никто не обязан заходить в чат по три раза, чтобы заново оправдываться за уже сказанный отказ.
+    review:
+      signals:
+      - rejoin/kostya-ladno-dan-u-tebya
+      effect: Ты спокойно закрыла ворчание Кости, и он позвал Тимура.
+  invite-w-skip-rejoin:
+    mode: yellow
+    messages:
+    - lera-leave-comment-invite
+    - remarka-rejoin-partial-invite
+    outcome:
+    - positive
+    - Костя ищет шестого, и Аню больше не добавляют
+    note: Просьбу Ани ты выполнила, а короткое напоминание про вчерашнее сообщение сняло бы и неловкость в чате.
+    review:
+      signals:
+      - rejoin/kostya-ladno-dan-u-tebya
+      effect: Костя стал искать шестого, хотя оставил неприятный комментарий в адрес Ани.
+  stay:
+    mode: white
+    messages:
+    - anya-ya-vere-napisala-ona
+    question: Аня сама обратилась к Вере и уже идёт спать. Напишешь ей что-нибудь?
+    choices:
+      invite-w-stay-apologise: Извинюсь, что отложила ответ, и пожелаю спокойной ночи.
+      invite-w-stay-silent: Оставлю без ответа и пойду играть турнир.
+    review:
+      miss: true
+      signals:
+      - ignore/anya-ler-menya-uzhe-vtoroy
+      effect: Пока ты отложила ответ, Ане пришлось просить о помощи Веру.
+      repair: invite-w-stay-apologise
+      recovery: Ты признала, что зря не ответила вовремя, и извинилась перед Аней.
+  invite-w-stay-apologise:
+    mode: orange
+    messages:
+    - lera-late-apology-invite
+    - remarka-late-apology-ok
+    outcome:
+    - mixed
+    - Помогла Вера, но твоё честное извинение сгладило обиду
+    note: Признать, что подвела с ответом, лучше, чем делать вид, что сообщения не было.
+    review:
+      signals:
+      - stay/anya-ya-vere-napisala-ona
+      effect: Ты извинилась перед Аней за молчание.
+  invite-w-stay-silent:
+    mode: white
+    messages:
+    - remarka-total-ignore-invite
+    outcome:
+    - negative
+    - Аня справилась через Веру, но на твою поддержку больше не рассчитывает
+    note: Дважды пропустить прямую просьбу подруги — значит оставить её без опоры.
+    review:
+      miss: true
+      signals:
+      - stay/anya-ya-vere-napisala-ona
+      effect: Ты оставила без ответа и последнее сообщение Ани.
   calm:
     mode: yellow
     messages:
@@ -139,87 +436,6 @@ scenes:
     - positive
     - Ты записалась на первую игру
     note: Вы договорились о турнире отдельно. Ане не пришлось оставаться в ночном чате.
-  observe:
-    mode: yellow
-    messages:
-    - misha-kost-anya-vchera-prosila
-    - kostya-an-vizhu-vcherashnee-bol-she
-    question: Шестого позвали. Что сделаешь теперь?
-    choices:
-      observe-ease: Костя понял. На сегодня вопрос закрыт.
-      observe-watch: Перед сном напишу Ане в личку и пожелаю удачи на тренировке.
-    review:
-      signals:
-      - pressure/anya-ya-sama-vyshla-ot
-      - pressure/kostya-an-nas-pyatero-na
-      effect: Миша напомнил Косте про вчерашнюю просьбу, и тот позвал на шестое место Тимура.
-  observe-ease:
-    mode: yellow
-    messages:
-    - sistema-anya-vyshla-iz-besedy
-    outcome:
-    - positive
-    - Аня закончила разговор о турнире
-    note: В чате появилось сообщение о выходе Ани. Ты не стала звать её обратно.
-    review:
-      signals:
-      - observe/kostya-an-vizhu-vcherashnee-bol-she
-      effect: Аня вышла из беседы, и разговор о турнире на этом закрылся.
-  observe-watch:
-    mode: yellow
-    messages:
-    - sistema-anya-vyshla-iz-besedy
-    - lera-wishes-good-luck
-    - anya-says-goodnight
-    outcome:
-    - positive
-    - Ты пожелала Ане удачи в личке
-    note: Аня вышла из беседы. В личке она ответила на твоё пожелание и сама попрощалась перед сном.
-    review:
-      signals:
-      - observe/kostya-an-vizhu-vcherashnee-bol-she
-      effect: После выхода Ани из беседы вы спокойно попрощались в личке.
-  focus:
-    mode: orange
-    messages:
-    - lera-invites-volunteers
-    - misha-kost-anya-vchera-prosila
-    - kostya-an-vizhu-vcherashnee-bol-she
-    question: Шестого позвали. Что сделаешь теперь?
-    choices:
-      focus-ease: Костя понял. На сегодня вопрос закрыт.
-      focus-watch: Перед сном напишу Ане в личку и пожелаю удачи на тренировке.
-    review:
-      signals:
-      - pressure/anya-ya-sama-vyshla-ot
-      - pressure/kostya-an-nas-pyatero-na
-      effect: Ты предложила поискать желающего, Миша напомнил про вчерашнее, и Костя позвал Тимура.
-  focus-ease:
-    mode: yellow
-    messages:
-    - sistema-anya-vyshla-iz-besedy
-    outcome:
-    - positive
-    - Аня закончила разговор о турнире
-    note: В чате появилось сообщение о выходе Ани. Ты не стала звать её обратно.
-    review:
-      signals:
-      - focus/kostya-an-vizhu-vcherashnee-bol-she
-      effect: Аня вышла из беседы, и разговор о турнире на этом закрылся.
-  focus-watch:
-    mode: yellow
-    messages:
-    - sistema-anya-vyshla-iz-besedy
-    - lera-wishes-good-luck
-    - anya-says-goodnight
-    outcome:
-    - positive
-    - Ты пожелала Ане удачи в личке
-    note: Аня вышла из беседы. В личке она ответила на твоё пожелание и сама попрощалась перед сном.
-    review:
-      signals:
-      - focus/kostya-an-vizhu-vcherashnee-bol-she
-      effect: После выхода Ани из беседы вы спокойно попрощались в личке.
   calm-watch:
     mode: white
     messages:
@@ -231,6 +447,15 @@ scenes:
 cues:
   pressure/anya-ya-sama-vyshla-ot: Аня объяснила, что вышла сама, и прямо попросила больше её не добавлять.
   pressure/kostya-an-nas-pyatero-na: После её просьбы Костя снова добавил Аню ради команды.
+  pressure-act-0/danya-ona-vsegda-slivaetsya: Даня пытается навесить ярлык «сливается» за обычный отказ.
+  invite-w-back-anya/misha-suggest-timur: Шестого уже нашли — можно коротко успокоить Аню или не будить её.
+  invite-w-ignore-danya/kostya-tries-ping-anya-again: Костя снова дёргает Аню, хотя она уже вышла.
+  pressure-act-1/kostya-adds-third-time: Костя добавил Аню в третий раз — личной просьбы уже недостаточно.
+  invite-w-stop-third/misha-backs-lera-admin: Админ закрыл автодобавление — граница защищена технически.
+  invite-w-ask-anya-again/anya-tired-reply: Аня устало назвала конкретное действие, которое ей нужно.
+  alternative/anya-ler-ty-zhe-videla: Аня прямо показала, что после вчерашнего не ждала давления ещё и от тебя.
+  invite-w-alt-apologise/anya-accepts-apology-invite: Аня попросила остановить добавления в общей беседе.
+  invite-w-alt-guilt/anya-calls-out-guilt: Аня ясно пресекла манипуляцию чувством вины.
   ignore/anya-ler-menya-uzhe-vtoroy: Аня сама попросила передать команде, что играть не будет.
-  observe/kostya-an-vizhu-vcherashnee-bol-she: После напоминания Костя признал просьбу Ани и позвал на шестое место Тимура.
-  focus/kostya-an-vizhu-vcherashnee-bol-she: После напоминания Костя признал просьбу Ани и позвал на шестое место Тимура.
+  rejoin/kostya-ladno-dan-u-tebya: Костя ворчит, что Аня «не зашла отписаться сама».
+  stay/anya-ya-vere-napisala-ona: Ане пришлось звать на помощь Веру, пока ты откладывала ответ.

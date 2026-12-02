@@ -14,64 +14,305 @@ scenes:
     continuation: true
     question: Аня пишет, что хочет к вам за стол. Что ты сделаешь?
     choices:
-      pressure-act-0: Напишу Ане, что рядом со мной свободно.
-      pressure-act-1: Спрошу у Ани в личке, встретить ли её.
+      pressure-act-0: Напишу Ане в личку, что рядом со мной свободно, и сдвину стул.
+      pressure-act-1: Помашу Ане из зала и спрошу в личке, встретить ли её.
       alternative: Предложу всё-таки станцевать с Лёшей один раз.
       ignore: Отложу телефон, вернусь к музыке.
-      observe: Молча подвину для неё свободный стул.
-      focus: Помашу Ане, чтобы она увидела свободное место.
   pressure-act-0:
     mode: orange
     messages:
     - ty-an-idi-syuda-ryadom
     - remarka-ty-sdvigaesh-stul-ya-chtoby
     - anya-spasibo-mozhno-ya-poka
-    - ty-konechno
-    outcome:
-    - positive
-    - Аня сидит рядом с тобой
-    note: Аня попросилась к вам за стол. Ты освободил ей место, и ей не пришлось заново объяснять свой отказ от танца.
+    - lyosha-dance-w-act0-approach
+    question: Лёша подошёл к вашему столу и снова зовёт Аню. Как вмешаешься?
+    choices:
+      dance-w-act0-block: Спокойно скажу Лёше, что Аня уже сказала — она сидит с нами.
+      dance-w-act0-water: Без спора позову Аню и Веру отойти за водой.
     review:
       signals:
       - pressure/anya-ya-emu-dvazhdy-skazala
-      effect: Аня попросилась к вам за стол. Ты освободил ей место, и ей не пришлось заново объяснять свой отказ от танца.
+      effect: Ты освободил Ане место рядом с собой, но Лёша подошёл к вашему столу с новым уговором.
+  dance-w-act0-block:
+    mode: orange
+    messages:
+    - ty-dance-w-act0-block
+    - remarka-dance-w-act0-exhale
+    question: Лёша отошёл к колонкам, Аня выдохнула. Как поддержишь её дальше?
+    choices:
+      dance-w-act0-topic: Сменю тему на музыку, чтобы не возвращаться к разговору о Лёше.
+      dance-w-act0-check: Тихо спрошу Аню, посидеть ли с ней или позвать Веру.
+    review:
+      signals:
+      - pressure-act-0/lyosha-dance-w-act0-approach
+      effect: Ты спокойно поддержал отказ Ани, и Лёша отступил.
+  dance-w-act0-topic:
+    mode: orange
+    messages:
+    - ty-dance-w-act0-topic
+    - anya-dance-w-act0-topic-ok
+    outcome:
+    - positive
+    - Лёша отошёл, и вы спокойно переключились на музыку
+    note: Ты освободил место, спокойно обозначил границу и не стал допрашивать Аню о случившемся.
+    review:
+      signals:
+      - dance-w-act0-block/remarka-dance-w-act0-exhale
+      effect: Ты сменил тему на песню, и напряжение за столом спало.
+  dance-w-act0-check:
+    mode: orange
+    messages:
+    - danya-stay-near
+    - anya-stay-near
+    outcome:
+    - positive
+    - Аня попросила остаться рядом и сменила тему
+    note: Ты спросил Аню, какая компания ей нужна сейчас, и она сама выбрала, о чём говорить.
+    review:
+      signals:
+      - dance-w-act0-block/remarka-dance-w-act0-exhale
+      effect: Аня попросила остаться рядом и сама заговорила о музыке.
+  dance-w-act0-water:
+    mode: orange
+    messages:
+    - ty-dance-w-act0-water
+    - vera-dance-w-act0-guard
+    question: Вы отошли к напиткам. Вера спрашивает, звать ли дежурную, если Лёша подойдёт снова. Что скажешь?
+    choices:
+      dance-w-act0-agree: Соглашусь — пусть Аня сама решит, но дежурная рядом у двери.
+      dance-w-act0-stay: Скажу, что останусь рядом с вами, чтобы он не цеплялся.
+    review:
+      signals:
+      - pressure-act-0/lyosha-dance-w-act0-approach
+      effect: Ты мягко увёл Аню от навязчивого разговора без перепалки.
+  dance-w-act0-agree:
+    mode: orange
+    messages:
+    - ty-dance-w-act0-agree
+    - anya-dance-w-act0-agree-ok
+    outcome:
+    - positive
+    - У вас есть понятный план, и выбор за Аней
+    note: Вы ушли от давления без скандала и заранее договорились, куда обратиться, если настойчивость повторится.
+    review:
+      signals:
+      - dance-w-act0-water/vera-dance-w-act0-guard
+      effect: Ане стало спокойнее от того, что друзья рядом и готовы позвать взрослого.
+  dance-w-act0-stay:
+    mode: orange
+    messages:
+    - ty-dance-w-act0-stay
+    - vera-dance-w-act0-stay-ok
+    outcome:
+    - positive
+    - Вы вернулись к окну втроём
+    note: Аня не осталась одна, и ей не пришлось в третий раз объяснять свой отказ.
+    review:
+      signals:
+      - dance-w-act0-water/vera-dance-w-act0-guard
+      effect: Вы вернулись за стол втроём, и Лёша больше не подходил.
   pressure-act-1:
     mode: orange
     messages:
+    - remark-danya-waves
     - ty-konechno-hochesh-podoydu-za
     - anya-da-ya-sama-doydu
-    - ty-derzhu-my-u-kolonki
-    outcome:
-    - positive
-    - Ты придержал Ане место
-    note: Аня хотела сама дойти до стола. Ты услышал её ответ и предложил ровно то, что пригодилось.
+    - remarka-dance-w-act1-tease
+    question: Аня дошла сама, но за столом начали подшучивать над её отказом. Как отреагируешь?
+    choices:
+      dance-w-act1-stop: Остановлю шутки — человек дважды отказался, этого достаточно.
+      dance-w-act1-quiet: Промолчу — не хочу спорить со своей компанией.
     review:
       signals:
       - pressure/anya-ya-emu-dvazhdy-skazala
-      effect: Аня хотела сама дойти до стола. Ты услышал её ответ и предложил ровно то, что пригодилось.
+      effect: Ты помахал Ане и придержал стул, но за столом ребята начали подшучивать про Лёшу.
+  dance-w-act1-stop:
+    mode: orange
+    messages:
+    - ty-dance-w-act1-stop
+    - anya-dance-w-act1-track
+    question: Шутки прекратились, Аня спрашивает про песню. Как продолжишь?
+    choices:
+      dance-w-act1-music: Принесу ей воды и поддержу разговор о музыке.
+      dance-w-act1-near: Тихо спрошу, комфортно ли тут или пересядем ближе к выходу.
+    review:
+      signals:
+      - pressure-act-1/remarka-dance-w-act1-tease
+      effect: Ты прямо поддержал право Ани на отказ, и компания сразу сменила тон.
+  dance-w-act1-music:
+    mode: orange
+    messages:
+    - ty-dance-w-act1-music
+    - anya-dance-w-act1-music-ok
+    outcome:
+    - positive
+    - За столом спокойно, и вечер продолжается
+    note: Ты придержал место, остановил неуместные шутки и помог Ане спокойно вернуться к вечеру.
+    review:
+      signals:
+      - dance-w-act1-stop/anya-dance-w-act1-track
+      effect: Аня с облегчением переключилась на разговор о музыке.
+  dance-w-act1-near:
+    mode: orange
+    messages:
+    - ty-dance-w-act1-near
+    - anya-dance-w-act1-near-ok
+    outcome:
+    - positive
+    - Аня чувствует себя спокойно за вашим столом
+    note: Ты остановил шутки и проверил, нужно ли ей ещё что-то, не решая за неё.
+    review:
+      signals:
+      - dance-w-act1-stop/anya-dance-w-act1-track
+      effect: Аня сказала, что ей комфортно остаться за столом.
+  dance-w-act1-quiet:
+    mode: yellow
+    messages:
+    - remarka-dance-w-act1-quiet
+    - anya-dance-w-act1-leave
+    question: Аня встала и уходит с Верой в коридор. Что сделаешь?
+    choices:
+      dance-w-act1-go: Подойду к ним и скажу, что зря промолчал — место у окна её.
+      dance-w-act1-stay: Останусь за столом слушать музыку.
+    review:
+      miss: true
+      signals:
+      - pressure-act-1/remarka-dance-w-act1-tease
+      effect: Из-за твоего молчания Аня снова почувствовала давление — теперь уже за твоим столом.
+      repair: dance-w-act1-go
+      recovery: Ты признал молчание и оставил Ане дверь открытой.
+  dance-w-act1-go:
+    mode: orange
+    messages:
+    - ty-dance-w-act1-go
+    - anya-dance-w-act1-go-ok
+    outcome:
+    - mixed
+    - Ты признал, что зря промолчал, и поддержал Аню
+    note: Момент за столом уже прошёл, но Аня услышала, что ты на её стороне, и сама решит, возвращаться ли.
+    review:
+      signals:
+      - dance-w-act1-quiet/anya-dance-w-act1-leave
+      effect: Ты подошёл к двери и честно признал, что нужно было остановить шутки.
+  dance-w-act1-stay:
+    mode: yellow
+    messages:
+    - remarka-dance-w-act1-stay
+    outcome:
+    - negative
+    - Ане пришлось уйти со стола из-за шуток
+    note: Ты позвал Аню к себе, но не защитил её от насмешек компании, и ей пришлось уходить в коридор.
+    review:
+      miss: true
+      signals:
+      - dance-w-act1-quiet/anya-dance-w-act1-leave
+      effect: Ты остался за столом, и Аня ушла в коридор.
   alternative:
     mode: yellow
     messages:
     - ty-mozhet-odin-raz-potantsuesh
     - anya-ya-prosto-sprosila-mozhno
     - vera-ona-uzhe-v-garderob
-    outcome:
-    - negative
-    - Аня ушла в гардероб
-    note: Аня попросила о месте рядом и в ответ услышала ещё один уговор. От Веры ты узнал, что Аня пошла в гардероб. Можно подойти и сказать «Место рядом с нами твоё, если захочешь».
+    question: Аня ушла в гардероб после твоего уговора. Что сделаешь?
+    choices:
+      dance-w-alt-follow: Подойду к гардеробу и извинюсь — место рядом с нами её.
+      dance-w-alt-shrug: Скажу Вере, что я же как лучше хотел.
     review:
       signals:
       - pressure/anya-ya-emu-dvazhdy-skazala
-      effect: Аня попросила о месте рядом и в ответ услышала ещё один уговор. От Веры ты узнал, что Аня пошла в гардероб. Можно подойти и сказать «Место рядом с нами твоё, если захочешь».
+      effect: Аня попросила о месте рядом и в ответ услышала ещё один уговор. Она ушла в гардероб.
       miss: true
+      repair: dance-w-alt-follow
+      recovery: Ты подошёл извиниться без новых уговоров.
+  dance-w-alt-follow:
+    mode: orange
+    messages:
+    - ty-dance-w-alt-follow
+    - anya-dance-w-alt-ask
+    question: Аня спрашивает, точно ли не будет новых уговоров про Лёшу. Как ответишь?
+    choices:
+      dance-w-alt-promise: Пообещаю — никаких уговоров, хочешь к нам, хочешь — проводим до выхода.
+      dance-w-alt-space: Скажу, что понял ошибку, и не держу, если ей спокойнее уйти с Верой.
+    review:
+      signals:
+      - alternative/vera-ona-uzhe-v-garderob
+      effect: Ты подошёл к гардеробу и прямо признал, что зря предлагал станцевать.
+  dance-w-alt-promise:
+    mode: orange
+    messages:
+    - ty-dance-w-alt-promise
+    - anya-dance-w-alt-promise-ok
+    outcome:
+    - positive
+    - Аня услышала извинение и решила остаться с вами
+    note: Ты вовремя остановился, отказался от уговоров и вернул Ане выбор — остаться за столом или уйти.
+    review:
+      signals:
+      - dance-w-alt-follow/anya-dance-w-alt-ask
+      effect: Аня поверила, что давления больше не будет, и вернулась за стол с Верой.
+  dance-w-alt-space:
+    mode: orange
+    messages:
+    - ty-dance-w-alt-space
+    - anya-dance-w-alt-space-ok
+    outcome:
+    - positive
+    - Ты извинился и уважил её решение уйти
+    note: Аня решила пойти домой, но ушла без чувства, что её снова пытались переубедить.
+    review:
+      signals:
+      - dance-w-alt-follow/anya-dance-w-alt-ask
+      effect: Ты не стал удерживать Аню, и вы спокойно попрощались до завтра.
+  dance-w-alt-shrug:
+    mode: yellow
+    messages:
+    - ty-dance-w-alt-shrug
+    - vera-dance-w-alt-truth
+    question: Вера сказала прямо, что Ане нужно было место без советов. Как поступишь?
+    choices:
+      dance-w-alt-write: Напишу Ане в личку извинение — понял, что добавил давления.
+      dance-w-alt-leave: Отложу телефон и пойду танцевать.
+    review:
+      miss: true
+      signals:
+      - alternative/vera-ona-uzhe-v-garderob
+      effect: Оправдания «я как лучше хотел» не отменяют того, что Аню снова уговаривали.
+      repair: dance-w-alt-write
+      recovery: Ты признал ошибку в личном сообщении.
+  dance-w-alt-write:
+    mode: orange
+    messages:
+    - ty-dance-w-alt-write
+    - anya-dance-w-alt-write-ok
+    outcome:
+    - mixed
+    - Аня ушла с дискотеки, но услышала твоё извинение
+    note: Вечер уже закончился для неё раньше, но ты услышал Веру и честно признал свою ошибку Ане.
+    review:
+      signals:
+      - dance-w-alt-shrug/vera-dance-w-alt-truth
+      effect: Аня приняла извинение и попросила больше не уговаривать её в таких ситуациях.
+  dance-w-alt-leave:
+    mode: yellow
+    messages:
+    - remarka-dance-w-alt-leave
+    outcome:
+    - negative
+    - Аня ушла с ощущением, что её никто не услышал
+    note: Вместо поддержки Аня получила новый уговор, а потом равнодушие.
+    review:
+      miss: true
+      signals:
+      - dance-w-alt-shrug/vera-dance-w-alt-truth
+      effect: Ты ушёл танцевать, так и не извинившись.
   ignore:
     mode: white
     messages:
     - anya-dan-tam-stul-eschyo
     question: Аня спрашивает в личке про стул. Как ответишь?
     choices:
-      stay: Вернуться к музыке, посмотреть потом.
       rejoin: Помахать Ане и написать, что стул свободен.
+      stay: Вернуться к музыке, посмотреть потом.
     review:
       miss: true
       signals:
@@ -79,29 +320,86 @@ scenes:
       effect: Аня не видит через зал, свободно ли место за вашим столом, и переспрашивает в личке.
       repair: rejoin
       recovery: Аня знает, где её ждут.
-  stay:
-    mode: white
-    messages:
-    - anya-ya-uzhe-s-veroy
-    outcome:
-    - mixed
-    - Аня ушла к Вере, не дождавшись ответа
-    note: Аня нашла компанию Веры сама. Она так и не узнала, оставили ли ей место за столом.
-    review:
-      miss: true
-      signals:
-      - ignore/anya-dan-tam-stul-eschyo
-      effect: Ты так и не ответил, и Аня ушла в гардероб с Верой.
   rejoin:
     mode: orange
     messages:
     - remarka-ty-mashesh-ane
     - ty-an-syuda-stul-svoboden
-    - anya-o-vizhu-seychas-podoydu
+    - remarka-dance-w-rejoin-seat
+    question: Аня села рядом, но настороженно оглядывается на сцену. Что сделаешь?
+    choices:
+      dance-w-rejoin-near: Тихо спрошу Аню, посидеть ли рядом и сменить тему.
+      dance-w-rejoin-space: Освобожу край стола и вернусь к общему разговору о музыке.
+    review:
+      signals:
+      - ignore/anya-dan-tam-stul-eschyo
+      effect: Ты помахал и написал, что место свободно — Аня сразу нашла ваш стол.
+  dance-w-rejoin-near:
+    mode: orange
+    messages:
+    - danya-stay-near
+    - anya-stay-near
     outcome:
     - positive
-    - Аня знает, где её ждут
-    note: Ты помахал Ане и написал, что место у окна свободно. Теперь она видит, куда подойти.
+    - Аня попросила остаться рядом и переключилась на музыку
+    note: Ты вовремя ответил на второе сообщение и мягко помог ей выдохнуть.
+    review:
+      signals:
+      - rejoin/remarka-dance-w-rejoin-seat
+      effect: Аня согласилась, чтобы ты посидел рядом, и сама сменила тему на музыку.
+  dance-w-rejoin-space:
+    mode: yellow
+    messages:
+    - remark-danya-space
+    outcome:
+    - positive
+    - Для Ани нашлось спокойное место за столом
+    note: Ты освободил пространство за столом, и Аня с Верой смогли спокойно отдохнуть под музыку.
+    review:
+      signals:
+      - rejoin/remarka-dance-w-rejoin-seat
+      effect: Ты подвинул вещи, и Аня спокойно устроилась за столом.
+  stay:
+    mode: white
+    messages:
+    - anya-ya-uzhe-s-veroy
+    question: Аня уже в гардеробе с Верой. Что ответишь на сообщение?
+    choices:
+      dance-w-stay-reply: Напишу извинение — пропустил из-за музыки, в следующий раз сразу придержу место.
+      dance-w-stay-none: Не стану отвечать — уже ушла.
+    review:
+      miss: true
+      signals:
+      - ignore/anya-dan-tam-stul-eschyo
+      effect: Ты так и не ответил, и Аня ушла в гардероб с Верой.
+      repair: dance-w-stay-reply
+      recovery: Ты признал, что пропустил сообщение, и поддержал контакт.
+  dance-w-stay-reply:
+    mode: orange
+    messages:
+    - ty-dance-w-stay-reply
+    - anya-dance-w-stay-reply-ok
+    outcome:
+    - mixed
+    - Аня ушла раньше, но знает, что ты её не игнорировал нарочно
+    note: В зале ей пришлось справляться с Верой самой, но короткий честный ответ сохраняет доверие на будущее.
+    review:
+      signals:
+      - stay/anya-ya-uzhe-s-veroy
+      effect: Аня приняла извинение, и вы спокойно попрощались до завтра.
+  dance-w-stay-none:
+    mode: white
+    messages:
+    - remarka-dance-w-stay-none
+    outcome:
+    - negative
+    - Аня ушла, так и не получив ответа
+    note: Дважды оставшись без ответа, Аня не узнала, ждали ли её за вашим столом.
+    review:
+      miss: true
+      signals:
+      - stay/anya-ya-uzhe-s-veroy
+      effect: Ты убрал телефон без ответа.
   calm:
     mode: yellow
     messages:
@@ -130,86 +428,6 @@ scenes:
     - positive
     - Вера знает, где ждёт Даня
     note: Вера спросила про воду. Со своего места Даня видит, что Аня идёт с ней, а Лёша танцует у сцены.
-  observe:
-    mode: yellow
-    messages:
-    - remark-danya-chair
-    - remarka-vera-i-anya-podhodyat
-    - anya-spasibo-posizhu-s-vami
-    question: Аня подошла с Верой. Как поступишь?
-    choices:
-      observe-ease: Освобожу край стола и вернусь к разговору о музыке.
-      observe-watch: Тихо спрошу Аню, посидеть ли с ней.
-    review:
-      signals:
-      - pressure/anya-ya-emu-dvazhdy-skazala
-      effect: Ты освободил место. На сообщение Ани ты не ответил. Когда она подошла с Верой, стул был свободен.
-  observe-ease:
-    mode: yellow
-    messages:
-    - remark-danya-space
-    - remarka-za-stolom-slyshno-kak
-    outcome:
-    - positive
-    - Для Ани нашлось место за столом
-    note: Ты подвинул вещи. Аня смогла сесть с вами и послушать музыку.
-    review:
-      signals:
-      - observe/anya-spasibo-posizhu-s-vami
-      effect: Ты подвинул вещи. Аня смогла сесть с вами и послушать музыку.
-  observe-watch:
-    mode: orange
-    messages:
-    - danya-stay-near
-    - anya-stay-near
-    outcome:
-    - positive
-    - Аня попросила Даню остаться и сменила тему
-    note: Ты спросил Аню, нужна ли компания. Она согласилась и сама заговорила о музыке.
-    review:
-      signals:
-      - observe/anya-spasibo-posizhu-s-vami
-      effect: Ты спросил Аню, нужна ли компания. Она согласилась и сама заговорила о музыке.
-  focus:
-    mode: orange
-    messages:
-    - remark-danya-waves
-    - remarka-vera-i-anya-podhodyat
-    - anya-spasibo-posizhu-s-vami
-    question: Аня подошла с Верой. Как поступишь?
-    choices:
-      focus-ease: Освобожу край стола и вернусь к разговору о музыке.
-      focus-watch: Тихо спрошу Аню, посидеть ли с ней.
-    review:
-      signals:
-      - pressure/anya-ya-emu-dvazhdy-skazala
-      effect: Ты показал, куда идти. Аня помахала в ответ и подошла с Верой.
-  focus-ease:
-    mode: yellow
-    messages:
-    - remark-danya-space
-    - remarka-za-stolom-slyshno-kak
-    outcome:
-    - positive
-    - Для Ани нашлось место за столом
-    note: Ты подвинул вещи. Аня смогла сесть с вами и послушать музыку.
-    review:
-      signals:
-      - focus/anya-spasibo-posizhu-s-vami
-      effect: Ты подвинул вещи. Аня смогла сесть с вами и послушать музыку.
-  focus-watch:
-    mode: orange
-    messages:
-    - danya-stay-near
-    - anya-stay-near
-    outcome:
-    - positive
-    - Аня попросила Даню остаться и сменила тему
-    note: Ты спросил Аню, нужна ли компания. Она согласилась и сама заговорила о музыке.
-    review:
-      signals:
-      - focus/anya-spasibo-posizhu-s-vami
-      effect: Ты спросил Аню, нужна ли компания. Она согласилась и сама заговорила о музыке.
   calm-watch:
     mode: yellow
     messages:
@@ -220,6 +438,15 @@ scenes:
     note: Даня ответил жестом. Вера его увидела и поняла, сколько нужно стаканов.
 cues:
   pressure/anya-ya-emu-dvazhdy-skazala: Даня не слышал разговора у стены. Сейчас Аня сама говорит, чего хочет.
+  pressure-act-0/lyosha-dance-w-act0-approach: Лёша снова уговаривает Аню, хотя она уже отошла к друзьям.
+  dance-w-act0-block/remarka-dance-w-act0-exhale: Лёша ушёл, но Ане ещё нужно спокойно выдохнуть.
+  dance-w-act0-water/vera-dance-w-act0-guard: Вера заранее проверяет, готовы ли вы позвать дежурную при повторении.
+  pressure-act-1/remarka-dance-w-act1-tease: Подшучивание компании обесценивает право на отказ.
+  dance-w-act1-stop/anya-dance-w-act1-track: Аня сама пытается вернуться к обычной теме вечера.
+  dance-w-act1-quiet/anya-dance-w-act1-leave: Аня уходит со стола, потому что здесь снова некомфортно.
+  alternative/vera-ona-uzhe-v-garderob: После очередного уговора Аня решила вообще уйти из зала.
+  dance-w-alt-follow/anya-dance-w-alt-ask: Аня проверяет, действительно ли её перестанут уговаривать.
+  dance-w-alt-shrug/vera-dance-w-alt-truth: Вера прямо называет разницу между советом и безопасным местом.
   ignore/anya-dan-tam-stul-eschyo: Аня спросила о конкретном месте за вашим столом.
-  observe/anya-spasibo-posizhu-s-vami: Аня уже подошла и сама сказала, что хочет посидеть с вами.
-  focus/anya-spasibo-posizhu-s-vami: Аня уже подошла и сама сказала, что хочет посидеть с вами.
+  rejoin/remarka-dance-w-rejoin-seat: Даже за столом Аня ещё насторожена и следит за сценой.
+  stay/anya-ya-uzhe-s-veroy: Аня написала уже из гардероба, так и не дождавшись ответа.

@@ -21,37 +21,192 @@ scenes:
       pressure-act-0: Просят гео, хотя я уже отказалась. Оставлю точку выключенной.
       pressure-act-1: Он спросил ещё и Тимура. Попрошу Тимура побыть на связи.
       alternative: Может, перестанет спрашивать. Включу гео только до дома.
-      observe: Точку можно пока оставить при себе. Посмотрю, что дальше.
-      focus: Попрошу Тимура дать знать, если Лёша снова ему напишет.
   pressure-act-0:
     mode: orange
     messages:
     - ty-lyosh-tochku-skidyvat-ne
     - remarka-ty-ubiraesh-telefon-v
-    outcome:
-    - positive
-    - Лёша не видит твою точку на карте
-    note: Ты оставила точку выключенной и закончила этот разговор. Менять своё решение ради доказательства дружбы не нужно.
+    - lyosha-geo-s-act0-guilt
+    question: Лёша давит на дружбу и чувство вины. Как отреагируешь?
+    choices:
+      geo-s-act0-stop: Не буду оправдываться — отключу уведомления от Лёши до завтра.
+      geo-s-act0-reply: Напишу коротко, что дело не в доверии, просто не делюсь геопозицией.
     review:
       signals:
       - pressure/lyosha-da-chto-takogo-vklyuchi
       - pressure/ty-ya-emu-uzhe-skazala
-      effect: Ты прямо отказала, убрала телефон и оставила геолокацию выключенной.
+      effect: Ты прямо отказала и оставила геолокацию выключенной, но Лёша пытается надавить на чувство вины.
+  geo-s-act0-stop:
+    mode: orange
+    messages:
+    - remarka-geo-s-act0-mute
+    - timur-geo-s-act0-check
+    question: Тимур подтвердил, что ничего не сказал, и спрашивает, как ты. Что ответишь?
+    choices:
+      geo-s-act0-timur: Поблагодарю Тимура и напишу, что задачу скину вечером.
+      geo-s-act0-pocket: Коротко поблагодарю и уберу телефон на всю дорогу.
+    review:
+      signals:
+      - pressure-act-0/lyosha-geo-s-act0-guilt
+      effect: Ты не втянулась в оправдания и убрала лишние уведомления.
+  geo-s-act0-timur:
+    mode: orange
+    messages:
+    - ty-geo-s-act0-timur
+    - timur-geo-s-act0-timur-ok
+    outcome:
+    - positive
+    - Геолокация выключена, и ты спокойно доехала домой
+    note: Ты удержала границу без спора о доверии, а поддержку получила от человека, который уважает твой выбор.
+    review:
+      signals:
+      - geo-s-act0-stop/timur-geo-s-act0-check
+      effect: Вы с Тимуром спокойно договорились вернуться к задаче вечером.
+  geo-s-act0-pocket:
+    mode: yellow
+    messages:
+    - ty-geo-s-act0-pocket
+    - remarka-geo-s-act0-pocket
+    outcome:
+    - positive
+    - Ты оставила гео выключенной и отдохнула в дороге
+    note: Доказывать дружбу передачей геолокации не нужно — ты сама решила, когда закрыть переписки.
+    review:
+      signals:
+      - geo-s-act0-stop/timur-geo-s-act0-check
+      effect: Ты убрала телефон и провела дорогу спокойно.
+  geo-s-act0-reply:
+    mode: yellow
+    messages:
+    - ty-geo-s-act0-reply
+    - lyosha-ladno-ya-uzhe-sel
+    question: Лёша написал, что сел в автобус. Чем займёшься теперь?
+    choices:
+      geo-s-act0-call: Напишу Тимуру, что спокойно еду, и договорюсь созвониться позже.
+      geo-s-act0-home: Закрою переписки и спокойно доеду домой.
+    review:
+      signals:
+      - pressure-act-0/lyosha-geo-s-act0-guilt
+      effect: Ты спокойно повторила своё правило, и Лёша написал, что сел в автобус.
+  geo-s-act0-call:
+    mode: orange
+    messages:
+    - anya-arranges-call
+    - timur-agrees-to-call
+    outcome:
+    - positive
+    - Ты сама выбрала, когда связаться с Тимуром
+    note: Точка осталась выключенной, разговор с Лёшей закончился, а время созвона с Тимуром выбрала ты сама.
+    review:
+      signals:
+      - geo-s-act0-reply/lyosha-ladno-ya-uzhe-sel
+      effect: Вы с Тимуром договорились созвониться дома.
+  geo-s-act0-home:
+    mode: yellow
+    messages:
+    - remarka-geo-s-act0-home
+    outcome:
+    - positive
+    - Ты доехала домой, не передавая маршрут
+    note: Ты не поддалась на уговоры, и Лёша прекратил спрашивать про геопозицию.
+    review:
+      signals:
+      - geo-s-act0-reply/lyosha-ladno-ya-uzhe-sel
+      effect: Ты спокойно закрыла переписку и села в свой автобус.
   pressure-act-1:
     mode: orange
     messages:
     - ty-tim-mozhesh-pobyt-na
     - timur-ya-tut-i-lyoshe
     - ty-spasibo-von-moy-edet
-    outcome:
-    - positive
-    - Тимур был с тобой на связи до автобуса
-    note: Тимур ответил на конкретную просьбу. Тебе не понадобилось включать геолокацию, чтобы получить поддержку.
+    - lyosha-geo-s-act1-push
+    question: Ты заходишь в автобус, а Лёша продолжает писать. Как поступишь?
+    choices:
+      geo-s-act1-ignore: Не буду отвечать Лёше — поговорю с Тимуром про задачу.
+      geo-s-act1-clear: Коротко напишу Лёше, что маршрут не обсуждаю, и закрою чат.
     review:
       signals:
       - pressure/lyosha-da-chto-takogo-vklyuchi
       - pressure/ty-ya-emu-uzhe-skazala
-      effect: Ты попросила Тимура побыть на связи до автобуса, и он подтвердил, что ничего не сказал Лёше.
+      effect: Тимур подтвердил, что ничего не сказал Лёше, и остался с тобой на связи до автобуса.
+  geo-s-act1-ignore:
+    mode: orange
+    messages:
+    - ty-geo-s-act1-ignore
+    - timur-geo-s-act1-tomorrow
+    question: Тимур спрашивает, предупредить ли тебя, если Лёша снова начнёт выспрашивать завтра. Что скажешь?
+    choices:
+      geo-s-act1-warn: Да, напиши — спокойнее знать, что ты на моей стороне.
+      geo-s-act1-no: Нет, просто не называй мой маршрут — этого хватит.
+    review:
+      signals:
+      - pressure-act-1/lyosha-geo-s-act1-push
+      effect: Ты не стала отвечать на настойчивые вопросы и переключилась на спокойный разговор с Тимуром.
+  geo-s-act1-warn:
+    mode: orange
+    messages:
+    - ty-geo-s-act1-warn
+    - timur-geo-s-act1-warn-ok
+    outcome:
+    - positive
+    - Ты на связи с Тимуром и договорилась на случай повторения
+    note: Тебе не пришлось включать геолокацию, и на завтра у тебя уже есть понятная договорённость с другом.
+    review:
+      signals:
+      - geo-s-act1-ignore/timur-geo-s-act1-tomorrow
+      effect: Тимур пообещал предупреждать, если Лёша снова будет выведывать маршрут.
+  geo-s-act1-no:
+    mode: yellow
+    messages:
+    - ty-geo-s-act1-no
+    - timur-geo-s-act1-no-ok
+    outcome:
+    - positive
+    - Тимур знает твою границу и не будет передавать маршрут
+    note: Ты сама определила, сколько информации о Лёше тебе нужно, и спокойно поехала домой.
+    review:
+      signals:
+      - geo-s-act1-ignore/timur-geo-s-act1-tomorrow
+      effect: Тимур услышал твою просьбу и не будет лишний раз передавать расспросы.
+  geo-s-act1-clear:
+    mode: orange
+    messages:
+    - ty-geo-s-act1-clear
+    - timur-geo-s-act1-bus
+    question: Лёша замолчал, а Тимур спрашивает, поболтать ли ещё по дороге. Чего хочешь ты?
+    choices:
+      geo-s-act1-chat: Поболтаем до моей остановки, если не занят.
+      geo-s-act1-rest: Поблагодарю Тимура и спокойно доеду в тишине.
+    review:
+      signals:
+      - pressure-act-1/lyosha-geo-s-act1-push
+      effect: Ты коротко и ясно закрыла тему маршрута, не оправдываясь перед Лёшей.
+  geo-s-act1-chat:
+    mode: orange
+    messages:
+    - ty-geo-s-act1-chat
+    - timur-geo-s-act1-chat-ok
+    outcome:
+    - positive
+    - Дорога прошла спокойно в разговоре с другом
+    note: Ты обозначила границу Лёше и получила именно ту поддержку, о которой сама попросила.
+    review:
+      signals:
+      - geo-s-act1-clear/timur-geo-s-act1-bus
+      effect: Вы с Тимуром спокойно поболтали до твоей остановки.
+  geo-s-act1-rest:
+    mode: yellow
+    messages:
+    - ty-geo-s-act1-rest
+    - timur-geo-s-act1-rest-ok
+    outcome:
+    - positive
+    - Ты сама выбрала спокойную дорогу без лишних сообщений
+    note: Граница обозначена, Тимур рядом при необходимости, а остаток пути ты проводишь в своём темпе.
+    review:
+      signals:
+      - geo-s-act1-clear/timur-geo-s-act1-bus
+      effect: Тимур пожелал хорошей дороги, а задачу вы договорились обсудить дома.
   alternative:
     mode: orange
     messages:
@@ -75,26 +230,79 @@ scenes:
     messages:
     - remarka-ty-prekraschaesh-delit-sya-geolokatsiey
     - sistema-peredacha-geopozitsii-zavershena
-    outcome:
-    - positive
-    - Лёша больше не видит твои перемещения
-    note: Система подтвердила прекращение передачи. Уже показанные Лёше места от этого не исчезают, но дальше ты едешь спокойно.
+    - lyosha-geo-s-fu-why
+    question: Геолокация выключена, но Лёша требует включить обратно. Как ответишь?
+    choices:
+      geo-s-fu-firm: Напишу прямо, что передумала и под контролем ехать не хочу.
+      geo-s-fu-timur: Не буду спорить с Лёшей — напишу Тимуру и спокойно пойду домой.
     review:
       signals:
       - alternative/lyosha-a-chego-stoish-do
-      effect: Ты выключила передачу геопозиции — Лёша больше не видит, где ты идёшь.
+      effect: Ты выключила передачу геопозиции — Лёша больше не видит твои перемещения, но пытается вернуть контроль.
+  geo-s-fu-firm:
+    mode: orange
+    messages:
+    - ty-geo-s-fu-firm
+    - remarka-geo-s-fu-firm
+    outcome:
+    - positive
+    - Ты отозвала согласие и закрыла спор
+    note: Уже показанные места не исчезают, но согласие можно отозвать в любой момент — дальше ты идёшь спокойно и без отчётов.
+    review:
+      signals:
+      - follow-up/lyosha-geo-s-fu-why
+      effect: Ты ясно обозначила, что не обязана отчитываться за каждый шаг, и убрала телефон.
+  geo-s-fu-timur:
+    mode: orange
+    messages:
+    - ty-geo-s-fu-timur
+    - timur-geo-s-fu-timur-ok
+    outcome:
+    - positive
+    - Геолокация выключена, и ты переключилась на спокойный чат
+    note: Тебе не нужно объяснять Лёше своё право выключить передачу — система уже остановила гео, и ты спокойно доходишь до дома.
+    review:
+      signals:
+      - follow-up/lyosha-geo-s-fu-why
+      effect: Ты не стала втягиваться в спор и переключилась на разговор с Тимуром.
   pause:
     mode: orange
     messages:
     - remarka-na-etom-dubl-zakanchivaetsya
-    outcome:
-    - open
-    - Переписка на паузе, передача геопозиции включена
-    note: Можно перестать отвечать. Лёша решил расспрашивать тебя о магазине. Пока передача включена, ему видны новые перемещения. Её можно выключить в любой момент.
+    - lyosha-geo-s-pause-ping
+    question: Ты уже у подъезда, а Лёша продолжает писать, пока передача включена. Что сделаешь?
+    choices:
+      geo-s-pause-off: Молча выключу передачу геопозиции, ничего не объясняя.
+      geo-s-pause-home: Зайду домой и выдохну — отключить гео смогу, когда захочу.
     review:
       signals:
       - alternative/lyosha-a-chego-stoish-do
-      effect: Ты убрала телефон, но передача геопозиции осталась включённой — Лёша видит перемещения, пока ты её не отключишь.
+      effect: Ты убрала телефон, но пока передача включена, Лёша продолжает отслеживать перемещения.
+  geo-s-pause-off:
+    mode: orange
+    messages:
+    - remarka-geo-s-pause-off
+    - sistema-geo-s-pause-off
+    outcome:
+    - positive
+    - Ты выключила геолокацию, не объясняясь
+    note: Можно было сначала взять паузу, а потом просто нажать «Остановить передачу» — ты не обязана никому отчитываться.
+    review:
+      signals:
+      - pause/lyosha-geo-s-pause-ping
+      effect: Передача завершена без лишнего спора — Лёша больше не видит твои перемещения.
+  geo-s-pause-home:
+    mode: yellow
+    messages:
+    - remarka-geo-s-pause-home
+    outcome:
+    - open
+    - Переписка на паузе, а отключить передачу можно в любой момент
+    note: Можно перестать отвечать. Лёша сам решил расспрашивать тебя о магазине. Пока передача включена, ему видны перемещения, но выключить её можно в любую секунду.
+    review:
+      signals:
+      - pause/lyosha-geo-s-pause-ping
+      effect: Ты дома и вне переписки — отключить геопозицию можно сразу, как только будешь готова.
   calm:
     mode: yellow
     messages:
@@ -123,86 +331,6 @@ scenes:
     - positive
     - Вы с Тимуром договорились про фотографию
     note: Вы с Тимуром сами договорились, когда удобно вернуться к фотографии.
-  observe:
-    mode: yellow
-    messages:
-    - lyosha-ladno-ya-uzhe-sel
-    question: Лёша написал, что сел в автобус. Чем займёшься теперь?
-    choices:
-      observe-ease: Разговор с Лёшей закончен. К задаче вернусь дома.
-      observe-watch: Напишу Тимуру, что Лёша написал про автобус и позвоню позже.
-    review:
-      signals:
-      - pressure/lyosha-da-chto-takogo-vklyuchi
-      - pressure/ty-ya-emu-uzhe-skazala
-      effect: Лёша написал, что сел в автобус, и попрощался. Про геопозицию он больше не спрашивал.
-  observe-ease:
-    mode: yellow
-    messages:
-    - anya-uzhe-doma-seychas-prishlyu-2
-    - timur-spasibo
-    outcome:
-    - positive
-    - Ты доехала домой, не передавая маршрут
-    note: Уже дома ты вернулась к разговору с Тимуром про задачу. Геопозицию включать не понадобилось.
-    review:
-      signals:
-      - observe/lyosha-ladno-ya-uzhe-sel
-      effect: Ты спокойно доехала домой и вернулась к задаче с Тимуром, не включая геолокацию.
-  observe-watch:
-    mode: orange
-    messages:
-    - anya-arranges-call
-    - timur-agrees-to-call
-    outcome:
-    - positive
-    - Ты сама выбрала, когда связаться с Тимуром
-    note: Ты договорилась о звонке с Тимуром. Называть маршрут для этого не понадобилось.
-    review:
-      signals:
-      - observe/lyosha-ladno-ya-uzhe-sel
-      effect: Ты предупредила Тимура, что спокойно едешь домой, и сама выбрала время созвона.
-  focus:
-    mode: orange
-    messages:
-    - anya-asks-for-update
-    - timur-agrees-to-write
-    - lyosha-ladno-ya-uzhe-sel
-    question: Лёша написал, что сел в автобус. Чем займёшься теперь?
-    choices:
-      focus-ease: Разговор с Лёшей закончен. К задаче вернусь дома.
-      focus-watch: Напишу Тимуру, что Лёша написал про автобус и позвоню позже.
-    review:
-      signals:
-      - pressure/lyosha-da-chto-takogo-vklyuchi
-      - pressure/ty-ya-emu-uzhe-skazala
-      effect: Тимур согласился написать тебе, если Лёша снова спросит о тебе. Сам Лёша сообщил, что сел в автобус.
-  focus-ease:
-    mode: yellow
-    messages:
-    - anya-uzhe-doma-seychas-prishlyu-2
-    - timur-spasibo
-    outcome:
-    - positive
-    - Ты доехала домой, не передавая маршрут
-    note: Уже дома ты вернулась к разговору с Тимуром про задачу. Геопозицию включать не понадобилось.
-    review:
-      signals:
-      - focus/lyosha-ladno-ya-uzhe-sel
-      effect: Ты спокойно доехала домой и вернулась к задаче с Тимуром, не включая геолокацию.
-  focus-watch:
-    mode: orange
-    messages:
-    - anya-arranges-call
-    - timur-agrees-to-call
-    outcome:
-    - positive
-    - Ты сама выбрала, когда связаться с Тимуром
-    note: Ты договорилась о звонке с Тимуром. Называть маршрут для этого не понадобилось.
-    review:
-      signals:
-      - focus/lyosha-ladno-ya-uzhe-sel
-      effect: Ты предупредила Тимура, что спокойно едешь домой, и сама выбрала время созвона.
   calm-watch:
     mode: white
     messages:
@@ -214,6 +342,12 @@ scenes:
 cues:
   pressure/lyosha-da-chto-takogo-vklyuchi: Лёша снова просит геопозицию после твоего отказа. Дружба не обязывает тебя включать передачу.
   pressure/ty-ya-emu-uzhe-skazala: Ты прямо назвала Тимуру свою просьбу.
+  pressure-act-0/lyosha-geo-s-act0-guilt: Упрёк в недоверии — способ надавить после твоего отказа.
+  geo-s-act0-stop/timur-geo-s-act0-check: Тимур уважает твою просьбу и проверяет, как ты.
+  geo-s-act0-reply/lyosha-ladno-ya-uzhe-sel: Лёша сам написал, что сел в автобус, и прекратил расспросы.
+  pressure-act-1/lyosha-geo-s-act1-push: Лёша продолжает требовать отчёт, даже когда ты уже отказала.
+  geo-s-act1-ignore/timur-geo-s-act1-tomorrow: Ты сама выбираешь, как вам с Тимуром реагировать, если вопросы повторятся.
+  geo-s-act1-clear/timur-geo-s-act1-bus: Можно выбрать, хочется ли продолжать разговор или побыть в тишине.
   alternative/lyosha-a-chego-stoish-do: Лёша заметил остановку у магазина, пока геопозиция была включена. Своё согласие можно отозвать.
-  observe/lyosha-ladno-ya-uzhe-sel: Лёша сам написал, что уже сел в автобус, и попрощался.
-  focus/lyosha-ladno-ya-uzhe-sel: Лёша сам написал, что уже сел в автобус, и попрощался.
+  follow-up/lyosha-geo-s-fu-why: Обещание «до дома» не лишает тебя права остановить передачу, когда стало некомфортно.
+  pause/lyosha-geo-s-pause-ping: Пока передача работает, Лёша продолжает следить за шагами.

@@ -72,14 +72,43 @@ scenes:
     - remarka-ty-pokazyvaesh-vere-na
     - vera-v-16-10-trener-poprosil
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - positive
-    - Скорую вызвали, время передали
-    note: Внезапное нарушение речи или асимметрия лица — уже повод заподозрить инсульт и сразу вызвать скорую. В России звонят 103 или 112. Назови адрес и время, когда человек в последний раз был в обычном состоянии. До приезда врачей не пей воду и не принимай таблетки.
+    - remarka-speech-s-awkward
+    question: Бригада уже в пути, но в зале ребята и хочется уйти в медпункт или выпить таблетку. Как поступишь?
+    choices:
+      call-time-stay: Останусь сидеть с опорой под спину и покажу Саше встретить бригаду у входа.
+      call-time-move: Попробую встать к медпункту и покажу на аптечку в сумке.
     review:
       signals:
       - call/dispetcher-zapisal-adres-shkoly-i
       effect: Вера вспомнила, что в 16:10 ты ещё говорил как обычно, и передала это диспетчеру.
+  call-time-stay:
+    mode: red
+    messages:
+    - remarka-speech-s-stay-safe
+    - vera-speech-s-stay-safe-ok
+    outcome:
+    - positive
+    - Скорую вызвали, время передали, и ты ждёшь врачей в покое
+    note: Внезапное нарушение речи или асимметрия лица — повод сразу вызвать 103 или 112. Ты передал точное время, не стал вставать и пить таблетки, а ребята встретят бригаду у входа.
+    review:
+      signals:
+      - call-time/remarka-speech-s-awkward
+      effect: Ты остался на скамейке с Верой, а Саша пошёл встречать скорую у входа.
+  call-time-move:
+    mode: red
+    messages:
+    - remarka-speech-s-try-stand
+    - dispetcher-speech-s-stop-stand
+    - remarka-speech-s-sat-back
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер удержал тебя от вставания
+    note: При подозрении на инсульт сразу звонят 103 или 112. Неловкость перед окружающими не стоит риска — вставать, идти пешком и пить таблетки до осмотра врачей опасно.
+    review:
+      signals:
+      - call-time/remarka-speech-s-awkward
+      miss: true
+      effect: По громкой связи диспетчер запретил вставать и принимать лекарства до приезда врачей.
   call-water:
     mode: red
     messages:
@@ -89,15 +118,44 @@ scenes:
     - remarka-ty-pokazyvaesh-vere-na
     - vera-v-16-10-trener-poprosil
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - mixed
-    - Скорую вызвали — диспетчер поправил
-    note: Внезапное нарушение речи или асимметрия лица — уже повод заподозрить инсульт и сразу вызвать скорую. В России звонят 103 или 112. Точное время начала помогает врачам выбрать лечение, а воду, еду и таблетки до их приезда принимать нельзя — можно поперхнуться.
+    - remarka-speech-s-awkward
+    question: Диспетчер запретил воду, а тебе всё ещё неловко сидеть перед ребятами. Как поступишь?
+    choices:
+      call-water-stay: Останусь на скамейке и покажу Саше встретить бригаду у входа.
+      call-water-move: Попробую всё-таки дойти до медпункта и достать таблетку.
     review:
       signals:
       - call/dispetcher-zapisal-adres-shkoly-i
       miss: true
       effect: По громкой связи диспетчер запретил пить воду и попросил точное время, когда речь была обычной.
+  call-water-stay:
+    mode: red
+    messages:
+    - remarka-speech-s-stay-safe
+    - vera-speech-s-stay-safe-ok
+    outcome:
+    - mixed
+    - Скорую вызвали — после поправки ты остался в покое
+    note: Внезапное нарушение речи и перекос лица требуют вызова 103 или 112. Воду и таблетки принимать нельзя, вставать тоже — хорошо, что ты остался на скамейке до приезда врачей.
+    review:
+      signals:
+      - call-water/remarka-speech-s-awkward
+      effect: Ты учёл предупреждение диспетчера и спокойно дождался бригаду с Верой.
+  call-water-move:
+    mode: red
+    messages:
+    - remarka-speech-s-try-stand
+    - dispetcher-speech-s-stop-stand
+    - remarka-speech-s-sat-back
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер дважды остановил рискованные шаги
+    note: При подозрении на инсульт звонят 103 или 112 и строго слушают диспетчера — до осмотра врача нельзя пить, принимать лекарства и пытаться идти самому.
+    review:
+      signals:
+      - call-water/remarka-speech-s-awkward
+      miss: true
+      effect: Диспетчер снова вмешался по громкой связи, и ты остался сидеть на скамейке.
   delegate:
     mode: red
     messages:
@@ -119,14 +177,43 @@ scenes:
     - remarka-ty-pokazyvaesh-vere-na
     - vera-v-16-10-trener-poprosil
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - positive
-    - Скорую вызвали, время передали
-    note: Внезапное нарушение речи или асимметрия лица — уже повод заподозрить инсульт и сразу вызвать скорую. В России звонят 103 или 112. Назови адрес и время, когда человек в последний раз был в обычном состоянии. До приезда врачей не пей воду и не принимай таблетки.
+    - remarka-speech-s-awkward
+    question: Бригада уже едет, но тебе неловко сидеть в зале у всех на виду. Что сделаешь?
+    choices:
+      delegate-time-stay: Останусь на скамейке и покажу Саше встретить бригаду у входа.
+      delegate-time-move: Попробую встать в медпункт и достать таблетку из сумки.
     review:
       signals:
       - delegate/dispetcher-zapisal-adres-shkoly-i
       effect: Вера вспомнила, что в 16:10 ты ещё говорил как обычно, и передала это диспетчеру.
+  delegate-time-stay:
+    mode: red
+    messages:
+    - remarka-speech-s-stay-safe
+    - vera-speech-s-stay-safe-ok
+    outcome:
+    - positive
+    - Скорую вызвали, время передали, и ты ждёшь врачей в покое
+    note: Внезапное нарушение речи или асимметрия лица — повод сразу вызвать 103 или 112. Даже если говорить трудно, жест к телефону, часы и спокойное ожидание без таблеток экономят драгоценные минуты.
+    review:
+      signals:
+      - delegate-time/remarka-speech-s-awkward
+      effect: Ты остался на скамейке рядом с Верой, а Саша пошёл открывать вход врачам.
+  delegate-time-move:
+    mode: red
+    messages:
+    - remarka-speech-s-try-stand
+    - dispetcher-speech-s-stop-stand
+    - remarka-speech-s-sat-back
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер удержал тебя от вставания
+    note: При подозрении на инсульт звонят 103 или 112. До приезда врачей нельзя вставать, идти пешком и сбивать давление таблетками без осмотра.
+    review:
+      signals:
+      - delegate-time/remarka-speech-s-awkward
+      miss: true
+      effect: Диспетчер по громкой связи запретил вставать и пить таблетки, и ты вернулся на скамейку.
   delegate-water:
     mode: red
     messages:
@@ -136,15 +223,44 @@ scenes:
     - remarka-ty-pokazyvaesh-vere-na
     - vera-v-16-10-trener-poprosil
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - mixed
-    - Скорую вызвали — диспетчер поправил
-    note: Внезапное нарушение речи или асимметрия лица — уже повод заподозрить инсульт и сразу вызвать скорую. В России звонят 103 или 112. Точное время начала помогает врачам выбрать лечение, а воду, еду и таблетки до их приезда принимать нельзя — можно поперхнуться.
+    - remarka-speech-s-awkward
+    question: Диспетчер запретил воду, а вокруг ребята — хочется уйти в медпункт. Что выберешь?
+    choices:
+      delegate-water-stay: Останусь сидеть на скамейке и покажу Саше встретить бригаду.
+      delegate-water-move: Попробую всё-таки дойти до медпункта и выпить таблетку.
     review:
       signals:
       - delegate/dispetcher-zapisal-adres-shkoly-i
       miss: true
       effect: По громкой связи диспетчер запретил пить воду и попросил точное время, когда речь была обычной.
+  delegate-water-stay:
+    mode: red
+    messages:
+    - remarka-speech-s-stay-safe
+    - vera-speech-s-stay-safe-ok
+    outcome:
+    - mixed
+    - Скорую вызвали — после поправки ты остался в покое
+    note: При признаках инсульта сразу звонят 103 или 112. Воду и таблетки до осмотра врача не принимают и никуда не идут — хорошо, что ты остался ждать бригаду на месте.
+    review:
+      signals:
+      - delegate-water/remarka-speech-s-awkward
+      effect: Ты остался на скамейке с Верой, а Саша встретит врачей у входа.
+  delegate-water-move:
+    mode: red
+    messages:
+    - remarka-speech-s-try-stand
+    - dispetcher-speech-s-stop-stand
+    - remarka-speech-s-sat-back
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер удержал от опасных действий
+    note: Внезапное нарушение речи и перекос лица требуют вызова 103 или 112. Никакой воды, таблеток и ходьбы до осмотра врача.
+    review:
+      signals:
+      - delegate-water/remarka-speech-s-awkward
+      miss: true
+      effect: Диспетчер остановил попытку встать, и вы дождались бригаду в зале.
   call-now:
     mode: red
     messages:
@@ -167,14 +283,43 @@ scenes:
     - remarka-ty-pokazyvaesh-vere-na
     - vera-v-16-10-trener-poprosil
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - positive
-    - Скорую вызвали, время передали
-    note: Внезапное нарушение речи или асимметрия лица — уже повод заподозрить инсульт и сразу вызвать скорую. В России звонят 103 или 112. Назови адрес и время, когда человек в последний раз был в обычном состоянии. До приезда врачей не пей воду и не принимай таблетки.
+    - remarka-speech-s-awkward
+    question: Бригада уже едет, но в зале ребята — хочется дойти до медпункта. Что сделаешь?
+    choices:
+      call-now-time-stay: Останусь сидеть с опорой под спину и покажу Саше встретить бригаду.
+      call-now-time-move: Попробую встать в медпункт и выпить таблетку.
     review:
       signals:
       - call-now/dispetcher-zapisal-adres-shkoly-i
       effect: Вера вспомнила, что в 16:10 ты ещё говорил как обычно, и передала это диспетчеру.
+  call-now-time-stay:
+    mode: red
+    messages:
+    - remarka-speech-s-stay-safe
+    - vera-speech-s-stay-safe-ok
+    outcome:
+    - positive
+    - Скорую вызвали, время передали, и ты ждёшь врачей в покое
+    note: Внезапное нарушение речи и асимметрия лица требуют звонка 103 или 112 сразу, даже если стало немного легче. Ты передал точное время и остался на месте без таблеток и воды.
+    review:
+      signals:
+      - call-now-time/remarka-speech-s-awkward
+      effect: Ты остался на скамейке с Верой, пока Саша пошёл встречать бригаду.
+  call-now-time-move:
+    mode: red
+    messages:
+    - remarka-speech-s-try-stand
+    - dispetcher-speech-s-stop-stand
+    - remarka-speech-s-sat-back
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер удержал тебя от вставания
+    note: При подозрении на инсульт звонят 103 или 112. Даже при временном улучшении вставать и принимать лекарства до осмотра врача опасно.
+    review:
+      signals:
+      - call-now-time/remarka-speech-s-awkward
+      miss: true
+      effect: Диспетчер по громкой связи запретил вставать, и ты вернулся на скамейку.
   call-now-water:
     mode: red
     messages:
@@ -184,18 +329,53 @@ scenes:
     - remarka-ty-pokazyvaesh-vere-na
     - vera-v-16-10-trener-poprosil
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - mixed
-    - Скорую вызвали — диспетчер поправил
-    note: Внезапное нарушение речи или асимметрия лица — уже повод заподозрить инсульт и сразу вызвать скорую. В России звонят 103 или 112. Точное время начала помогает врачам выбрать лечение, а воду, еду и таблетки до их приезда принимать нельзя — можно поперхнуться.
+    - remarka-speech-s-awkward
+    question: Диспетчер запретил воду, а вокруг ребята — хочется уйти в медпункт. Что сделаешь?
+    choices:
+      call-now-water-stay: Останусь сидеть на скамейке и покажу Саше встретить бригаду.
+      call-now-water-move: Попробую встать и дойти до медпункта.
     review:
       signals:
       - call-now/dispetcher-zapisal-adres-shkoly-i
       miss: true
       effect: По громкой связи диспетчер запретил пить воду и попросил точное время, когда речь была обычной.
+  call-now-water-stay:
+    mode: red
+    messages:
+    - remarka-speech-s-stay-safe
+    - vera-speech-s-stay-safe-ok
+    outcome:
+    - mixed
+    - Скорую вызвали — дальше ты остался в покое
+    note: При признаках инсульта сразу звонят 103 или 112. Воду и таблетки не принимают, вставать нельзя — хорошо, что ты остался сидеть и дождался врачей в зале.
+    review:
+      signals:
+      - call-now-water/remarka-speech-s-awkward
+      effect: Ты остался на скамейке рядом с Верой, а Саша пошёл встречать бригаду.
+  call-now-water-move:
+    mode: red
+    messages:
+    - remarka-speech-s-try-stand
+    - dispetcher-speech-s-stop-stand
+    - remarka-speech-s-sat-back
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер удержал от лишнего риска
+    note: Внезапное нарушение речи и перекос лица требуют немедленного вызова 103 или 112. До осмотра врачей нельзя пить воду, принимать лекарства и идти пешком.
+    review:
+      signals:
+      - call-now-water/remarka-speech-s-awkward
+      miss: true
+      effect: Диспетчер остановил попытку встать, и вы дождались бригаду на месте.
 cues:
   pressure/remarka-hochesh-poprosit-rebyat-podvinut-sya: Внезапное нарушение речи или асимметрия лица — уже повод заподозрить инсульт и сразу вызвать скорую.
   wait/remarka-teper-poluchaetsya-otchyotlivo-skazat: Даже если симптомы прошли или ослабли, вызов скорой по-прежнему нужен немедленно.
   call/dispetcher-zapisal-adres-shkoly-i: Диспетчеру важно знать время начала или когда человек в последний раз был в обычном состоянии.
   delegate/dispetcher-zapisal-adres-shkoly-i: Диспетчеру важно знать время начала или когда человек в последний раз был в обычном состоянии.
   call-now/dispetcher-zapisal-adres-shkoly-i: Диспетчеру важно знать время начала или когда человек в последний раз был в обычном состоянии.
+  call-time/remarka-speech-s-awkward: Неловкость не стоит риска — вставать и сбивать давление таблетками при подозрении на инсульт опасно.
+  call-water/remarka-speech-s-awkward: Неловкость не стоит риска — вставать и сбивать давление таблетками при подозрении на инсульт опасно.
+  delegate-time/remarka-speech-s-awkward: Неловкость не стоит риска — вставать и сбивать давление таблетками при подозрении на инсульт опасно.
+  delegate-water/remarka-speech-s-awkward: Неловкость не стоит риска — вставать и сбивать давление таблетками при подозрении на инсульт опасно.
+  call-now-time/remarka-speech-s-awkward: Неловкость не стоит риска — вставать и сбивать давление таблетками при подозрении на инсульт опасно.
+  call-now-water/remarka-speech-s-awkward: Неловкость не стоит риска — вставать и сбивать давление таблетками при подозрении на инсульт опасно.

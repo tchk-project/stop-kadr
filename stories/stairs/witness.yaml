@@ -18,11 +18,8 @@ scenes:
     question: Лёша угрожает Саше. Что ты сделаешь?
     choices:
       pressure-act-0: Лёша угрожает ударить. Окликну дежурную у двери прямо сейчас.
-      pressure-act-1: Саше преградили путь и угрожают. Отойду туда, где безопасно, и позвоню 112.
       alternative: К лестнице нужна помощь. Напишу в чат класса.
       ignore: Пойти к кабинету. Может, Лёша уже отойдёт.
-      observe: В кабинет рядом можно пройти. Покажу Саше на открытую дверь.
-      focus: Зайду в соседний класс и позову Сашу оттуда.
   pressure-act-0:
     mode: red
     messages:
@@ -32,29 +29,97 @@ scenes:
     - remarka-za-spinoy-u-sashi
     - remarka-sasha-vzdrognul-i-stoit
     - marina-sergeevna-sash-ya-pobudu
-    question: Что ты можешь сделать со своего места?
+    question: Саша замер у двери, хотя проход свободен. Что ты сделаешь со своего места?
     choices:
       pressure-act-0-next-0: 'Спрошу тихо: «Хочешь, мы с Тимуром тут посидим?»'
-      pressure-act-0-next-1: Дежурная с Сашей. Отойду от двери, чтобы вокруг было меньше людей.
+      pressure-act-0-next-1: Дежурная с Сашей. Отойду в класс, чтобы вокруг не собиралась толпа.
     review:
       signals:
       - pressure/remarka-lyosha-vstayot-poperyok-prohoda
       - pressure/lyosha-eschyo-shag-udaryu
       effect: Костя назвал место и передал угрозу, которую слышал сам. Дежурная подошла к ребятам.
-  pressure-act-1:
-    mode: red
+  pressure-act-0-next-0:
+    mode: orange
     messages:
-    - remarka-ty-othodish-k-dveri
-    - remarka-operator-prinimaet-soobschenie-i
-    outcome:
-    - positive
-    - Сообщение принято. К Саше подошла дежурная
-    note: Ты сообщил об угрозе из безопасного места. Тимур смог позвать взрослого, который уже был рядом.
+    - ty-hochesh-my-s-timurom
+    - remarka-sasha-kivaet-na-skameyku
+    - lyosha-my-prosto-shutili
+    - marina-sergeevna-kto-slyshal-ugrozu
+    question: Лёша говорит, что «просто шутил», а дежурная спрашивает тебя. Что ответишь?
+    choices:
+      stairs-w-witness-confirm: Подтвержу спокойно и точно, что слышал слова Лёши про «ударю».
+      stairs-w-brush-off: Скажу, что слов не разобрал — не хочу, чтобы Лёша переключился на меня.
     review:
       signals:
-      - pressure/remarka-lyosha-vstayot-poperyok-prohoda
-      - pressure/lyosha-eschyo-shag-udaryu
-      effect: Ты сообщил об угрозе из безопасного места. Тимур смог позвать взрослого, который уже был рядом.
+      - pressure-act-0/marina-sergeevna-sash-ya-pobudu
+      effect: Ты тихо предложил посидеть рядом, и Саша кивнул на скамейку.
+  stairs-w-witness-confirm:
+    mode: yellow
+    messages:
+    - kostya-confirm-words
+    - remarka-marina-sergeevna-zapisala
+    outcome:
+    - positive
+    - Угроза зафиксирована, и Саша не остался один
+    note: Подтвердить то, что сам слышал, — не «донос», а реальная защита. Дежурная смогла отделить прямую угрозу от спора о матче.
+    review:
+      signals:
+      - pressure-act-0-next-0/marina-sergeevna-kto-slyshal-ugrozu
+      effect: Ты назвал точные факты, и дежурная передала ситуацию классному руководителю.
+  stairs-w-brush-off:
+    mode: white
+    messages:
+    - kostya-silence-bench
+    - remarka-lyosha-uhmylnulsya
+    outcome:
+    - mixed
+    - Саша в безопасности сейчас, но угрозу списали на «шутку»
+    note: Позвать дежурную было важно, но без подтверждения свидетеля Лёша легко сделал вид, что ничего не было.
+    review:
+      miss: true
+      signals:
+      - pressure-act-0-next-0/marina-sergeevna-kto-slyshal-ugrozu
+      effect: Ты отказался подтвердить слова, которые сам слышал, и Лёша ушёл безнаказанным.
+  pressure-act-0-next-1:
+    mode: yellow
+    messages:
+    - remarka-ty-prohodish-v-klass
+    - lera-chto-tam-sasha-zastyl
+    question: В классе Лера уже пишет в общий чат, что Саша замер. Что сделаешь?
+    choices:
+      stairs-w-stop-gossip: Попрошу Леру в чате не разгонять слухи — дежурная уже помогает, и поддержу Сашу.
+      stairs-w-tell-all: Подробно распишу в чате, как Саша встал как вкопанный.
+    review:
+      signals:
+      - pressure-act-0/marina-sergeevna-sash-ya-pobudu
+      effect: Ты отошёл в класс, чтобы вокруг Саши не собиралась толпа.
+  stairs-w-stop-gossip:
+    mode: yellow
+    messages:
+    - kostya-stop-gossip
+    - remarka-lera-stiraet-soobschenie
+    outcome:
+    - positive
+    - Ты остановил сплетни в чате и сохранил Саше спокойное возвращение
+    note: Замирание от страха — не повод для сплетен. Остановив обсуждение в чате, ты уберёг друга от второй волны давления.
+    review:
+      signals:
+      - pressure-act-0-next-1/lera-chto-tam-sasha-zastyl
+      effect: Ты вовремя остановил слухи в чате класса, и Лера удалила сообщение.
+  stairs-w-tell-all:
+    mode: white
+    messages:
+    - kostya-spread-gossip
+    - remarka-sasha-chitaet-chat
+    outcome:
+    - mixed
+    - Помочь у лестницы удалось, но пересказ в чате ранил Сашу
+    note: Вызвать дежурную было правильным шагом, но выносить чужую реакцию на стресс в общий чат превращает помощь в новую насмешку.
+    review:
+      miss: true
+      signals:
+      - pressure-act-0-next-1/lera-chto-tam-sasha-zastyl
+      effect: Ты пересказал замирание Саши в общем чате, и туда посыпались насмешки.
   alternative:
     mode: orange
     messages:
@@ -62,9 +127,10 @@ scenes:
     - vera-a-uzhe-pozvali-ya
     - lera-ya-dumala-dezhurnaya-uzhe
     - remarka-u-lestnitsy-vsyo-eschyo
-    question: Ты у двери класса. Кого можно позвать прямо отсюда?
+    question: Ты у двери класса, а у лестницы всё ещё нет взрослого. Что сделаешь прямо отсюда?
     choices:
-      call-after-chat: Окликну Марину Сергеевну с порога. Она дежурит у соседней двери.
+      call-after-chat: Окликну Марину Сергеевну с порога — она дежурит у соседней двери.
+      alt-class-door: Покажу Саше на открытую дверь класса и позову его внутрь.
     review:
       signals:
       - pressure/remarka-lyosha-vstayot-poperyok-prohoda
@@ -79,22 +145,88 @@ scenes:
     - ty-marina-sergeevna-sashe-u
     - marina-sergeevna-slyshu-idu
     - remarka-dezhurnaya-podhodit-lyosha-othodit
-    outcome:
-    - positive
-    - Дежурная подошла к лестнице, и Лёша освободил проход
-    note: В чате ещё не знали, кто позвал взрослого. С порога ты обратился к Марине Сергеевне по имени и назвал лестницу. Ты видел, как она подошла к Саше.
+    - marina-sergeevna-s-chego-nachalos
+    question: Дежурная остановила Лёшу и спрашивает, что именно произошло. Что ответишь?
+    choices:
+      stairs-w-facts: Назову факты — Саша шёл на урок, а Лёша преградил путь и пригрозил ударить.
+      stairs-w-leave-it: Раз проход свободен, не буду вмешиваться и пойду на урок.
     review:
       signals:
       - alternative/remarka-u-lestnitsy-vsyo-eschyo
       effect: Дежурная отозвалась на твой оклик. Когда она подошла, Лёша отступил.
+  stairs-w-facts:
+    mode: yellow
+    messages:
+    - kostya-tell-facts-after-chat
+    - remarka-teacher-resolves
+    outcome:
+    - positive
+    - Дежурная освободила проход и зафиксировала угрозу
+    note: В чате никто не знал, кто зовёт взрослого, поэтому сработал прямой оклик по имени. А точные факты помогли не спустить угрозу на тормозах.
+    review:
+      signals:
+      - call-after-chat/marina-sergeevna-s-chego-nachalos
+      effect: Ты прямо подтвердил угрозу, и дежурная взялась передать ситуацию классному.
+  stairs-w-leave-it:
+    mode: white
+    messages:
+    - kostya-let-it-slide
+    - remarka-lyosha-mumbles
+    outcome:
+    - mixed
+    - Проход освободили, но Лёша пообещал продолжить позже
+    note: Позвать дежурную получилось, но без твоего рассказа она решила, что был обычный спор о футболе.
+    review:
+      miss: true
+      signals:
+      - call-after-chat/marina-sergeevna-s-chego-nachalos
+      effect: Ты ушёл на урок, не рассказав про угрозу ударить, и Лёша остался уверен, что продолжит позже.
+  alt-class-door:
+    mode: red
+    messages:
+    - ty-sash-syuda-mozhno-dver
+    - remarka-sasha-othodit-ot-lestnitsy
+    question: Саша уже в классе, дежурная встала в дверях. Что ты сделаешь?
+    choices:
+      stairs-w-class-tell: Расскажу Марине Сергеевне, какие именно слова слышал у лестницы.
+      stairs-w-class-wait: Просто прикрою дверь и сяду за парту — главное, Саша внутри.
+    review:
+      signals:
+      - alternative/remarka-u-lestnitsy-vsyo-eschyo
+      effect: Ты позвал Сашу в открытый класс, и дежурная встала в дверях.
+  stairs-w-class-tell:
+    mode: orange
+    messages:
+    - kostya-describes-threat
+    - teacher-promises-to-call
+    outcome:
+    - positive
+    - Саша в классе, а дежурная знает про угрозу и зовёт классного
+    note: Ты дал Саше безопасный выход и сразу передал взрослому факты, чтобы конфликт разобрали.
+    review:
+      signals:
+      - alt-class-door/remarka-sasha-othodit-ot-lestnitsy
+      effect: Ты передал дежурной слова Лёши, и она взялась позвать классного руководителя.
+  stairs-w-class-wait:
+    mode: yellow
+    messages:
+    - marina-sergeevna-ya-pobudu-zdes
+    outcome:
+    - positive
+    - Саша в классе вместе с ребятами и дежурной
+    note: Дежурная осталась у двери, и Саша перевёл дух среди ребят. Рассказать про угрозу ещё можно после урока.
+    review:
+      signals:
+      - alt-class-door/remarka-sasha-othodit-ot-lestnitsy
+      effect: Дежурная осталась у двери и попросила прикрыть её, пока Саша переводит дух.
   ignore:
     mode: white
     messages:
     - timur-kost-dezhurnaya-tebya-vidit
     question: Тимур просит окликнуть дежурную. Что сделаешь от двери класса?
     choices:
-      stay: Пройти в класс. Кто ближе, тот позовёт.
-      rejoin: Окликнуть дежурную от двери кабинета.
+      rejoin: Окликну дежурную от двери кабинета.
+      stay: Пройду в класс. Кто ближе, тот позовёт.
     review:
       miss: true
       signals:
@@ -102,15 +234,58 @@ scenes:
       - pressure/lyosha-eschyo-shag-udaryu
       effect: Тимур ещё видит, как Лёша закрывает Саше проход. С порога кабинета можно окликнуть дежурную.
       repair: rejoin
-      recovery: Дежурная услышала, куда идти.
+      recovery: Дежурная услышала, куда идти, и подошла к лестнице.
+  rejoin:
+    mode: red
+    messages:
+    - ty-marina-sergeevna-sashe-u
+    - marina-sergeevna-slyshu-idu
+    - remarka-dezhurnaya-podhodit-lyosha-othodit
+    - timur-after-rejoin-warning
+    question: Тимур слышал, что Лёша грозится поймать Сашу после географии. Что сделаешь?
+    choices:
+      stairs-w-rejoin-plan: Предупредим дежурную сейчас и после урока пойдём с Сашей вместе.
+      stairs-w-rejoin-enough: Скажу, что Лёша остынет за урок — главное сейчас разошлись.
+    review:
+      signals:
+      - ignore/timur-kost-dezhurnaya-tebya-vidit
+      effect: Костя назвал конкретное место, дежурная подошла, но Тимур услышал угрозу на следующую перемену.
+  stairs-w-rejoin-plan:
+    mode: orange
+    messages:
+    - kostya-rejoin-plan
+    - remarka-rejoin-safe
+    outcome:
+    - positive
+    - Помощь пришла сейчас, и после урока Саша тоже под защитой
+    note: Даже после промедления ты вовремя окликнул дежурную и не проигнорировал угрозу на следующую перемену.
+    review:
+      signals:
+      - rejoin/timur-after-rejoin-warning
+      effect: Вы предупредили дежурную, и после урока к кабинету подошёл классный руководитель.
+  stairs-w-rejoin-enough:
+    mode: white
+    messages:
+    - kostya-rejoin-brush
+    - remarka-rejoin-tense
+    outcome:
+    - mixed
+    - Сейчас проход свободен, но Саша весь урок ждёт новой встречи
+    note: Окликнуть дежурную помогло в моменте, но оставлять угрозу «на следующую перемену» без плана выматывает друга.
+    review:
+      miss: true
+      signals:
+      - rejoin/timur-after-rejoin-warning
+      effect: Ты отмахнулся от слов Тимура, и Саша провёл весь урок в тревоге.
   stay:
     mode: white
     messages:
     - timur-marina-sergeevna-k-lestnitse
     - kostya-hears-no-answer
-    question: Ты в классе. Как позвать помощь, если ответа дежурной пока не слышно?
+    question: Ты в классе, ответа дежурной не слышно. Учитель географии рядом — что сделаешь?
     choices:
       tell-teacher: Скажу учителю у доски, где Саша и чем ему угрожали.
+      stairs-w-stay-silent: Сяду за парту и открою атлас — Тимур уже позвал, пусть разбираются.
     review:
       miss: true
       signals:
@@ -126,21 +301,25 @@ scenes:
     - kostya-sees-teacher-at-stairs
     outcome:
     - positive
-    - Учитель географии подошёл к Саше
-    note: Ты остался в классе и рассказал другому взрослому, что слышал у лестницы. С порога ты видел, как учитель подошёл и Саша смог пройти.
+    - Учитель географии подошёл к Саше и освободил проход
+    note: Даже оказавшись в классе, ты смог позвать другого взрослого рядом и назвать точное место. Учитель подошёл, и Лёша отступил.
     review:
       signals:
       - stay/kostya-hears-no-answer
       effect: Учитель ответил тебе в классе. Ты увидел, как у лестницы освободился проход.
-  rejoin:
-    mode: red
+  stairs-w-stay-silent:
+    mode: white
     messages:
-    - ty-marina-sergeevna-sashe-u
-    - marina-sergeevna-slyshu-idu
+    - remarka-kostya-opens-atlas
     outcome:
-    - positive
-    - Дежурная услышала, куда идти
-    note: Костя назвал конкретное место. Дежурная ответила, что идёт к лестнице.
+    - negative
+    - Саше и Тимуру пришлось справляться без твоей помощи
+    note: Три раза подряд ты рассчитывал на кого-то другого, хотя взрослый был в двух шагах. В опасной ситуации один точный оклик меняет всё.
+    review:
+      miss: true
+      signals:
+      - stay/kostya-hears-no-answer
+      effect: Ты промолчал даже при учителе в классе, и Тимуру пришлось бежать за дежурной через весь коридор.
   calm:
     mode: yellow
     messages:
@@ -170,85 +349,6 @@ scenes:
     - positive
     - До кабинета ребята идут вместе
     note: Разойтись после спора удалось. Теперь можно вместе дойти до кабинета.
-  observe:
-    mode: red
-    messages:
-    - ty-sash-syuda-mozhno-dver
-    - remarka-sasha-othodit-ot-lestnitsy
-    question: Саша уже в классе. Что ты сделаешь?
-    choices:
-      observe-ease: Мы в классе, здесь есть взрослый. Можно выдохнуть.
-      observe-watch: Расскажу дежурной, какие слова я слышал.
-    review:
-      signals:
-      - pressure/remarka-lyosha-vstayot-poperyok-prohoda
-      - pressure/lyosha-eschyo-shag-udaryu
-      effect: Ты показал Саше, куда можно уйти от Лёши. Он вошёл в открытый класс, и дежурная встала в дверях.
-  observe-ease:
-    mode: yellow
-    messages:
-    - marina-sergeevna-ya-pobudu-zdes
-    outcome:
-    - positive
-    - Саша в классе вместе с ребятами и дежурной
-    note: Дежурная решила остаться в классе и попросила прикрыть дверь. Саша был рядом с ребятами.
-    review:
-      signals:
-      - observe/remarka-sasha-othodit-ot-lestnitsy
-      effect: Дежурная осталась у двери и попросила прикрыть её, пока Саша переводит дух среди ребят.
-  observe-watch:
-    mode: orange
-    messages:
-    - kostya-describes-threat
-    - teacher-promises-to-call
-    outcome:
-    - positive
-    - Дежурная услышала твой рассказ
-    note: Ты рассказал, что сам слышал у лестницы. Дежурная взялась позвать классного руководителя.
-    review:
-      signals:
-      - observe/remarka-sasha-othodit-ot-lestnitsy
-      effect: Ты передал дежурной слова Лёши, и она взялась позвать классного руководителя.
-  focus:
-    mode: red
-    messages:
-    - kostya-enters-class
-    - kostya-calls-from-door
-    - remarka-sasha-othodit-ot-lestnitsy
-    question: Саша уже в классе. Что ты сделаешь?
-    choices:
-      focus-ease: Мы в классе, здесь есть взрослый. Можно выдохнуть.
-      focus-watch: Расскажу дежурной, какие слова я слышал.
-    review:
-      signals:
-      - pressure/remarka-lyosha-vstayot-poperyok-prohoda
-      - pressure/lyosha-eschyo-shag-udaryu
-      effect: Ты позвал Сашу из класса. Он зашёл к ребятам, а дежурная встала в дверях.
-  focus-ease:
-    mode: yellow
-    messages:
-    - marina-sergeevna-ya-pobudu-zdes
-    outcome:
-    - positive
-    - Саша в классе вместе с ребятами и дежурной
-    note: Дежурная решила остаться в классе и попросила прикрыть дверь. Саша был рядом с ребятами.
-    review:
-      signals:
-      - focus/remarka-sasha-othodit-ot-lestnitsy
-      effect: Дежурная осталась у двери и попросила прикрыть её, пока Саша переводит дух среди ребят.
-  focus-watch:
-    mode: orange
-    messages:
-    - kostya-describes-threat
-    - teacher-promises-to-call
-    outcome:
-    - positive
-    - Дежурная услышала твой рассказ
-    note: Ты рассказал, что сам слышал у лестницы. Дежурная взялась позвать классного руководителя.
-    review:
-      signals:
-      - focus/remarka-sasha-othodit-ot-lestnitsy
-      effect: Ты передал дежурной слова Лёши, и она взялась позвать классного руководителя.
   calm-watch:
     mode: white
     messages:
@@ -257,37 +357,15 @@ scenes:
     - positive
     - Ты приготовился к уроку
     note: Саша уже прошёл к лестнице, а Лёша остался у окна. Ты зашёл в кабинет и занялся атласом.
-  pressure-act-0-next-0:
-    mode: orange
-    messages:
-    - ty-hochesh-my-s-timurom
-    - remarka-sasha-kivaet-na-skameyku
-    outcome:
-    - positive
-    - Саша показал, где хочет посидеть
-    note: Ты тихо предложил посидеть рядом и не торопил с ответом. Саша кивнул на скамейку, и вы остались возле дежурной.
-    review:
-      signals:
-      - pressure-act-0/marina-sergeevna-sash-ya-pobudu
-      effect: После твоего вопроса Саша кивнул на скамейку, и вы остались рядом с ним и дежурной.
-  pressure-act-0-next-1:
-    mode: yellow
-    messages:
-    - remarka-ty-prohodish-v-klass
-    outcome:
-    - positive
-    - У лестницы стало свободнее
-    note: Ты отошёл от двери, чтобы вокруг Саши не собиралась толпа. С порога было видно, что дежурная осталась с ним на скамейке.
-    review:
-      signals:
-      - pressure-act-0/marina-sergeevna-sash-ya-pobudu
-      effect: Ты прошёл в класс, оставив Саше больше пространства рядом с дежурной.
 cues:
-  alternative/remarka-u-lestnitsy-vsyo-eschyo: В чате ещё никто не подтвердил, что позвал дежурную.
-  stay/kostya-hears-no-answer: Рядом с тобой ещё один взрослый, которого можно позвать прямо из класса.
   pressure/remarka-lyosha-vstayot-poperyok-prohoda: Дежурная у соседней двери. Ей можно сказать, где нужна помощь.
   pressure/lyosha-eschyo-shag-udaryu: Лёша преградил проход и прямо пригрозил ударить.
   pressure-act-0/marina-sergeevna-sash-ya-pobudu: Дежурная уже рядом и не торопит Сашу с разговором — можно тихо предложить побыть рядом или дать ему больше воздуха.
+  pressure-act-0-next-0/marina-sergeevna-kto-slyshal-ugrozu: Лёша пытается списать угрозу на шутку, а дежурная спрашивает свидетеля.
+  pressure-act-0-next-1/lera-chto-tam-sasha-zastyl: В чате класса начинают обсуждать чужое замирание — это можно остановить одной фразой.
+  alternative/remarka-u-lestnitsy-vsyo-eschyo: В чате ещё никто не подтвердил, что позвал дежурную, а Саша всё ещё у лестницы.
+  call-after-chat/marina-sergeevna-s-chego-nachalos: Дежурная уточняет, была ли прямая угроза или обычный спор.
+  alt-class-door/remarka-sasha-othodit-ot-lestnitsy: Ты видел, как Саша вошёл в класс и дежурная заняла место у двери.
   ignore/timur-kost-dezhurnaya-tebya-vidit: Тимур назвал дежурную у двери, которая сейчас видит Костю.
-  observe/remarka-sasha-othodit-ot-lestnitsy: Ты видел, как Саша вошёл в класс и дежурная заняла место у двери.
-  focus/remarka-sasha-othodit-ot-lestnitsy: Ты видел, как Саша вошёл в класс и дежурная заняла место у двери.
+  rejoin/timur-after-rejoin-warning: Лёша прямо намекнул, что попробует продолжить на следующей перемене.
+  stay/kostya-hears-no-answer: Рядом с тобой ещё один взрослый, которого можно позвать прямо из класса.

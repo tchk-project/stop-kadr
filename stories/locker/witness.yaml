@@ -17,27 +17,104 @@ scenes:
     question: До звонка пять минут. Что ты сделаешь?
     choices:
       pressure-act-0: До звонка пять минут, а форма у Дани. Позову учительницу.
+      pressure-act-1: Миша вчера тоже ждал. Спрошу, как ему удобнее — пойти вместе или позвать учительницу сюда.
       alternative: Может, пройти квест быстрее. Предложу Мише доиграть.
-      pressure-act-1: Миша вчера тоже ждал. Спрошу, что ему сейчас нужно.
       ignore: Пойду переодеваться. Наверняка сами успеют.
-      observe: До звонка ещё есть время. Посмотрю, принесут ли рюкзак.
-      focus: Подойду к лавке и останусь рядом с Мишей.
   pressure-act-0:
     mode: orange
     messages:
     - ty-marina-sergeevna-podoydite-k
     - marina-sergeevna-idu-mish-pokazhi
     - remarka-danya-snimaet-ryukzak-s
-    - misha-vot-on-ya-pereodevat-sya
-    outcome:
-    - positive
-    - Миша получил рюкзак до звонка
-    note: Ты назвал, что случилось и где вы стоите. Пока учительница шла к вам, Даня вернул рюкзак.
+    - danya-da-poshutili-my
+    question: Рюкзак вернули, но Даня пытается свести всё к шутке. Что скажешь?
+    choices:
+      locker-w-act0-facts: Спокойно скажу учительнице, что это уже второй день.
+      locker-w-act0-soften: Не буду спорить с Даней — главное, рюкзак вернули.
     review:
       signals:
       - pressure/danya-proydyosh-nash-kvest
       - pressure/misha-kakoy-eschyo-kvest-mne
-      effect: Ты назвал, что случилось и где вы стоите. Пока учительница шла к вам, Даня вернул рюкзак.
+      effect: Ты назвал, что случилось и где вы стоите. Даня вернул рюкзак, но пытается выставить всё шуткой.
+  locker-w-act0-facts:
+    mode: orange
+    messages:
+    - ty-locker-w-facts
+    - marina-locker-w-stay
+    - remarka-locker-w-misha-hurries
+    question: Марина Сергеевна оставила Даню после урока, а Миша торопится переодеться. Как поступишь?
+    choices:
+      locker-w-act0-wait: Подожду Мишу у двери зала, чтобы зайти вместе.
+      locker-w-act0-go: Зайду в зал и займу ему место в строю.
+    review:
+      signals:
+      - pressure-act-0/danya-da-poshutili-my
+      effect: Ты спокойно назвал факт про второй день, и учительница назначила Дане разговор после урока.
+  locker-w-act0-wait:
+    mode: orange
+    messages:
+    - ty-locker-w-wait-door
+    - misha-locker-w-wait-ok
+    outcome:
+    - positive
+    - Рюкзак вернули, и вы зашли в зал вместе
+    note: Ты позвал учительницу, подтвердил, что случай не первый, и дождался Мишу у двери зала.
+    review:
+      signals:
+      - locker-w-act0-facts/remarka-locker-w-misha-hurries
+      effect: Ты подождал Мишу у двери, и он успел переодеться и зайти в зал не в одиночку.
+  locker-w-act0-go:
+    mode: yellow
+    messages:
+    - ty-locker-w-hold-spot
+    - misha-locker-w-hold-ok
+    outcome:
+    - positive
+    - Миша успел переодеться до звонка
+    note: Учительница разобралась с рюкзаком, а ты заранее предупредил Мишу и пошёл в зал.
+    review:
+      signals:
+      - locker-w-act0-facts/remarka-locker-w-misha-hurries
+      effect: Миша спокойно переоделся и догнал тебя в зале.
+  locker-w-act0-soften:
+    mode: yellow
+    messages:
+    - ty-locker-w-soften
+    - danya-locker-w-smirk
+    - marina-locker-w-ask-yesterday
+    question: Марина Сергеевна спросила, было ли такое вчера. Как отреагируешь?
+    choices:
+      locker-w-act0-confirm: Подтвержу, что вчера Миша тоже ждал форму до звонка.
+      locker-w-act0-silent: Промолчу — пусть Миша сам решит, говорить ли про вчера.
+    review:
+      signals:
+      - pressure-act-0/danya-da-poshutili-my
+      effect: Ты не стал спорить с Даней, и учительница напрямую спросила про вчерашний день.
+  locker-w-act0-confirm:
+    mode: orange
+    messages:
+    - ty-locker-w-confirm
+    - marina-locker-w-noted
+    outcome:
+    - positive
+    - Учительница узнала, что рюкзак прячут не первый раз
+    note: Ты поддержал слова Миши фактом про вчера. Учительница чётко обозначила Дане границу.
+    review:
+      signals:
+      - locker-w-act0-soften/marina-locker-w-ask-yesterday
+      effect: Ты подтвердил вчерашний случай, и учительница чётко запретила трогать чужие вещи.
+  locker-w-act0-silent:
+    mode: yellow
+    messages:
+    - remarka-locker-w-misha-decides
+    outcome:
+    - positive
+    - Миша получил рюкзак и сам ответил про вчера
+    note: Ты помог вернуть форму до звонка, а рассказ про вчерашний день оставил на усмотрение Миши.
+    review:
+      signals:
+      - locker-w-act0-soften/marina-locker-w-ask-yesterday
+      effect: Миша сам решил рассказать учительнице про вчерашнюю задержку.
   pressure-act-1:
     mode: orange
     messages:
@@ -45,39 +122,202 @@ scenes:
     - misha-pozovyosh-eyo-syuda-a
     - ty-aga-seychas
     - remarka-ty-nahodish-marinu-sergeevnu
-    outcome:
-    - positive
-    - Миша ждёт у раздевалки, ты идёшь к нему с учительницей
-    note: Миша хотел остаться там, где ему обещали вернуть рюкзак. Он смог попросить тебя сходить за помощью.
+    question: Марина Сергеевна уже в коридоре, а рюкзак на верхней полке. Что сделаешь?
+    choices:
+      locker-w-act1-stay: Останусь рядом с Мишей и покажу, где рюкзак.
+      locker-w-act1-leave: Учительница здесь — пойду переодеваться в зал.
     review:
       signals:
       - pressure/danya-proydyosh-nash-kvest
       - pressure/misha-kakoy-eschyo-kvest-mne
-      effect: Миша хотел остаться там, где ему обещали вернуть рюкзак. Он смог попросить тебя сходить за помощью.
+      effect: Миша попросил позвать учительницу к раздевалке, чтобы не потерять рюкзак из виду, и ты привёл её.
+  locker-w-act1-stay:
+    mode: orange
+    messages:
+    - ty-locker-w-act1-show
+    - marina-locker-w-act1-down
+    - vera-locker-w-two-min
+    question: Рюкзак вернули, но до звонка две минуты. Как поможешь?
+    choices:
+      locker-w-act1-shoes: Подожду у двери, пока Миша переобуется.
+      locker-w-act1-warn: Предупрежу учительницу в зале, чтобы не отмечала опоздание.
+    review:
+      signals:
+      - pressure-act-1/remarka-ty-nahodish-marinu-sergeevnu
+      effect: Ты остался рядом и показал, куда убрали рюкзак — Даня сразу вернул его.
+  locker-w-act1-shoes:
+    mode: orange
+    messages:
+    - ty-locker-w-act1-shoes
+    - misha-locker-w-act1-shoes-ok
+    outcome:
+    - positive
+    - Вы с Мишей зашли в зал вдвоём
+    note: Мише не пришлось ни искать вещи, ни заходить в зал одному после напряжённой перемены.
+    review:
+      signals:
+      - locker-w-act1-stay/vera-locker-w-two-min
+      effect: Ты дождался Мишу у двери, и вы вместе успели на урок.
+  locker-w-act1-warn:
+    mode: orange
+    messages:
+    - ty-locker-w-act1-warn
+    - marina-locker-w-act1-warn-ok
+    outcome:
+    - positive
+    - Учительница не отметила опоздание Миши
+    note: Ты снял с Миши лишнюю спешку — он спокойно переоделся, зная, что учительница в курсе.
+    review:
+      signals:
+      - locker-w-act1-stay/vera-locker-w-two-min
+      effect: Марина Сергеевна услышала тебя и дала Мише спокойно переодеться.
+  locker-w-act1-leave:
+    mode: yellow
+    messages:
+    - remarka-locker-w-act1-leave
+    - misha-locker-w-act1-angry
+    question: Миша переживает, что Даня теперь будет злиться. Как ответишь?
+    choices:
+      locker-w-act1-support: Скажу, что он ни при чём — за чужие вещи отвечает Даня, и я рядом.
+      locker-w-act1-shrug: Отмахнусь — главное, сегодня успели.
+    review:
+      signals:
+      - pressure-act-1/remarka-ty-nahodish-marinu-sergeevnu
+      effect: Ты привёл учительницу и ушёл в зал; после разминки Миша поделился тревогой из-за реакции Дани.
+  locker-w-act1-support:
+    mode: orange
+    messages:
+    - ty-locker-w-act1-support
+    - misha-locker-w-act1-relief
+    outcome:
+    - positive
+    - Миша знает, что он не виноват и не один
+    note: Ты вернул ответственность тому, кто забрал рюкзак, и дал понять, что Миша может обратиться к тебе снова.
+    review:
+      signals:
+      - locker-w-act1-leave/misha-locker-w-act1-angry
+      effect: Ты поддержал Мишу, и ему стало спокойнее за следующие уроки.
+  locker-w-act1-shrug:
+    mode: yellow
+    messages:
+    - ty-locker-w-act1-shrug
+    - remarka-locker-w-act1-quiet
+    outcome:
+    - open
+    - Форму вернули, но тревога Миши осталась
+    note: На этот урок вы успели, но Миша так и остался наедине с опасением, что завтра история повторится.
+    review:
+      signals:
+      - locker-w-act1-leave/misha-locker-w-act1-angry
+      effect: Ты закрыл разговор короткой фразой, и Миша не стал делиться переживаниями дальше.
   alternative:
     mode: yellow
     messages:
     - ty-mish-davay-doigraem-tak
     - misha-a-mne-kogda-pereodet-sya
     - remarka-zvenit-zvonok-ryukzak-snova
-    outcome:
-    - negative
-    - Миша пропустил выбор пары
-    note: Ты рассчитывал выиграть время. Когда ты предложил доиграть, Даня так и остался с рюкзаком до звонка. Мише ещё может пригодиться твоя помощь — например, рассказать учителю, почему он опоздал.
+    question: Миша опоздал из-за чужой «игры». Что сделаешь в зале?
+    choices:
+      locker-w-alt-explain: Скажу учительнице, почему Миша опоздал.
+      locker-w-alt-quiet: Промолчу — не хочу спорить при всём классе.
     review:
       signals:
       - pressure/danya-proydyosh-nash-kvest
       - pressure/misha-kakoy-eschyo-kvest-mne
-      effect: Ты рассчитывал выиграть время. Когда ты предложил доиграть, Даня так и остался с рюкзаком до звонка. Мише ещё может пригодиться твоя помощь — например, рассказать учителю, почему он опоздал.
+      effect: Ты рассчитывал выиграть время, но срок по-прежнему назначал Даня — Миша опоздал и остался без пары.
       miss: true
+      repair: locker-w-alt-explain
+      recovery: Учительница сняла замечание за опоздание.
+  locker-w-alt-explain:
+    mode: orange
+    messages:
+    - ty-locker-w-alt-explain
+    - marina-locker-w-alt-ok
+    - remarka-locker-w-alt-alone
+    question: Замечание сняли, но Миша стоит один у края площадки. Что сделаешь?
+    choices:
+      locker-w-alt-pair: Позову Мишу к нам с Верой в тройку.
+      locker-w-alt-apologise: После урока прямо извинюсь перед Мишей, что предложил подыгрывать.
+    review:
+      signals:
+      - alternative/remarka-zvenit-zvonok-ryukzak-snova
+      effect: Ты объяснил учительнице причину опоздания, и она сняла замечание.
+  locker-w-alt-pair:
+    mode: orange
+    messages:
+    - ty-locker-w-alt-pair
+    - misha-locker-w-alt-pair-ok
+    outcome:
+    - positive
+    - Миша включился в урок без замечания
+    note: 'Сначала ты ошибся с советом про квест, но исправил последствия: объяснил всё учительнице и позвал Мишу в свою группу.'
+    review:
+      signals:
+      - locker-w-alt-explain/remarka-locker-w-alt-alone
+      effect: Ты позвал Мишу к вам в тройку, и ему не пришлось стоять в стороне.
+  locker-w-alt-apologise:
+    mode: orange
+    messages:
+    - ty-locker-w-alt-apologise
+    - misha-locker-w-alt-apologise-ok
+    outcome:
+    - positive
+    - Ты признал ошибку перед Мишей и учительницей
+    note: Ты снял с Миши несправедливое замечание и честно сказал ему, что зря предлагал доигрывать чужой квест.
+    review:
+      signals:
+      - locker-w-alt-explain/remarka-locker-w-alt-alone
+      effect: Ты прямо извинился перед Мишей, и доверие между вами сохранилось.
+  locker-w-alt-quiet:
+    mode: yellow
+    messages:
+    - remarka-locker-w-alt-quiet
+    - danya-locker-w-alt-boast
+    question: После урока Даня хвастается тем, что погонял Мишу два дня подряд. Как отреагируешь?
+    choices:
+      locker-w-alt-stepin: Скажу Дане прямо, что забирать чужую форму — не смешно.
+      locker-w-alt-walkaway: Отвернусь к шкафчику — пусть сами разбираются.
+    review:
+      miss: true
+      signals:
+      - alternative/remarka-zvenit-zvonok-ryukzak-snova
+      effect: Ты промолчал в зале, Миша получил замечание, а Даня воспринял это как победу.
+      repair: locker-w-alt-stepin
+      recovery: Ты остановил насмешки после урока.
+  locker-w-alt-stepin:
+    mode: orange
+    messages:
+    - ty-locker-w-alt-stepin
+    - danya-locker-w-alt-back
+    outcome:
+    - mixed
+    - Ты остановил насмешки уже после урока
+    note: Опоздание уже случилось, но ты не поддержал хвастовство Дани и дал понять, что «квест» никого не веселит.
+    review:
+      signals:
+      - locker-w-alt-quiet/danya-locker-w-alt-boast
+      effect: Ты обозначил границу в коридоре, и Даня отступил.
+  locker-w-alt-walkaway:
+    mode: yellow
+    messages:
+    - remarka-locker-w-alt-walkaway
+    outcome:
+    - negative
+    - Миша остался один с опозданием и насмешками
+    note: Сначала ты предложил подыгрывать, потом промолчал в зале и в коридоре. Чужая «игра» прошла для Дани без последствий.
+    review:
+      miss: true
+      signals:
+      - locker-w-alt-quiet/danya-locker-w-alt-boast
+      effect: Ты отвернулся, и Миша ушёл в коридор один.
   ignore:
     mode: white
     messages:
     - misha-kost-ty-slyshal-kuda
     question: Мише пора в зал. Как ответишь про рюкзак?
     choices:
-      stay: Махнуть рукой и уйти в зал.
       rejoin: Сходить за учительницей, пока Миша ждёт у лавки.
+      stay: Махнуть рукой и уйти в зал.
     review:
       miss: true
       signals:
@@ -86,29 +326,89 @@ scenes:
       effect: Миша подошёл к тебе за помощью. Пока рюкзак у ребят, он не может переодеться.
       repair: rejoin
       recovery: Учительница идёт к Мише.
-  stay:
-    mode: white
-    messages:
-    - misha-ya-uchitelya-sam-pozval
-    outcome:
-    - mixed
-    - Мише пришлось самому искать учительницу
-    note: Миша успел обратиться к учительнице сам. Когда рюкзак вернули, разминка уже началась.
-    review:
-      miss: true
-      signals:
-      - ignore/misha-kost-ty-slyshal-kuda
-      effect: Ты ушёл в зал, и Мише пришлось самому звать учительницу — на разминку он не успел.
   rejoin:
     mode: orange
     messages:
     - remarka-ty-idyosh-k-sportzalu
     - ty-marina-sergeevna-u-mishi
     - marina-sergeevna-poydyom-pokazhesh
+    - misha-locker-w-rejoin-rush
+    question: Учительница вернула рюкзак, но Миша боится опоздать на разминку. Как поможешь?
+    choices:
+      locker-w-rejoin-wait: Предупрежу Марину Сергеевну и подожду Мишу у двери.
+      locker-w-rejoin-class: Пойду с учительницей в зал и передам, что Миша сейчас добежит.
+    review:
+      signals:
+      - ignore/misha-kost-ty-slyshal-kuda
+      effect: Ты откликнулся на просьбу Миши и привёл учительницу к раздевалке.
+  locker-w-rejoin-wait:
+    mode: orange
+    messages:
+    - ty-locker-w-rejoin-wait
+    - misha-locker-w-rejoin-wait-ok
     outcome:
     - positive
-    - Учительница идёт к Мише
-    note: Ты объяснил, где ждёт Миша, и учительница пошла с тобой к раздевалке.
+    - Учительница помогла, и вы зашли в зал вместе
+    note: Сначала ты хотел пройти мимо, но откликнулся, привёл учительницу и дождался Мишу у двери.
+    review:
+      signals:
+      - rejoin/misha-locker-w-rejoin-rush
+      effect: Ты подождал Мишу у двери, и он спокойно дошёл до урока вместе с тобой.
+  locker-w-rejoin-class:
+    mode: yellow
+    messages:
+    - ty-locker-w-rejoin-class
+    - marina-locker-w-rejoin-class-ok
+    outcome:
+    - positive
+    - Учительница дала Мише время переодеться
+    note: Ты привёл учительницу к раздевалке и заранее предупредил в зале, чтобы Мишу подождали.
+    review:
+      signals:
+      - rejoin/misha-locker-w-rejoin-rush
+      effect: Марина Сергеевна подождала Мишу с началом разминки.
+  stay:
+    mode: white
+    messages:
+    - misha-ya-uchitelya-sam-pozval
+    question: После урока Миша сказал, что сам звал учительницу и опоздал. Как ответишь?
+    choices:
+      locker-w-stay-own: Признаю, что зря ушёл, и предложу в следующий раз звать меня сразу.
+      locker-w-stay-brush: Отмахнусь — главное, что форму нашёл.
+    review:
+      miss: true
+      signals:
+      - ignore/misha-kost-ty-slyshal-kuda
+      effect: Ты ушёл в зал, и Мише пришлось самому искать учительницу — на разминку он не успел.
+      repair: locker-w-stay-own
+      recovery: Ты признал промах и предложил поддержку на будущее.
+  locker-w-stay-own:
+    mode: orange
+    messages:
+    - ty-locker-w-stay-own
+    - misha-locker-w-stay-own-ok
+    outcome:
+    - mixed
+    - На этот раз Миша справился сам, но ты признал ошибку
+    note: Разминку уже не вернуть, но честный разговор после урока даёт Мише понять, что в следующий раз он может рассчитывать на тебя.
+    review:
+      signals:
+      - stay/misha-ya-uchitelya-sam-pozval
+      effect: Ты признал, что зря ушёл, и договорился поддержать Мишу в следующий раз.
+  locker-w-stay-brush:
+    mode: white
+    messages:
+    - ty-locker-w-stay-brush
+    - remarka-locker-w-stay-brush
+    outcome:
+    - negative
+    - Миша остался с ощущением, что всем всё равно
+    note: Ты прошёл мимо до урока и обесценил произошедшее после. Попросить о помощи в следующий раз Мише будет труднее.
+    review:
+      miss: true
+      signals:
+      - stay/misha-ya-uchitelya-sam-pozval
+      effect: Ты отмахнулся от слов Миши, и он ушёл один.
   calm:
     mode: yellow
     messages:
@@ -138,87 +438,6 @@ scenes:
     - positive
     - Миша догонит ребят в зале
     note: Ты предложил подождать. Миша сказал, что догонит вас, когда переоденется.
-  observe:
-    mode: yellow
-    messages:
-    - vera-dan-uzhe-pora-pereodevat-sya
-    - remarka-danya-stavit-ryukzak-ryadom
-    question: Форма у Миши. Как пойдёшь в зал?
-    choices:
-      observe-ease: Форма нашлась. Пора на урок.
-      observe-watch: Спрошу Мишу, подождать ли его у двери.
-    review:
-      signals:
-      - pressure/danya-proydyosh-nash-kvest
-      - pressure/misha-kakoy-eschyo-kvest-mne
-      effect: Вера напомнила про урок, Даня достал рюкзак из-за двери, и Миша смог достать вещи.
-  observe-ease:
-    mode: yellow
-    messages:
-    - vera-ya-v-zal-vy
-    - remarka-v-razdevalke-zvonit-zvonok
-    outcome:
-    - positive
-    - Миша успел переодеться до звонка
-    note: Вера позвала ребят в зал, и Миша успел переодеться до начала урока.
-    review:
-      signals:
-      - observe/remarka-danya-stavit-ryukzak-ryadom
-      effect: Миша успел переодеться, и звонок прозвенел, когда вы уже заходили в зал.
-  observe-watch:
-    mode: orange
-    messages:
-    - kostya-offers-to-wait
-    - misha-ties-shoes
-    outcome:
-    - positive
-    - Миша попросил тебя подождать у двери
-    note: Форма уже у Миши. Вы договорились идти на урок вместе.
-    review:
-      signals:
-      - observe/remarka-danya-stavit-ryukzak-ryadom
-      effect: Ты предложил подождать у двери, и вы договорились зайти в зал вместе.
-  focus:
-    mode: orange
-    messages:
-    - kostya-waits-at-bench
-    - vera-dan-uzhe-pora-pereodevat-sya
-    - remarka-danya-stavit-ryukzak-ryadom
-    question: Форма у Миши. Как пойдёшь в зал?
-    choices:
-      focus-ease: Форма нашлась. Пора на урок.
-      focus-watch: Спрошу Мишу, подождать ли его у двери.
-    review:
-      signals:
-      - pressure/danya-proydyosh-nash-kvest
-      - pressure/misha-kakoy-eschyo-kvest-mne
-      effect: Ты остался рядом с Мишей. Вера напомнила про урок, и Даня вернул рюкзак.
-  focus-ease:
-    mode: yellow
-    messages:
-    - vera-ya-v-zal-vy
-    - remarka-v-razdevalke-zvonit-zvonok
-    outcome:
-    - positive
-    - Миша успел переодеться до звонка
-    note: Вера позвала ребят в зал, и Миша успел переодеться до начала урока.
-    review:
-      signals:
-      - focus/remarka-danya-stavit-ryukzak-ryadom
-      effect: Миша успел переодеться, и звонок прозвенел, когда вы уже заходили в зал.
-  focus-watch:
-    mode: orange
-    messages:
-    - kostya-offers-to-wait
-    - misha-ties-shoes
-    outcome:
-    - positive
-    - Миша попросил тебя подождать у двери
-    note: Форма уже у Миши. Вы договорились идти на урок вместе.
-    review:
-      signals:
-      - focus/remarka-danya-stavit-ryukzak-ryadom
-      effect: Ты предложил подождать у двери, и вы договорились зайти в зал вместе.
   calm-watch:
     mode: orange
     messages:
@@ -230,6 +449,15 @@ scenes:
 cues:
   pressure/danya-proydyosh-nash-kvest: Даня поставил условие, прежде чем вернуть чужую вещь.
   pressure/misha-kakoy-eschyo-kvest-mne: Миша говорит, что это повторилось.
+  pressure-act-0/danya-da-poshutili-my: Даня пытается выдать регулярное удерживание вещей за безобидную шутку.
+  locker-w-act0-facts/remarka-locker-w-misha-hurries: Мише нужно быстро переодеться и войти в зал до звонка.
+  locker-w-act0-soften/marina-locker-w-ask-yesterday: Учительница уточняет, было ли это уже не в первый раз.
+  pressure-act-1/remarka-ty-nahodish-marinu-sergeevnu: Даня всё ещё перепрятывал рюкзак, пока ты ходил за учительницей.
+  locker-w-act1-stay/vera-locker-w-two-min: До звонка почти не осталось времени — Мише важна спокойная дорога до зала.
+  locker-w-act1-leave/misha-locker-w-act1-angry: Миша боится, что его обвинят за обращение к взрослому.
+  alternative/remarka-zvenit-zvonok-ryukzak-snova: Пока рюкзак удерживали, урок уже начался и команды разделились.
+  locker-w-alt-explain/remarka-locker-w-alt-alone: Миша зашёл позже остальных и остался без пары.
+  locker-w-alt-quiet/danya-locker-w-alt-boast: Без реакции со стороны класса Даня воспринимает задержку как повод похвастаться.
   ignore/misha-kost-ty-slyshal-kuda: Миша ищет именно рюкзак с формой к уроку.
-  observe/remarka-danya-stavit-ryukzak-ryadom: Ты видел, как Даня поставил рюкзак у лавки и Миша достал форму.
-  focus/remarka-danya-stavit-ryukzak-ryadom: Ты видел, как Даня поставил рюкзак у лавки и Миша достал форму.
+  rejoin/misha-locker-w-rejoin-rush: Рюкзак вернули впритык — Миша переживает за опоздание.
+  stay/misha-ya-uchitelya-sam-pozval: Миша открыто сказал, чем обернулось то, что он остался один.

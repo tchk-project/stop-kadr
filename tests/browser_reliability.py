@@ -234,6 +234,8 @@ class BrowserReliabilityTest(unittest.TestCase):
         page.wait_for_load_state("networkidle")
         self.assertEqual(recordings, [])
         choose.click()
+        page.get_by_role("button", name=re.compile("Заглушу Даню")).click()
+        page.get_by_role("button", name=re.compile("Позовём Сашу")).click()
         review = page.locator("button.inspect")
         expect(review).to_be_visible()
         buttons = page.locator(".play-audio")

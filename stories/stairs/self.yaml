@@ -16,11 +16,9 @@ scenes:
     continuation: true
     question: Лёша перекрыл тебе путь. Что сделаешь сейчас?
     choices:
-      alternative: Может, всё ещё дело в матче. Попробую объясниться с Лёшей.
       pressure-act-0: Мне угрожают и не дают пройти. Окликну дежурную сейчас.
       pressure-act-1: Тимур рядом и слышит угрозу. Попрошу его позвать дежурную.
-      observe: В соседнем кабинете ребята. Отойду туда от лестницы.
-      focus: Позову Тимура с собой в открытый класс.
+      alternative: Может, всё ещё дело в матче. Попробую объясниться с Лёшей.
   pressure-act-0:
     mode: red
     messages:
@@ -31,7 +29,7 @@ scenes:
     - remarka-ya-dyornulsya-i-zastyl
     - marina-sergeevna-sash-ya-pobudu
     - remarka-ya-uznayu-eyo-golos
-    question: Что тебе сейчас подходит?
+    question: Ноги будто приклеились, но голос дежурной рядом. Что тебе сейчас подходит?
     reaction:
       from: remarka-ya-dyornulsya-i-zastyl
       through: marina-sergeevna-sash-ya-pobudu
@@ -44,23 +42,180 @@ scenes:
       - pressure/remarka-lyosha-vstayot-poperyok-prohoda-2
       - pressure/lyosha-eschyo-shag-udaryu
       effect: Марина Сергеевна услышала тебя и подошла. Про вчерашний спор можно рассказать позже, когда будешь готов.
+  pressure-act-0-next-0:
+    mode: orange
+    messages:
+    - remarka-vy-sadites-marina-sergeevna
+    - timur-ne-parsya-chto-zastyl
+    question: Дыхание выравнивается, рядом Тимур и Марина Сергеевна. Что ответишь?
+    choices:
+      stairs-s-black-tell: Честно скажу, что ноги стали ватными, и зафиксирую угрозу Лёши с Мариной Сергеевной.
+      stairs-s-black-hide: Отвечу «да нормально всё, ничего не было» — неловко признаваться, что застыл.
+    review:
+      signals:
+      - pressure-act-0/marina-sergeevna-sash-ya-pobudu
+      effect: Когда ноги застыли, хватило жеста на скамейку — Марина Сергеевна и Тимур дали тебе время отдышаться.
+  stairs-s-black-tell:
+    mode: yellow
+    messages:
+    - sasha-black-honest
+    - remarka-black-honest-end
+    outcome:
+    - positive
+    - Ты не стал стыдиться замирания и довёл дело до взрослого
+    note: Внезапное замирание от хлопка и угрозы — естественная реакция организма, а не трусость. Назвав факты дежурной, ты закрыл ситуацию без лишнего стыда.
+    review:
+      signals:
+      - pressure-act-0-next-0/timur-ne-parsya-chto-zastyl
+      effect: Ты честно рассказал о случившемся и передал факты угрозы дежурной.
+  stairs-s-black-hide:
+    mode: white
+    messages:
+    - sasha-black-hide
+    - remarka-black-hide-end
+    outcome:
+    - mixed
+    - Проход освободили, но стыд и угроза остались внутри
+    note: Замирание включается само — стыдиться его не нужно. Когда прячешь случившееся за фразой «всё нормально», угрозу Лёши никто не останавливает.
+    review:
+      miss: true
+      signals:
+      - pressure-act-0-next-0/timur-ne-parsya-chto-zastyl
+      effect: Из-за неловкости ты сказал, что ничего не было, и остался с тревогой один.
+  pressure-act-0-next-1:
+    mode: yellow
+    messages:
+    - remarka-dezhurnaya-prohodit-s-toboy
+    - lyosha-msg-posle-geografii
+    question: В классе ты видишь новое сообщение Лёши про следующую перемену. Что сделаешь?
+    choices:
+      stairs-s-black-show: Покажу экран учителю в классе прямо сейчас, не дожидаясь перемены.
+      stairs-s-black-wait: Уберу телефон и понадеюсь, что к звонку Лёша остынет.
+    review:
+      signals:
+      - pressure-act-0/marina-sergeevna-sash-ya-pobudu
+      effect: Хватило кивка в сторону класса — дежурная прошла с тобой до самой двери.
+  stairs-s-black-show:
+    mode: red
+    messages:
+    - sasha-show-teacher-screen
+    - remarka-teacher-handles-msg
+    outcome:
+    - positive
+    - Учитель увидел угрозу заранее, и следующая перемена под защитой
+    note: Показать экран взрослому проще, чем всё пересказывать, и это сразу снимает риск новой засады после звонка.
+    review:
+      signals:
+      - pressure-act-0-next-1/lyosha-msg-posle-geografii
+      effect: Ты вовремя показал новое сообщение учителю до конца урока.
+  stairs-s-black-wait:
+    mode: white
+    messages:
+    - remarka-sasha-hides-phone
+    outcome:
+    - mixed
+    - Урок прошёл в напряжении, а вопрос с переменой открыт
+    note: Даже когда первая встреча позади, новое сообщение с угрозой — веский повод показать экран взрослому до звонка.
+    review:
+      miss: true
+      signals:
+      - pressure-act-0-next-1/lyosha-msg-posle-geografii
+      effect: Ты убрал телефон и остался ждать звонка без поддержки.
   pressure-act-1:
     mode: red
     messages:
     - ty-timur-pozovi-dezhurnuyu-seychas
     - timur-marina-sergeevna-syuda-u
     - remarka-dezhurnaya-podhodit-lyosha-dayot
-    - ty-tim-pobudesh-so-mnoy
-    - timur-do-zvonka-tochno-idyom
-    outcome:
-    - positive
-    - Тимур позвал дежурную и пошёл с тобой
-    note: Тимур откликнулся и остался с тобой, когда проход уже освободился.
+    question: Проход свободен, Тимур и дежурная рядом. Как поступишь дальше?
+    choices:
+      stairs-s-timur-class: Зайду с Тимуром в класс и сразу расскажем Марине Сергеевне про слова Лёши.
+      stairs-s-timur-hall: Попрошу Тимура просто побыть у окна до звонка, не привлекая весь класс.
     review:
       signals:
       - pressure/remarka-lyosha-vstayot-poperyok-prohoda-2
       - pressure/lyosha-eschyo-shag-udaryu
-      effect: Тимур откликнулся и остался с тобой, когда проход уже освободился.
+      effect: Ты попросил Тимура позвать дежурную, и Лёша сразу освободил проход.
+  stairs-s-timur-class:
+    mode: orange
+    messages:
+    - sasha-invites-timur
+    - timur-agrees-to-come
+    - marina-sergeevna-pozovu-klassnogo
+    question: Дежурная зовёт классного и спрашивает, сообщать ли сейчас родителям. Как лучше?
+    choices:
+      stairs-s-class-parents: Предупредим и маму, чтобы не было сюрпризов после уроков.
+      stairs-s-class-school: Сначала разберём с классным в школе, а дома расскажу сам вечером.
+    review:
+      signals:
+      - pressure/lyosha-eschyo-shag-udaryu
+      effect: Вы вместе с Тимуром передали дежурной точные факты угрозы.
+  stairs-s-class-parents:
+    mode: yellow
+    messages:
+    - sasha-tell-parents-too
+    - remarka-parents-and-school
+    outcome:
+    - positive
+    - В курсе и школа, и дома — угроза закрыта со всех сторон
+    note: Когда о давлении знают и взрослые в школе, и родители, тебе не приходится нести это в одиночку.
+    review:
+      signals:
+      - stairs-s-timur-class/marina-sergeevna-pozovu-klassnogo
+      effect: Ты спокойно подключил и школу, и маму.
+  stairs-s-class-school:
+    mode: yellow
+    messages:
+    - sasha-school-first
+    - remarka-school-first-end
+    outcome:
+    - positive
+    - Ты в безопасности и сам задал темп разговора дома
+    note: В школе вопрос уже решает классный руководитель, а дома ты сам выберешь спокойный момент рассказать.
+    review:
+      signals:
+      - stairs-s-timur-class/marina-sergeevna-pozovu-klassnogo
+      effect: Ты оставил за собой темп разговора с родителями, зафиксировав угрозу в школе.
+  stairs-s-timur-hall:
+    mode: orange
+    messages:
+    - ty-tim-pobudesh-so-mnoy
+    - timur-do-zvonka-tochno-idyom
+    - lyosha-yabeda-na-peremene
+    question: Лёша бросает про «следующую перемену». Как отреагируешь?
+    choices:
+      stairs-s-hall-adult: Сразу вернёмся к Марине Сергеевне вместе с Тимуром и скажем про новую угрозу.
+      stairs-s-hall-alone: Промолчу и пойду на следующий урок один по дальней лестнице.
+    review:
+      signals:
+      - pressure/lyosha-eschyo-shag-udaryu
+      effect: Тимур остался с тобой у окна, но Лёша решил задеть тебя перед звонком.
+  stairs-s-hall-adult:
+    mode: red
+    messages:
+    - sasha-return-to-marina
+    - remarka-marina-stops-lyosha
+    outcome:
+    - positive
+    - Повторную угрозу остановили сразу, не доводя до следующей перемены
+    note: Попытка пристыдить словом «ябеда» — способ заставить тебя молчать. Вернуться к взрослому вместе со свидетелем — сильное решение.
+    review:
+      signals:
+      - stairs-s-timur-hall/lyosha-yabeda-na-peremene
+      effect: Ты не повёлся на прозвище и сразу вернулся к дежурной с Тимуром.
+  stairs-s-hall-alone:
+    mode: white
+    messages:
+    - remarka-sasha-far-stairs
+    outcome:
+    - open
+    - Сейчас ты обошёл Лёшу, но угроза осталась висеть
+    note: Обходить коридоры в одиночку выматывает. За угрозу отвечает Лёша, и рассказать о ней взрослому можно на любой перемене.
+    review:
+      miss: true
+      signals:
+      - stairs-s-timur-hall/lyosha-yabeda-na-peremene
+      effect: Ты промолчал после новой угрозы и пошёл в обход один.
   alternative:
     mode: orange
     messages:
@@ -70,7 +225,7 @@ scenes:
     - remarka-dezhurnaya-podhodit-prohod-osvobozhdaetsya
     - ty-tim-mozhno-s-toboy
     - timur-da-davay-vmeste
-    question: Что тебе сейчас подходит?
+    question: Дежурная освободила проход, Тимур рядом. Что тебе сейчас подходит?
     choices:
       follow-up: Попрошу Тимура пойти со мной к учительнице.
       pause: Останусь с Тимуром до звонка. Рассказывать пока не хочу.
@@ -78,33 +233,86 @@ scenes:
       signals:
       - pressure/remarka-lyosha-vstayot-poperyok-prohoda-2
       - pressure/lyosha-eschyo-shag-udaryu
-      effect: Ты попробовал объясниться. Лёша продолжал преграждать дорогу. Тимур позвал дежурную, и ты смог пройти. Даже после этого тебе всё ещё хотелось побыть с другом.
+      effect: Ты попробовал объясниться, но Лёша продолжал преграждать дорогу. Тимур позвал дежурную, и ты смог пройти.
       miss: false
   follow-up:
     mode: orange
     messages:
     - ty-tim-poydyosh-so-mnoy
     - timur-konechno-ya-sam-slyshal
-    outcome:
-    - positive
-    - Тимур согласился рассказать о том, что слышал
-    note: У тебя появился свидетель, готовый вместе рассказать учительнице, что он слышал.
+    - marina-sergeevna-choice-followup
+    question: Марина Сергеевна выслушала вас обоих. Как лучше разобрать ситуацию?
+    choices:
+      stairs-s-followup-now: Попрошу позвать классного прямо сейчас, пока Тимур рядом.
+      stairs-s-followup-after: Попрошу назначить разговор с родителями после уроков, а сейчас пойти на географию.
     review:
       signals:
       - alternative/ty-tim-mozhno-s-toboy
-      effect: Тимур подтвердил, что сам слышал угрозу и пойдёт к учительнице вместе с тобой.
+      effect: Тимур подтвердил, что сам слышал угрозу и пошёл к учительнице вместе с тобой.
+  stairs-s-followup-now:
+    mode: yellow
+    messages:
+    - sasha-followup-now
+    - remarka-followup-now-end
+    outcome:
+    - positive
+    - Классный разобрал угрозу сразу, со свидетелем
+    note: Когда рядом есть свидетель и взрослый, вопрос закрывается быстро и спокойно в тот же день.
+    review:
+      signals:
+      - follow-up/marina-sergeevna-choice-followup
+      effect: Вы сразу подключили классного руководителя, не откладывая угрозу на потом.
+  stairs-s-followup-after:
+    mode: yellow
+    messages:
+    - sasha-followup-after
+    - remarka-followup-after-end
+    outcome:
+    - positive
+    - Разговор назначен, а ты спокойно пошёл на урок
+    note: Угроза уже зафиксирована у дежурной, и при этом ты сам выбрал спокойное время для разбора.
+    review:
+      signals:
+      - follow-up/marina-sergeevna-choice-followup
+      effect: Ты договорился о разговоре с родителями после уроков и пошёл в класс с поддержкой.
   pause:
     mode: orange
     messages:
     - remarka-na-etom-dubl-zakanchivaetsya
-    outcome:
-    - positive
-    - Проход свободен. Тимур остался с тобой
-    note: Можно просто побыть с Тимуром. Дежурная уже освободила проход, и друг остался с тобой. Расскажешь ли ты ещё кому-нибудь про угрозу Лёши и когда, решаешь ты.
+    question: До звонка минута. Как договоришься с Тимуром на следующую перемену?
+    choices:
+      stairs-s-pause-together: Договорюсь выйти после урока вместе с Тимуром, а про разговор со взрослым решу позже.
+      stairs-s-pause-alone: Отпущу Тимура вперёд — попробую пройти дальше один.
     review:
       signals:
       - alternative/ty-tim-mozhno-s-toboy
-      effect: 'Ты остался с Тимуром до звонка: проход уже свободен, и решение, рассказывать ли взрослым, остаётся за тобой.'
+      effect: Ты остался с Тимуром до звонка — проход уже свободен, можно перевести дух и выбрать следующий шаг.
+  stairs-s-pause-together:
+    mode: yellow
+    messages:
+    - sasha-pause-together
+    - remarka-pause-together-end
+    outcome:
+    - positive
+    - Проход свободен, и вы договорились держаться вместе
+    note: Можно просто побыть с Тимуром. Дежурная уже освободила проход, и друг остался с тобой. Расскажешь ли ты ещё кому-нибудь про угрозу Лёши и когда, решаешь ты.
+    review:
+      signals:
+      - pause/remarka-na-etom-dubl-zakanchivaetsya
+      effect: Ты договорился с другом не оставаться одному после урока, оставив себе время на решение.
+  stairs-s-pause-alone:
+    mode: white
+    messages:
+    - sasha-pause-alone
+    - remarka-pause-alone-end
+    outcome:
+    - open
+    - Пауза помогла сейчас, но в одиночку после урока тревожнее
+    note: Взять паузу и не рассказывать сразу можно. Но держаться рядом с другом безопаснее, чем снова оставаться с угрозой один на один.
+    review:
+      signals:
+      - pause/remarka-na-etom-dubl-zakanchivaetsya
+      effect: Ты отпустил Тимура вперёд и остался наедине с мыслями о следующей перемене.
   calm:
     mode: yellow
     messages:
@@ -134,85 +342,6 @@ scenes:
     - positive
     - До кабинета вы идёте вместе
     note: Разойтись после спора удалось. Теперь можно вместе дойти до кабинета.
-  observe:
-    mode: red
-    messages:
-    - remarka-ty-othodish-ot-lestnitsy
-    question: Ты в классе с ребятами. Чего тебе хочется?
-    choices:
-      observe-ease: Мы в классе, здесь есть взрослый. Можно выдохнуть.
-      observe-watch: Попрошу дежурную побыть со мной.
-    review:
-      signals:
-      - pressure/remarka-lyosha-vstayot-poperyok-prohoda-2
-      - pressure/lyosha-eschyo-shag-udaryu
-      effect: Лёша пригрозил ударить. Ты отошёл от лестницы в класс, и дежурная встала у двери.
-  observe-ease:
-    mode: yellow
-    messages:
-    - marina-sergeevna-ya-pobudu-zdes
-    outcome:
-    - positive
-    - Ты в классе вместе с ребятами и дежурной
-    note: Дежурная сказала, что останется здесь, и попросила прикрыть дверь. Ты можешь побыть в классе.
-    review:
-      signals:
-      - observe/remarka-ty-othodish-ot-lestnitsy
-      effect: Дежурная осталась у двери и попросила прикрыть её, чтобы вы могли спокойно перевести дух в классе.
-  observe-watch:
-    mode: orange
-    messages:
-    - sasha-asks-teacher-to-stay
-    - teacher-offers-seat
-    outcome:
-    - positive
-    - Дежурная осталась с тобой
-    note: Ты попросил дежурную остаться рядом. Она услышала и предложила сесть вместе.
-    review:
-      signals:
-      - observe/remarka-ty-othodish-ot-lestnitsy
-      effect: Ты прямо попросил дежурную остаться с тобой, и она предложила присесть рядом.
-  focus:
-    mode: red
-    messages:
-    - sasha-invites-timur
-    - timur-agrees-to-come
-    - remarka-ty-othodish-ot-lestnitsy
-    - timur-enters-with-sasha
-    question: Ты в классе с ребятами. Чего тебе хочется?
-    choices:
-      focus-ease: Мы в классе, здесь есть взрослый. Можно выдохнуть.
-      focus-watch: Попрошу дежурную побыть со мной.
-    review:
-      signals:
-      - pressure/remarka-lyosha-vstayot-poperyok-prohoda-2
-      - pressure/lyosha-eschyo-shag-udaryu
-      effect: Ты попросил Тимура пойти с тобой. Вы зашли в класс, у двери встала дежурная.
-  focus-ease:
-    mode: yellow
-    messages:
-    - marina-sergeevna-ya-pobudu-zdes
-    outcome:
-    - positive
-    - Ты в классе вместе с ребятами и дежурной
-    note: Дежурная сказала, что останется здесь, и попросила прикрыть дверь. Ты можешь побыть в классе.
-    review:
-      signals:
-      - focus/remarka-ty-othodish-ot-lestnitsy
-      effect: Дежурная осталась у двери и попросила прикрыть её, пока вы с Тимуром в классе.
-  focus-watch:
-    mode: orange
-    messages:
-    - sasha-asks-teacher-to-stay
-    - teacher-offers-seat
-    outcome:
-    - positive
-    - Дежурная осталась с тобой
-    note: Ты попросил дежурную остаться рядом. Она услышала и предложила сесть вместе.
-    review:
-      signals:
-      - focus/remarka-ty-othodish-ot-lestnitsy
-      effect: Ты прямо попросил дежурную остаться с тобой, и она предложила присесть рядом.
   calm-watch:
     mode: orange
     messages:
@@ -221,34 +350,14 @@ scenes:
     - positive
     - Ты увидел Лёшу у окна и пошёл на урок
     note: С площадки ты сам увидел, что Лёша остался с ребятами.
-  pressure-act-0-next-0:
-    mode: orange
-    messages:
-    - remarka-vy-sadites-marina-sergeevna
-    outcome:
-    - positive
-    - Вы сели рядом со взрослым
-    note: Когда после хлопка ноги застыли, ты смог показать на скамейку жестом — Марина Сергеевна поняла и осталась с тобой до звонка.
-    review:
-      signals:
-      - pressure-act-0/marina-sergeevna-sash-ya-pobudu
-      effect: Ты показал на скамейку, и Марина Сергеевна осталась с тобой до звонка.
-  pressure-act-0-next-1:
-    mode: yellow
-    messages:
-    - remarka-dezhurnaya-prohodit-s-toboy
-    outcome:
-    - positive
-    - Ты дошёл до класса с дежурной
-    note: Даже без слов хватило кивка в сторону класса — дежурная прошла с тобой до самой двери, где ты уже сам взялся за ручку.
-    review:
-      signals:
-      - pressure-act-0/marina-sergeevna-sash-ya-pobudu
-      effect: Дежурная прошла с тобой до класса, и у порога ты уже сам открыл дверь.
 cues:
   pressure/remarka-lyosha-vstayot-poperyok-prohoda-2: Дежурная у соседней двери. Ей можно сказать, где нужна помощь.
   pressure/lyosha-eschyo-shag-udaryu: Лёша преградил проход и прямо пригрозил ударить.
   pressure-act-0/marina-sergeevna-sash-ya-pobudu: Дежурная уже рядом и даёт тебе время — можно ответить ей жестом, без слов.
+  pressure-act-0-next-0/timur-ne-parsya-chto-zastyl: Тимур прямо поддержал тебя и снял лишний стыд за замирание.
+  pressure-act-0-next-1/lyosha-msg-posle-geografii: Лёша прямо написал о новой встрече после урока — это уже письменное доказательство.
+  stairs-s-timur-class/marina-sergeevna-pozovu-klassnogo: Угроза уже у дежурной — можно выбрать, подключать ли родителей сразу.
+  stairs-s-timur-hall/lyosha-yabeda-na-peremene: Лёша снова угрожает и пытается пристыдить прозвищем, чтобы ты промолчал.
   alternative/ty-tim-mozhno-s-toboy: Проход уже свободен. Ты сам попросил Тимура побыть рядом до звонка.
-  observe/remarka-ty-othodish-ot-lestnitsy: Ты уже в кабинете с ребятами. С места, куда ты отошёл, видно дежурную в дверях.
-  focus/remarka-ty-othodish-ot-lestnitsy: Ты уже в кабинете с ребятами. С места, куда ты отошёл, видно дежурную в дверях.
+  follow-up/marina-sergeevna-choice-followup: Дежурная готова подключить классного сразу или назначить разговор с родителями.
+  pause/remarka-na-etom-dubl-zakanchivaetsya: До звонка минута — важно решить, пойдёшь ли после урока с другом или один.

@@ -16,26 +16,102 @@ scenes:
     continuation: true
     question: Лёша держит тебя за руку. Что сделаешь?
     choices:
+      pressure-act-0: Позову Веру жестом свободной руки и попрошу позвать дежурную.
+      pressure-act-1: Мне не дают отойти. Громко позову дежурную у двери.
       alternative: Хочу, чтобы меня отпустили. Попробую переключить его внимание на Веру.
-      pressure-act-0: Лёша не отпускает руку. Попрошу Веру позвать дежурную.
-      pressure-act-1: Мне не дают отойти. Позову дежурную у двери.
-      observe: Окликну Веру, чтобы она встала рядом со мной.
-      focus: Позову Веру жестом свободной руки.
   pressure-act-0:
     mode: red
     messages:
+    - remark-anya-wave
     - ty-vera-pomogi-menya-derzhat
     - remarka-dezhurnaya-podhodit-lyosha-otpuskaet
     - vera-ya-tvoyu-kurtku-vzyala
-    - ty-davay-posidim-tantsevat-uzhe
-    outcome:
-    - positive
-    - Лёша отпустил руку. Вера рядом
-    note: Вера услышала просьбу, и дежурная помогла. Даже когда ты в безопасности, настроение не обязано тут же вернуться. Ты можешь остаться с Верой и решить, чего хочется дальше.
+    question: Лёша отпустил руку и отошёл, Вера рядом. Чего тебе сейчас хочется?
+    choices:
+      dance-s-act0-table: Пойду с Верой за стол к ребятам — хочу просто посидеть.
+      dance-s-act0-home: Попрошу забрать куртку — на сегодня хватит, пойду домой.
     review:
       signals:
       - pressure/remarka-ty-othodish-k-stene
-      effect: Вера услышала просьбу, и дежурная помогла. Даже когда ты в безопасности, настроение не обязано тут же вернуться. Ты можешь остаться с Верой и решить, чего хочется дальше.
+      effect: Вера увидела жест и позвала дежурную, Лёша сразу отпустил твою руку.
+  dance-s-act0-table:
+    mode: orange
+    messages:
+    - anya-lets-sit
+    - marina-dance-s-act0-check
+    question: Марина Сергеевна тихо спрашивает, поговорить ли с Лёшей сейчас или позже. Как решишь?
+    choices:
+      dance-s-act0-talk: Попрошу поговорить с ним сейчас — он не отпускал после двух отказов.
+      dance-s-act0-rest: Скажу, что сейчас хочу просто посидеть с Верой, а обсудим завтра.
+    review:
+      signals:
+      - pressure-act-0/remarka-dezhurnaya-podhodit-lyosha-otpuskaet
+      effect: Ты выбрала остаться в зале с друзьями, и дежурная проверила, всё ли у тебя в порядке.
+  dance-s-act0-talk:
+    mode: orange
+    messages:
+    - ty-dance-s-act0-talk
+    - marina-dance-s-act0-talk-ok
+    outcome:
+    - positive
+    - Дежурная вмешалась сразу, а ты спокойно осталась с друзьями
+    note: Вера и дежурная сработали чётко. Ты не обязана терпеть удержание ради спокойствия окружающих — теперь за границы отвечает взрослый.
+    review:
+      signals:
+      - dance-s-act0-table/marina-dance-s-act0-check
+      effect: Марина Сергеевна пошла поговорить с Лёшей сразу, а вы остались отдыхать.
+  dance-s-act0-rest:
+    mode: yellow
+    messages:
+    - ty-dance-s-act0-rest
+    - marina-dance-s-act0-rest-ok
+    outcome:
+    - positive
+    - Ты в безопасности и сама выбрала темп вечера
+    note: Даже когда опасность позади, настроение не обязано тут же вернуться. Ты можешь просто посидеть с Верой, зная, что дежурная рядом.
+    review:
+      signals:
+      - dance-s-act0-table/marina-dance-s-act0-check
+      effect: Марина Сергеевна приняла твоё решение и осталась дежурить у двери.
+  dance-s-act0-home:
+    mode: yellow
+    messages:
+    - ty-dance-s-act0-home
+    - vera-dance-s-act0-escort
+    question: Вы в гардеробе. Как тебе спокойнее добраться домой?
+    choices:
+      dance-s-act0-walk: Попрошу Веру дойти со мной до остановки.
+      dance-s-act0-parents: Позвоню маме, чтобы встретила, пока Вера рядом.
+    review:
+      signals:
+      - pressure-act-0/remarka-dezhurnaya-podhodit-lyosha-otpuskaet
+      effect: Ты решила уйти с дискотеки, и Вера сразу пошла с тобой за курткой.
+  dance-s-act0-walk:
+    mode: orange
+    messages:
+    - ty-dance-s-act0-walk
+    - vera-dance-s-act0-walk-ok
+    outcome:
+    - positive
+    - Вы с Верой спокойно пошли домой
+    note: Уйти с вечера после неприятной ситуации — нормальное решение. Тебе не пришлось идти одной.
+    review:
+      signals:
+      - dance-s-act0-home/vera-dance-s-act0-escort
+      effect: Вера взяла свою куртку и пошла провожать тебя до остановки.
+  dance-s-act0-parents:
+    mode: orange
+    messages:
+    - ty-dance-s-act0-parents
+    - vera-dance-s-act0-parents-ok
+    outcome:
+    - positive
+    - Ты в безопасности ждёшь маму вместе с Верой
+    note: Ты позвала помощь вовремя и выбрала самый спокойный способ добраться домой.
+    review:
+      signals:
+      - dance-s-act0-home/vera-dance-s-act0-escort
+      effect: Вера осталась ждать с тобой, пока не придёт мама.
   pressure-act-1:
     mode: red
     messages:
@@ -43,15 +119,91 @@ scenes:
     - marina-sergeevna-ya-zdes-lyosha
     - remarka-lyosha-otpuskaet-ruku-vera
     - vera-zdes-postoim-ili-k
-    - ty-k-nashim-ya-dane
-    outcome:
-    - positive
-    - Лёша отпустил руку. Ты можешь уйти к друзьям
-    note: Марина Сергеевна услышала и подошла. Ты смогла отойти и выбрать, где тебе сейчас спокойнее.
+    question: Лёша отпустил руку, Вера рядом. Куда пойдёшь?
+    choices:
+      dance-s-act1-friends: Пойду к нашим за стол и напишу Дане про стул.
+      dance-s-act1-wall: Пока постою тут с Верой, чтобы отдышаться.
     review:
       signals:
       - pressure/remarka-ty-othodish-k-stene
-      effect: Марина Сергеевна услышала и подошла. Ты смогла отойти и выбрать, где тебе сейчас спокойнее.
+      effect: Марина Сергеевна сразу услышала твой зов, и Лёша отпустил руку.
+  dance-s-act1-friends:
+    mode: orange
+    messages:
+    - ty-k-nashim-ya-dane
+    - vera-dance-s-act1-ask
+    question: Вы за столом у окна. Чего тебе сейчас хочется?
+    choices:
+      dance-s-act1-vera: Попрошу Веру посидеть рядом и поговорить про музыку.
+      dance-s-act1-music: Выпью воды и просто послушаю песню в тишине.
+    review:
+      signals:
+      - pressure-act-1/remarka-lyosha-otpuskaet-ruku-vera
+      effect: Вы отошли к друзьям за стол у окна, подальше от Лёши.
+  dance-s-act1-vera:
+    mode: orange
+    messages:
+    - anya-ask-vera
+    - vera-stays
+    outcome:
+    - positive
+    - Вера рядом, и вы спокойно переключились на музыку
+    note: Ты сразу позвала дежурную, освободилась и сама выбрала, какая поддержка тебе сейчас нужна.
+    review:
+      signals:
+      - dance-s-act1-friends/vera-dance-s-act1-ask
+      effect: Вера осталась рядом с тобой за столом.
+  dance-s-act1-music:
+    mode: yellow
+    messages:
+    - remarka-za-stolom-slyshno-kak
+    outcome:
+    - positive
+    - Ты вернулась к музыке в спокойной компании
+    note: Ты быстро позвала взрослого, Лёша отошёл, и теперь можешь спокойно перевести дух за столом.
+    review:
+      signals:
+      - dance-s-act1-friends/vera-dance-s-act1-ask
+      effect: Ты спокойно выпила воды и послушала песню рядом с Верой.
+  dance-s-act1-wall:
+    mode: orange
+    messages:
+    - ty-dance-s-act1-wall
+    - marina-dance-s-act1-return
+    question: Марина Сергеевна поговорила с Лёшей и спрашивает, куда тебя проводить. Что выберешь?
+    choices:
+      dance-s-act1-stay: Пойду с Верой к друзьям — вечер не обязан заканчиваться из-за него.
+      dance-s-act1-leave: Пойду домой — настроение уже пропало.
+    review:
+      signals:
+      - pressure-act-1/remarka-lyosha-otpuskaet-ruku-vera
+      effect: Ты дала себе минуту отдышаться, пока дежурная разбиралась с Лёшей.
+  dance-s-act1-stay:
+    mode: orange
+    messages:
+    - ty-dance-s-act1-stay
+    - vera-dance-s-act1-stay-ok
+    outcome:
+    - positive
+    - Лёшу остановили, и ты вернулась к друзьям
+    note: Дежурная обозначила Лёше границу, а ты спокойно вернулась к своей компании.
+    review:
+      signals:
+      - dance-s-act1-wall/marina-dance-s-act1-return
+      effect: Даня помахал вам от окна, и вы с Верой пошли за стол.
+  dance-s-act1-leave:
+    mode: yellow
+    messages:
+    - ty-dance-s-act1-leave
+    - marina-dance-s-act1-leave-ok
+    outcome:
+    - positive
+    - Ты спокойно решила закончить вечер
+    note: Даже когда всё уладили, ты имеешь право пойти домой, если настроение уже испорчено.
+    review:
+      signals:
+      - dance-s-act1-wall/marina-dance-s-act1-return
+      effect: Дежурная поддержала твоё решение, и Вера проводила тебя к гардеробу.
   alternative:
     mode: orange
     messages:
@@ -73,26 +225,80 @@ scenes:
     messages:
     - ty-ver-poydyosh-so-mnoy
     - vera-poydyom-ya-videla-mogu
-    outcome:
-    - positive
-    - Вы с Верой пошли к дежурной
-    note: Вера сама видела, как Лёша держал тебя. Она согласилась вместе подойти к дежурной.
+    - marina-dance-s-fu-ask
+    question: Марина Сергеевна готова поговорить с Лёшей. Где вы с Верой подождёте?
+    choices:
+      dance-s-fu-hall: Вернёмся в зал за стол к Дане — пусть его остановят, а не нас.
+      dance-s-fu-foyer: Посидим в фойе пару минут и спокойно решим.
     review:
       signals:
       - alternative/vera-ya-k-tebe-podoshla
-      effect: Лёша уже отпустил руку. Теперь ты хочешь рассказать дежурной, что случилось. Вера видела это и согласилась пойти с тобой.
+      effect: Лёша уже отпустил руку, а Вера видела случившееся и пошла с тобой к дежурной.
+  dance-s-fu-hall:
+    mode: orange
+    messages:
+    - ty-dance-s-fu-hall
+    - vera-dance-s-fu-hall-ok
+    outcome:
+    - positive
+    - Вы с Верой сообщили дежурной и вернулись к друзьям
+    note: Даже если в первый момент ты растерялась, позже всегда можно объединиться и позвать взрослого.
+    review:
+      signals:
+      - follow-up/marina-dance-s-fu-ask
+      effect: Вы с Верой вернулись к столу у окна, пока дежурная разбиралась с Лёшей.
+  dance-s-fu-foyer:
+    mode: orange
+    messages:
+    - ty-dance-s-fu-foyer
+    - marina-dance-s-fu-foyer-ok
+    outcome:
+    - positive
+    - Дежурная вмешалась, а вы спокойно перевели дух в фойе
+    note: Вера поддержала тебя у дежурной, и теперь вы в тишине можете сами решить, оставаться ли на дискотеке.
+    review:
+      signals:
+      - follow-up/marina-dance-s-fu-ask
+      effect: Марина Сергеевна пошла к Лёше и обещала заглянуть к вам в фойе.
   pause:
     mode: orange
     messages:
     - remarka-na-etom-dubl-zakanchivaetsya
+    - vera-dance-s-pause-care
+    question: Вера сказала, что не злится на тебя, и предложила пересесть к Дане. Что выберешь?
+    choices:
+      dance-s-pause-table: Извинюсь, что растерялась, и пересядем вместе к нашим.
+      dance-s-pause-wall: Побудем ещё здесь в тишине — говорить ли дежурной, решим потом.
+    review:
+      signals:
+      - alternative/vera-ya-k-tebe-podoshla
+      effect: Ты осталась сидеть с Верой у стены, и она прямо напомнила, что виноват Лёша, а не ты.
+  dance-s-pause-table:
+    mode: orange
+    messages:
+    - ty-dance-s-pause-table
+    - vera-dance-s-pause-table-ok
+    outcome:
+    - open
+    - Вы с Верой поняли друг друга и пересели к друзьям
+    note: Можно было сначала выдохнуть у стены, а потом спокойно пересесть к Дане. За то, что хватал тебя, отвечает Лёша, а рассказывать ли дежурной, вы с Верой решаете сами.
+    review:
+      signals:
+      - pause/vera-dance-s-pause-care
+      effect: Вы с Верой помирились и перешли за спокойный стол у окна.
+  dance-s-pause-wall:
+    mode: yellow
+    messages:
+    - ty-dance-s-pause-wall
+    - remarka-dance-s-pause-wall
     outcome:
     - open
     - Лёша отпустил руку. Вы с Верой сидите рядом
     note: Можно посидеть с Верой. Ты хотела, чтобы Лёша отпустил руку. Он отпустил тебя, а потом позвал Веру, и она тоже отказалась. Когда заговорить об этом, каждая из вас решает сама.
     review:
       signals:
-      - alternative/vera-ya-k-tebe-podoshla
-      effect: Ты осталась сидеть с Верой у стены — Лёша уже отпустил руку, а рассказывать ли дежурной, решаете вы обе.
+      - pause/vera-dance-s-pause-care
+      effect: Вы остались в тишине у стены — вас никто не подгоняет с решением.
   calm:
     mode: yellow
     messages:
@@ -121,86 +327,6 @@ scenes:
     - positive
     - Вера согласилась посидеть с тобой
     note: Вы с Верой сами договорились, что делать дальше. Уговаривать тебя никто не стал.
-  observe:
-    mode: red
-    messages:
-    - ty-ver-syuda-pozhaluysta
-    - remarka-vera-podhodit-lyosha-otpuskaet
-    - vera-ya-s-toboy-poydyom
-    question: Вера зовёт тебя за стол. Чего тебе сейчас хочется?
-    choices:
-      observe-ease: Пойду к ребятам и послушаю музыку.
-      observe-watch: Попрошу Веру посидеть рядом со мной.
-    review:
-      signals:
-      - pressure/remarka-ty-othodish-k-stene
-      effect: Ты окликнула Веру. Она подошла, Лёша отпустил руку, и теперь ты можешь уйти с ней.
-  observe-ease:
-    mode: yellow
-    messages:
-    - anya-lets-sit
-    - remarka-za-stolom-slyshno-kak
-    outcome:
-    - positive
-    - Ты вернулась к музыке
-    note: Лёша отошёл. Ты выбрала побыть с друзьями за столом.
-    review:
-      signals:
-      - observe/remarka-vera-podhodit-lyosha-otpuskaet
-      effect: Ты отошла с Верой за стол, чтобы спокойно послушать музыку.
-  observe-watch:
-    mode: orange
-    messages:
-    - anya-ask-vera
-    - vera-stays
-    outcome:
-    - positive
-    - Вера согласилась посидеть рядом с тобой
-    note: Ты попросила Веру остаться с тобой. Она услышала, чего тебе сейчас хочется.
-    review:
-      signals:
-      - observe/remarka-vera-podhodit-lyosha-otpuskaet
-      effect: Ты попросила Веру побыть рядом за столом, и она согласилась.
-  focus:
-    mode: red
-    messages:
-    - remark-anya-wave
-    - remarka-vera-podhodit-lyosha-otpuskaet
-    - vera-ya-s-toboy-poydyom
-    question: Вера зовёт тебя за стол. Чего тебе сейчас хочется?
-    choices:
-      focus-ease: Пойду к ребятам и послушаю музыку.
-      focus-watch: Попрошу Веру посидеть рядом со мной.
-    review:
-      signals:
-      - pressure/remarka-ty-othodish-k-stene
-      effect: Вера заметила твой жест и подошла. Лёша отпустил руку. Ты можешь выбрать, где побыть дальше.
-  focus-ease:
-    mode: yellow
-    messages:
-    - anya-lets-sit
-    - remarka-za-stolom-slyshno-kak
-    outcome:
-    - positive
-    - Ты вернулась к музыке
-    note: Лёша отошёл. Ты выбрала побыть с друзьями за столом.
-    review:
-      signals:
-      - focus/remarka-vera-podhodit-lyosha-otpuskaet
-      effect: Ты отошла с Верой за стол, чтобы спокойно послушать музыку.
-  focus-watch:
-    mode: orange
-    messages:
-    - anya-ask-vera
-    - vera-stays
-    outcome:
-    - positive
-    - Вера согласилась посидеть рядом с тобой
-    note: Ты попросила Веру остаться с тобой. Она услышала, чего тебе сейчас хочется.
-    review:
-      signals:
-      - focus/remarka-vera-podhodit-lyosha-otpuskaet
-      effect: Ты попросила Веру побыть рядом за столом, и она согласилась.
   calm-watch:
     mode: white
     messages:
@@ -211,6 +337,12 @@ scenes:
     note: Лёша принял твой отказ. У стола ты отдохнула и послушала песню.
 cues:
   pressure/remarka-ty-othodish-k-stene: Лёша удерживает тебя после отказа. Вера и дежурная рядом.
+  pressure-act-0/remarka-dezhurnaya-podhodit-lyosha-otpuskaet: Лёша уже отпустил руку — теперь ты в безопасности и можешь выбирать.
+  dance-s-act0-table/marina-dance-s-act0-check: Дежурная даёт тебе решить, нужен ли разговор с Лёшей прямо сейчас.
+  dance-s-act0-home/vera-dance-s-act0-escort: Вера предлагает безопасную дорогу домой на выбор.
+  pressure-act-1/remarka-lyosha-otpuskaet-ruku-vera: Лёша отпустил руку после вмешательства дежурной.
+  dance-s-act1-friends/vera-dance-s-act1-ask: Вера подстраивается под то, хочется ли тебе разговаривать или молчать.
+  dance-s-act1-wall/marina-dance-s-act1-return: Дежурная обозначила границу Лёше и предлагает выбрать следующий шаг.
   alternative/vera-ya-k-tebe-podoshla: Вера объяснила, зачем подошла. Она тоже не хотела танцевать.
-  observe/remarka-vera-podhodit-lyosha-otpuskaet: Ты можешь отойти к друзьям — Лёша уже отошёл к колонкам.
-  focus/remarka-vera-podhodit-lyosha-otpuskaet: Ты можешь отойти к друзьям — Лёша уже отошёл к колонкам.
+  follow-up/marina-dance-s-fu-ask: Дежурная берёт разговор с Лёшей на себя, а вы выбираете комфортное место.
+  pause/vera-dance-s-pause-care: Вера прямо снимает с тебя вину — отвечает тот, кто удерживал.

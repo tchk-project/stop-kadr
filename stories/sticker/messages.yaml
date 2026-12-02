@@ -39,6 +39,8 @@ lera-ya-emu-vchera-napisala:
   speaker: Лера
   channel: lichnaya-perepiska-s-leroy
   text: '[[Я ему вчера написала, чтобы перестал]]. Опять этот кот. А клей кто-нибудь взял вообще?'
+
+# === WITNESS (ВЕРА): pressure-act-0 (ответить про клей -> 3 шага) ===
 ty-ler-kley-u-menya:
   speaker: Ты
   channel: obschiy-chat-klassa
@@ -46,6 +48,52 @@ ty-ler-kley-u-menya:
 lera-o-super-my-za:
   speaker: Лера
   text: О, супер. Мы за последней партой.
+danya-esche-odin-kot-text:
+  speaker: Даня
+  text: 'Надеюсь, к концу стенгазеты [[никто не уснёт от её голосовых]] 😴'
+vera-stop-danya-group:
+  speaker: Ты
+  text: Дань, не смешно уже — Лера по делу спрашивала про клей, давай без этих шуток.
+danya-davaite-ne-duhnit:
+  speaker: Даня
+  text: 'Ой, ну [[не душни, Вер]], просто стикер.'
+vera-switch-to-work:
+  speaker: Ты
+  text: Просто стикер — это один раз. А мы пошли стенгазету делать, кто хочет помочь — заходите в кабинет музыки.
+remarka-class-backs-vera:
+  speaker: Ремарка
+  channel: scene
+  text: Аня ставит сердечко твоему сообщению и приходит помочь с буквами. Даня больше ничего не пишет, а Лера тихо благодарит тебя у стола.
+vera-argue-danya-group:
+  speaker: Ты
+  text: Сам ты душный со своими тупыми котами, вообще ничего делать не помогаешь!
+remarka-chat-flame-sticker:
+  speaker: Ремарка
+  channel: scene
+  text: В чате класса начинается перепалка, а Лера в личке просит остановиться — ей неловко, что из-за её голосового все ругаются.
+vera-dm-lera-offer:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-leroy
+  text: Лер, я уже иду с клеем. Видела, что Даня снова написал — хочешь, после стенгазеты вместе напишем админу чата?
+lera-dm-answer-plan:
+  speaker: Лера
+  text: 'Да, спасибо! [[Только сейчас давай сначала буквы наклеим]], ладно?'
+vera-respect-lera-pace:
+  speaker: Ты
+  text: Конечно, сначала стенгазета, а потом спокойно соберём скрины и решим, что написать админу.
+remarka-good-teamwork-sticker:
+  speaker: Ремарка
+  channel: scene
+  text: Вы спокойно делаете стенгазету, а потом вместе пишете админу. Поддержка без суеты сработала идеально.
+vera-push-admin-now:
+  speaker: Ты
+  text: Нет, давай прямо сейчас ему напишем, пока он ещё что-нибудь не выдал!
+remarka-lera-stressed-sticker:
+  speaker: Ремарка
+  channel: scene
+  text: Лера напрягается и откладывает ножницы. Помощь работает лучше, когда учитывает темп того, кому помогаешь.
+
+# === WITNESS (ВЕРА): pressure-act-1 (спросить в личке -> 3 шага) ===
 ty-ler-ya-oba-stikera:
   speaker: Ты
   channel: lichnaya-perepiska-s-leroy
@@ -56,6 +104,53 @@ lera-davay-posle-stengazety-i:
 ty-uzhe-v-ryukzake-seychas:
   speaker: Ты
   text: Уже в рюкзаке. Сейчас подойду.
+remarka-after-poster-done:
+  speaker: Ремарка
+  channel: scene
+  caption: После стенгазеты
+  text: 'Вы доклеили заголовок. Лера открывает чат и сомневается: [[«Может, забить? Вдруг админ скажет, что это мелочь»]].'
+vera-reassure-admin:
+  speaker: Ты
+  text: Повторяющаяся насмешка после прямой просьбы перестать — не мелочь. Давай просто спокойно приложим оба скрина без наездов.
+lera-asks-who-writes:
+  speaker: Лера
+  text: 'Ладно, так понятнее. [[Отправим от меня]] или подпишемся вдвоём?'
+vera-both-sign:
+  speaker: Ты
+  text: Давай как тебе спокойнее — я готова подтвердить админу, что видела оба стикера и что это мешает рабочим вопросам.
+remarka-admin-acts-clean:
+  speaker: Ремарка
+  channel: scene
+  text: Админ отвечает быстро и напоминает в чате правило про уважение к сообщениям по делу. Лера выдыхает.
+vera-write-for-lera:
+  speaker: Ты
+  text: Дай я сама всё напишу админу, тебе даже влезать не придётся.
+remarka-vera-took-over:
+  speaker: Ремарка
+  channel: scene
+  text: Админ разбирает жалобу, но Лера слегка напряглась — ей хотелось самой сформулировать, что именно её задело.
+vera-agree-drop-it:
+  speaker: Ты
+  text: Ну да, вдруг правда раздуем на пустом месте — давай лучше забьём.
+remarka-next-day-sticker:
+  speaker: Ремарка
+  channel: scene
+  caption: На следующий день
+  text: На следующий день Лера выкладывает объявление о сборе тетрадей, и под ним [[снова появляется тот же кот]].
+vera-now-act-admin:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-leroy
+  text: Лер, вот уже третий раз — теперь точно пишем админу вместе, это уже система.
+remarka-late-admin-fix:
+  speaker: Ремарка
+  channel: scene
+  text: Вы отправляете все три скрина админу, и стикеры прекращаются. Поддержать Леру получилось, пусть и с задержкой.
+remarka-lera-stops-voice:
+  speaker: Ремарка
+  channel: scene
+  text: Лера удаляет своё голосовое и больше ничего не организует в общем чате. Отмахнуться от проблемы означало отдать чат насмешкам.
+
+# === WITNESS (ВЕРА): alternative (выложить личку в общий -> 3 шага) ===
 ty-rebyat-lera-mne-v:
   speaker: Ты
   channel: obschiy-chat-klassa
@@ -67,53 +162,92 @@ lera-ya-tol-ko-tebe-eto:
   speaker: Лера
   aside: лично тебе
   channel: lichnaya-perepiska-s-leroy
-  text: Я только тебе это сказала. Теперь ещё и за это объясняться.
+  text: '[[Я только тебе это сказала]]. Теперь ещё и за это объясняться.'
 ty-ler-zrya-ya-eto:
   speaker: Ты
-  text: Лер, зря я это в общий написала. Хочешь, я ещё что-нибудь скажу?
+  text: Лер, прости, зря я это в общий написала — хотела заступиться, а вышло наоборот. Хочешь, я удалю сообщение?
 lera-poka-nichego-potom-pogovorim:
   speaker: Лера
-  text: Пока ничего. Потом поговорим.
+  text: '[[Удали, пожалуйста]], а в общий больше ничего за меня не пиши. Потом поговорим.'
+vera-delete-and-respect:
+  speaker: Ты
+  text: Уже удалила. Клей занесу и оставлю на столе, без лишних разговоров — напишешь, когда сама захочешь.
+remarka-vera-respects-boundary:
+  speaker: Ремарка
+  channel: scene
+  text: Ты удаляешь сообщение и уважаешь паузу Леры. Признать утечку лички и не навязываться — честный шаг к исправлению ошибки.
+vera-keep-explaining:
+  speaker: Ты
+  text: Я же как лучше хотела, чтобы все увидели, какой Даня! Не обижайся на меня!
+remarka-lera-shuts-down:
+  speaker: Ремарка
+  channel: scene
+  text: Лера перестаёт отвечать. Когда вместо признания ошибки начинаешь оправдываться «я же как лучше», доверие падает ещё ниже.
+vera-defend-in-group-more:
+  speaker: Ты
+  channel: obschiy-chat-klassa
+  text: Да потому что ты её достал, Дань, вот она и сказала!
+danya-and-lera-upset:
+  speaker: Ремарка
+  channel: scene
+  text: В общем чате спор разгорается ещё сильнее, а [[Лера выходит из кабинета расстроенная]] и не отвечает на твои сообщения.
+vera-apologise-in-person:
+  speaker: Ты
+  channel: scene
+  text: Ты догоняешь Леру в коридоре, приносишь клей и прямо извиняешься за то, что вынесла личку и устроила спор.
+remarka-late-repair-lera:
+  speaker: Ремарка
+  channel: scene
+  text: Лера выдыхает и говорит, что на будущее просит сначала спрашивать, прежде чем писать за неё в общий чат.
+remarka-no-apology-sticker:
+  speaker: Ремарка
+  channel: scene
+  text: Ты уходишь домой с уверенностью, что «заступилась за подругу», но Лера больше не делится с тобой личными переживаниями.
+
+# === WITNESS (ВЕРА): ignore -> 3 шага ===
 lera-ver-ty-kley-to-vzyala:
   speaker: Лера
   channel: lichnaya-perepiska-s-leroy
   text: '[[Вер, ты клей-то взяла? Уже бумагу разложили.]]'
-lera-nashla-kley-v-sosednem:
-  speaker: Лера
-  channel: lichnaya-perepiska-s-leroy
-  caption: Позже
-  text: Нашла клей в соседнем кабинете. Твой уже не неси.
 ty-u-menya-v-ryukzake:
   speaker: Ты
   channel: lichnaya-perepiska-s-leroy
   text: У меня в рюкзаке, сейчас зайду. Извини, пропустила вопрос.
 lera-horosho-ostavlyu-tebe-vtoroy:
   speaker: Лера
-  text: Хорошо, оставлю тебе второй лист.
-danya-ya-kley-prinesu-odin:
-  speaker: Даня
-  text: Я клей принесу. Один тюбик хватит?
-lera-hvatit-my-u-kabineta:
-  speaker: Лера
-  text: Хватит. Мы у кабинета музыки.
-ty-esli-chto-u-menya:
+  text: 'Хорошо, оставлю тебе второй лист. [[Только меня реально задел этот кот]], а в классе все промолчали.'
+vera-validate-lera-rejoin:
   speaker: Ты
-  text: Если что, у меня тоже есть.
-lera-o-beri-u-nas:
-  speaker: Лера
-  text: О, бери. У нас два листа.
-anya-rebyat-vy-golosovoe-slushali:
-  speaker: Аня
-  channel: obschiy-chat-klassa
-  text: Ребят, вы голосовое слушали? Она про клей спрашивает.
-danya-u-menya-tyubik-seychas:
-  speaker: Даня
-  text: У меня тюбик. [[Сейчас занесу]].
-remarka-danya-kladyot-kley-na:
+  text: Прости, что сразу не ответила — я видела стикеры, и Даня реально перегнул. Давай после стенгазеты вместе решим, как это остановить.
+remarka-rejoin-warm:
   speaker: Ремарка
   channel: scene
-  caption: У стола со стенгазетой
-  text: Даня кладёт клей на стол. Ребята раскладывают листы.
+  text: Лера улыбается и кивает. Ты не только принесла клей, но и не оставила её переживание без отклика.
+vera-brush-off-cat:
+  speaker: Ты
+  text: Да забей ты на эти стикеры, главное стенгазету успеть!
+remarka-rejoin-cold:
+  speaker: Ремарка
+  channel: scene
+  text: Клей на столе, стенгазета идёт, но Лера замолкает — ей было важно услышать, что ты заметила не только клей.
+lera-nashla-kley-v-sosednem:
+  speaker: Лера
+  channel: lichnaya-perepiska-s-leroy
+  caption: Позже
+  text: 'Нашла клей в соседнем кабинете. [[Твой уже не неси]].'
+vera-come-help-late:
+  speaker: Ты
+  text: Прости, Лер, я зря закрыла чат — я сейчас подойду помочь вырезать и поддержать тебя, если нужно.
+remarka-late-help-accepted:
+  speaker: Ремарка
+  channel: scene
+  text: Лера сухо отвечает «ладно, заходи». Признать, что пропустила просьбу, и всё-таки прийти помогло сгладить обиду.
+remarka-stay-totally-out:
+  speaker: Ремарка
+  channel: scene
+  text: Ты оставляешь сообщение без ответа. Лера справляется и со стенгазетой, и с Даней в одиночку.
+
+# === SELF (ЛЕРА): старт и pressure ===
 ty-rebyat-zavtra-vstrechaemsya-v:
   speaker: Ты
   channel: obschiy-chat-klassa
@@ -162,6 +296,8 @@ ty-ya-emu-vchera-napisala:
 vera-u-menya-kley-ya:
   speaker: Вера
   text: У меня клей. Я у кабинета. Хочешь, напишу в общий?
+
+# === SELF (ЛЕРА): pressure-act-0 (Вера пишет про клей -> 3 шага) ===
 ty-da-napishi-v-klasse:
   speaker: Ты
   text: Да, напиши в классе, что клей у тебя. Про личку не надо.
@@ -172,6 +308,54 @@ vera-ler-kley-u-menya:
 ty-o-super-my-za:
   speaker: Ты
   text: О, супер. Мы за последней партой.
+anya-private-check-lera:
+  speaker: Аня
+  channel: lichnaya-perepiska-s-veroy
+  text: 'Вера заходит с клеем, а в личке Аня пишет тебе: «Слушай, [[Даня уже второй день этого кота кидает]], может скажем ему или админу?»'
+lera-repeat-boundary-danya:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-daney
+  text: Дань, я вчера просила не кидать этого кота под рабочие голосовые. Повторяю спокойно — мне это мешает.
+danya-self-excuse:
+  speaker: Даня
+  text: 'Да ладно, [[я просто по приколу]], чего ты сразу.'
+lera-clear-final-boundary:
+  speaker: Ты
+  text: Прикол — когда смешно обоим. Если ещё раз кинешь, напишу админу чата.
+remarka-danya-stops-self:
+  speaker: Ремарка
+  channel: scene
+  text: Даня отвечает короткое «ок, понял» и больше не кидает стикер. Спокойная ясная граница сработала без скандала.
+lera-soften-sorry-self:
+  speaker: Ты
+  text: Ну ладно, извини, просто нервничаю из-за стенгазеты...
+remarka-danya-keeps-smug:
+  speaker: Ремарка
+  channel: scene
+  text: Даня присылает ухмыляющийся смайл. Извиняться за свою же законную просьбу не нужно.
+lera-save-screens-with-vera:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-veroy
+  text: Спорить с Даней бесполезно — давай сохраним оба скрина и напишем админу вместе с Аней?
+vera-asks-timing-self:
+  speaker: Вера
+  text: 'Отличная идея! [[Напишем прямо сейчас]] или как только доклеим стенгазету?'
+lera-send-after-poster-self:
+  speaker: Ты
+  text: Как только доклеим стенгазету — спокойно, без спешки, зато всё по делу.
+remarka-poster-and-admin-self:
+  speaker: Ремарка
+  channel: scene
+  text: Вы доделываете стенгазету и спокойно отправляете админу факты. Тебе не пришлось жертвовать ни делом, ни своими границами.
+lera-send-now-self:
+  speaker: Ты
+  text: Давай сейчас — две минуты, зато в чате сразу наведут порядок.
+remarka-fast-order-self:
+  speaker: Ремарка
+  channel: scene
+  text: Админ быстро реагирует, и в чате становится тише. Вы спокойно доклеиваете заголовок.
+
+# === SELF (ЛЕРА): pressure-act-1 (к админу вместе с Верой -> 3 шага) ===
 ty-spasibo-a-posle-stengazety:
   speaker: Ты
   text: Спасибо! А после стенгазеты поможешь написать админу чата класса? Не хочу одна.
@@ -181,6 +365,49 @@ vera-davay-podozhdu-tebya-poka:
 ty-dogovorilis-tut-glavnoe:
   speaker: Ты
   text: Договорились. Тут главное — оба стикера показать.
+vera-draft-check-self:
+  speaker: Вера
+  channel: scene
+  caption: После стенгазеты
+  text: 'Стенгазета готова. Вера открывает черновик для админа: «Напишем спокойно с фактами, [[а скрин твоей вчерашней лички с Даней прикладывать?]]»'
+lera-attach-both-calm:
+  speaker: Ты
+  text: Да, приложим оба стикера и то, что я уже просила перестать — без оскорблений, только факты.
+remarka-admin-asks-lera:
+  speaker: Ремарка
+  text: 'Админ отвечает через пять минут: [[«Поняла, Лер. Мне написать в общий чат напоминание про правила или поговорить с Даней лично?»]]'
+lera-ask-personal-talk:
+  speaker: Ты
+  text: Поговорите, пожалуйста, с Даней лично, чтобы не устраивать разборку на весь класс.
+remarka-quiet-fix-self:
+  speaker: Ремарка
+  text: Админ говорит с Даней лично, и стикеры прекращаются. Ты сама выбрала самый комфортный способ решения.
+lera-ask-class-rule:
+  speaker: Ты
+  text: Лучше общее напоминание про правила чата без имён — чтобы рабочие сообщения не топили стикерами.
+remarka-rule-helps-all:
+  speaker: Ремарка
+  text: Админ закрепляет короткое правило для всех. Стало спокойнее не только тебе, но и всему классу.
+lera-only-group-screens:
+  speaker: Ты
+  text: Личку не хочу показывать — хватит двух скринов из общего чата, где видно, что стикер мешает вопросу.
+remarka-admin-asks-details:
+  speaker: Ремарка
+  text: 'Админ просит уточнить: [[«Ты пробовала уже говорить ему, что тебе неприятно?»]]'
+lera-confirm-briefly:
+  speaker: Ты
+  text: Да, вчера писала ему лично, но сегодня повторилось — поэтому обратилась к вам.
+remarka-admin-respects-privacy:
+  speaker: Ремарка
+  text: Админу хватило твоего подтверждения без пересылки личных переписок. Вопрос закрыли спокойно.
+lera-cancel-complaint:
+  speaker: Ты
+  text: Ой, ладно, не хочу сейчас ничего объяснять — забудьте, пожалуйста.
+remarka-self-backed-out:
+  speaker: Ремарка
+  text: Ты отменяешь обращение на самом последнем шаге. Остановиться можно, но без объяснения админ не поймёт, что это повторялось после отказа.
+
+# === SELF (ЛЕРА): alternative (попросить Веру подколоть в ответ -> 3 шага) ===
 ty-ver-mozhesh-tozhe-nad:
   speaker: Ты
   text: Вер, можешь ему тоже что-нибудь колкое написать? Пусть сам почувствует.
@@ -201,39 +428,57 @@ ty-ver-davay-bol-she-emu:
   text: Вер, давай больше ему не отвечать. Клей у тебя?
 vera-da-nesu-pro-kotov:
   speaker: Вера
-  text: Да, несу. Про котов поговорим потом.
+  text: 'Да, несу. [[Только я не хочу, чтобы он теперь и ко мне цеплялся.]]'
+lera-apologise-to-vera:
+  speaker: Ты
+  text: Прости, Вер, зря я тебя втянула в колкость. Давай сохраним скрины и спокойно напишем админу вместе.
+remarka-vera-relieved-self:
+  speaker: Ремарка
+  channel: scene
+  text: Вера выдыхает и приходит с клеем. Признать, что ответная колкость была лишней, сохранило вашу дружбу.
+lera-blame-danya-only:
+  speaker: Ты
+  text: Ну он сам первый начал, пусть теперь расхлёбывает!
+remarka-vera-cools-self:
+  speaker: Ремарка
+  channel: scene
+  text: Вера приносит клей, но остаётся напряжённой — отвечать колкостью через подругу поставило под удар именно её.
 remarka-na-etom-dubl-zakanchivaetsya:
   speaker: Ремарка
   channel: scene
-  text: Ты кладёшь телефон экраном вниз. Последнее сообщение от Веры остаётся в личке.
+  text: Ты кладёшь телефон экраном вниз. Через десять минут Вера заходит в кабинет с клеем и [[неловко ставит тюбик на край стола]].
+lera-pause-thank-vera:
+  speaker: Ты
+  channel: scene
+  text: Вер, спасибо за клей — и прости, что попросила подколоть его, я просто сорвалась. Сейчас выдохнула.
+remarka-pause-repaired-self:
+  speaker: Ремарка
+  channel: scene
+  text: Вера улыбается и берётся за ножницы. Взять паузу можно, а честное слово подруге сразу сняло напряжение.
+remarka-pause-silent-work:
+  speaker: Ремарка
+  channel: scene
+  text: Вы доклеиваете стенгазету почти молча. Прерваться на паузу можно — за стикеры отвечает Даня, но поговорить с Верой всё равно стоит позже.
+
+# === CALM (СПОКОЙНЫЙ ДУБЛЬ) ===
+danya-ya-kley-prinesu-odin:
+  speaker: Даня
+  text: Я клей принесу. Один тюбик хватит?
+lera-hvatit-my-u-kabineta:
+  speaker: Лера
+  text: Хватит. Мы у кабинета музыки.
+ty-esli-chto-u-menya:
+  speaker: Ты
+  text: Если что, у меня тоже есть.
+lera-o-beri-u-nas:
+  speaker: Лера
+  text: О, бери. У нас два листа.
 ty-hvatit-nesi-pryamo-k:
   speaker: Ты
   text: Хватит, неси прямо к кабинету.
 danya-begu:
   speaker: Даня
   text: Бегу.
-vera-brings-glue:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-leroy
-  text: Лер, я голосовое послушала. Клей захватила, уже иду.
-vera-asks-about-cats:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-leroy
-  text: Лер, хочешь про этого кота сейчас поговорить?
-lera-asks-about-headline:
-  speaker: Лера
-  text: Давай потом. Лучше помоги мне заголовок приклеить.
-lera-defers-cat-talk:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-veroy
-  text: Вер, захвати клей, пожалуйста! А про кота давай потом, когда увидимся.
-lera-repeats-request:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-daney
-  text: Дань, клей — спасибо. А кота под моими голосовыми я правда больше не хочу.
-danya-acknowledges-request:
-  speaker: Даня
-  text: Сорян, Лер, не подумал, что тебя это правда бесит. Больше не буду.
 lera-starts-headline:
   speaker: Ремарка
   channel: scene

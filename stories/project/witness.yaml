@@ -21,62 +21,300 @@ scenes:
       pressure-act-1: Класс ещё не знает, чьи графики. Скажу учительнице до показа.
       alternative: Миша обещал поправить позже. Пока начну с этим файлом.
       ignore: Подключить ноутбук и оставить титульный как есть.
-      observe: Может, Миша успеет до показа. Посмотрю на экран.
-      focus: Поверну ноутбук к Тимуру, чтобы он сам увидел титульный.
   pressure-act-0:
     mode: orange
     messages:
     - ty-mish-u-menya-poka
     - misha-uspel-vot-etot-otkryvay
     - ty-vsyo-otkryla-teper-na
-    outcome:
-    - positive
-    - На экран успели вывести исправленный файл
-    note: Лера предупредила, что подождёт, а Миша успел изменить файл до показа. Имя Тимура видно классу.
+    - anya-project-w-act0-ask
+    question: На титульном теперь все трое, а Аня спрашивает про графики. Как поступишь?
+    choices:
+      project-w-act0-ask: Спрошу Тимура в личке, как ему удобнее — выйти или отдать озвучку Ане.
+      project-w-act0-start: Запущу показ сразу, раз имя на экране — разберутся по ходу.
     review:
       signals:
       - start/timur-a-grafiki-ya-vsyo
       - pressure/misha-ler-otkryvay-chto-skinul
-      effect: Лера предупредила, что подождёт, а Миша успел изменить файл до показа. Имя Тимура видно классу.
+      effect: Ты предупредила, что подождёшь, и Миша успел прислать файл с тремя именами до показа.
+  project-w-act0-ask:
+    mode: orange
+    messages:
+    - ty-project-w-act0-ask-tim
+    - timur-project-w-act0-answer
+    - remarka-project-w-act0-nod
+    question: Тимур выбрал остаться на месте и подсказывать из зала. Как поможешь?
+    choices:
+      project-w-act0-slides: Перелистаю его графики с ноутбука в темпе Ани.
+      project-w-act0-check: После защиты сверю, что в сданном файле сохранились все три имени.
+    review:
+      signals:
+      - pressure-act-0/anya-project-w-act0-ask
+      effect: Ты дала Тимуру самому выбрать, выходить ли к доске, без давления на старте.
+  project-w-act0-slides:
+    mode: orange
+    messages:
+    - ty-project-w-act0-slides
+    - timur-project-w-act0-slides-ok
+    outcome:
+    - positive
+    - Имя на экране, а Тимур сам выбрал формат участия
+    note: Ты дождалась исправленного файла, уточнила желание Тимура и взяла переключение слайдов на себя.
+    review:
+      signals:
+      - project-w-act0-ask/remarka-project-w-act0-nod
+      effect: Вы договорились о роли на защите, и Тимуру не пришлось выходить к доске против желания.
+  project-w-act0-check:
+    mode: orange
+    messages:
+    - lera-checks-submission
+    outcome:
+    - positive
+    - И на экране, и в сданном файле указаны все трое
+    note: Ты убедилась, что класс видел исправленный титульный и что именно эта версия осталась в сданной работе.
+    review:
+      signals:
+      - project-w-act0-ask/remarka-project-w-act0-nod
+      effect: После защиты ты проверила сданную презентацию — все три имени на месте.
+  project-w-act0-start:
+    mode: yellow
+    messages:
+    - remarka-project-w-act0-start
+    question: Аня сбилась на цифре из графика Тимура. Как поможешь с ноутбука?
+    choices:
+      project-w-act0-pause: Придержу слайд и дам слово Тимуру — расчёты делал он.
+      project-w-act0-skip: Быстро перелистну дальше, чтобы не задерживаться.
+    review:
+      signals:
+      - pressure-act-0/anya-project-w-act0-ask
+      effect: Вы не договорились о графиках заранее, и Ане пришлось разбираться с чужими цифрами на ходу.
+  project-w-act0-pause:
+    mode: orange
+    messages:
+    - ty-project-w-act0-pause
+    - timur-project-w-act0-digit
+    outcome:
+    - positive
+    - Тимур спокойно подсказал цифру с места
+    note: Ты не перелистывала в спешке и помогла классу услышать автора расчётов.
+    review:
+      signals:
+      - project-w-act0-start/remarka-project-w-act0-start
+      effect: Тимур уверенно назвал цифру с места, и выступление продолжилось ровно.
+  project-w-act0-skip:
+    mode: yellow
+    messages:
+    - remarka-project-w-act0-skip
+    outcome:
+    - mixed
+    - Имя было на экране, но часть с графиками скомкали
+    note: Титульный исправили вовремя, но из-за спешки класс почти не услышал работу Тимура.
+    review:
+      signals:
+      - project-w-act0-start/remarka-project-w-act0-start
+      effect: Ты перелистнула слайд, не дав Тимуру подсказать данные.
   pressure-act-1:
     mode: orange
     messages:
     - ty-marina-sergeevna-u-nas
     - marina-sergeevna-vizhu-podpis-timur
     - timur-ya-delal-grafiki-a
-    outcome:
-    - positive
-    - Учительница дала Тимуру слово до защиты
-    note: Ты показала графики учительнице. Тимур ей рассказал о своей работе до выступления. Классу проект ещё не представили.
+    - misha-project-w-act1-frown
+    question: Учительница узнала о Тимуре, но на ноутбуке ещё старый титульный. Как поступишь?
+    choices:
+      project-w-act1-wait: Попрошу Мишу всё равно скинуть новый титульный до показа.
+      project-w-act1-old: Оставлю старый файл, раз учительница уже в курсе.
     review:
       signals:
       - start/timur-a-grafiki-ya-vsyo
       - pressure/misha-ler-otkryvay-chto-skinul
-      effect: Ты показала графики учительнице. Тимур ей рассказал о своей работе до выступления. Классу проект ещё не представили.
+      effect: Ты показала графики учительнице до начала защиты, и Тимур смог сам назвать свой вклад.
+  project-w-act1-wait:
+    mode: orange
+    messages:
+    - ty-project-w-act1-wait
+    - misha-tim-stoy-uspel-ler
+    - timur-project-w-act1-seat-q
+    question: Титульный исправили, а Тимур спрашивает, обязан ли он теперь идти к доске. Что ответишь?
+    choices:
+      project-w-act1-seat: Скажу, что выходить не обязательно — имя уже и на экране, и у учительницы.
+      project-w-act1-choice: Предложу самому выбрать — выйти на один график или остаться на месте.
+    review:
+      signals:
+      - pressure-act-1/misha-project-w-act1-frown
+      effect: Ты настояла на новом файле, и Миша успел прислать его до старта.
+  project-w-act1-seat:
+    mode: orange
+    messages:
+    - ty-project-w-act1-seat
+    - timur-project-w-act1-seat-ok
+    outcome:
+    - positive
+    - Авторство указано, и Тимур спокойно остался на месте
+    note: Учительница и класс видят всех троих авторов, а право не выходить к доске осталось за Тимуром.
+    review:
+      signals:
+      - project-w-act1-wait/timur-project-w-act1-seat-q
+      effect: Ты подтвердила, что авторство не обязывает стоять у доски.
+  project-w-act1-choice:
+    mode: orange
+    messages:
+    - ty-project-w-act1-choice
+    - timur-project-w-act1-choice-ok
+    outcome:
+    - positive
+    - Тимур сам выбрал, какую часть показать классу
+    note: Когда вопрос с именем решили заранее, Тимур смог спокойно выбрать комфортную роль в защите.
+    review:
+      signals:
+      - project-w-act1-wait/timur-project-w-act1-seat-q
+      effect: Тимур решил выйти только на один короткий график.
+  project-w-act1-old:
+    mode: yellow
+    messages:
+    - remarka-project-w-act1-old
+    - timur-project-w-act1-submit-q
+    question: После урока Тимур спрашивает про файл для сдачи. Что сделаешь?
+    choices:
+      project-w-act1-submit: Проверим вместе прямо сейчас и сдадим версию с тремя именами.
+      project-w-act1-misha: Отправлю к Мише — файл собирал он.
+    review:
+      signals:
+      - pressure-act-1/misha-project-w-act1-frown
+      effect: Учительница объявила троих вслух, но на стене остался старый слайд с двумя именами.
+  project-w-act1-submit:
+    mode: orange
+    messages:
+    - ty-project-w-act1-submit
+    - remarka-project-w-act1-submit-ok
+    outcome:
+    - positive
+    - В сданный файл вошли все три автора
+    note: На экране висела старая версия, но ты проверила сданный документ вместе с Тимуром.
+    review:
+      signals:
+      - project-w-act1-old/timur-project-w-act1-submit-q
+      effect: Вы вместе обновили титульный перед сдачей учительнице.
+  project-w-act1-misha:
+    mode: yellow
+    messages:
+    - ty-project-w-act1-misha
+    - remarka-project-w-act1-misha
+    outcome:
+    - mixed
+    - Учительница слышала про Тимура, но файл ты не проверила
+    note: До защиты ты помогла учительнице узнать о графиках, но проверка итогового файла снова осталась на самом Тимуре.
+    review:
+      signals:
+      - project-w-act1-old/timur-project-w-act1-submit-q
+      effect: Ты переадресовала вопрос Мише, не проверив сданную версию.
   alternative:
     mode: yellow
     messages:
     - ty-ladno-togda-otkryvayu-etot
     - marina-sergeevna-proekt-mishi-i
     - timur-ya-vchera-eti-grafiki
-    outcome:
-    - negative
-    - На защите представили только двух авторов
-    note: Лера торопилась, а первой на экране появилась старая версия. Миша обещал правку позже, но к тому времени проект уже представили классу. Ещё можно рассказать учительнице, кто сделал графики.
+    question: Защита прошла без имени Тимура на экране. Как поступишь сейчас?
+    choices:
+      project-w-alt-fix: Подойду с Тимуром к учительнице и попрошу Мишу прислать исправленный файл.
+      project-w-alt-wait: Успокою Тимура — Миша же обещал поправить файл для сдачи.
     review:
       signals:
       - start/timur-a-grafiki-ya-vsyo
       - pressure/misha-ler-otkryvay-chto-skinul
-      effect: Лера торопилась, а первой на экране появилась старая версия. Миша обещал правку позже, но к тому времени проект уже представили классу. Ещё можно рассказать учительнице, кто сделал графики.
+      effect: Ты поторопилась и показала старую версию. Классу представили только двух авторов.
       miss: true
+      repair: project-w-alt-fix
+      recovery: Учительница узнала о вкладе Тимура, а файл для сдачи обновили.
+  project-w-alt-fix:
+    mode: orange
+    messages:
+    - ty-project-w-alt-fix
+    - misha-project-w-alt-v2
+    question: Миша прислал обновлённый файл для сдачи. Что сделаешь дальше?
+    choices:
+      project-w-alt-verify: Открою файл при Тимуре и проверю титульный перед сдачей.
+      project-w-alt-apologise: Отдельно извинюсь перед Тимуром — зря я не подождала до защиты.
+    review:
+      signals:
+      - alternative/timur-ya-vchera-eti-grafiki
+      effect: Ты сказала учительнице о своей ошибке и добилась исправленной версии для сдачи.
+  project-w-alt-verify:
+    mode: orange
+    messages:
+    - ty-project-w-alt-verify
+    - timur-project-w-alt-verify-ok
+    outcome:
+    - positive
+    - Ошибку исправили и проверили файл для сдачи
+    note: Показ классу уже прошёл, но учительница знает о графиках, а Тимур сам убедился, что его имя в сданной работе.
+    review:
+      signals:
+      - project-w-alt-fix/misha-project-w-alt-v2
+      effect: Вы вместе сверили титульный, и сданный файл точно содержит три имени.
+  project-w-alt-apologise:
+    mode: orange
+    messages:
+    - ty-project-w-alt-apologise
+    - timur-project-w-alt-apologise-ok
+    outcome:
+    - positive
+    - Ты признала ошибку перед Тимуром и учительницей
+    note: Вместо оправданий ты честно сказала Тимуру, что нужно было подождать, и довела правку до учительницы.
+    review:
+      signals:
+      - project-w-alt-fix/misha-project-w-alt-v2
+      effect: Тимур услышал честное извинение и увидел, что вопрос закрыт.
+  project-w-alt-wait:
+    mode: yellow
+    messages:
+    - ty-project-w-alt-wait
+    - remarka-project-w-alt-usb
+    question: Миша протягивает учительнице флешку со старым файлом. Что сделаешь?
+    choices:
+      project-w-alt-stop: Остановлю Мишу у стола и напомню заменить файл.
+      project-w-alt-ignore: Не вмешаюсь — они соавторы, пусть сами разбираются.
+    review:
+      miss: true
+      signals:
+      - alternative/timur-ya-vchera-eti-grafiki
+      effect: Ты положилась на обещание Миши, и в итоге он чуть не сдал старую версию.
+      repair: project-w-alt-stop
+      recovery: Ты остановила сдачу старого файла в последний момент.
+  project-w-alt-stop:
+    mode: orange
+    messages:
+    - ty-project-w-alt-stop
+    - misha-project-w-alt-stop-ok
+    outcome:
+    - mixed
+    - Имя успели вернуть хотя бы в файл для сдачи
+    note: На самой защите Тимура не назвали, но ты остановила сдачу старой версии на флешке.
+    review:
+      signals:
+      - project-w-alt-wait/remarka-project-w-alt-usb
+      effect: Миша спохватился и записал исправленный файл.
+  project-w-alt-ignore:
+    mode: yellow
+    messages:
+    - remarka-project-w-alt-ignore
+    outcome:
+    - negative
+    - Тимура не оказалось ни на экране, ни в сданном файле
+    note: Обещание «поправить потом» так и не сработало, а ты оба раза прошла мимо, когда могла помочь.
+    review:
+      miss: true
+      signals:
+      - project-w-alt-wait/remarka-project-w-alt-usb
+      effect: В сдачу ушла версия без имени Тимура.
   ignore:
     mode: white
     messages:
     - timur-ler-uzhe-na-ekran
     question: Тимур у ноутбука. Какой файл покажешь?
     choices:
-      stay: Запустить показ с первым файлом.
       rejoin: Задержать показ на минуту.
+      stay: Запустить показ с первым файлом.
     review:
       miss: true
       signals:
@@ -85,28 +323,86 @@ scenes:
       effect: На ноутбуке всё ещё первый вариант. Тимур подошёл узнать, успели ли исправить титульный.
       repair: rejoin
       recovery: Лера дождалась файла с тремя именами.
-  stay:
-    mode: white
-    messages:
-    - marina-sergeevna-proekt-mishi-i-2
-    outcome:
-    - mixed
-    - Классу представили двух авторов
-    note: Учительница прочитала титульный с двумя именами. К этому моменту исправить файл для первого показа уже не успели.
-    review:
-      miss: true
-      signals:
-      - ignore/timur-ler-uzhe-na-ekran
-      effect: Учительница прочитала титульный с двумя именами. К этому моменту исправить файл для первого показа уже не успели.
   rejoin:
     mode: orange
     messages:
     - ty-eschyo-ne-vyvela-mish
     - misha-vsyo-derzhi-novyy-fayl
+    question: Исправленный файл у тебя, у доски уже ждут. Как завершишь подготовку?
+    choices:
+      project-w-rejoin-show: Выведу новый файл и покажу Тимуру, что все три имени видны на стене.
+      project-w-rejoin-help: Предложу Тимуру листать его графики самой, если не хочет к доске.
+    review:
+      signals:
+      - ignore/timur-ler-uzhe-na-ekran
+      effect: Ты придержала показ на минуту, и Миша передал файл с тремя именами.
+  project-w-rejoin-show:
+    mode: orange
+    messages:
+    - ty-project-w-rejoin-show
+    - timur-project-w-rejoin-show-ok
     outcome:
     - positive
-    - Лера дождалась файла с тремя именами
-    note: Пока на доске заставка. Исправленный файл Миша передал тебе, и его уже можно показать классу.
+    - На экране все три имени, и Тимур это видит
+    note: Ты успела исправить паузу, дождалась нового файла и убедилась, что Тимур видит своё имя на стене.
+    review:
+      signals:
+      - rejoin/misha-vsyo-derzhi-novyy-fayl
+      effect: Тимур проверил титульный на экране и поблагодарил за ожидание.
+  project-w-rejoin-help:
+    mode: orange
+    messages:
+    - ty-project-w-rejoin-help
+    - timur-project-w-rejoin-help-ok
+    outcome:
+    - positive
+    - Имя на экране, а переключение слайдов ты взяла на себя
+    note: Ты дождалась нового файла и сняла с Тимура давление по поводу выхода к доске.
+    review:
+      signals:
+      - rejoin/misha-vsyo-derzhi-novyy-fayl
+      effect: Тимур спокойно согласился, чтобы слайды листала ты.
+  stay:
+    mode: white
+    messages:
+    - marina-sergeevna-proekt-mishi-i-2
+    question: Учительница назвала только двоих. Что сделаешь после выступления?
+    choices:
+      project-w-stay-credit: Подниму руку и скажу учительнице, что графики делал Тимур.
+      project-w-stay-silent: Долистаю слайды молча и закрою ноутбук.
+    review:
+      miss: true
+      signals:
+      - ignore/timur-ler-uzhe-na-ekran
+      effect: Ты вывела первый файл, и учительница объявила только двух авторов.
+      repair: project-w-stay-credit
+      recovery: Ты уточнила авторство графиков после выступления.
+  project-w-stay-credit:
+    mode: orange
+    messages:
+    - ty-project-w-stay-credit
+    - marina-project-w-stay-credit-ok
+    outcome:
+    - mixed
+    - Учительница узнала о вкладе Тимура уже после показа
+    note: Титульный для класса уже не переиграть, но ты не промолчала до конца и исправила оценку работы Тимура.
+    review:
+      signals:
+      - stay/marina-sergeevna-proekt-mishi-i-2
+      effect: Марина Сергеевна поблагодарила за уточнение и учла работу Тимура.
+  project-w-stay-silent:
+    mode: white
+    messages:
+    - remarka-project-w-stay-silent
+    outcome:
+    - negative
+    - Класс так и не узнал, кто делал графики
+    note: Ты дважды проигнорировала момент, когда могла восстановить имя Тимура, и его работа осталась невидимой.
+    review:
+      miss: true
+      signals:
+      - stay/marina-sergeevna-proekt-mishi-i-2
+      effect: Ты закрыла ноутбук молча, и про вклад Тимура никто не услышал.
   calm:
     mode: yellow
     messages:
@@ -138,85 +434,6 @@ scenes:
     - positive
     - Тимур остаётся автором и выбирает помощь со слайдами
     note: Лера предложила помощь с ноутбуком. Тимур решил, чего хочет сам, и попросит Аню выступить.
-  observe:
-    mode: yellow
-    messages:
-    - misha-tim-stoy-uspel-ler
-    - remarka-lera-otkryvaet-vtoroy-fayl
-    - anya-teper-troe-timur-tozhe
-    question: На экране три автора. Что сделаешь теперь?
-    choices:
-      observe-ease: Все три имени на месте. Послушаю выступление.
-      observe-watch: После защиты открою сданный файл и сверю титульный.
-    review:
-      signals:
-      - start/timur-a-grafiki-ya-vsyo
-      - pressure/misha-ler-otkryvay-chto-skinul
-      effect: Миша успел прислать новый файл, ты открыла его на экране, и Аня проверила титульный.
-  observe-ease:
-    mode: yellow
-    messages:
-    - marina-sergeevna-vizhu-tryoh-avtorov
-    outcome:
-    - positive
-    - Учительница увидела на экране трёх авторов
-    note: Марина Сергеевна увидела на экране имена троих и предложила начать защиту.
-    review:
-      signals:
-      - observe/anya-teper-troe-timur-tozhe
-      effect: Марина Сергеевна увидела все три имени на экране и предложила начать защиту.
-  observe-watch:
-    mode: orange
-    messages:
-    - lera-checks-submission
-    outcome:
-    - positive
-    - В сданном файле остались имена всех троих
-    note: Теперь ты видела обе версии, на экране и в сданном файле. В обеих указан Тимур.
-    review:
-      signals:
-      - observe/anya-teper-troe-timur-tozhe
-      effect: После защиты ты сверила сданный файл и убедилась, что все три имени сохранились.
-  focus:
-    mode: orange
-    messages:
-    - lera-shows-laptop
-    - misha-tim-stoy-uspel-ler
-    - remarka-lera-otkryvaet-vtoroy-fayl
-    - anya-teper-troe-timur-tozhe
-    question: На экране три автора. Что сделаешь теперь?
-    choices:
-      focus-ease: Все три имени на месте. Послушаю выступление.
-      focus-watch: После защиты открою сданный файл и сверю титульный.
-    review:
-      signals:
-      - start/timur-a-grafiki-ya-vsyo
-      - pressure/misha-ler-otkryvay-chto-skinul
-      effect: Ты показала Тимуру экран, Миша прислал исправленный файл, и ты вывела его на проектор.
-  focus-ease:
-    mode: yellow
-    messages:
-    - marina-sergeevna-vizhu-tryoh-avtorov
-    outcome:
-    - positive
-    - Учительница увидела на экране трёх авторов
-    note: Марина Сергеевна увидела на экране имена троих и предложила начать защиту.
-    review:
-      signals:
-      - focus/anya-teper-troe-timur-tozhe
-      effect: Марина Сергеевна увидела все три имени на экране и предложила начать защиту.
-  focus-watch:
-    mode: orange
-    messages:
-    - lera-checks-submission
-    outcome:
-    - positive
-    - В сданном файле остались имена всех троих
-    note: Теперь ты видела обе версии, на экране и в сданном файле. В обеих указан Тимур.
-    review:
-      signals:
-      - focus/anya-teper-troe-timur-tozhe
-      effect: После защиты ты сверила сданный файл и убедилась, что все три имени сохранились.
   calm-watch:
     mode: orange
     messages:
@@ -228,6 +445,15 @@ scenes:
 cues:
   start/timur-a-grafiki-ya-vsyo: Тимур попросил указать его работу. На выступление он ещё не соглашался.
   pressure/misha-ler-otkryvay-chto-skinul: Класс увидит титульный раньше, чем в нём появится имя.
+  pressure-act-0/anya-project-w-act0-ask: Имя вернули, но формат участия Тимура ещё не обсудили.
+  project-w-act0-ask/remarka-project-w-act0-nod: Защита начинается прямо сейчас — важно поддержать договорённость.
+  project-w-act0-start/remarka-project-w-act0-start: Без договорённости Ане трудно быстро ответить за чужие расчёты.
+  pressure-act-1/misha-project-w-act1-frown: Миша недоволен, но на экране всё ещё старый титульный.
+  project-w-act1-wait/timur-project-w-act1-seat-q: Тимур переживает, что возврат имени автоматически обяжет его выступать.
+  project-w-act1-old/timur-project-w-act1-submit-q: Устного объявления мало, если в итоговом документе останется старая версия.
+  alternative/timur-ya-vchera-eti-grafiki: Тимур вложил вечер в графики, но класс услышал только два имени.
+  project-w-alt-fix/misha-project-w-alt-v2: Новый файл пришёл, осталось закрепить результат перед сдачей.
+  project-w-alt-wait/remarka-project-w-alt-usb: Обещание «впишу потом» забылось в момент сдачи флешки.
   ignore/timur-ler-uzhe-na-ekran: Пока показ не начался, у Леры есть возможность подождать исправленный файл.
-  observe/anya-teper-troe-timur-tozhe: Аня у экрана заметила имя Тимура на первом слайде нового файла.
-  focus/anya-teper-troe-timur-tozhe: Аня у экрана заметила имя Тимура на первом слайде нового файла.
+  rejoin/misha-vsyo-derzhi-novyy-fayl: Новый файл на руках — важно убедиться, что его видят и Тимур, и класс.
+  stay/marina-sergeevna-proekt-mishi-i-2: На старте прозвучали только два имени — уточнить авторство всё ещё можно.

@@ -46,10 +46,10 @@ test('Timur can enjoy his playlist, and Anya can put her phone away after her re
 
 test('Anya already knows Timur will keep her stop private on the route where he answered her', () => {
   const {story} = build('geopoint', 'witness');
-  const focused = story['focus-watch'].lines;
-  const observed = story['observe-watch'].lines;
-  assert.equal(focused[0].channel.kind, 'private');
-  assert.match(focused[0].parts.text, /написал.*автобус/);
-  assert.doesNotMatch(focused.at(-1).parts.text, /гадала/);
-  assert.match(observed.at(-1).parts.text, /гадала/);
+  const answered = story['geo-w-act1-update'].lines;
+  const silent = story['geo-w-act0-wait'].lines;
+  assert.equal(answered[0].channel.kind, 'private');
+  assert.match(answered[0].parts.text, /написал.*автобус/);
+  assert.doesNotMatch(answered.at(-1).parts.text, /гада/);
+  assert.match(silent.at(-1).parts.text, /гада/);
 });
