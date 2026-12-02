@@ -14,14 +14,12 @@ scenes:
     - timur-ya-voobsche-uzhe-ehat
     - trener-cherez-pyat-minut-edem
     continuation: true
-    question: Что ты сделаешь до выезда?
+    question: До выезда пять минут. Что ты сделаешь?
     choices:
-      alternative: Может, один припев снимет вопрос. Предложу Тимуру подпеть вместе.
       pressure-act-0: Тимуру назначили условие за место. Предложу соседнее без песни.
       pressure-act-1: Костя решает за весь автобус. Скажу тренеру перед выездом.
-      ignore: Сесть в автобус. Про песни поболтают и забудут.
-      observe: Посадка только началась. Посмотрю, кто куда сядет.
-      focus: Останусь рядом с Тимуром, пока команда заходит в автобус.
+      alternative: Может, один припев снимет вопрос. Предложу Тимуру подпеть вместе.
+      ignore: Сяду в автобус — про песни поболтают и забудут.
   pressure-act-0:
     mode: orange
     messages:
@@ -31,54 +29,296 @@ scenes:
     - remarka-iz-kolonki-vdrug-slyshno
     - remarka-timur-priotkryl-rot-i
     - trener-mish-ya-u-peredney
-    question: Ты рядом с Тимуром. Что сделаешь?
+    question: Из колонки прозвучало имя Тимура, и он замер без голоса. Что сделаешь?
     choices:
-      pressure-act-0-next-0: Тихо спрошу, хочет ли он, чтобы я попросил выключить колонку.
-      pressure-act-0-next-1: Останусь рядом. Предложу Тимуру написать мне, если так удобнее.
+      pressure-act-0-next-0: Тихо спрошу, хочет ли он, чтобы я попросил тренера выключить колонку.
+      pressure-act-0-next-1: Останусь рядом и предложу написать мне в телефон, если так удобнее.
     review:
       signals:
       - pressure/kostya-togda-sadish-sya-otdel-no-s
       - pressure/timur-ya-voobsche-uzhe-ehat
-      effect: Тимур смог занять место рядом. Вы ещё не обсуждали со всей командой, что будет с другими новичками.
+      effect: Тимур сел рядом с тобой без условий, но после имени из колонки его сковало.
+  pressure-act-0-next-0:
+    mode: orange
+    messages:
+    - remarka-timur-kivaet-ty-peredayosh
+    - kostya-nu-ty-i-tihonya
+    question: Колонку выключили, но Костя цепляет Тимура при всех («говорить разучился?»). Как ответишь?
+    choices:
+      team-w-defend-calm: Спокойно скажу Косте, что петь — только по желанию, и закрою тему.
+      team-w-laugh-off: Отшучусь «да он просто стеснительный, отстань».
+    review:
+      signals:
+      - pressure-act-0/trener-mish-ya-u-peredney
+      effect: По кивку Тимура ты попросил тренера выключить колонку.
+  team-w-defend-calm:
+    mode: yellow
+    messages:
+    - misha-defend-timur-calm
+    - remarka-sasha-backs-misha
+    outcome:
+    - positive
+    - Граница удержана спокойно, а Саша поддержал тебя
+    note: Спокойная фраза без насмешек и ярлыков помогает остальной команде тоже встать на сторону уважения.
+    review:
+      signals:
+      - pressure-act-0-next-0/kostya-nu-ty-i-tihonya
+      effect: Ты спокойно остановил подначку Кости, и Саша сразу подхватил поддержку.
+  team-w-laugh-off:
+    mode: white
+    messages:
+    - misha-laugh-off-kostya
+    - remarka-timur-turns-window
+    outcome:
+    - mixed
+    - Колонку выключили, но ярлык «стеснительный» смутил Тимура
+    note: Даже когда хочешь защитить друга, навешивать на него ярлык при всём автобусе добавляет неловкости.
+    review:
+      miss: true
+      signals:
+      - pressure-act-0-next-0/kostya-nu-ty-i-tihonya
+      effect: Ты назвал Тимура «стеснительным» при всех, и он закрылся у окна.
+  pressure-act-0-next-1:
+    mode: orange
+    messages:
+    - remarka-timur-dostayot-telefon-na
+    question: Тимур написал на экране, что ему стыдно за пропавший голос. Что ответишь?
+    choices:
+      team-w-normalize-text: Напишу прямо, что от такого крика в колонку замирают многие — в этом нет стыда.
+      team-w-dismiss-text: Напишу «забей, в следующий раз просто спой припев — быстрее отстанут».
+    review:
+      signals:
+      - pressure-act-0/trener-mish-ya-u-peredney
+      effect: Переписка рядом сняла давление вслух, и Тимур смог написать, что чувствует.
+  team-w-normalize-text:
+    mode: yellow
+    messages:
+    - misha-text-normalize
+    - remarka-timur-smiles-text
+    outcome:
+    - positive
+    - Тимур выдохнул без стыда, и дорога прошла спокойно
+    note: Простая нормализация без советов «перебороть себя» возвращает человеку уверенность быстрее всего.
+    review:
+      signals:
+      - pressure-act-0-next-1/remarka-timur-dostayot-telefon-na
+      effect: Ты поддержал Тимура в переписке и снял стыд за непроизвольную паузу.
+  team-w-dismiss-text:
+    mode: white
+    messages:
+    - misha-text-dismiss
+    - remarka-timur-stays-quiet
+    outcome:
+    - mixed
+    - Вы сидите рядом, но совет «просто спеть» обесценил его отказ
+    note: Предлагать уступить давлению «чтобы отстали» даёт понять новичку, что его границы здесь не защищают.
+    review:
+      miss: true
+      signals:
+      - pressure-act-0-next-1/remarka-timur-dostayot-telefon-na
+      effect: Вместо поддержки ты посоветовал в следующий раз всё-таки спеть.
   pressure-act-1:
     mode: orange
     messages:
     - ty-trener-timuru-skazali-ne
     - trener-sadites-s-kostey-ya
     - timur-mish-kin-mne-kurtku
-    outcome:
-    - positive
-    - У Тимура есть место, тренер знает про условие
-    note: Пока вы садитесь, тренер может сам разобраться с условием про микрофон. Личное сообщение Тимура ты при всех не зачитывал.
+    - kostya-nastuchal-treneru
+    question: Тренер пошёл говорить с Костей, а Костя шипит, что ты «побежал жаловаться». Как ответишь?
+    choices:
+      team-w-explain-tradition: Прямо скажу Косте, что традиция — это по желанию, а отсаживать одного несправедливо.
+      team-w-soften-kostya: Попробую сгладить — «да я просто хотел быстрее поехать, не злись».
     review:
       signals:
       - pressure/kostya-togda-sadish-sya-otdel-no-s
       - pressure/timur-ya-voobsche-uzhe-ehat
-      effect: Пока вы садитесь, тренер может сам разобраться с условием про микрофон. Личное сообщение Тимура ты при всех не зачитывал.
+      effect: Ты спокойно сказал тренеру об условии за место, не зачитывая личное сообщение Тимура при всех.
+  team-w-explain-tradition:
+    mode: yellow
+    messages:
+    - misha-explain-tradition
+    - remarka-kostya-backs-down
+    question: Костя отошёл. Как поможешь Тимуру освоиться в поездке?
+    choices:
+      team-w-connect-sasha: Позову Сашу через проход — вместе поболтаем о матче.
+      team-w-quiet-bus: Просто надену наушники и поеду молча до стадиона.
+    review:
+      signals:
+      - pressure-act-1/kostya-nastuchal-treneru
+      effect: Ты спокойно отстоял позицию перед Костей, и он перестал спорить.
+  team-w-connect-sasha:
+    mode: yellow
+    messages:
+    - misha-connect-with-sasha
+    - remarka-team-friendly
+    outcome:
+    - positive
+    - Тренер закрыл давление, а вы с Сашей включили Тимура в команду
+    note: Защита от взрослого плюс тёплое включение от ребят превратили тяжёлый старт в нормальный командный выезд.
+    review:
+      signals:
+      - pressure-act-1/kostya-nastuchal-treneru
+      effect: Вы с Сашей перевели поездку в разговор об игре, и Тимур почувствовал себя частью команды.
+  team-w-quiet-bus:
+    mode: yellow
+    messages:
+    - misha-keep-quiet-bus
+    - remarka-awkward-ride
+    outcome:
+    - positive
+    - У Тимура есть место, хотя дорога прошла в напряжённой тишине
+    note: Защитить новичка получилось, а короткий разговор о матче помог бы ещё быстрее снять неловкость.
+    review:
+      signals:
+      - pressure-act-1/kostya-nastuchal-treneru
+      effect: Ты ушёл в наушники до стадиона, оставив Тимура гадать, как к нему относятся.
+  team-w-soften-kostya:
+    mode: orange
+    messages:
+    - misha-apologise-to-kostya
+    - timur-heard-misha
+    question: Тимур услышал и спрашивает, не пересесть ли ему подальше, чтобы из-за него не ругались. Что скажешь?
+    choices:
+      team-w-reassure: Скажу твёрдо, что он ни при чём и едет со мной.
+      team-w-let-move: Отвечу «ну как хочешь, в конце свободно».
+    review:
+      signals:
+      - pressure-act-1/kostya-nastuchal-treneru
+      effect: Попытка оправдаться перед Костей заставила Тимура почувствовать себя виноватым.
+  team-w-reassure:
+    mode: yellow
+    messages:
+    - misha-reassure-timur
+    - remarka-timur-stays-ok
+    outcome:
+    - positive
+    - Ты вовремя поддержал Тимура, и он спокойно поехал с тобой
+    note: Новичку важно услышать прямо, что конфликт возник не из-за него, а из-за навязанного условия.
+    review:
+      signals:
+      - team-w-soften-kostya/timur-heard-misha
+      effect: Ты снял с Тимура чувство вины и остался ехать вместе с ним.
+  team-w-let-move:
+    mode: white
+    messages:
+    - misha-let-timur-move
+    - remarka-timur-moves-back
+    outcome:
+    - mixed
+    - Тренер помог, но Тимур всё равно ушёл в последний ряд один
+    note: Когда уступаешь давлению Кости из страха ссоры, новичок остаётся в изоляции.
+    review:
+      miss: true
+      signals:
+      - team-w-soften-kostya/timur-heard-misha
+      effect: Ты отпустил Тимура в конец автобуса одного.
   alternative:
     mode: yellow
     messages:
     - ty-tim-davay-odnu-pesnyu
     - timur-ya-i-tebe-dolzhen
     - remarka-kogda-otkryvayutsya-dveri-avtobusa
-    outcome:
-    - negative
-    - Тимур сел один
-    note: Ты предложил Тимуру компанию, но за место рядом ему всё ещё предстояло выступить. Он уже отказался. Можно подойти на остановке, извиниться и предложить свободное место без условий.
+    question: Тимур прошёл мимо и сел один в самом конце. Что сделаешь до выезда?
+    choices:
+      team-w-walk-apologise: Подойду к нему в конец салона, извинюсь за песню и предложу пересесть рядом без условий.
+      team-w-stay-front: Останусь на своём месте — сам же отказался.
     review:
+      miss: true
       signals:
       - pressure/kostya-togda-sadish-sya-otdel-no-s
       - pressure/timur-ya-voobsche-uzhe-ehat
-      effect: Ты предложил Тимуру компанию, но за место рядом ему всё ещё предстояло выступить. Он уже отказался. Можно подойти на остановке, извиниться и предложить свободное место без условий.
+      effect: Ты предложил подпеть, но за место рядом Тимуру всё равно приходилось выступать — он ушёл сидеть один.
+      repair: team-w-walk-apologise
+      recovery: Ты подошёл в конец салона и честно извинился за условие с песней.
+  team-w-walk-apologise:
+    mode: orange
+    messages:
+    - misha-walk-to-timur
+    - timur-hesitates-seat
+    question: Тимур настороженно уточняет, точно ли больше не будет разговоров про микрофон. Что ответишь?
+    choices:
+      team-w-promise: Пообещаю прямо — никакого микрофона, можем просто спокойно ехать рядом.
+      team-w-nudge-again: Скажу «не буду, только и ты не дуйся — у нас команда дружная».
+    review:
+      signals:
+      - alternative/remarka-kogda-otkryvayutsya-dveri-avtobusa
+      effect: Ты сам подошёл к Тимуру и признал, что зря предлагал петь.
+  team-w-promise:
+    mode: yellow
+    messages:
+    - misha-promise-no-mic
+    - remarka-timur-accepts-misha
+    outcome:
+    - positive
+    - Извинение без условий вернуло доверие до начала игры
+    note: Ошибиться в первом порыве можно — важно прямо признать это и дать другу место без скрытых ожиданий.
+    review:
+      signals:
+      - team-w-walk-apologise/timur-hesitates-seat
+      effect: Ты дал ясное обещание без оговорок, и Тимур освободил место рядом.
+  team-w-nudge-again:
+    mode: white
+    messages:
+    - misha-nudge-again
+    - remarka-timur-stays-guarded
+    outcome:
+    - mixed
+    - Вы поехали рядом, но фраза «не дуйся» оставила дистанцию
+    note: Извинение перестаёт звучать искренне, если тут же упрекать человека в обидчивости.
+    review:
       miss: true
+      signals:
+      - team-w-walk-apologise/timur-hesitates-seat
+      effect: Ты упрекнул Тимура фразой «не дуйся», и он закрылся у окна.
+  team-w-stay-front:
+    mode: white
+    messages:
+    - remarka-misha-stays-front
+    question: На стадионе Тимур стоит в стороне один и шнурует бутсы. Что сделаешь?
+    choices:
+      team-w-warmup-repair: Подойду, извинюсь за автобус и позову вместе на разминку.
+      team-w-leave-alone: Пройду мимо к Косте — не буду лезть.
+    review:
+      miss: true
+      signals:
+      - alternative/remarka-kogda-otkryvayutsya-dveri-avtobusa
+      effect: Всю дорогу Тимур проехал один, и на стадионе тоже остался в стороне.
+      repair: team-w-warmup-repair
+      recovery: На стадионе ты всё-таки подошёл, извинился и позвал Тимура на разминку.
+  team-w-warmup-repair:
+    mode: orange
+    messages:
+    - misha-invite-warmup
+    - remarka-warmup-together
+    outcome:
+    - mixed
+    - Дорога прошла врозь, но перед матчем ты сделал шаг навстречу
+    note: Исправить ошибку на стадионе лучше, чем оставить новичка в изоляции на весь выезд.
+    review:
+      signals:
+      - team-w-stay-front/remarka-misha-stays-front
+      effect: Ты признал ошибку перед разминкой и включил Тимура в игру.
+  team-w-leave-alone:
+    mode: white
+    messages:
+    - remarka-timur-alone-field
+    outcome:
+    - negative
+    - Первый выезд прошёл для Тимура в одиночестве
+    note: Из-за навязанного условия и молчания остальных новичок остался без поддержки в новом коллективе.
+    review:
+      miss: true
+      signals:
+      - team-w-stay-front/remarka-misha-stays-front
+      effect: Ты прошёл мимо и на стадионе, оставив Тимура одного.
   ignore:
     mode: white
     messages:
     - timur-mish-u-tebya-ryadom
     question: Тимур остановился у твоего ряда. Что сделаешь?
     choices:
-      stay: Сделать вид, что занят сумкой.
-      rejoin: Снять сумку с сиденья.
+      rejoin: Сниму сумку с сиденья и скажу, что здесь без песни.
+      stay: Сделаю вид, что занят сумкой.
     review:
       miss: true
       signals:
@@ -86,29 +326,90 @@ scenes:
       - pressure/timur-ya-voobsche-uzhe-ehat
       effect: Тимур всё ещё в проходе. Теперь он спросил про свободное место прямо у тебя.
       repair: rejoin
-      recovery: Тимур сел рядом без условий.
-  stay:
-    mode: white
-    messages:
-    - sasha-tim-idi-ko-mne
-    outcome:
-    - mixed
-    - Место Тимуру предложил Саша
-    note: Ты промолчал. Саша предложил место без условий, и Тимуру больше не пришлось торговаться из-за песни.
-    review:
-      miss: true
-      signals:
-      - ignore/timur-mish-u-tebya-ryadom
-      effect: Ты промолчал, и место без условий Тимуру предложил Саша.
+      recovery: Ты освободил место рядом без всяких условий.
   rejoin:
     mode: orange
     messages:
     - ty-svobodno-s-pesney-kostya
     - timur-aga-poderzhish-myach
+    - kostya-hands-mic-row
+    question: Костя подходит к вашему ряду и суёт микрофон Тимуру («Миша подпоёт!»). Как поступишь?
+    choices:
+      team-w-return-mic: Спокойно верну микрофон Косте — мы просто едем на игру.
+      team-w-pass-mic: Предложу Тимуру спеть пару строчек, чтобы Костя отстал.
+    review:
+      signals:
+      - ignore/timur-mish-u-tebya-ryadom
+      effect: Ты освободил место, но Костя всё равно подошёл к вашему ряду с микрофоном.
+  team-w-return-mic:
+    mode: yellow
+    messages:
+    - misha-return-mic-firm
+    - remarka-kostya-leaves-row
     outcome:
     - positive
-    - Тимур сел рядом без условий
-    note: Ты освободил сиденье, и Тимур сам выбрал сесть у окна.
+    - Тимур сел рядом без условий, и вы удержали границу
+    note: Освободить место и спокойно вернуть микрофон — ясный сигнал всей команде, что отказ уважают.
+    review:
+      signals:
+      - rejoin/kostya-hands-mic-row
+      effect: Ты твёрдо и спокойно вернул микрофон Косте, и он ушёл.
+  team-w-pass-mic:
+    mode: white
+    messages:
+    - misha-pass-mic-timur
+    - remarka-timur-disappointed
+    outcome:
+    - mixed
+    - Сначала ты позвал Тимура без песни, но при Косте отступил
+    note: Когда обещаешь «без условий», а потом просишь поддаться ради спокойствия, доверие падает.
+    review:
+      miss: true
+      signals:
+      - rejoin/kostya-hands-mic-row
+      effect: Ты поддался натиску Кости и стал уговаривать Тимура спеть.
+  stay:
+    mode: white
+    messages:
+    - sasha-tim-idi-ko-mne
+    - remarka-at-field-after-stay
+    question: Перед матчем Тимур разминается только с Сашей и избегает тебя. Что сделаешь?
+    choices:
+      team-w-apologise-field: Подойду честно извиниться за автобус и предложу пас втроём.
+      team-w-stay-distant: Сделаю вид, что ничего не было — с Сашей ему и так нормально.
+    review:
+      miss: true
+      signals:
+      - ignore/timur-mish-u-tebya-ryadom
+      effect: Ты промолчал в проходе, и место без условий Тимуру предложил Саша.
+      repair: team-w-apologise-field
+      recovery: На стадионе ты признал неловкое молчание и включил Тимура в общую разминку.
+  team-w-apologise-field:
+    mode: orange
+    messages:
+    - misha-apologise-field
+    - remarka-field-repair
+    outcome:
+    - mixed
+    - Поздно, но честно — на поле контакт восстановился
+    note: Саша спас ситуацию в автобусе, а твоё честное извинение перед матчем не дало трещине закрепиться.
+    review:
+      signals:
+      - stay/remarka-at-field-after-stay
+      effect: Ты честно признал, что растерялся в автобусе, и позвал Тимура разминаться вместе.
+  team-w-stay-distant:
+    mode: white
+    messages:
+    - remarka-stay-distant
+    outcome:
+    - negative
+    - Место Тимуру нашёл Саша, а доверие к тебе пропало
+    note: Промолчать дважды подряд — и в переписке, и в проходе автобуса — оставило Тимура без твоей опоры.
+    review:
+      miss: true
+      signals:
+      - stay/remarka-at-field-after-stay
+      effect: Ты так и не поговорил с Тимуром на стадионе.
   calm:
     mode: yellow
     messages:
@@ -137,85 +438,6 @@ scenes:
     - positive
     - Тимур выбрал место у окна
     note: Для места в автобусе не пришлось ничего исполнять. Ребята сами выбрали, куда сесть.
-  observe:
-    mode: yellow
-    messages:
-    - sasha-tim-ya-kurtku-ubral
-    - remarka-timur-saditsya-ryadom-s
-    question: Тимур сел с Сашей. Что дальше?
-    choices:
-      observe-ease: С местом разобрались. Поехали.
-      observe-watch: Спрошу Тимура в личке, как ему на новом месте.
-    review:
-      signals:
-      - pressure/kostya-togda-sadish-sya-otdel-no-s
-      - pressure/timur-ya-voobsche-uzhe-ehat
-      effect: Рядом нашлось место без условия про песню.
-  observe-ease:
-    mode: yellow
-    messages:
-    - trener-vse-na-mestah-poehali
-    outcome:
-    - positive
-    - Тимур едет на игру рядом с Сашей
-    note: Тренер объявил выезд, когда Тимур уже сидел рядом с Сашей.
-    review:
-      signals:
-      - observe/remarka-timur-saditsya-ryadom-s
-      effect: Тренер объявил выезд, когда Тимур уже сидел рядом с Сашей.
-  observe-watch:
-    mode: orange
-    messages:
-    - misha-checks-in
-    - timur-talks-football
-    outcome:
-    - positive
-    - Тимур рассказал Мише, как устроился
-    note: Ты спросил у Тимура наедине. Он сам рассказал, чем занят с Сашей.
-    review:
-      signals:
-      - observe/remarka-timur-saditsya-ryadom-s
-      effect: Ты спросил у Тимура наедине. Он сам рассказал, чем занят с Сашей.
-  focus:
-    mode: orange
-    messages:
-    - misha-waits-with-timur
-    - sasha-tim-ya-kurtku-ubral
-    - remarka-timur-saditsya-ryadom-s
-    question: Тимур сел с Сашей. Что дальше?
-    choices:
-      focus-ease: С местом разобрались. Поехали.
-      focus-watch: Спрошу Тимура в личке, как ему на новом месте.
-    review:
-      signals:
-      - pressure/kostya-togda-sadish-sya-otdel-no-s
-      - pressure/timur-ya-voobsche-uzhe-ehat
-      effect: Ты ждал у автобуса вместе с Тимуром. Место у окна ему предложил Саша.
-  focus-ease:
-    mode: yellow
-    messages:
-    - trener-vse-na-mestah-poehali
-    outcome:
-    - positive
-    - Тимур едет на игру рядом с Сашей
-    note: Тренер объявил выезд, когда Тимур уже сидел рядом с Сашей.
-    review:
-      signals:
-      - focus/remarka-timur-saditsya-ryadom-s
-      effect: Тренер объявил выезд, когда Тимур уже сидел рядом с Сашей.
-  focus-watch:
-    mode: orange
-    messages:
-    - misha-checks-in
-    - timur-talks-football
-    outcome:
-    - positive
-    - Тимур рассказал Мише, как устроился
-    note: Ты спросил у Тимура наедине. Он сам рассказал, чем занят с Сашей.
-    review:
-      signals:
-      - focus/remarka-timur-saditsya-ryadom-s
-      effect: Ты спросил у Тимура наедине. Он сам рассказал, чем занят с Сашей.
   calm-watch:
     mode: orange
     messages:
@@ -224,34 +446,17 @@ scenes:
     - positive
     - Тимур у окна, Саша запел сам
     note: Ты увидел, что Тимур спокойно занял место у окна, а микрофон взял Саша по своему желанию.
-  pressure-act-0-next-0:
-    mode: orange
-    messages:
-    - remarka-timur-kivaet-ty-peredayosh
-    outcome:
-    - positive
-    - Тренер выключил колонку по вашей просьбе
-    note: Ты тихо уточнил, чего хочет Тимур, и не стал ждать, пока ему придётся отвечать вслух. По твоему слову тренер выключил колонку.
-    review:
-      signals:
-      - pressure-act-0/trener-mish-ya-u-peredney
-      effect: Тимур кивнул, ты передал просьбу тренеру, и тот выключил колонку.
-  pressure-act-0-next-1:
-    mode: orange
-    messages:
-    - remarka-timur-dostayot-telefon-na
-    outcome:
-    - positive
-    - Тимур написал, чего ему хочется
-    note: Когда вслух говорить трудно, переписка рядом снимает давление — Тимур сам написал, чтобы ты просто посидел с ним до выезда.
-    review:
-      signals:
-      - pressure-act-0/trener-mish-ya-u-peredney
-      effect: Тимур достал телефон и написал тебе, что хочет, чтобы ты посидел с ним до выезда.
 cues:
   pressure/kostya-togda-sadish-sya-otdel-no-s: После отказа Костя поставил условие даже для места в автобусе.
   pressure/timur-ya-voobsche-uzhe-ehat: Тимур написал в личку, что теперь думает пропустить поездку.
   pressure-act-0/trener-mish-ya-u-peredney: Тренер рядом, у передней двери — можно тихо спросить Тимура, попросить ли выключить колонку, или предложить написать.
+  pressure-act-0-next-0/kostya-nu-ty-i-tihonya: Костя пытается задеть Тимура при всех после того, как выключили колонку.
+  pressure-act-0-next-1/remarka-timur-dostayot-telefon-na: Тимур прямо поделился стыдом за то, что голос пропал.
+  pressure-act-1/kostya-nastuchal-treneru: Костя пытается пристыдить тебя за обращение к тренеру.
+  team-w-soften-kostya/timur-heard-misha: Тимур услышал твой спор с Костей и решил, что мешает.
+  alternative/remarka-kogda-otkryvayutsya-dveri-avtobusa: Из-за условия про песню Тимур сел один в конце автобуса.
+  team-w-walk-apologise/timur-hesitates-seat: Тимур проверяет, точно ли на него не будут снова давить.
+  team-w-stay-front/remarka-misha-stays-front: На стадионе Тимур всё ещё один в стороне от команды.
   ignore/timur-mish-u-tebya-ryadom: Тимур спрашивает про место рядом с тобой, где можно просто ехать.
-  observe/remarka-timur-saditsya-ryadom-s: Ты видел, как Тимур занял место рядом с Сашей, а Костя унёс микрофон.
-  focus/remarka-timur-saditsya-ryadom-s: Ты видел, как Тимур занял место рядом с Сашей, а Костя унёс микрофон.
+  rejoin/kostya-hands-mic-row: Костя пытается продавить микрофон, даже когда вы уже сидите вместе.
+  stay/remarka-at-field-after-stay: После автобуса Тимур держится только с Сашей и избегает тебя.

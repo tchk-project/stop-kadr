@@ -14,28 +14,105 @@ scenes:
     - danya-est-klyuchik-narod-slyshali
     - misha-dan-hvatit-menya-peredraznivat
     continuation: true
-    question: Миша хочет играть дальше. Что сделаешь?
+    question: Миша попросил перестать, он хочет играть дальше. Что сделаешь?
     choices:
-      pressure-act-0: Миша попросил перестать. Предложу играть через текст.
-      alternative: Может, если пошутить про победу, всё уляжется. Подхвачу фразу.
+      pressure-act-0: Миша попросил перестать. Предложу перейти в текст.
       pressure-act-1: Даня передразнивает его при всех. Напишу модератору.
-      ignore: Пока играть дальше. В голосе все так шутят.
-      observe: Может, сейчас все вернутся к раунду. Пока послушаю.
-      focus: Напишу в чат игры, что услышал Мишу про ключ.
+      alternative: Может, если пошутить про победу, всё уляжется. Подхвачу фразу.
+      ignore: Пока буду играть дальше — в голосе все так шутят.
   pressure-act-0:
     mode: orange
     messages:
     - ty-mish-ya-v-tekst
     - misha-poshli-ya-u-dveri
-    - lyosha-vizhu-vas-otkryvay
-    outcome:
-    - positive
-    - Миша продолжил раунд с вами в текстовом чате
-    note: Ты предложил другой способ играть вместе. Миша согласился и снова смог договориться с Лёшей, куда идти.
+    - danya-spam-v-tekste
+    question: Даня продолжил подначки уже в текстовом чате игры. Как поступишь?
+    choices:
+      voice-w-mute-lobby: Предложу Мише заглушить Даню и перейти в закрытое лобби.
+      voice-w-call-out: Прямо напишу Дане в общем чате, что Миша просил перестать.
     review:
       signals:
       - pressure/misha-dan-hvatit-menya-peredraznivat
-      effect: Ты предложил другой способ играть вместе. Миша согласился и снова смог договориться с Лёшей, куда идти.
+      effect: Ты предложил Мише текстовый формат, и он поддержал, но Даня перенёс насмешку в текстовый чат.
+  voice-w-mute-lobby:
+    mode: yellow
+    messages:
+    - sasha-mute-and-party
+    - misha-lobby-ok
+    question: Вы заглушили Даню и собираете своё лобби. Звать ли Лёшу?
+    choices:
+      voice-w-trio: Позовём Лёшу — он не издевался, втроём спокойно пройдём уровень.
+      voice-w-duo: Оставлю выбор за Мишей — можем доиграть этот раунд вдвоём.
+    review:
+      signals:
+      - pressure-act-0/danya-spam-v-tekste
+      effect: Вместо спора с Даней ты предложил убрать его из наушников и сменить комнату.
+  voice-w-trio:
+    mode: yellow
+    messages:
+    - sasha-invite-lesha
+    - remarka-trio-playing
+    outcome:
+    - positive
+    - Команда продолжила игру без Дани и его насмешек
+    note: Необязательно терпеть травлю ради команды. Заглушить агрессора и собрать тех, кто играет с уважением, — рабочий и спокойный выход.
+    review:
+      signals:
+      - voice-w-mute-lobby/misha-lobby-ok
+      effect: Вы позвали Лёшу в закрытое лобби и спокойно прошли уровень втроём.
+  voice-w-duo:
+    mode: yellow
+    messages:
+    - sasha-duo-check
+    - remarka-duo-playing
+    outcome:
+    - positive
+    - Миша сам выбрал спокойный формат вдвоём
+    note: Дать другу право выбирать, с кем и как играть после неприятной сцены, снимает лишнее напряжение.
+    review:
+      signals:
+      - voice-w-mute-lobby/misha-lobby-ok
+      effect: Ты оставил темп за Мишей, и вы спокойно доиграли в тексте вдвоём.
+  voice-w-call-out:
+    mode: orange
+    messages:
+    - sasha-call-out-danya
+    - danya-snob-reply
+    question: Даня пытается перевести разговор в спор («уже пошутить нельзя?»). Что ответишь?
+    choices:
+      voice-w-calm-boundary: Спокойно обозначу границу («шутка — когда смешно всем») и вернусь к игре с Мишей.
+      voice-w-argue: Отвечу резко в ответ, чтобы Даня замолчал.
+    review:
+      signals:
+      - pressure-act-0/danya-spam-v-tekste
+      effect: Ты прямо поддержал Мишу в общем чате, и Даня попробовал зацепить уже тебя.
+  voice-w-calm-boundary:
+    mode: yellow
+    messages:
+    - sasha-calm-boundary
+    - remarka-danya-quiets
+    outcome:
+    - positive
+    - Спокойная граница сработала без перепалки
+    note: Короткая ясная фраза без оскорблений и переход обратно к игре лишают провокатора сцены.
+    review:
+      signals:
+      - voice-w-call-out/danya-snob-reply
+      effect: Ты спокойно обозначил границу и не дал втянуть себя в ссору, и Даня замолчал.
+  voice-w-argue:
+    mode: orange
+    messages:
+    - sasha-argue-danya
+    - remarka-chat-ruined
+    outcome:
+    - mixed
+    - Ты вступился за друга, но перепалка сорвала игру
+    note: Поддержка была важна, но долгий спор с оскорблениями только подкармливает тролля и выматывает всю команду.
+    review:
+      miss: true
+      signals:
+      - voice-w-call-out/danya-snob-reply
+      effect: Вместо короткой границы ты втянулся в ругань, и Миша закрыл игру раньше времени.
   pressure-act-1:
     mode: orange
     messages:
@@ -45,14 +122,92 @@ scenes:
     - danya-mish-pri-modere-tozhe
     - remarka-u-imeni-mishi-zagorelsya
     - moderator-igry-ya-v-komnate
-    question: Ты слышал тишину в канале. Что дальше?
+    question: Значок микрофона у Миши загорелся и погас в тишине. Что дальше?
     choices:
       pressure-act-1-next-0: 'Напишу Мише отдельно: «Если захочешь доиграть в тексте, я тут».'
-      pressure-act-1-next-1: Модератор уже здесь. Дам Мише время и уберу свой микрофон.
+      pressure-act-1-next-1: Модератор уже здесь. Дам Мише время и выключу свой микрофон.
     review:
       signals:
       - pressure/misha-dan-hvatit-menya-peredraznivat
-      effect: По названию комнаты модератор нашёл разговор. Ты передал слова, которые сам слышал, и Мише не пришлось заново пересказывать оскорбления.
+      effect: По названию комнаты модератор нашёл разговор, и Мише не пришлось заново пересказывать оскорбления.
+  pressure-act-1-next-0:
+    mode: orange
+    messages:
+    - sasha-dm-misha-text
+    - misha-dm-later
+    question: Миша признаётся в личке, что не смог выговорить ни слова и чувствует себя глупо. Что напишешь?
+    choices:
+      voice-w-normalize: Скажу прямо, что это нормальная реакция на давление, а не слабость — сыграем в тексте, когда захочет.
+      voice-w-minimize: Отвечу «да забей, надо было просто рявкнуть на него».
+    review:
+      signals:
+      - pressure-act-1/moderator-igry-ya-v-komnate
+      effect: Ты спокойно написал Мише в личку, и он доверился тебе.
+  voice-w-normalize:
+    mode: yellow
+    messages:
+    - sasha-normalize-freeze
+    - remarka-misha-relieved
+    outcome:
+    - positive
+    - Ты поддержал Мишу и снял стыд за ступор в голосе
+    note: Когда давят при всех, голос может пропасть непроизвольно. Тёплая поддержка без советов «быть жёстче» помогает другу не замкнуться.
+    review:
+      signals:
+      - pressure-act-1-next-0/misha-dm-later
+      effect: Ты прямо нормализовал ступор при стрессе, и Миша сам предложил сыграть завтра.
+  voice-w-minimize:
+    mode: white
+    messages:
+    - sasha-minimize-freeze
+    - remarka-misha-closes-dm
+    outcome:
+    - mixed
+    - Модератора ты позвал, но упрёк «рявкнуть» заставил Мишу закрыться
+    note: Совет «просто рявкнуть» не работает, когда человека уже сковало от стресса — он лишь добавляет стыд.
+    review:
+      miss: true
+      signals:
+      - pressure-act-1-next-0/misha-dm-later
+      effect: Вместо поддержки ты обесценил переживание Миши, и он вышел из сети.
+  pressure-act-1-next-1:
+    mode: yellow
+    messages:
+    - remarka-ty-vyklyuchaesh-mikrofon-chut
+    question: Миша пропустил раунд, а Даня бросает вдогонку «обиделся что ли?». Как отреагируешь?
+    choices:
+      voice-w-stop-after: Скажу Дане закрыть тему — Мише просто надоели передразнивания.
+      voice-w-silent-after: Промолчу и запущу новый раунд.
+    review:
+      signals:
+      - pressure-act-1/moderator-igry-ya-v-komnate
+      effect: Ты дал Мише тишину, но Даня попытался уколоть его после выхода.
+  voice-w-stop-after:
+    mode: orange
+    messages:
+    - sasha-stop-after-leave
+    - remarka-mod-warns-danya
+    outcome:
+    - positive
+    - Модератор предупредил Даню, а ты обозначил границу за спиной друга
+    note: Поддержать человека важно даже тогда, когда он уже вышел из чата — так насмешка не становится нормой команды.
+    review:
+      signals:
+      - pressure-act-1-next-1/remarka-ty-vyklyuchaesh-mikrofon-chut
+      effect: Ты остановил подначку Дани в общем чате, и модератор вынес ему предупреждение.
+  voice-w-silent-after:
+    mode: white
+    messages:
+    - remarka-sasha-stays-silent-after
+    outcome:
+    - mixed
+    - Модератора ты позвал, но в чате последнее слово осталось за Даней
+    note: Тишина в ответ на подначку вдогонку часто воспринимается группой как согласие.
+    review:
+      miss: true
+      signals:
+      - pressure-act-1-next-1/remarka-ty-vyklyuchaesh-mikrofon-chut
+      effect: Ты не ответил на колкость Дани, и Миша больше не возвращался в этот вечер.
   alternative:
     mode: yellow
     messages:
@@ -60,7 +215,7 @@ scenes:
     - danya-o-sasha-tozhe-zatsenil
     - sistema-misha-pokinul-golosovoy-kanal
     - misha-sash-hot-ty-to-zachem
-    question: Миша написал тебе лично. Что ты сделаешь?
+    question: Миша вышел из голоса и написал тебе лично. Что ты сделаешь?
     choices:
       apologise: Отвечу Мише в личке, что зря подхватил шутку.
       leave-message: Сейчас вернусь к раунду и оставлю сообщение без ответа.
@@ -70,69 +225,185 @@ scenes:
       effect: Ты повторил шутку в тексте после Мишиной просьбы остановиться. Миша вышел из голоса и спросил тебя об этом в личке.
       miss: true
       repair: apologise
-      recovery: Ты ответил Мише лично и признал, что зря поддержал шутку. Миша сказал, что сейчас играть не хочет.
+      recovery: Ты ответил Мише лично и признал, что зря поддержал шутку.
   apologise:
     mode: orange
     messages:
     - sasha-apologises-for-echo
     - misha-asks-for-time
-    outcome:
-    - open
-    - Миша прочитал извинение и отложил игру
-    note: Ты признал свою часть в шутке. Миша уже вышел из голоса. В личке он сам решил, когда готов снова играть.
+    question: Миша прочитал извинение, но ответил, что сейчас играть не хочет. Как поступишь?
+    choices:
+      voice-w-respect: Уважу его паузу — напишу, что не дёргаю и жду, когда сам захочет.
+      voice-w-push: Напишу «ну я же извинился, не дуйся из-за ерунды, заходи».
     review:
       signals:
       - alternative/misha-sash-hot-ty-to-zachem
-      effect: Миша прочитал твоё извинение. На предложение доиграть он ответил, что сейчас не хочет.
+      effect: Ты извинился перед Мишей, но ему всё равно нужно время остыть.
+  voice-w-respect:
+    mode: yellow
+    messages:
+    - sasha-respect-space
+    - remarka-respect-space-end
+    outcome:
+    - open
+    - Миша прочитал извинение, а ты уважил его право на паузу
+    note: Искреннее извинение не обязывает друга простить мгновенно. Дать ему время без давления — честный шаг к восстановлению доверия.
+    review:
+      signals:
+      - apologise/misha-asks-for-time
+      effect: Ты спокойно принял отказ Миши играть сегодня, не требуя немедленного прощения.
+  voice-w-push:
+    mode: white
+    messages:
+    - sasha-push-misha
+    - remarka-push-misha-end
+    outcome:
+    - negative
+    - Давление после извинения закрыло разговор
+    note: Фраза «не дуйся из-за ерунды» обесценивает чувства друга и обнуляет само извинение.
+    review:
+      miss: true
+      signals:
+      - apologise/misha-asks-for-time
+      effect: Вместо паузы ты начал подгонять Мишу вернуться, и он закрыл переписку.
   leave-message:
     mode: yellow
     messages:
     - sasha-leaves-message-unanswered
-    outcome:
-    - negative
-    - Миша вышел из голоса. Его вопрос пока без ответа
-    note: Даня подхватил твою шутку в тексте. Миша вышел из голосового канала и написал тебе лично. В этом раунде ответа от тебя он не получил.
+    question: После катки Даня предлагает «завтра снова потроллить Мишу». Что сделаешь?
+    choices:
+      voice-w-late-stop: Скажу Дане «без меня, хватит» и всё-таки напишу Мише честное извинение.
+      voice-w-late-ignore: Закрою игру и промолчу — пусть само рассосётся.
     review:
+      miss: true
       signals:
       - alternative/misha-sash-hot-ty-to-zachem
-      effect: Ты вернулся к раунду без Миши. Его личное сообщение осталось без ответа.
+      effect: Ты вернулся к раунду без ответа Мише, и Даня решил, что ты готов травить его и дальше.
+      repair: voice-w-late-stop
+      recovery: После раунда ты остановил план Дани на завтра и всё-таки извинился перед Мишей.
+  voice-w-late-stop:
+    mode: orange
+    messages:
+    - sasha-stop-late-and-dm
+    - remarka-late-apology
+    outcome:
+    - mixed
+    - Ты остановил продолжение травли и признал ошибку с опозданием
+    note: Извиниться поздно всё равно важнее, чем молчать — и отказ участвовать в травле завтра останавливает цепную реакцию.
+    review:
+      signals:
+      - leave-message/sasha-leaves-message-unanswered
+      effect: Ты отказался поддерживать Даню дальше и наконец ответил Мише в личке.
+  voice-w-late-ignore:
+    mode: white
+    messages:
+    - remarka-ignore-until-end
+    outcome:
+    - negative
+    - Миша ушёл с сервера без единого слова поддержки от тебя
+    note: Подхватить насмешку, проигнорировать личный вопрос и промолчать про планы на завтра — так друг теряет безопасное место для игры.
+    review:
+      miss: true
+      signals:
+      - leave-message/sasha-leaves-message-unanswered
+      effect: Ты промолчал до конца, и Миша перестал заходить на сервер.
   ignore:
     mode: white
     messages:
     - misha-sash-ty-v-tekste
-    question: Миша спрашивает, будешь ли ты в тексте. Что ответишь?
+    question: Миша спрашивает в личке, будешь ли ты в тексте. Что ответишь?
     choices:
-      stay: Переключиться на раунд и не отвечать.
-      rejoin: Договориться о команде через текст.
+      rejoin: Отвечу в личке и договорюсь играть вместе через текст.
+      stay: Переключусь на раунд и не буду отвечать.
     review:
       miss: true
       signals:
       - pressure/misha-dan-hvatit-menya-peredraznivat
       effect: Миша сам сообщил, что в голосовой канал не вернётся. В тексте он всё ещё может с тобой договориться.
       repair: rejoin
-      recovery: Миша выбрал текстовый чат.
-  stay:
-    mode: white
-    messages:
-    - remarka-misha-vyhodit-iz-gruppy
-    outcome:
-    - mixed
-    - Команда начала следующий раунд без Миши
-    note: Ты не ответил в личке. Миша вышел из группы, и команда продолжила игру без него.
-    review:
-      miss: true
-      signals:
-      - ignore/misha-sash-ty-v-tekste
-      effect: Ты не ответил Мише в личке, и он вышел из группы до начала раунда.
+      recovery: Ты ответил Мише в личке и перешёл играть с ним через текст.
   rejoin:
     mode: orange
     messages:
     - ty-ya-tut-mozhem-v
     - misha-davay-kinesh-kogda-nachinat
+    question: Даня в общем чате спрашивает, куда вы пропали. Что сделаешь?
+    choices:
+      voice-w-stay-text: Отвечу, что играем в тексте, и останусь с Мишей без возврата в голос.
+      voice-w-pull-voice: Попробую уговорить Мишу вернуться в голос на один раунд.
+    review:
+      signals:
+      - ignore/misha-sash-ty-v-tekste
+      effect: Ты ответил там, где Мише удобно общаться, и он согласился играть в тексте.
+  voice-w-stay-text:
+    mode: yellow
+    messages:
+    - sasha-stay-text-with-misha
+    - remarka-misha-text-comfort
     outcome:
     - positive
-    - Миша выбрал текстовый чат
-    note: Ты ответил там, где Мише удобно говорить. Миша сам согласился продолжить игру в тексте.
+    - Миша спокойно продолжил игру в текстовом чате рядом с тобой
+    note: Ты услышал границы друга и поддержал комфортный для него способ общаться.
+    review:
+      signals:
+      - rejoin/misha-davay-kinesh-kogda-nachinat
+      effect: Вы остались в текстовом чате и спокойно прошли два уровня.
+  voice-w-pull-voice:
+    mode: white
+    messages:
+    - sasha-pull-back-voice
+    - remarka-misha-declines-voice
+    outcome:
+    - mixed
+    - Сначала ты поддержал, но уговоры вернуться в голос заставили Мишу выйти
+    note: Если друг ясно сказал «в голос больше не зайду», важно не продавливать это решение.
+    review:
+      miss: true
+      signals:
+      - rejoin/misha-davay-kinesh-kogda-nachinat
+      effect: Ты стал звать Мишу обратно в голосовой канал, и он вышел из игры.
+  stay:
+    mode: white
+    messages:
+    - remarka-misha-vyhodit-iz-gruppy
+    question: Лёша в чате спрашивает, почему Миша вышел из группы. Что ответишь?
+    choices:
+      voice-w-admit-lesha: Скажу честно, что Даня передразнивал, а я зря промолчал, и напишу Мише.
+      voice-w-shrug-lesha: Отвечу, что не знаю — сам обиделся на шутку и вышел.
+    review:
+      miss: true
+      signals:
+      - ignore/misha-sash-ty-v-tekste
+      effect: Ты не ответил Мише в личке, и он вышел из группы до начала раунда.
+      repair: voice-w-admit-lesha
+      recovery: Ты честно назвал причину ухода Миши и вместе с Лёшей написал ему.
+  voice-w-admit-lesha:
+    mode: orange
+    messages:
+    - sasha-admit-to-lesha
+    - remarka-sasha-writes-after
+    outcome:
+    - mixed
+    - Вы с Лёшей назвали причину честно и написали Мише после раунда
+    note: Даже после двух пропущенных сигналов честно назвать передразнивание и поддержать друга лучше, чем делать вид, что ничего не случилось.
+    review:
+      signals:
+      - stay/remarka-misha-vyhodit-iz-gruppy
+      effect: Ты не стал прикрывать Даню и вместе с Лёшей написал Мише.
+  voice-w-shrug-lesha:
+    mode: white
+    messages:
+    - sasha-shrug-lesha
+    - remarka-misha-left-alone
+    outcome:
+    - negative
+    - Команда продолжила игру, списав всё на «сам обиделся»
+    note: Проигнорировать просьбу друга, а потом переложить вину на него в общем чате закрепляет травлю.
+    review:
+      miss: true
+      signals:
+      - stay/remarka-misha-vyhodit-iz-gruppy
+      effect: Ты списал уход Миши на обидчивость вместо того, чтобы сказать правду.
   calm:
     mode: yellow
     messages:
@@ -162,87 +433,6 @@ scenes:
     - positive
     - Команда нашла проход
     note: Следующая реплика про проход в игре. Уточнение Дани на этом закончилось.
-  observe:
-    mode: yellow
-    messages:
-    - lyosha-dan-hvatit-mish-otkryvay
-    - danya-ladno-mish-uslyshal-vsyo
-    - misha-otkryl-zahodim
-    - lyosha-dver-otkryta-zahodim
-    question: Лёша зовёт в следующую комнату. Как продолжишь?
-    choices:
-      observe-ease: Даня услышал. Можно вернуться к раунду.
-      observe-watch: Спрошу Мишу в личке, хочет ли он сыграть ещё один раунд со мной.
-    review:
-      signals:
-      - pressure/misha-dan-hvatit-menya-peredraznivat
-      effect: Лёша переключил разговор обратно на игру, Даня отступил, а Миша открыл дверь.
-  observe-ease:
-    mode: yellow
-    messages:
-    - sistema-komanda-prohodit-v-sleduyuschuyu
-    outcome:
-    - positive
-    - Команда продолжила игру
-    note: Команда прошла через дверь в следующую комнату. За этот ход Даня больше не повторял Мишино слово.
-    review:
-      signals:
-      - observe/danya-ladno-mish-uslyshal-vsyo
-      effect: Команда перешла в следующую комнату, и разговор вернулся к раунду.
-  observe-watch:
-    mode: orange
-    messages:
-    - sasha-invites-misha
-    - misha-chooses-no-mic
-    outcome:
-    - positive
-    - Миша согласился ещё на раунд без микрофона
-    note: Вы договорились сыграть вдвоём. Миша сам выбрал, как ему общаться во время игры.
-    review:
-      signals:
-      - observe/danya-ladno-mish-uslyshal-vsyo
-      effect: Ты написал Мише отдельно, и он выбрал сыграть вдвоём без микрофона.
-  focus:
-    mode: orange
-    messages:
-    - sasha-acknowledges-key
-    - lyosha-dan-hvatit-mish-otkryvay
-    - danya-ladno-mish-uslyshal-vsyo
-    - misha-otkryl-zahodim
-    - lyosha-dver-otkryta-zahodim
-    question: Лёша зовёт в следующую комнату. Как продолжишь?
-    choices:
-      focus-ease: Даня услышал. Можно вернуться к раунду.
-      focus-watch: Спрошу Мишу в личке, хочет ли он сыграть ещё один раунд со мной.
-    review:
-      signals:
-      - pressure/misha-dan-hvatit-menya-peredraznivat
-      effect: Ты поддержал Мишу в текстовом чате, Лёша остановил Даню, и Миша открыл дверь.
-  focus-ease:
-    mode: yellow
-    messages:
-    - sistema-komanda-prohodit-v-sleduyuschuyu
-    outcome:
-    - positive
-    - Команда продолжила игру
-    note: Команда прошла через дверь в следующую комнату. За этот ход Даня больше не повторял Мишино слово.
-    review:
-      signals:
-      - focus/danya-ladno-mish-uslyshal-vsyo
-      effect: Команда перешла в следующую комнату, и разговор вернулся к раунду.
-  focus-watch:
-    mode: orange
-    messages:
-    - sasha-invites-misha
-    - misha-chooses-no-mic
-    outcome:
-    - positive
-    - Миша согласился ещё на раунд без микрофона
-    note: Вы договорились сыграть вдвоём. Миша сам выбрал, как ему общаться во время игры.
-    review:
-      signals:
-      - focus/danya-ladno-mish-uslyshal-vsyo
-      effect: Ты написал Мише отдельно, и он выбрал сыграть вдвоём без микрофона.
   calm-watch:
     mode: orange
     messages:
@@ -253,35 +443,17 @@ scenes:
     - positive
     - Даня заговорил про ход Миши в игре
     note: Миша открыл дверь, и Даня на этот раз ответил по игре — повторять слово никто не просил.
-  pressure-act-1-next-0:
-    mode: orange
-    messages:
-    - sasha-dm-misha-text
-    - misha-dm-later
-    outcome:
-    - positive
-    - Миша предложил вернуться к игре позже
-    note: Ты написал Мише отдельно и оставил выбор за ним. Он поблагодарил и решил вернуться к игре позже.
-    review:
-      signals:
-      - pressure-act-1/moderator-igry-ya-v-komnate
-      effect: Ты предложил Мише текст в личке, и он спокойно ответил, что вернётся позже.
-  pressure-act-1-next-1:
-    mode: yellow
-    messages:
-    - remarka-ty-vyklyuchaesh-mikrofon-chut
-    outcome:
-    - positive
-    - Миша сам написал команде
-    note: Ты убрал лишний шум в голосовом канале и дал Мише паузу. Чуть позже он сам написал команде, что пропустит раунд.
-    review:
-      signals:
-      - pressure-act-1/moderator-igry-ya-v-komnate
-      effect: Ты выключил свой микрофон, и чуть позже Миша сам написал команде, что пропустит этот раунд.
 cues:
-  alternative/misha-sash-hot-ty-to-zachem: Миша спрашивает тебя о твоей шутке. Он уже просил перестать.
   pressure/misha-dan-hvatit-menya-peredraznivat: В голосовом слышна просьба Миши. Ребятам уже известно, хочет ли он продолжать эту шутку.
+  pressure-act-0/danya-spam-v-tekste: Даня перенёс насмешку в текстовый чат — можно заглушить его или обозначить границу.
+  voice-w-mute-lobby/misha-lobby-ok: Миша уже в закрытом лобби и спрашивает, звать ли Лёшу.
+  voice-w-call-out/danya-snob-reply: Провокатор пытается затянуть тебя в спор фразой «уже пошутить нельзя?».
   pressure-act-1/moderator-igry-ya-v-komnate: Модератор уже в комнате и открыл личку для Миши — можно написать Мише отдельно или дать ему тишину.
+  pressure-act-1-next-0/misha-dm-later: Миша честно поделился, что его сковало в микрофоне.
+  pressure-act-1-next-1/remarka-ty-vyklyuchaesh-mikrofon-chut: Даня пытается поддеть Мишу вдогонку уже после его выхода.
+  alternative/misha-sash-hot-ty-to-zachem: Миша спрашивает тебя о твоей шутке. Он уже просил перестать.
+  apologise/misha-asks-for-time: Миша прочитал извинение, но честно сказал, что сейчас играть не готов.
+  leave-message/sasha-leaves-message-unanswered: Даня воспринял твоё молчание как согласие продолжать травлю завтра.
   ignore/misha-sash-ty-v-tekste: Миша оставил открытым текстовый канал для игры вдвоём.
-  observe/danya-ladno-mish-uslyshal-vsyo: Ты слышал, что Даня пообещал больше не повторять слово Миши, а Лёша заговорил о двери.
-  focus/danya-ladno-mish-uslyshal-vsyo: Ты слышал, что Даня пообещал больше не повторять слово Миши, а Лёша заговорил о двери.
+  rejoin/misha-davay-kinesh-kogda-nachinat: Даня зовёт обратно в общий канал, но Миша уже ясно сказал, что в голос не пойдёт.
+  stay/remarka-misha-vyhodit-iz-gruppy: Лёша не знает, что произошло, и прямо спрашивает про уход Миши.

@@ -19,22 +19,100 @@ scenes:
       pressure-act-0: Мне сейчас удобнее играть без голоса. Перейду в текст.
       pressure-act-1: Меня всё ещё передразнивают. Попрошу модератора зайти.
       alternative: Хочу переключить шутки с себя. Напомню Лёшину оговорку.
-      observe: Может, сейчас все вернутся к раунду. Пока послушаю.
-      focus: Отвечу про ключ в игровом чате, микрофон пока оставлю включённым.
   pressure-act-0:
     mode: orange
     messages:
     - remarka-ty-vyklyuchaesh-zvuk-golosovogo
     - ty-lyosh-ya-v-tekst
     - lyosha-aga-stoyu-u-dveri
-    outcome:
-    - positive
-    - Ты играешь с Лёшей через текст
-    note: Ты убрал голосовой чат из наушников. Лёша ответил в тексте, и вы можете доиграть раунд вместе.
+    - danya-text-taunt-self
+    question: В тексте Даня снова цепляет тебя за выключенный микрофон. Как поступишь?
+    choices:
+      voice-s-mute-self: Заглушу Даню и предложу Лёше закрытое лобби.
+      voice-s-reply-self: Отвечу Дане в общем чате, чтобы отстал.
     review:
       signals:
       - pressure/ty-dan-hvatit-menya-peredraznivat
-      effect: Ты убрал голосовой чат из наушников. Лёша ответил в тексте, и вы можете доиграть раунд вместе.
+      effect: Ты убрал голосовой канал из наушников и перешёл в текст с Лёшей, но Даня написал туда же.
+  voice-s-mute-self:
+    mode: yellow
+    messages:
+    - misha-mute-danya-self
+    - lyosha-mute-ok
+    question: Лёша за закрытое лобби. Позовёте Сашу или пойдёте вдвоём?
+    choices:
+      voice-s-trio: Позовём Сашу — он не смеялся, втроём быстрее пройдём уровень.
+      voice-s-duo: Сегодня доиграем вдвоём с Лёшей — мне так спокойнее.
+    review:
+      signals:
+      - pressure-act-0/danya-text-taunt-self
+      effect: Ты воспользовался кнопкой «заглушить» вместо спора и договорился с Лёшей о своём лобби.
+  voice-s-trio:
+    mode: yellow
+    messages:
+    - misha-call-sasha-lobby
+    - remarka-misha-trio-win
+    outcome:
+    - positive
+    - Вы спокойно доиграли втроём без Дани
+    note: В онлайн-играх у тебя всегда есть право заглушить человека и собрать комфортную комнату без объяснений.
+    review:
+      signals:
+      - voice-s-mute-self/lyosha-mute-ok
+      effect: Вы позвали Сашу и спокойно закончили уровень втроём.
+  voice-s-duo:
+    mode: yellow
+    messages:
+    - misha-duo-lesha
+    - remarka-misha-duo-win
+    outcome:
+    - positive
+    - Ты спокойно доиграл с Лёшей в комфортном формате
+    note: Выбрать тихую игру вдвоём — нормальное решение, когда хочется просто отдохнуть, а не доказывать что-то в общем чате.
+    review:
+      signals:
+      - voice-s-mute-self/lyosha-mute-ok
+      effect: Ты спокойно выбрал игру вдвоём с Лёшей в текстовом чате.
+  voice-s-reply-self:
+    mode: orange
+    messages:
+    - misha-reply-danya-self
+    - danya-double-down-self
+    question: Даня только раззадорился и снова повторяет слово. Что сделаешь?
+    choices:
+      voice-s-report-mute: Отправлю скрин модератору, заглушу Даню и вернусь к Лёше.
+      voice-s-argue-more: Начну отвечать Дане ещё жёстче в общем чате.
+    review:
+      signals:
+      - pressure-act-0/danya-text-taunt-self
+      effect: Ответ в общем чате дал Дане новую реакцию, которой он и добивался.
+  voice-s-report-mute:
+    mode: orange
+    messages:
+    - misha-report-and-mute
+    - remarka-misha-exits-conflict
+    outcome:
+    - positive
+    - Ты вовремя закрыл перепалку, зафиксировал скрин и заглушил Даню
+    note: Троллю нужна твоя злость в ответ. Заглушить и передать скрин модератору быстрее возвращает контроль, чем любой спор.
+    review:
+      signals:
+      - voice-s-reply-self/danya-double-down-self
+      effect: Ты остановил спор, отправил скрин модератору и спокойно продолжил игру с Лёшей.
+  voice-s-argue-more:
+    mode: white
+    messages:
+    - misha-keep-arguing-self
+    - remarka-misha-drained
+    outcome:
+    - mixed
+    - Перепалка только подкинула Дане топлива и испортила раунд
+    note: В ответе оскорблением на оскорбление тратятся твои силы, а агрессор получает именно ту реакцию, которую искал.
+    review:
+      miss: true
+      signals:
+      - voice-s-reply-self/danya-double-down-self
+      effect: Ты втянулся в ругань, и вечер в игре оказался испорчен.
   pressure-act-1:
     mode: orange
     messages:
@@ -45,7 +123,7 @@ scenes:
     - remarka-zhmu-knopku-mikrofona-znachok
     - moderator-igry-ya-tut-mozhesh
     - remarka-otpuskayu-knopku-v-lichke
-    question: Как тебе удобнее продолжить?
+    question: Голос пропал, но напечатать пару букв в личке уже получается. Как удобнее?
     reaction:
       from: remarka-zhmu-knopku-mikrofona-znachok
       through: moderator-igry-ya-tut-mozhesh
@@ -56,7 +134,85 @@ scenes:
     review:
       signals:
       - pressure/ty-dan-hvatit-menya-peredraznivat
-      effect: Модератор отозвался. Ты можешь остаться в игре или взять паузу, пока он разбирается.
+      effect: Модератор отозвался и открыл личку, чтобы ты мог отвечать в своём темпе.
+  pressure-act-1-next-0:
+    mode: orange
+    messages:
+    - misha-dm-mod-here
+    - mod-dm-ok
+    question: Модератор на связи в личке и предлагает выбор. Что попросишь?
+    choices:
+      voice-s-mod-warn: Попрошу вынести Дане предупреждение и честно скажу, что меня заклинило в голосе.
+      voice-s-mod-move: Попрошу просто перенести нас с Лёшей в тихую комнату без лишних разборок.
+    review:
+      signals:
+      - pressure-act-1/moderator-igry-ya-tut-mozhesh
+      effect: Даже когда в голосе стало трудно говорить, пары слов в личке хватило, чтобы перехватить управление.
+  voice-s-mod-warn:
+    mode: yellow
+    messages:
+    - misha-mod-warn-and-honest
+    - remarka-mod-supports-freeze
+    outcome:
+    - positive
+    - Модератор вынес предупреждение, а ты не застрял в стыде за ступор
+    note: Замирание в момент насмешки при всех — автоматическая реакция стресса, а не слабость. Спокойно оформить жалобу текстом — полностью рабочий способ защитить себя.
+    review:
+      signals:
+      - pressure-act-1-next-0/mod-dm-ok
+      effect: Ты прямо попросил модератора остановить передразнивания и не стал стыдиться паузы в голосе.
+  voice-s-mod-move:
+    mode: yellow
+    messages:
+    - misha-mod-just-move
+    - remarka-moved-quietly
+    outcome:
+    - positive
+    - Вы с Лёшей перешли в тихую комнату без лишнего стресса
+    note: Тебе не обязательно что-то доказывать вслух — сменить комнату при поддержке модератора тоже сохраняет твои границы.
+    review:
+      signals:
+      - pressure-act-1-next-0/mod-dm-ok
+      effect: Ты спокойно попросил перевести вас с Лёшей в другую комнату.
+  pressure-act-1-next-1:
+    mode: yellow
+    messages:
+    - remarka-ty-vyhodish-iz-igry
+    question: После выхода Саша пишет в личку, что видел, как микрофон загорелся и погас. Что ответишь?
+    choices:
+      voice-s-tell-sasha: Скажу честно, что от наезда голос пропал сам, и договоримся сыграть завтра без Дани.
+      voice-s-hide-freeze: Спишу на «микрофон залагал» и выключу телефон.
+    review:
+      signals:
+      - pressure-act-1/moderator-igry-ya-tut-mozhesh
+      effect: Ты взял паузу и вышел из раунда, пока в комнате разбирается модератор.
+  voice-s-tell-sasha:
+    mode: yellow
+    messages:
+    - misha-tell-sasha-honestly
+    - remarka-sasha-supports-self
+    outcome:
+    - positive
+    - Ты не стал прятать замирание в стыд и получил поддержку друга
+    note: Внезапная немота при давлении бывает у многих. Честный короткий ответ другу снимает стыд и возвращает опору.
+    review:
+      signals:
+      - pressure-act-1-next-1/remarka-ty-vyhodish-iz-igry
+      effect: Ты честно ответил Саше вместо отговорки и получил спокойную поддержку.
+  voice-s-hide-freeze:
+    mode: white
+    messages:
+    - misha-hide-freeze-self
+    - remarka-freeze-shame-self
+    outcome:
+    - mixed
+    - Выйти из раунда помогло, но стыд за ступор остался внутри
+    note: Замирание включается само, и ты в нём не виноват — делиться этим с другом, которому доверяешь, не стыдно.
+    review:
+      miss: true
+      signals:
+      - pressure-act-1-next-1/remarka-ty-vyhodish-iz-igry
+      effect: Ты прикрылся отговоркой про микрофон и остался переживать ступор один.
   alternative:
     mode: orange
     messages:
@@ -64,7 +220,7 @@ scenes:
     - danya-kirpich-ot-dveri
     - lyosha-mish-my-zh-vchera
     - remarka-ty-zovyosh-lyoshu-na
-    question: Что тебе сейчас подходит?
+    question: Лёша напомнил, что вчера вы играли вдвоём. Что тебе сейчас подходит?
     choices:
       follow-up: Напишу Лёше отдельно.
       pause: Оставлю личку до завтра.
@@ -77,27 +233,79 @@ scenes:
     mode: orange
     messages:
     - ty-lyosh-zrya-ya-napisal
-    - remarka-soobschenie-otpravleno-lyosha-poka
-    outcome:
-    - positive
-    - Ты написал Лёше лично
-    note: Ты признал, что вынес личную шутку в общий чат. Лёша сам решит, когда ответить.
+    - lyosha-reply-followup
+    question: Лёша честно спрашивает, зачем ты перевёл насмешку на него. Что ответишь?
+    choices:
+      voice-s-followup-honest: Признаю прямо, что хотел отвести удар от себя и поступил глупо — без оправданий.
+      voice-s-followup-excuse: Напишу «ну я просто пошутил, чего ты так напрягся».
     review:
       signals:
       - alternative/lyosha-mish-my-zh-vchera
-      effect: Ты извинился перед Лёшей в личке, оставив ему время ответить, когда он будет готов.
+      effect: Ты написал Лёше лично, и он прямо высказал обиду.
+  voice-s-followup-honest:
+    mode: yellow
+    messages:
+    - misha-followup-honest
+    - remarka-lesha-accepts
+    outcome:
+    - positive
+    - Честный разговор без оправданий сохранил дружбу с Лёшей
+    note: За насмешки Дани отвечает Даня, но за вынесенный в общий чат секрет друга важно ответить самому — честно и прямо.
+    review:
+      signals:
+      - follow-up/lyosha-reply-followup
+      effect: Ты честно признал свою промашку, и Лёша принял извинение.
+  voice-s-followup-excuse:
+    mode: white
+    messages:
+    - misha-followup-excuse
+    - remarka-lesha-cools
+    outcome:
+    - mixed
+    - Оправдание «я просто пошутил» охладило отношения с Лёшей
+    note: Когда пытаешься свести чужую обиду к «чего ты напрягся», извинение перестаёт работать.
+    review:
+      miss: true
+      signals:
+      - follow-up/lyosha-reply-followup
+      effect: Вместо честного ответа ты обесценил обиду Лёши, и он замолчал.
   pause:
     mode: orange
     messages:
     - remarka-na-etom-dubl-zakanchivaetsya
-    outcome:
-    - open
-    - Лёшина оговорка тоже разошлась по чату
-    note: Можно сделать перерыв. За насмешки отвечает Даня. Лёшины слова из вашей игры в общий чат написал ты. Позже можно признать это в личке, когда захочешь.
+    question: Утром в школе Лёша проходит мимо и не здоровается первым. Как поступишь?
+    choices:
+      voice-s-pause-talk: Подойду и спокойно извинюсь за вчерашнее — уже на свежую голову.
+      voice-s-pause-drift: Тоже пройду мимо, не буду поднимать тему.
     review:
       signals:
       - alternative/lyosha-mish-my-zh-vchera
-      effect: Ты закрыл личку на сегодня — после напряжённого вечера можно выдохнуть, а признать промашку перед Лёшей получится и завтра.
+      effect: Ты закрыл личку на вечер — перевести дух после напряжённого вечера можно, а утром пришло время решить, что делать дальше.
+  voice-s-pause-talk:
+    mode: yellow
+    messages:
+    - misha-pause-talk-next-day
+    - remarka-pause-repaired
+    outcome:
+    - positive
+    - После паузы ты всё-таки признал промашку, и вы снова разговариваете
+    note: Взять паузу вечером, когда всё кипит, можно. Главное — на свежую голову признать свою часть ответственности перед другом.
+    review:
+      signals:
+      - pause/remarka-na-etom-dubl-zakanchivaetsya
+      effect: Утром ты сам подошёл к Лёше и честно извинился.
+  voice-s-pause-drift:
+    mode: white
+    messages:
+    - remarka-pause-drift
+    outcome:
+    - open
+    - Неловкость затянулась, но поговорить ещё не поздно
+    note: Сделать перерыв вечером можно — за насмешки отвечает Даня. Но если совсем не признать свою часть перед Лёшей, дистанция между вами растёт.
+    review:
+      signals:
+      - pause/remarka-na-etom-dubl-zakanchivaetsya
+      effect: Ты прошёл мимо и на следующий день, оставив недосказанность висеть между вами.
   calm:
     mode: yellow
     messages:
@@ -127,86 +335,6 @@ scenes:
     - positive
     - Команда нашла проход
     note: Следующая реплика про проход в игре. Уточнение Дани на этом закончилось.
-  observe:
-    mode: yellow
-    messages:
-    - lyosha-dan-hvatit-mish-otkryvay
-    - danya-ladno-mish-uslyshal-vsyo
-    - misha-otkryl-zahodim
-    - lyosha-dver-otkryta-zahodim
-    question: Дверь открыта. Как продолжишь играть?
-    choices:
-      observe-ease: Даня услышал. Можно вернуться к раунду.
-      observe-watch: Спрошу в чате, кто пойдёт со мной дальше.
-    review:
-      signals:
-      - pressure/ty-dan-hvatit-menya-peredraznivat
-      effect: Лёша переключил разговор на игру, Даня отступил, и ты открыл дверь.
-  observe-ease:
-    mode: yellow
-    messages:
-    - sistema-komanda-prohodit-v-sleduyuschuyu
-    outcome:
-    - positive
-    - Команда продолжила игру
-    note: Твоя команда перешла в следующую комнату. Можно было продолжить раунд.
-    review:
-      signals:
-      - observe/danya-ladno-mish-uslyshal-vsyo
-      effect: Команда перешла в следующую комнату, и разговор вернулся к раунду.
-  observe-watch:
-    mode: orange
-    messages:
-    - misha-asks-for-teammate
-    - lyosha-offers-to-join
-    outcome:
-    - positive
-    - Вы с Лёшей договорились в игровом чате
-    note: Ты спросил в тексте и получил ответ там же. Вы продолжаете играть вместе.
-    review:
-      signals:
-      - observe/danya-ladno-mish-uslyshal-vsyo
-      effect: Ты договорился с Лёшей в текстовом чате, чтобы играть дальше в комфортном формате.
-  focus:
-    mode: orange
-    messages:
-    - misha-writes-about-key
-    - lyosha-dan-hvatit-mish-otkryvay
-    - danya-ladno-mish-uslyshal-vsyo
-    - lyosha-dver-otkryta-zahodim
-    question: Дверь открыта. Как продолжишь играть?
-    choices:
-      focus-ease: Даня услышал. Можно вернуться к раунду.
-      focus-watch: Спрошу в чате, кто пойдёт со мной дальше.
-    review:
-      signals:
-      - pressure/ty-dan-hvatit-menya-peredraznivat
-      effect: Ты написал команде про ключ, Лёша остановил Даню, и тот пообещал больше не передразнивать.
-  focus-ease:
-    mode: yellow
-    messages:
-    - sistema-komanda-prohodit-v-sleduyuschuyu
-    outcome:
-    - positive
-    - Команда продолжила игру
-    note: Твоя команда перешла в следующую комнату. Можно было продолжить раунд.
-    review:
-      signals:
-      - focus/danya-ladno-mish-uslyshal-vsyo
-      effect: Команда перешла в следующую комнату, и разговор вернулся к раунду.
-  focus-watch:
-    mode: orange
-    messages:
-    - misha-asks-for-teammate
-    - lyosha-offers-to-join
-    outcome:
-    - positive
-    - Вы с Лёшей договорились в игровом чате
-    note: Ты спросил в тексте и получил ответ там же. Вы продолжаете играть вместе.
-    review:
-      signals:
-      - focus/danya-ladno-mish-uslyshal-vsyo
-      effect: Ты договорился с Лёшей в текстовом чате, чтобы играть дальше в комфортном формате.
   calm-watch:
     mode: white
     messages:
@@ -215,35 +343,14 @@ scenes:
     - positive
     - Ты перешёл в следующую комнату
     note: Даня расслышал слово «ключ», и ты спокойно сосредоточился на игре.
-  pressure-act-1-next-0:
-    mode: orange
-    messages:
-    - misha-dm-mod-here
-    - mod-dm-ok
-    - remarka-moderator-otvechaet-v-lichke
-    outcome:
-    - positive
-    - Вы перешли в личку
-    note: Когда в голосе стало трудно говорить, ты написал модератору пару слов в личке, закрыл общий канал и продолжил в своём темпе.
-    review:
-      signals:
-      - pressure-act-1/moderator-igry-ya-tut-mozhesh
-      effect: Ты ответил модератору в личке, закрыл общий канал и перешёл на комфортный темп.
-  pressure-act-1-next-1:
-    mode: yellow
-    messages:
-    - remarka-ty-vyhodish-iz-igry
-    outcome:
-    - positive
-    - Ты вышел из раунда и взял паузу
-    note: Модератор уже в комнате, а ты выбрал выйти из раунда — личная переписка осталась на случай, если захочешь написать позже.
-    review:
-      signals:
-      - pressure-act-1/moderator-igry-ya-tut-mozhesh
-      effect: Ты вышел из игры и взял паузу, оставив открытой личку с модератором.
 cues:
   pressure/ty-dan-hvatit-menya-peredraznivat: В голосовом слышна твоя просьба остановиться — ребята уже знают, что тебе это неприятно.
+  pressure-act-0/danya-text-taunt-self: Даня перенёс насмешки в текстовый чат — здесь можно сразу заглушить его, а не спорить.
+  voice-s-mute-self/lyosha-mute-ok: Лёша поддержал тебя и спрашивает, в каком составе играть дальше.
+  voice-s-reply-self/danya-double-down-self: Даня только раззадорился от ответа — спор в чате ему на руку.
   pressure-act-1/moderator-igry-ya-tut-mozhesh: Модератор уже в комнате и открыл личку — можно ответить текстом или выйти из раунда.
+  pressure-act-1-next-0/mod-dm-ok: Модератор готов либо вынести предупреждение, либо спокойно перевести вас в другую комнату.
+  pressure-act-1-next-1/remarka-ty-vyhodish-iz-igry: Саша заметил паузу с микрофоном и написал без насмешек.
   alternative/lyosha-mish-my-zh-vchera: Лёша напомнил в личке, что вчера вы играли вдвоём. Общая команда раньше об оговорке не слышала.
-  observe/danya-ladno-mish-uslyshal-vsyo: Даня ответил тебе про повторение слова. Лёша уже спросил, кто войдёт в дверь.
-  focus/danya-ladno-mish-uslyshal-vsyo: Даня ответил тебе про повторение слова. Лёша уже спросил, кто войдёт в дверь.
+  follow-up/lyosha-reply-followup: Лёша прямо спрашивает, зачем ты перевёл удар на него — важно ответить честно.
+  pause/remarka-na-etom-dubl-zakanchivaetsya: На следующий день напряжение никуда не делось — можно подойти и спокойно поговорить.

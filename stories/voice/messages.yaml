@@ -34,6 +34,8 @@ misha-dan-hvatit-menya-peredraznivat:
     live: true
     src: ./assets/game-misha-stop.mp3
     transcript: Дань, [[хватит меня передразнивать]]. Я играть хочу.
+
+# === WITNESS (САША): pressure-act-0 (перейти в текст -> 3 шага) ===
 ty-mish-ya-v-tekst:
   speaker: Ты
   channel: golosovoy-kanal-komnata-3
@@ -46,9 +48,54 @@ misha-poshli-ya-u-dveri:
   speaker: Миша
   channel: tekstovyy-chat-igry
   text: Пошли. Я у двери, ключ со мной.
-lyosha-vizhu-vas-otkryvay:
-  speaker: Лёша
-  text: Вижу вас. Открывай.
+danya-spam-v-tekste:
+  speaker: Даня
+  channel: tekstovyy-chat-igry
+  text: 'О, [[клуб любителей ключиков]] в чат переехал 😂'
+sasha-mute-and-party:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-mishey
+  text: Миш, давай замьютим Даню и позовём Лёшу в закрытое лобби, чтобы спокойно доиграть.
+misha-lobby-ok:
+  speaker: Миша
+  text: Класс, я уже открыл дверь. [[Лёшу тоже звать]] или сначала вдвоём?
+sasha-invite-lesha:
+  speaker: Ты
+  text: Позовём Лёшу — он не издевался, просто ждал у двери.
+remarka-trio-playing:
+  speaker: Ремарка
+  channel: scene
+  text: Лёша сразу заходит в ваше закрытое лобби. Вы втроём спокойно проходите уровень, а спам Дани остаётся за бортом.
+sasha-duo-check:
+  speaker: Ты
+  text: Как тебе комфортнее — давай этот раунд вдвоём, а Лёшу позовём потом.
+remarka-duo-playing:
+  speaker: Ремарка
+  channel: scene
+  text: Вы спокойно доигрываете раунд вдвоём в тексте. Миша сам решает, когда вернуться в большую команду.
+sasha-call-out-danya:
+  speaker: Ты
+  channel: tekstovyy-chat-igry
+  text: Дань, он же прямо попросил перестать. Не смешно уже, давай просто играть.
+danya-snob-reply:
+  speaker: Даня
+  text: 'Ой, адвокат нашёлся. [[Что, уже пошутить нельзя?]]'
+sasha-calm-boundary:
+  speaker: Ты
+  text: Можно шутить, когда смешно всем, а не одному тебе. Миш, я у двери, погнали.
+remarka-danya-quiets:
+  speaker: Ремарка
+  channel: scene
+  text: Лёша ставит лайк твоему сообщению, и Даня замолкает. Раунд продолжается спокойно.
+sasha-argue-danya:
+  speaker: Ты
+  text: Сам ты шутник, вечно портишь всем катку!
+remarka-chat-ruined:
+  speaker: Ремарка
+  channel: scene
+  text: В текстовом чате начинается перепалка на десять сообщений. Миша закрывает игру раньше конца раунда.
+
+# === WITNESS (САША): pressure-act-1 (модератор + замирание Миши -> 3 шага) ===
 ty-v-tret-ey-komnate-danya:
   speaker: Ты
   channel: lichnaya-perepiska-s-moderatorom-igry
@@ -72,6 +119,45 @@ moderator-igry-ya-v-komnate:
   speaker: Модератор игры
   channel: tekstovyy-chat-igry
   text: '[[Я в комнате. Миш, личка тоже открыта.]]'
+sasha-dm-misha-text:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-mishey
+  text: Миш, если захочешь доиграть в тексте — я тут.
+misha-dm-later:
+  speaker: Миша
+  text: 'Спасибо, что написал. [[Я нажал микрофон и вообще слова выговорить не смог]], дурацкое чувство.'
+sasha-normalize-freeze:
+  speaker: Ты
+  text: Это вообще нормально — когда давят при всех, голос пропадает сам. Не парься, сыграем в тексте, когда захочешь.
+remarka-misha-relieved:
+  speaker: Ремарка
+  channel: scene
+  text: Миша ставит благодарный смайл и предлагает зайти завтра вдвоём. Поддержка без стыда сняла лишний груз.
+sasha-minimize-freeze:
+  speaker: Ты
+  text: Да забей, надо было просто рявкнуть на него и всё.
+remarka-misha-closes-dm:
+  speaker: Ремарка
+  channel: scene
+  text: Миша отвечает короткое «угу» и выходит из сети. Совет «просто рявкнуть» прозвучал как упрёк в слабости.
+remarka-ty-vyklyuchaesh-mikrofon-chut:
+  speaker: Ремарка
+  channel: scene
+  text: 'Ты выключаешь микрофон, чтобы не давить. Чуть позже Миша пишет в чат: «Я этот раунд пропущу», а Даня [[бросает вдогонку: «Обиделся что ли?»]].'
+sasha-stop-after-leave:
+  speaker: Ты
+  channel: tekstovyy-chat-igry
+  text: Он не обиделся, ему надоело, что его передразнивают. Закроем эту тему.
+remarka-mod-warns-danya:
+  speaker: Ремарка
+  channel: scene
+  text: Модератор выносит Дане предупреждение, а ты пишешь Мише, что позовёшь его завтра без Дани.
+remarka-sasha-stays-silent-after:
+  speaker: Ремарка
+  channel: scene
+  text: Ты оставляешь реплику Дани без ответа и запускаешь новый раунд. Миша больше не заходит в этот вечер.
+
+# === WITNESS (САША): alternative (подхватить шутку -> 3 шага) ===
 ty-u-nas-teper-klyuchik:
   speaker: Ты
   channel: tekstovyy-chat-igry
@@ -88,63 +174,91 @@ misha-sash-hot-ty-to-zachem:
   aside: лично тебе
   channel: lichnaya-perepiska-s-mishey
   text: Саш, хоть ты-то зачем? [[Слышал же, я просил перестать]].
+sasha-apologises-for-echo:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-mishey
+  text: Слышал. Прости, Миш. Зря я про ключик написал, больше не буду. Если захочешь доиграть в тексте, я тут.
+misha-asks-for-time:
+  speaker: Миша
+  text: '[[Может, позже. Сейчас играть не хочу.]]'
+sasha-respect-space:
+  speaker: Ты
+  text: Понял, не дёргаю. Напишешь сам, когда захочешь — и без Дани.
+remarka-respect-space-end:
+  speaker: Ремарка
+  channel: scene
+  text: Миша читает сообщение без давления. Признать ошибку и уважить право друга на паузу — единственный честный способ восстановить доверие.
+sasha-push-misha:
+  speaker: Ты
+  text: Ну ладно тебе, я же уже извинился! Заходи, не дуйся из-за ерунды.
+remarka-push-misha-end:
+  speaker: Ремарка
+  channel: scene
+  text: Миша закрывает переписку. Требование «не дуться» сразу перечеркнуло искренность извинения.
+sasha-leaves-message-unanswered:
+  speaker: Ремарка
+  channel: scene
+  text: 'Ты возвращаешься к раунду, оставив сообщение Миши без ответа. После катки Даня пишет в общий чат: [[«Завтра снова Мишу потроллим?»]].'
+sasha-stop-late-and-dm:
+  speaker: Ты
+  channel: tekstovyy-chat-igry
+  text: Нет, без меня. Хватит его дёргать.
+remarka-late-apology:
+  speaker: Ремарка
+  channel: scene
+  text: Ты выходишь из комнаты и всё-таки пишешь Мише честное извинение в личку. Позже, чем стоило, но ты остановил продолжение травли.
+remarka-ignore-until-end:
+  speaker: Ремарка
+  channel: scene
+  text: Ты закрываешь игру и не отвечаешь ни Дане, ни Мише. На следующий день Миша перестаёт заходить в ваш общий сервер.
+
+# === WITNESS (САША): ignore -> 3 шага ===
 misha-sash-ty-v-tekste:
   speaker: Миша
   channel: lichnaya-perepiska-s-mishey
   text: '[[Саш, ты в тексте? В голос я больше не зайду.]]'
-remarka-misha-vyhodit-iz-gruppy:
-  speaker: Ремарка
-  channel: scene
-  text: Миша выходит из группы. Следующий раунд начинается втроём.
 ty-ya-tut-mozhem-v:
   speaker: Ты
   text: Я тут. Можем в тексте вдвоём, если хочешь.
 misha-davay-kinesh-kogda-nachinat:
   speaker: Миша
-  text: Давай. Кинешь, когда начинать?
-danya-a-klyuch-ya-pravda:
-  speaker: Даня
-  text: А, ключ. Я правда не расслышал.
-lyosha-my-u-dveri-mish:
-  speaker: Лёша
-  text: Мы у двери. Миш, открывай.
-misha-otkryl-zahodim:
-  speaker: Миша
-  text: Открыл! Заходим.
-sistema-komanda-pereshla-na-sleduyuschiy:
-  speaker: Система
-  text: Команда перешла на следующий уровень.
-ty-lyosh-ya-za-vami:
+  text: Давай. Только [[Даня в общем спрашивает, куда мы слились]].
+sasha-stay-text-with-misha:
   speaker: Ты
-  text: Лёш, я за вами или остаюсь у двери?
-lyosha-za-nami-misha-uzhe:
-  speaker: Лёша
-  text: За нами. Миша уже открыл.
-lyosha-dan-hvatit-mish-otkryvay:
-  speaker: Лёша
-  channel: golosovoy-kanal-komnata-3
-  text: Дань, хватит уже. Миш, у тебя ключ — открывай дверь, погнали дальше.
-danya-ladno-mish-uslyshal-vsyo:
-  speaker: Даня
-  channel: golosovoy-kanal-komnata-3
-  text: Ладно, понял, [[про ключ больше не буду]].
-lyosha-dver-otkryta-zahodim:
-  speaker: Лёша
-  text: Всё, дверь открыта. Заходим?
-sistema-komanda-prohodit-v-sleduyuschuyu:
-  speaker: Система
-  text: Команда проходит в следующую комнату.
-sasha-dm-misha-text:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-mishey
-  text: Миш, если захочешь доиграть в тексте — я тут.
-misha-dm-later:
-  speaker: Миша
-  text: Давай позже. Спасибо, что написал.
-remarka-ty-vyklyuchaesh-mikrofon-chut:
+  text: Напишу ему, что мы проходим в тексте — в голос звать не буду. Погнали!
+remarka-misha-text-comfort:
   speaker: Ремарка
   channel: scene
-  text: 'Ты выключаешь микрофон. Чуть позже Миша сам пишет в командный чат: «Я этот раунд пропущу».'
+  text: Вы спокойно проходите два уровня в текстовом чате. Миша расслабляется и снова получает удовольствие от игры.
+sasha-pull-back-voice:
+  speaker: Ты
+  text: Может, на один раунд всё-таки вернёмся в голос? Даня вроде успокоился.
+remarka-misha-declines-voice:
+  speaker: Ремарка
+  channel: scene
+  text: Миша отказывается и выходит из игры. После того как он прямо сказал «в голос не зайду», тянуть его обратно было лишним.
+remarka-misha-vyhodit-iz-gruppy:
+  speaker: Ремарка
+  channel: scene
+  text: 'Ты не отвечаешь в личке. Миша выходит из группы, и в паузе Лёша спрашивает в чате: [[«А куда Миша делся, вы поссорились?»]].'
+sasha-admit-to-lesha:
+  speaker: Ты
+  channel: tekstovyy-chat-igry
+  text: Даня его передразнивал, а я зря промолчал. Пойду напишу Мише сейчас.
+remarka-sasha-writes-after:
+  speaker: Ремарка
+  channel: scene
+  text: Лёша соглашается, что Даня перегнул, и вы вместе пишете Мише. Доверие придётся восстанавливать, но ты назвал вещи своими именами.
+sasha-shrug-lesha:
+  speaker: Ты
+  channel: tekstovyy-chat-igry
+  text: Да не знаю, сам обиделся на шутку и вышел.
+remarka-misha-left-alone:
+  speaker: Ремарка
+  channel: scene
+  text: Раунд начинается втроём. Проигнорировать просьбу друга и списать всё на «сам обиделся» оставило Мишу полностью одного.
+
+# === SELF (МИША): старт и pressure ===
 ty-est-klyuchik-lyosh-ty:
   speaker: Ты
   media:
@@ -159,6 +273,8 @@ ty-dan-hvatit-menya-peredraznivat:
     live: true
     src: ./assets/game-misha-stop.mp3
     transcript: Дань, [[хватит меня передразнивать]]. Я играть хочу.
+
+# === SELF (МИША): pressure-act-0 (перейти в текст -> 3 шага) ===
 remarka-ty-vyklyuchaesh-zvuk-golosovogo:
   speaker: Ремарка
   channel: scene
@@ -170,6 +286,55 @@ ty-lyosh-ya-v-tekst:
 lyosha-aga-stoyu-u-dveri:
   speaker: Лёша
   text: Ага. Стою у двери.
+danya-text-taunt-self:
+  speaker: Даня
+  text: 'О, [[кто-то обиделся и выключил микрофон]] 😂'
+misha-mute-danya-self:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-lyoshey
+  text: Лёш, я Даню замьютил. Пошли следующий уровень вдвоём или с Сашей?
+lyosha-mute-ok:
+  speaker: Лёша
+  text: Правильно, достал он. [[Сашу позовём]] или вдвоём пойдём?
+misha-call-sasha-lobby:
+  speaker: Ты
+  text: Позовём Сашу — он не смеялся, втроём быстрее пройдём.
+remarka-misha-trio-win:
+  speaker: Ремарка
+  channel: scene
+  text: Вы спокойно пересобираете комнату втроём с Лёшей и Сашей. Кнопка «заглушить» и закрытое лобби сразу вернули контроль над игрой.
+misha-duo-lesha:
+  speaker: Ты
+  text: Давай сегодня вдвоём — мне так спокойнее.
+remarka-misha-duo-win:
+  speaker: Ремарка
+  channel: scene
+  text: Вы доигрываете уровень вдвоём с Лёшей в тексте. Ты сам выбрал компанию и формат, в котором комфортно.
+misha-reply-danya-self:
+  speaker: Ты
+  channel: tekstovyy-chat-igry
+  text: Я не обиделся, просто не хочу слушать твои кривляния.
+danya-double-down-self:
+  speaker: Даня
+  text: 'Да ладно, [[ключик-то не сломай]] 😂'
+misha-report-and-mute:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-moderatorom-igry
+  text: Отправил скрин чата модератору и заглушил Даню — спорить с ним бесполезно.
+remarka-misha-exits-conflict:
+  speaker: Ремарка
+  channel: scene
+  text: Ты вовремя вышел из бессмысленной перепалки, передал факты модератору и спокойно доиграл с Лёшей.
+misha-keep-arguing-self:
+  speaker: Ты
+  channel: tekstovyy-chat-igry
+  text: Сам ты клоун, заткнись уже!
+remarka-misha-drained:
+  speaker: Ремарка
+  channel: scene
+  text: Даня только рад вниманию и подкидывает ещё шуток. Раунд испорчен, а злость осталась — в споре с троллем тратишь только свои силы.
+
+# === SELF (МИША): pressure-act-1 (модератор + чёрное замирание -> 3 шага) ===
 ty-v-tret-ey-komnate-menya:
   speaker: Ты
   channel: lichnaya-perepiska-s-moderatorom-igry
@@ -189,6 +354,49 @@ remarka-otpuskayu-knopku-v-lichke:
   speaker: Ремарка
   channel: scene
   text: Отпускаю кнопку. В личке осталась наша переписка. Напечатать пару букв уже получается.
+misha-dm-mod-here:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-moderatorom-igry
+  text: Я тут.
+mod-dm-ok:
+  speaker: Модератор игры
+  text: 'Вижу тебя, Миш. Голосовой можно закрыть. [[Написать Дане предупреждение сейчас]] или просто перенести тебя с Лёшей в другую комнату?'
+misha-mod-warn-and-honest:
+  speaker: Ты
+  text: Напишите предупреждение — меня вообще заклинило в голосе, не мог ответить, но так оставлять не хочу.
+remarka-mod-supports-freeze:
+  speaker: Ремарка
+  channel: scene
+  text: Модератор отвечает, что ступор при давлении бывает часто и в нём нет ничего постыдного, и выносит Дане предупреждение. Ты спокойно закрываешь общий канал.
+misha-mod-just-move:
+  speaker: Ты
+  text: Просто перекиньте нас с Лёшей в другую комнату — не хочу лишних разборок.
+remarka-moved-quietly:
+  speaker: Ремарка
+  channel: scene
+  text: Модератор переносит вас с Лёшей в тихую комнату. Ты сам выбрал безопасный формат без необходимости что-то доказывать вслух.
+remarka-ty-vyhodish-iz-igry:
+  speaker: Ремарка
+  channel: scene
+  text: 'Ты выходишь из раунда, чтобы выдохнуть. Через минуту Саша пишет в личку: [[«Миш, ты как? Я видел, что микрофон загорелся и потух»]].'
+misha-tell-sasha-honestly:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-lyoshey
+  text: Написал Саше честно — в момент наезда голос пропал сам, завтра спокойно сыграем без Дани.
+remarka-sasha-supports-self:
+  speaker: Ремарка
+  channel: scene
+  text: Саша сразу поддерживает тебя без насмешек. Не прятать непроизвольное замирание в стыд оказалось намного легче.
+misha-hide-freeze-self:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-lyoshey
+  text: Ответил коротко «лагал микрофон» и выключил телефон.
+remarka-freeze-shame-self:
+  speaker: Ремарка
+  channel: scene
+  text: Выйти из раунда было правильно, но ты долго злишься на себя за тишину в микрофоне — хотя замирание при давлении не делает тебя слабым.
+
+# === SELF (МИША): alternative (переключить шутку на Лёшу -> 3 шага) ===
 ty-da-ladno-vam-lyosh:
   speaker: Ты
   channel: tekstovyy-chat-igry
@@ -209,73 +417,70 @@ ty-lyosh-zrya-ya-napisal:
   speaker: Ты
   channel: lichnaya-perepiska-s-lyoshey
   text: Лёш, зря я написал это в общий. Больше рассказывать не буду.
-remarka-soobschenie-otpravleno-lyosha-poka:
+lyosha-reply-followup:
+  speaker: Лёша
+  text: 'Обидно было, честно. [[Зачем ты вообще на меня перевёл?]]'
+misha-followup-honest:
+  speaker: Ты
+  text: Хотел, чтобы Даня отстал от меня, и поступил глупо. Прости, я не прав — давай завтра вдвоём, если захочешь.
+remarka-lesha-accepts:
   speaker: Ремарка
   channel: scene
-  text: Сообщение отправлено. Лёша пока не ответил.
+  text: Лёша отвечает «ладно, бывает, завтра напишу». Честное объяснение без оправданий сохранило дружбу.
+misha-followup-excuse:
+  speaker: Ты
+  text: Ну я же просто пошутил, как Даня, чего ты так напрягся.
+remarka-lesha-cools:
+  speaker: Ремарка
+  channel: scene
+  text: Лёша ничего не отвечает. Оправдание «я просто пошутил» перечеркнуло твоё извинение.
 remarka-na-etom-dubl-zakanchivaetsya:
   speaker: Ремарка
   channel: scene
-  text: Ты закрываешь переписку. Ответа на приглашение этим вечером нет.
+  text: Ты закрываешь личку до утра. На следующий день в школе Лёша проходит мимо в коридоре и [[не здоровается первым]].
+misha-pause-talk-next-day:
+  speaker: Ты
+  channel: scene
+  text: Лёш, подожди — зря я вчера в общий про «кирпич» написал. Прости.
+remarka-pause-repaired:
+  speaker: Ремарка
+  channel: scene
+  text: Лёша кивает и выдыхает. Взять паузу вечером можно, а признать свою ошибку на свежую голову помогло вернуть разговор.
+remarka-pause-drift:
+  speaker: Ремарка
+  channel: scene
+  text: Ты тоже проходишь мимо. Сделать перерыв вечером можно, но если так и не признать промашку перед другом, неловкость затягивается.
+
+# === CALM (СПОКОЙНЫЙ ДУБЛЬ) ===
+danya-a-klyuch-ya-pravda:
+  speaker: Даня
+  text: А, ключ. Я правда не расслышал.
+lyosha-my-u-dveri-mish:
+  speaker: Лёша
+  text: Мы у двери. Миш, открывай.
+misha-otkryl-zahodim:
+  speaker: Миша
+  text: Открыл! Заходим.
+sistema-komanda-pereshla-na-sleduyuschiy:
+  speaker: Система
+  text: Команда перешла на следующий уровень.
+ty-lyosh-ya-za-vami:
+  speaker: Ты
+  text: Лёш, я за вами или остаюсь у двери?
+lyosha-za-nami-misha-uzhe:
+  speaker: Лёша
+  text: За нами. Миша уже открыл.
+sasha-listens-at-door:
+  speaker: Даня
+  channel: golosovoy-kanal-komnata-3
+  text: Миш, дверь вижу. Я за тобой!
 ty-dver-sprava-ya-uzhe:
   speaker: Ты
   text: Дверь справа, я уже открыл.
 sasha-vizhu-idu-za-toboy:
   speaker: Саша
   text: Вижу, иду за тобой.
-misha-dm-mod-here:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-moderatorom-igry
-  text: Я тут.
-mod-dm-ok:
-  speaker: Модератор игры
-  text: Вижу тебя, Миш. Можешь закрыть голосовой канал и спокойно написать здесь, когда будешь готов.
-remarka-moderator-otvechaet-v-lichke:
-  speaker: Ремарка
-  channel: scene
-  text: Ты закрываешь общий канал и читаешь переписку в своём темпе.
-remarka-ty-vyhodish-iz-igry:
-  speaker: Ремарка
-  channel: scene
-  text: Ты выходишь из игры. Личная переписка с модератором остаётся у тебя.
-sasha-acknowledges-key:
-  speaker: Ты
-  channel: tekstovyy-chat-igry
-  text: Миш, я тебя понял. Ключ у тебя, мы у двери.
-sasha-invites-misha:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-mishey
-  text: Миш, ещё раунд со мной сыграешь?
-misha-chooses-no-mic:
-  speaker: Миша
-  text: Давай. Только я пока без микрофона.
-misha-writes-about-key:
-  speaker: Ты
-  channel: tekstovyy-chat-igry
-  text: Ключ у меня. Сейчас открою.
-misha-asks-for-teammate:
-  speaker: Ты
-  channel: tekstovyy-chat-igry
-  text: Кто со мной дальше? Я тут в чате читаю.
-lyosha-offers-to-join:
-  speaker: Лёша
-  text: Я с тобой. Маякну, как дойду до двери.
 misha-opens-in-silence:
   speaker: Ремарка
   channel: scene
   text: Ты нажимаешь на дверь. На карте появляется следующая комната, и ты ведёшь персонажа туда.
-sasha-listens-at-door:
-  speaker: Даня
-  channel: golosovoy-kanal-komnata-3
-  text: Миш, дверь вижу. Я за тобой!
-sasha-apologises-for-echo:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-mishey
-  text: Слышал. Прости, Миш. Зря я про ключик написал, больше не буду. Если захочешь доиграть в тексте, я тут.
-misha-asks-for-time:
-  speaker: Миша
-  text: Может, позже. Сейчас играть не хочу.
-sasha-leaves-message-unanswered:
-  speaker: Ремарка
-  channel: scene
-  text: Ты возвращаешься к раунду. Мишино сообщение остаётся без ответа.
