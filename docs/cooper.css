@@ -2,32 +2,25 @@
 .reading main { max-width:73ch; margin:auto; padding:clamp(18px,5vw,52px) 20px 70px; }
 .reading h1 { font-size:clamp(2rem,5vw,3.4rem); line-height:1.06; letter-spacing:-.045em; }
 .reading article { overflow-wrap:anywhere; }
-.reading a { color:#25574c; }
-.cooper-link { font-size:.78rem; color:#285651; text-decoration:underline; background:transparent; border:0; padding:6px 4px; }
-.catalog-foot .cooper-link { display:inline-block; margin:8px 0; }
-.mode-bar .cooper-link { color:var(--ink); margin-inline-start:auto; }
+.reading a { color:#25574c; text-underline-offset:.18em; }
+.reading-nav a, .reading main > a:first-child { display:inline-flex; align-items:center; min-height:44px; padding:6px 0; }
+.cooper-link { font-size:.82rem; color:#285651; text-decoration:underline; background:transparent; border:0; padding:6px 4px; }
+.catalog-foot .cooper-link { display:inline-flex; align-items:center; min-height:44px; margin:0; }
 .colour-intro { margin:15px clamp(12px,4vw,28px) 0; border-inline-start:4px solid #c6992f; background:#fff7d8; color:#373116; padding:11px 15px; border-radius:6px; }
 .colour-intro strong { font-size:1rem; color:#58460c; }
 .colour-intro p + p { margin-top:6px; font-size:.9rem; }
-.colour-tip { position:relative; margin:-2px 0 5px 14px; padding:9px 13px; background:var(--tint); color:var(--ink); border:1px solid var(--line); border-radius:2px 12px 12px; font-size:.89rem; }
+.colour-intro a { display:inline-flex; align-items:center; min-height:44px; padding:4px 0; }
 .level-title { display:block; color:inherit; font-size:1em; font-weight:700; margin:0 0 .2em; }
-.colour-tip::before { content:""; position:absolute; left:16px; top:-5px; width:8px; height:8px; transform:rotate(45deg); background:var(--tint); border-top:1px solid var(--line); border-left:1px solid var(--line); }
-.new-colour { outline:2px solid var(--ink); outline-offset:1px; }
-@media (prefers-reduced-motion:no-preference) {
-  .new-colour { animation:cooper-introduce .7s ease-out 1; }
-  .colour-tip { animation:cooper-tip .3s ease-out 1; }
-}
-@keyframes cooper-introduce { from { box-shadow:0 0 0 5px var(--line); } to { box-shadow:0 0 0 0 transparent; } }
-@keyframes cooper-tip { from { opacity:.4; transform:translateY(-3px); } to { opacity:1; transform:none; } }
-.attention-trail { margin:12px 0; padding:8px 12px; background:var(--paper); border:1px solid var(--line); border-radius:8px; }
-.attention-trail summary { cursor:pointer; font-weight:620; }
+.attention-trail { margin:12px 0; padding:6px 12px; background:var(--paper); border:1px solid var(--line); border-radius:8px; }
+.attention-trail summary { display:inline-flex; align-items:center; min-height:44px; cursor:pointer; font-weight:620; }
 .attention-trail ol { margin:8px 0; padding-left:23px; }
 .attention-trail li + li { margin-top:8px; }
 
 .reading-sources { margin-top:2rem; padding-top:.75rem; border-top:1px solid #c7ccc4; color:#58635e; font-size:.85rem; }
-.reading-sources summary { cursor:pointer; width:fit-content; padding:.4rem 0; }
+.reading-sources summary { display:inline-flex; align-items:center; min-height:44px; cursor:pointer; width:fit-content; padding:.4rem 0; }
 .reading-sources ul { padding-left:1.2rem; }
-.reading-sources a { color:inherit; text-underline-offset:2px; }
+.reading-sources li a, .reading-sources > p a { display:inline-flex; align-items:center; min-height:44px; padding:4px 0; color:inherit; text-underline-offset:2px; }
+.medical-disclaimer { margin-top:1.5rem; padding:.85rem 1rem; border-inline-start:3px solid #96773a; background:#efe9d8; color:#2b3a36; font-size:.92rem; border-radius:4px; }
 
 .mode-contents { display:flex; flex-wrap:wrap; gap:.25rem 1.1rem; padding:.65rem 0; border-block:1px solid #bdc6bd; margin:1.7rem 0 0; }
 .mode-contents a { display:inline-flex; align-items:center; gap:.4em; min-height:2.75rem; font-weight:620; text-underline-offset:.22em; }
@@ -45,8 +38,8 @@
 .mode-picture { display:block; width:100%; height:auto; border-radius:.65rem; margin-bottom:1.25rem; }
 .reading-mode p, .reading-summary p { margin:0 0 .85em; }
 
-.game-colours .reading-mode { margin-top:1.3rem; padding-top:1rem; border-top:1px solid #bdc6bd; }
-.game-colours .reading-mode h2 { margin-bottom:.35em; font-size:1.35rem; }
+.game-colours .reading-mode { margin-top:1.6rem; padding-top:1.2rem; border-top:1px solid #bdc6bd; }
+.game-colours .reading-mode h2 { margin-bottom:.65em; font-size:1.35rem; }
 .game-colours .reading-sources { margin-top:1.5rem; }
 .project-slides header, .project-slides section { border-bottom:1px solid #bdc6bd; padding:.75rem 0; }
 .project-slides h2 { line-height:1.2; }

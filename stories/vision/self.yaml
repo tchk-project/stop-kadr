@@ -12,15 +12,15 @@ scenes:
     mode: yellow
     messages:
     - timur-tak-tut-dva-lista
-    - remarka-timur-vyravnivaet-listy-na
+    - remarka-timur-vyravnivaet-listy-self
     continuation: true
     question: Что сейчас происходит?
     choices:
-      calm-end: Буквы были на разных листах. Посмотрю на исправленную афишу.
+      calm-end: Старый лист просвечивал снизу. Посмотрю на обновлённую афишу.
   calm-end:
     mode: yellow
     messages:
-    - remarka-staruyu-afishu-ubrali-marina
+    - remarka-staruyu-afishu-ubrali-self
     outcome:
     - positive
     - Осталась одна афиша
@@ -55,17 +55,18 @@ scenes:
     mode: red
     messages:
     - teacher-sits-to-call
-    - remarka-vyzov-112-prinyat
+    - remarka-vyzov-112-prinyat-self
     - ty-u-menya-vnezapno-stalo
     - remarka-dispetcheru-nazyvayut-gorod-ulitsu
     - dispetcher-zapisal-adres-shkoly-i
-    question: Что передашь о времени?
+    question: Что передашь о времени и помощи?
     choices:
-      call-time: Скажу, когда всё было как обычно и когда заметили перемену.
+      call-time: Скажу, что в 12:25 ещё видела одну афишу, и останусь сидеть.
+      call-water: Скажу «недавно» и спрошу, можно ли попросить Тимура принести воды.
     review:
       signals:
       - pressure/remarka-tol-ko-chto-ty-videla
-      effect: Ты позвонила со скамьи. Диспетчер узнал от тебя и про буквы на афише, и про то, как ты потеряла равновесие.
+      effect: Ты позвонила со скамьи. Диспетчер узнал от тебя про двоение и потерю равновесия.
   call-time:
     mode: red
     messages:
@@ -74,11 +75,27 @@ scenes:
     outcome:
     - positive
     - Скорую вызвали, время передали
-    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. Каждый из этих признаков сам по себе требует срочной оценки. В России сразу звонят 103 или 112. Опиши диспетчеру внезапные изменения, назови адрес и время начала. Если точное время неизвестно, скажи, когда человек в последний раз был в обычном состоянии.
+    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. В России сразу звонят 103 или 112. Назови адрес и время, когда всё было как обычно. До приезда врачей не пей воду и не принимай таблетки.
     review:
       signals:
       - call/dispetcher-zapisal-adres-shkoly-i
-      effect: Диспетчер узнал, что в 12:25 ты ещё видела одну афишу. Он подтвердил, что бригаду направили.
+      effect: Диспетчер узнал, что в 12:25 ты ещё видела одну афишу, и направил бригаду.
+  call-water:
+    mode: red
+    messages:
+    - ty-water-vague-self
+    - dispetcher-no-water-need-time
+    - ty-v-12-25-ya-eschyo
+    - dispetcher-brigada-napravlena-ostavaytes-na
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер поправил
+    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. В России звонят 103 или 112. Точное время начала важно для выбора лечения, а воду, еду и таблетки до приезда врачей принимать нельзя — можно поперхнуться.
+    review:
+      signals:
+      - call/dispetcher-zapisal-adres-shkoly-i
+      miss: true
+      effect: Диспетчер предупредил, что пить воду нельзя, и попросил назвать точное время до начала двоения.
   delegate:
     mode: red
     messages:
@@ -87,13 +104,14 @@ scenes:
     - timur-u-uchitel-nitsy-vnezapno-zadvoilis
     - remarka-dispetcheru-nazyvayut-gorod-ulitsu
     - dispetcher-zapisal-adres-shkoly-i
-    question: Как поможешь передать время звонящему?
+    question: Как поможешь Тимуру во время звонка?
     choices:
-      delegate-time: Напомню, когда всё было как обычно.
+      delegate-time: Напомню, что в 12:25 мы вешали афишу и всё было как обычно.
+      delegate-water: Скажу назвать «недавно» и попрошу Тимура принести воды.
     review:
       signals:
       - pressure/remarka-tol-ko-chto-ty-videla
-      effect: Тимур набрал 112, пока ты сидела рядом. Он передал диспетчеру твои слова и описал, как ты пошатнулась.
+      effect: Тимур набрал 112 на громкой связи, пока ты сидела рядом, и передал диспетчеру, что случилось.
   delegate-time:
     mode: red
     messages:
@@ -103,22 +121,41 @@ scenes:
     outcome:
     - positive
     - Скорую вызвали, время передали
-    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. Каждый из этих признаков сам по себе требует срочной оценки. В России сразу звонят 103 или 112. Опиши диспетчеру внезапные изменения, назови адрес и время начала. Если точное время неизвестно, скажи, когда человек в последний раз был в обычном состоянии.
+    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. В России сразу звонят 103 или 112. Назови адрес и время, когда всё было как обычно. До приезда врачей не пей воду и не принимай таблетки.
     review:
       signals:
       - delegate/dispetcher-zapisal-adres-shkoly-i
       effect: Тимур назвал диспетчеру время, когда вы вешали афишу, и описал, что произошло сразу после этого.
+  delegate-water:
+    mode: red
+    messages:
+    - teacher-asks-timur-water
+    - timur-asks-dispatcher-water
+    - dispetcher-no-water-need-time
+    - ty-my-kak-raz-veshali
+    - timur-v-12-25-my-veshali
+    - dispetcher-brigada-napravlena-ostavaytes-na
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер поправил
+    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. В России звонят 103 или 112. Точное время начала важно для выбора лечения, а воду, еду и таблетки до приезда врачей принимать нельзя — можно поперхнуться.
+    review:
+      signals:
+      - delegate/dispetcher-zapisal-adres-shkoly-i
+      miss: true
+      effect: По громкой связи диспетчер запретил пить воду и попросил точное время, когда вы ещё вешали афишу.
   call-now:
     mode: red
     messages:
-    - remarka-vyzov-112-prinyat
+    - remarka-vyzov-112-prinyat-self
     - ty-u-menya-vnezapno-stalo
     - self-reports-vision-now
     - remarka-dispetcheru-nazyvayut-gorod-ulitsu
     - dispetcher-zapisal-adres-shkoly-i
-    question: Что передашь о времени?
+    question: Что передашь о времени и помощи?
     choices:
-      call-now-time: Скажу, когда всё было как обычно и когда заметили перемену.
+      call-now-time: Скажу, что в 12:25 ещё видела одну афишу, и останусь сидеть.
+      call-now-water: Скажу «недавно» и спрошу, можно ли попросить Тимура принести воды.
     review:
       signals:
       - wait/remarka-poka-ty-sidish-bukvy
@@ -131,11 +168,27 @@ scenes:
     outcome:
     - positive
     - Скорую вызвали, время передали
-    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. Каждый из этих признаков сам по себе требует срочной оценки. В России сразу звонят 103 или 112. Опиши диспетчеру внезапные изменения, назови адрес и время начала. Если точное время неизвестно, скажи, когда человек в последний раз был в обычном состоянии.
+    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. В России сразу звонят 103 или 112. Назови адрес и время, когда всё было как обычно. До приезда врачей не пей воду и не принимай таблетки.
     review:
       signals:
       - call-now/dispetcher-zapisal-adres-shkoly-i
-      effect: Диспетчер узнал, что в 12:25 ты ещё видела одну афишу. Он подтвердил, что бригаду направили.
+      effect: Диспетчер узнал, что в 12:25 ты ещё видела одну афишу, и направил бригаду.
+  call-now-water:
+    mode: red
+    messages:
+    - ty-water-vague-self
+    - dispetcher-no-water-need-time
+    - ty-v-12-25-ya-eschyo
+    - dispetcher-brigada-napravlena-ostavaytes-na
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер поправил
+    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. В России звонят 103 или 112. Точное время начала важно для выбора лечения, а воду, еду и таблетки до приезда врачей принимать нельзя — можно поперхнуться.
+    review:
+      signals:
+      - call-now/dispetcher-zapisal-adres-shkoly-i
+      miss: true
+      effect: Диспетчер предупредил, что пить воду нельзя, и попросил назвать точное время до начала двоения.
 cues:
   pressure/remarka-tol-ko-chto-ty-videla: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. Каждый из этих признаков сам по себе требует срочной оценки.
   wait/remarka-poka-ty-sidish-bukvy: Даже если симптомы прошли или ослабли, вызов скорой по-прежнему нужен немедленно.

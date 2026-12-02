@@ -156,7 +156,7 @@ class EditorHistoryTest(unittest.TestCase):
         expect(page.locator(".workhead small")).to_contain_text("Черновик сохранён")
         button(page, "← Все истории").click()
         catalog_url = "**/game/catalog.js"
-        catalog = (DOCS / "game/catalog.js").read_text()
+        catalog = (DOCS / "game/catalog.js").read_text(encoding="utf-8")
         updated = catalog.replace("Кот под голосовым", "Другая публикация")
         page.route(catalog_url, lambda route: route.fulfill(body=updated))
         page.get_by_role("button", name="Кот под голосовым Продолжить", exact=False).click()

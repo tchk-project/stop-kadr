@@ -3,7 +3,8 @@ const assert = require('node:assert/strict');
 const {readFileSync,existsSync} = require('node:fs');
 const {join} = require('node:path');
 const {build,catalog,ctx:context,modes,docs} = require('./game-helper.cjs');
-const ids = ['dubl','locker','sticker','project','geopoint','team','dance','voice','money','stairs','rumour','invite'];
+const ids = catalog.filter(entry => !entry.article).map(entry => entry.id);
+const medicalIds = catalog.filter(entry => entry.article).map(entry => entry.id);
 const stops = context.attentionStops;
 function assertVisibleCue(story,cues,path,stop,ref) {
   const [phase,source] = ref.split('/');
@@ -54,7 +55,7 @@ for (const id of ids) for (const role of ['witness','self']) {
           const review = stops(path,story,decisions);
           assert.ok(review.length);
           for (const stop of review) {
-            assert.ok(story[stop.parent].links.length >= 1);
+            assert.ok(story[stop.parent].links.length >= 2, stop.id);
             for (const signal of stop.signals) assertVisibleCue(story,cues,path,stop,signal);
           }
         }
@@ -101,14 +102,21 @@ test('four paired pressure scenes, with an involuntary event only in first perso
   assert.deepEqual(affected.sort(),['money','stairs','team','voice']);
 });
 
-for (const id of ['speech','vision','abdomen','chest']) for (const role of ['witness','self']) {
-  test(id+' / '+role+' — urgent call, review and recovery after waiting',() => {
+for (const id of medicalIds) for (const role of ['witness','self']) {
+  test(id+' / '+role+' — urgent call, second decision, media, review and recovery after waiting',() => {
     const {story,cues,decisions}=build(id,role);
     const visited=new Set();
+    const seenCues=new Set();
     function visit(key,path) {
       assert.ok(!visited.has(key));
       visited.add(key);
       const node=story[key];
+      assert.ok(modes[node.mode] && node.lines.length, key);
+      for (const {media} of node.lines) {
+        if (typeof media === 'object') for (const file of [media.src,media.file,media.poster].filter(Boolean)) {
+          assert.ok(existsSync(join(docs,file)),file);
+        }
+      }
       for(const [next,label] of node.links || []) {
         assert.equal(story[next].parent,key);
         assert.ok(label);
@@ -117,13 +125,21 @@ for (const id of ['speech','vision','abdomen','chest']) for (const role of ['wit
       if (!node.outcome || path.includes('calm')) return;
       assert.ok(path.some(k=>['call','delegate','call-now'].includes(k)));
       assert.match(node.note,/103 или 112/);
-      for(const stop of stops(path,story,decisions)) for (const cue of stop.signals) {
-        assertVisibleCue(story,cues,path,stop,cue);
+      for(const stop of stops(path,story,decisions)) {
+        assert.ok(story[stop.parent].links.length >= 2, stop.id);
+        for (const cue of stop.signals) {
+          assertVisibleCue(story,cues,path,stop,cue);
+          seenCues.add(cue);
+        }
       }
     }
     visit('start',['start']);
     assert.equal(visited.size,Object.keys(story).length);
+    for (const step of ['call','delegate','call-now'].filter(k => story[k])) {
+      assert.ok(story[step].links.length >= 2, id+'/'+role+'/'+step+' should have a real choice');
+    }
     assert.ok(decisions.wait.miss && decisions.wait.repair==='call-now');
     assert.equal(story['call-now'].mode,'red');
+    assert.ok(seenCues.size >= 2, id+'/'+role+' cues reached in review');
   });
 }

@@ -67,10 +67,17 @@ class EditorStorageTest(unittest.TestCase):
         cls.browser = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM_EXECUTABLE_PATH"))
         cls.addClassCleanup(cls.browser.close)
 
+    def setUp(self):
+        self.errors = []
+
+    def tearDown(self):
+        self.assertEqual(self.errors, [])
+
     def editor(self):
         context = self.browser.new_context(viewport={"width": 390, "height": 844})
         self.addCleanup(context.close)
         page = context.new_page()
+        page.on("pageerror", lambda err: self.errors.append(str(err)))
         page.goto(self.url)
         return page
 

@@ -7,7 +7,7 @@ remarka-so-svoego-mesta-ty:
   speaker: Ремарка
   channel: scene
   caption: У стола
-  text: Со своего места ты видишь, как Лёша отходит от Ани. Из-за музыки не слышно, что они сказали друг другу.
+  text: Со своего места ты видишь, как Лёша только что отошёл от Ани, а Вера идёт к ней. Из-за музыки не слышно, что между ними было.
 anya-ya-emu-dvazhdy-skazala:
   speaker: Аня
   aside: тебе
@@ -37,7 +37,7 @@ anya-da-ya-sama-doydu:
   text: Да я сама дойду. Место подержи, ладно?
 ty-derzhu-my-u-kolonki:
   speaker: Ты
-  text: Держу. Мы у колонки.
+  text: Держу. Мы за столом у окна.
 ty-mozhet-odin-raz-potantsuesh:
   speaker: Ты
   text: Может, один раз потанцуешь, и он успокоится? Потом сядешь с нами.
@@ -52,19 +52,23 @@ vera-ona-uzhe-v-garderob:
 anya-dan-tam-stul-eschyo:
   speaker: Аня
   channel: lichnaya-perepiska-s-aney
-  text: '[[Дань, там стул ещё есть? Я из-за музыки не слышу.]]'
+  text: '[[Дань, там стул ещё есть? Через зал не вижу, свободно ли у вас.]]'
 anya-ya-uzhe-s-veroy:
   speaker: Аня
   channel: lichnaya-perepiska-s-aney
   text: Я уже с Верой в гардеробе. До завтра.
-ty-an-syuda-stul-svoboden:
-  speaker: Ты
+remarka-ty-mashesh-ane:
+  speaker: Ремарка
   channel: scene
   caption: У стола
-  text: Ань, сюда! Стул свободен.
+  text: Ты встаёшь, машешь Ане и отодвигаешь свободный стул у окна.
+ty-an-syuda-stul-svoboden:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-aney
+  text: Ань, я у окна машу — стул свободен!
 anya-o-vizhu-seychas-podoydu:
   speaker: Аня
-  text: О, вижу. Сейчас подойду.
+  text: О, вижу тебя! Сейчас подойду.
 vera-my-za-vodoy-anya:
   speaker: Вера
   channel: lichnaya-perepiska-s-veroy
@@ -80,7 +84,7 @@ remarka-anya-i-vera-berut:
 ty-aga-spasibo-ya-zdes:
   speaker: Ты
   channel: lichnaya-perepiska-s-veroy
-  text: Ага, спасибо. Я здесь, у колонки.
+  text: Ага, спасибо. Я здесь, у окна.
 vera-vizhu-tebya:
   speaker: Вера
   text: Вижу тебя.
@@ -88,7 +92,7 @@ remarka-vera-i-anya-podhodyat:
   speaker: Ремарка
   channel: scene
   caption: У стола
-  text: Вера и Аня подходят к столу. Лёша остаётся у колонок.
+  text: Вера и Аня подходят к столу у окна. Лёша остаётся у колонок возле сцены.
 anya-spasibo-posizhu-s-vami:
   speaker: Аня
   text: Спасибо, [[посижу с вами]].
@@ -113,13 +117,13 @@ remarka-ty-othodish-k-stene:
   text: Ты отходишь к стене. Лёша [[берёт тебя за запястье]]. Вера подходит, Марина Сергеевна дежурит у двери.
 ty-vera-pomogi-menya-derzhat:
   speaker: Ты
-  text: Вера, помоги, меня держат. Позови дежурную.
+  text: Вера, позови дежурную, он меня не отпускает!
 remarka-dezhurnaya-podhodit-lyosha-otpuskaet:
   speaker: Ремарка
   text: Дежурная подходит. Лёша отпускает руку и отходит.
 vera-ya-tvoyu-kurtku-vzyala:
   speaker: Вера
-  text: Я твою куртку взяла. Хочешь домой или пока посидим?
+  text: Если хочешь, схожу за твоей курткой в гардероб — пойдём домой или пока посидим у стола?
 ty-davay-posidim-tantsevat-uzhe:
   speaker: Ты
   text: Давай посидим. Танцевать уже не хочется.
@@ -204,14 +208,14 @@ remark-anya-wave:
 anya-lets-sit:
   speaker: Ты
   channel: scene
-  text: Пойдём. Я пока здесь посижу.
+  text: Пойдём за стол. Я пока там посижу.
 anya-ask-vera:
   speaker: Ты
   channel: scene
-  text: Вер, посидишь со мной немного?
+  text: Вер, посидишь со мной там немного?
 vera-stays:
   speaker: Вера
-  text: Конечно. Подвинься чуть, я рядом сяду.
+  text: Конечно. Пойдём, у окна как раз два стула.
 remark-danya-space:
   speaker: Ремарка
   channel: scene

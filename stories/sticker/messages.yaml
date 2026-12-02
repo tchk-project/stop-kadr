@@ -183,7 +183,7 @@ ty-dogovorilis-tut-glavnoe:
   text: Договорились. Тут главное — оба стикера показать.
 ty-ver-mozhesh-tozhe-nad:
   speaker: Ты
-  text: Вер, можешь тоже над ним пошутить? Хочу, чтобы понял, каково мне.
+  text: Вер, можешь ему тоже что-нибудь колкое написать? Пусть сам почувствует.
 vera-dan-a-ty-u:
   speaker: Вера
   channel: obschiy-chat-klassa
@@ -226,14 +226,14 @@ lera-asks-about-headline:
 lera-defers-cat-talk:
   speaker: Ты
   channel: lichnaya-perepiska-s-veroy
-  text: Вер, давай про кота потом, когда увидимся.
+  text: Вер, захвати клей, пожалуйста! А про кота давай потом, когда увидимся.
 lera-repeats-request:
   speaker: Ты
   channel: lichnaya-perepiska-s-daney
   text: Дань, клей — спасибо. А кота под моими голосовыми я правда больше не хочу.
 danya-acknowledges-request:
   speaker: Даня
-  text: Понял, Лер. Больше не буду.
+  text: Сорян, Лер, не подумал, что тебя это правда бесит. Больше не буду.
 lera-starts-headline:
   speaker: Ремарка
   channel: scene
@@ -250,4 +250,4 @@ vera-cuts-paper:
   speaker: Ремарка
   channel: scene
   caption: У стола со стенгазетой
-  text: Ты откладываешь телефон и берёшься за ножницы. Когда Даня приносит тюбик, у тебя уже готовы буквы для заголовка.
+  text: Ты подходишь к кабинету музыки, откладываешь телефон и берёшься за ножницы. Когда Даня приносит тюбик, у вас уже готовы буквы для заголовка.

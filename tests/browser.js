@@ -192,7 +192,7 @@ async function exercise() {
             if (hash.endsWith('-ease')) {
               check(find('.outcome').dataset.kind === 'mixed','Клей найден, просьба про стикеры остаётся открытой');
             } else {
-              const expected = role === 'self' ? 'Даня ответил Лере про стикеры' : 'Лера попросила помочь со стенгазетой';
+              const expected = role === 'self' ? 'Даня ответил тебе про стикеры' : 'Лера попросила помочь со стенгазетой';
               check(find('.outcome').dataset.kind === 'positive' && find('#outcome-title').textContent === expected,
                 'Личный разговор о стикере показан глазами выбранной героини');
             }

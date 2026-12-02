@@ -165,7 +165,7 @@ def build():
                         # Browsers block file:// text tracks even beside a local video.
                         path = DOCS / media["captions"]
                         data = output[path] if path in output else path.read_bytes()
-                        media["captionsText"] = data.decode("utf-8-sig")
+                        media["captionsText"] = data.decode("utf-8-sig").replace("\r\n", "\n")
                         require(re.match(r"^WEBVTT(?:[ \t]|[\r\n]|$)", media["captionsText"]),
                                 f"{key}: expected WebVTT subtitles")
             routes = {}

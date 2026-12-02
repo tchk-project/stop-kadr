@@ -8,18 +8,24 @@ const source = readFileSync(__dirname+'/../docs/attention-guide.js','utf8');
 function lesson(storage, story, perspective) {
   const observed = new Set();
   function node(tag, className, textContent) {
+    const listeners = new Map();
     return {
-      tag, className, textContent, children:[], dataset:{},
+      tag, className, textContent, children:[], dataset:{}, open:false,
       append(...parts) { this.children.push(...parts); },
+      prepend(...parts) { this.children.unshift(...parts); },
       after(el) { this.following = el; },
       remove() { this.removed = true; },
+      addEventListener(name, fn) { listeners.set(name, fn); },
+      dispatch(name) { listeners.get(name)?.(); },
       querySelector(tag) { return this.children.find(el => el.tag === tag); },
       querySelectorAll(selector) { return this.children.filter(el => '.'+el.className === selector); }
     };
   }
   let visible;
   class Observer {
-    constructor(notify) { visible = el => notify([{target:el,isIntersecting:true}]); }
+    constructor(notify) {
+      visible = el => { if (observed.has(el)) notify([{target:el,isIntersecting:true}]); };
+    }
     observe(el) { observed.add(el); }
     unobserve(el) { observed.delete(el); }
   }
@@ -41,15 +47,43 @@ function lesson(storage, story, perspective) {
   return {guide,observed,visible,options,role,node};
 }
 
-test('first visit puts a collapsed yellow explanation after the role and remembers it when seen',() => {
+test('first visit opens the yellow intro after the role and remembers it only when closed or dismissed',() => {
   const data = new Map();
   const storage = {getItem:k => data.get(k),setItem:(k,v) => data.set(k,v)};
   const first = lesson(storage);
   const intro = first.role.following;
   assert.equal(intro.tag,'details');
+  assert.equal(intro.open,true);
   assert.equal(intro.querySelector('summary').dataset.lesson,'yellow');
+  assert.equal(first.observed.has(intro.querySelector('summary')),false);
   first.visible(intro.querySelector('summary'));
+  // Merely scrolling past does not hide the intro on a second visit.
+  assert.ok(lesson(storage).role.following);
+  intro.open = false;
+  intro.dispatch('toggle');
   assert.equal(lesson(storage).role.following,undefined);
+});
+
+test('progressive choice and ending tips show once until dismissed',() => {
+  const data = new Map();
+  const storage = {getItem:k => data.get(k),setItem:(k,v) => data.set(k,v)};
+  const first = lesson(storage);
+  const choices = first.options('yellow','orange');
+  first.guide.annotateChoiceTip(choices);
+  assert.equal(choices.children[0].className,'onboarding-tip');
+  first.guide.dismissChoiceTip();
+  const second = lesson(storage);
+  const nextChoices = second.options('yellow','orange');
+  second.guide.annotateChoiceTip(nextChoices);
+  assert.equal(nextChoices.children[0].tag,'button');
+  const ending = second.node('div','ending');
+  second.guide.annotateEndingTip(ending);
+  assert.equal(ending.children[0].className,'onboarding-tip');
+  second.guide.dismissEndingTip();
+  const third = lesson(storage);
+  const nextEnding = third.node('div','ending');
+  third.guide.annotateEndingTip(nextEnding);
+  assert.equal(nextEnding.children.length,0);
 });
 
 test('colour explanations stay available in one disclosure after the action buttons on repeat visits',() => {

@@ -23,13 +23,25 @@ function prepareRoute(data, role) {
       const msg = data.messages[id];
       const ref = step+'/'+id;
       const media = msg.media;
-      const phrase = msg.text ?? media?.transcript ?? media?.caption ?? media?.alt ?? '';
+      const fields = [
+        ['text', msg.text],
+        ['transcript', media?.transcript],
+        ['caption', media?.caption],
+        ['alt', media?.alt]
+      ].filter(([, value]) => typeof value === 'string' && value.length);
+      const markedField = fields.find(([, value]) => /\[\[([^\[\]]+)\]\]/.test(value));
+      const [phraseField, phrase] = markedField || fields[0] || ['', ''];
       const parts = splitHighlight(phrase);
       if (explanations[ref]) cues[ref] = [parts.quote, explanations[ref]];
-      const line = {...msg, id, ref, parts, channel:msg.channel && data.channels[msg.channel]};
+      const line = {...msg, id, ref, parts, phraseField, channel:msg.channel && data.channels[msg.channel]};
       // An image description used for a cue needs a visible phrase for the replay.
-      if (parts.quote && media?.alt === phrase && media.caption == null && media.transcript == null) {
-        line.media = {...media, alt:parts.text, caption:parts.text};
+      if (parts.quote && phraseField === 'alt') {
+        if (media?.caption == null && media?.transcript == null) {
+          line.media = {...media, alt:parts.text, caption:parts.text};
+          line.phraseField = 'caption';
+        } else {
+          line.media = {...media, alt:parts.text};
+        }
       }
       return line;
     });

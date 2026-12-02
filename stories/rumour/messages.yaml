@@ -70,7 +70,7 @@ kostya-net-mne-uzhe-tak:
 trener-vetku-pod-raspisaniem-zakryl:
   speaker: Тренер
   channel: chat-komandy
-  text: '[[Ветку под расписанием закрыл]]. Если кому-то ещё приходит скрин, напишите мне лично.'
+  text: '[[Ветку под расписанием в чате команды закрыл]]. Если кому-то ещё приходит скрин, напишите мне лично.'
 sistema-kommentarii-pod-raspisaniem-zakryty:
   speaker: Система
   text: Комментарии под расписанием закрыты.
@@ -89,10 +89,13 @@ ty-tim-mne-uzhe-pishut:
   speaker: Ты
   channel: lichnaya-perepiska-s-timurom
   text: Тим, [[мне уже пишут гадости]]. У меня скрин с одной фразой. Ты знаешь, где его выложили?
+remarka-timur-ne-v-seti:
+  speaker: Ремарка
+  text: Тимур пока не в сети — сообщение остаётся непрочитанным.
 vera-ya-uzhe-reshila-chto:
   speaker: Вера
   channel: lichnaya-perepiska-s-veroy
-  text: Я уже решила, что это ты. Зря. Слушай, это под расписанием игры висит. Написать тренеру? [[Он ведёт чат]].
+  text: Поняла, извини — я сначала сама поверила, что это про нас. Слушай, этот скрин под расписанием игры в чате команды висит. Написать тренеру? [[Он ведёт чат]].
 ty-pod-raspisaniem-peresylayut-skrin:
   speaker: Ты
   channel: lichnaya-perepiska-s-trenerom
@@ -112,6 +115,7 @@ vera-uzhe-napisala-gde-iskat:
   text: Уже написала, где искать. Твои сообщения ему не пересылала.
 remarka-ty-vyklyuchaesh-zvuk-u:
   speaker: Ремарка
+  channel: scene
   text: Ты выключаешь звук у командного чата и убираешь телефон.
 ty-kto-mne-verit-postav-te:
   speaker: Ты
@@ -122,6 +126,7 @@ vera-ya-veryu-tebe-an:
   text: Я верю тебе, Ань. [[Можно я просто тебе в личку напишу]]?
 remarka-dva-cheloveka-stavyat-plyus:
   speaker: Ремарка
+  channel: scene
   text: Два человека ставят плюс. Остальные молчат. Ты весь вечер смотришь на счётчик и гадаешь, что думают остальные.
 ty-ver-davay-v-lichke:
   speaker: Ты
@@ -138,7 +143,7 @@ remarka-na-etom-dubl-zakanchivaetsya:
 vera-stop-v-skrine-tol-ko:
   speaker: Вера
   channel: lichnaya-perepiska-s-veroy
-  text: Стоп, в скрине только одна фраза. С чего я взяла, что это про нас? Дальше не кину.
+  text: Слушай, тут же вообще вырвана одна строчка без начала и конца. Дальше никому кидать не буду.
 vera-an-dal-she-kidat-ne:
   speaker: Вера
   text: Ань, дальше кидать не буду. Если хочешь, побуду с тобой на связи.

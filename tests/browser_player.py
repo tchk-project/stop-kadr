@@ -28,10 +28,17 @@ class PlayerTest(unittest.TestCase):
         cls.browser = playwright.chromium.launch(executable_path=os.getenv('CHROMIUM_EXECUTABLE_PATH'))
         cls.addClassCleanup(cls.browser.close)
 
+    def setUp(self):
+        self.errors = []
+
+    def tearDown(self):
+        self.assertEqual(self.errors, [])
+
     def page(self, route, width=390, height=844, motion='reduce'):
         page = self.browser.new_page(viewport={'width': width, 'height': height},
                                      reduced_motion=motion, has_touch=True)
         self.addCleanup(page.close)
+        page.on('pageerror', lambda err: self.errors.append(str(err)))
         page.goto(self.base + route)
         return page
 
@@ -132,14 +139,15 @@ class PlayerTest(unittest.TestCase):
         }'''))
 
     def test_forced_line_is_readable_with_its_decision_and_retry_is_precise(self):
-        page = self.page('focus.html?case=abdomen&role=self#call-report')
+        page = self.page('focus.html?case=money&role=witness#meet')
         page.locator('button.inspect').press('Enter')
-        expect(page.locator('.decision-review h2')).to_have_text('Остановка на твоём выборе')
+        page.get_by_role('button', name='Дальше', exact=True).press('Enter')
+        expect(page.locator('.decision-review h2')).to_have_text('Остановка 2 из 2')
         page.get_by_text('Что произошло дальше', exact=True).click()
-        expect(page.locator('.review-continuation')).to_contain_text('справа внизу')
+        expect(page.locator('.review-continuation')).to_contain_text('Саша уже вышел')
         page.get_by_role('button', name='Попробовать другой ответ').press('Enter')
-        expect(page).to_have_url(re.compile('#pressure$'))
-        expect(page.locator('.choices .coded')).to_have_count(2)
+        expect(page).to_have_url(re.compile('#check$'))
+        expect(page.locator('.choices .coded')).to_have_count(4)
 
     def test_outcome_opens_reader_at_the_same_role_and_keyboard_position(self):
         for role in ('witness', 'self'):

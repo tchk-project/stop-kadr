@@ -82,6 +82,8 @@ async function playAttentionPilot(ui) {
   window.addEventListener('scroll',updateJump,{passive:true});
   window.addEventListener('resize',updateJump);
   function updateModeInset() {
+    const tooTall = bar.offsetHeight > window.innerHeight * 0.22;
+    bar.classList.toggle('unpinned', tooTall);
     const inset = getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0;
     document.documentElement.style.setProperty('--mode-inset',inset+'px');
   }
@@ -412,8 +414,8 @@ async function playAttentionPilot(ui) {
       const item = element('li');
       item.append(element('strong','',transitionLabel(attentionAtLine(parent,parent.lines.length-1),node.mode)),element('p','',answer));
       const signals = decisions[key]?.signals;
-      const quote = signals?.length && cues[signals[signals.length-1]]?.[0];
-      if (quote) item.append(element('small','','Перед этим в истории: «'+quote+'»'));
+      const quotes = (signals || []).map(ref => cues[ref]?.[0]).filter(Boolean);
+      if (quotes.length) item.append(element('small','','Перед этим в истории: '+quotes.map(q => '«'+q+'»').join(' · ')));
       list.append(item);
       if (node.reaction) {
         const event = element('li','reaction-record');
@@ -427,32 +429,44 @@ async function playAttentionPilot(ui) {
 
   function showGame(data, path, stops) {
     if (data.outcome) {
+      markDone(activeStory.id, role);
       ui.showOutcome(data);
       for (const stop of stops) {
         if (stop.recovery) outcome.append(recoveryNote(stop,path));
       }
       if (path.includes('calm')) {
-        choices.append(button('rewind','А если бы всё пошло не так спокойно…',() => navigate('pressure')));
+        choices.append(button('rewind','А если бы всё пошло не так спокойно…',() => {
+          guide.dismissEndingTip();
+          navigate('pressure');
+        }));
       } else if (stops.length) {
         let label = 'Разобрать мой выбор';
         if (stops[0].miss) label = 'Что можно было сделать иначе?';
         else if (data.outcome.kind === 'positive') label = 'Какие детали мне помогли?';
-        const inspect = button('inspect',label,() => navigate(view.id,0));
+        const inspect = button('inspect',label,() => {
+          guide.dismissEndingTip();
+          navigate(view.id,0);
+        });
         inspect.classList.add('review-primary');
         choices.append(inspect);
       }
+      guide.annotateEndingTip(choices);
       choices.append(attentionTrail(path));
       const otherRole = role === 'self' ? 'witness' : 'self';
       const other = activeStory.roles[otherRole];
       const replayUrl = focusLink(activeStory.id,otherRole)+'#'+path[1];
       const name = {Папа:'папа Леры', Тренер:'тренер'}[other.name] || other.name;
-      controls.append(button('dismiss','Посмотреть глазами '+other.viewpoint,() => leave(replayUrl,'Теперь ты — '+name),'play'));
+      controls.append(button('dismiss','Посмотреть глазами '+other.viewpoint,() => {
+        guide.dismissEndingTip();
+        leave(replayUrl,'Теперь ты — '+name);
+      },'play'));
     } else {
       freeze.hidden = false;
       question.textContent = data.question || (document.body.hasAttribute('data-preview') && !data.links.length ? 'Продолжение ещё не написано.' : '');
       for (const {id, label} of data.links) {
         const option = button('forward', element('span','choice-label',label), () => {
           guide.dismissIntro();
+          guide.dismissChoiceTip();
           navigate(id, undefined, 'conversation');
         });
         const next = pages.get(id);
@@ -465,6 +479,7 @@ async function playAttentionPilot(ui) {
         option.append(tag);
         choices.append(option);
       }
+      if (data.links.length > 1) guide.annotateChoiceTip(choices);
       guide.annotate(choices, data.mode);
       if (path.length > 2) controls.append(button('rewind','На шаг назад',() => navigate(data.parent)));
     }
@@ -484,7 +499,7 @@ async function playAttentionPilot(ui) {
     busy = true;
     skipped = false;
     const focused = document.activeElement;
-    const replacingFocus = focused.closest('.choices,.playback-controls,.decision-review,.question,.outcome,.read-new,.prompt-jump');
+    const replacingFocus = focused?.closest('.choices,.playback-controls,.decision-review,.question,.outcome,.read-new,.prompt-jump');
     skipReadsNew = false;
     skip.lastChild.textContent = 'Показать сразу';
     skip.hidden = false;
@@ -577,7 +592,7 @@ async function playAttentionPilot(ui) {
     showActivity();
     promptTarget = stop ? showReview(stops,next.index) : showGame(data,path,stops);
     appendSceneLinks(stop);
-    const canRead = !stop && Boolean(firstNew) && mode !== 'moment';
+    const canRead = !stop && Boolean(firstNew) && mode !== 'moment' && path.length > 2;
     readNew.hidden = !canRead;
     jump.lastChild.textContent = stop ? 'К разбору' : data.outcome ? 'К итогу' : 'К ответам';
     const announcement = stop ? review.querySelector('h2').textContent : data.outcome ? data.outcome.headline : 'Стоп-кадр. '+data.question;

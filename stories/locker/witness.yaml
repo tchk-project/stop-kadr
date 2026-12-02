@@ -77,7 +77,7 @@ scenes:
     question: Мише пора в зал. Как ответишь про рюкзак?
     choices:
       stay: Махнуть рукой и уйти в зал.
-      rejoin: Сходить за учителем, пока Миша ждёт у лавки.
+      rejoin: Сходить за учительницей, пока Миша ждёт у лавки.
     review:
       miss: true
       signals:
@@ -92,22 +92,23 @@ scenes:
     - misha-ya-uchitelya-sam-pozval
     outcome:
     - mixed
-    - Мише пришлось самому искать учителя
-    note: Миша успел обратиться к учителю сам. Когда рюкзак вернули, разминка уже началась.
+    - Мише пришлось самому искать учительницу
+    note: Миша успел обратиться к учительнице сам. Когда рюкзак вернули, разминка уже началась.
     review:
       miss: true
       signals:
       - ignore/misha-kost-ty-slyshal-kuda
-      effect: Миша успел обратиться к учителю сам. Когда рюкзак вернули, разминка уже началась.
+      effect: Ты ушёл в зал, и Мише пришлось самому звать учительницу — на разминку он не успел.
   rejoin:
     mode: orange
     messages:
+    - remarka-ty-idyosh-k-sportzalu
     - ty-marina-sergeevna-u-mishi
     - marina-sergeevna-poydyom-pokazhesh
     outcome:
     - positive
     - Учительница идёт к Мише
-    note: Костя объяснил, где ждёт Миша. Учительница согласилась пойти с ним к раздевалке.
+    note: Ты объяснил, где ждёт Миша, и учительница пошла с тобой к раздевалке.
   calm:
     mode: yellow
     messages:
@@ -117,7 +118,7 @@ scenes:
     question: Как продолжишь?
     choices:
       calm-end: Пойду в зал вместе с ребятами.
-      ask: Спросить, подождать ли Мишу
+      ask: Спрошу, подождать ли Мишу.
       calm-watch: Оглянусь у зала. Успел ли Миша переодеться?
   calm-end:
     mode: yellow
@@ -136,7 +137,7 @@ scenes:
     outcome:
     - positive
     - Миша догонит ребят в зале
-    note: Костя предложил подождать. Миша сказал, что догонит ребят, когда переоденется.
+    note: Ты предложил подождать. Миша сказал, что догонит вас, когда переоденется.
   observe:
     mode: yellow
     messages:
@@ -150,7 +151,7 @@ scenes:
       signals:
       - pressure/danya-proydyosh-nash-kvest
       - pressure/misha-kakoy-eschyo-kvest-mne
-      effect: Рюкзак вернули. Миша может сам достать свои вещи.
+      effect: Вера напомнила про урок, Даня достал рюкзак из-за двери, и Миша смог достать вещи.
   observe-ease:
     mode: yellow
     messages:
@@ -158,12 +159,12 @@ scenes:
     - remarka-v-razdevalke-zvonit-zvonok
     outcome:
     - positive
-    - Рюкзак вернулся к хозяину до звонка
-    note: Вера позвала ребят в зал. Когда в раздевалке прозвенел звонок, рюкзак уже был у Миши.
+    - Миша успел переодеться до звонка
+    note: Вера позвала ребят в зал, и Миша успел переодеться до начала урока.
     review:
       signals:
       - observe/remarka-danya-stavit-ryukzak-ryadom
-      effect: Вера позвала ребят в зал. Когда в раздевалке прозвенел звонок, рюкзак уже был у Миши.
+      effect: Миша успел переодеться, и звонок прозвенел, когда вы уже заходили в зал.
   observe-watch:
     mode: orange
     messages:
@@ -171,12 +172,12 @@ scenes:
     - misha-ties-shoes
     outcome:
     - positive
-    - Миша попросил Костю подождать у двери
+    - Миша попросил тебя подождать у двери
     note: Форма уже у Миши. Вы договорились идти на урок вместе.
     review:
       signals:
       - observe/remarka-danya-stavit-ryukzak-ryadom
-      effect: Форма уже у Миши. Вы договорились идти на урок вместе.
+      effect: Ты предложил подождать у двери, и вы договорились зайти в зал вместе.
   focus:
     mode: orange
     messages:
@@ -199,12 +200,12 @@ scenes:
     - remarka-v-razdevalke-zvonit-zvonok
     outcome:
     - positive
-    - Рюкзак вернулся к хозяину до звонка
-    note: Вера позвала ребят в зал. Когда в раздевалке прозвенел звонок, рюкзак уже был у Миши.
+    - Миша успел переодеться до звонка
+    note: Вера позвала ребят в зал, и Миша успел переодеться до начала урока.
     review:
       signals:
       - focus/remarka-danya-stavit-ryukzak-ryadom
-      effect: Вера позвала ребят в зал. Когда в раздевалке прозвенел звонок, рюкзак уже был у Миши.
+      effect: Миша успел переодеться, и звонок прозвенел, когда вы уже заходили в зал.
   focus-watch:
     mode: orange
     messages:
@@ -212,20 +213,20 @@ scenes:
     - misha-ties-shoes
     outcome:
     - positive
-    - Миша попросил Костю подождать у двери
+    - Миша попросил тебя подождать у двери
     note: Форма уже у Миши. Вы договорились идти на урок вместе.
     review:
       signals:
       - focus/remarka-danya-stavit-ryukzak-ryadom
-      effect: Форма уже у Миши. Вы договорились идти на урок вместе.
+      effect: Ты предложил подождать у двери, и вы договорились зайти в зал вместе.
   calm-watch:
     mode: orange
     messages:
     - kostya-waits-in-gym
     outcome:
     - positive
-    - Костя увидел Мишу у спортзала
-    note: Рюкзак уже вернули. Косте хотелось убедиться, что Миша тоже успеет к началу урока.
+    - Ты увидел Мишу у спортзала
+    note: Рюкзак уже вернули, и ты убедился у двери зала, что Миша успел переодеться до звонка.
 cues:
   pressure/danya-proydyosh-nash-kvest: Даня поставил условие, прежде чем вернуть чужую вещь.
   pressure/misha-kakoy-eschyo-kvest-mne: Миша говорит, что это повторилось.

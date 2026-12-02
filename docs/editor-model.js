@@ -7,7 +7,10 @@ const Drafts = (() => {
   const mark = /\[\[([^\[\]]+)\]\]/;
   const plain = text => (text || '').replace(mark,'$1');
   const quote = text => mark.exec(text)?.[1] || '';
-  const words = m => m.text ?? m.media?.transcript ?? m.media?.caption ?? m.media?.alt ?? '';
+  const words = m => {
+    const list = [m.text, m.media?.transcript, m.media?.caption, m.media?.alt].filter(v => typeof v === 'string' && v.length);
+    return list.find(v => mark.test(v)) ?? list[0] ?? '';
+  };
   const emptyFile = value => value==='data:' || value==='data:,' || (typeof value==='string' &&
     /^data:(?:image\/(?:png|jpeg|webp)|audio\/(?:mpeg|ogg)|application\/octet-stream)?;base64,$/.test(value));
   const mediaName = {voice:'Голосовое',sticker:'Стикер',image:'Изображение',video:'Видео',document:'Документ'};
@@ -140,26 +143,41 @@ const Drafts = (() => {
     for(const [key,ch] of Object.entries(data.channels)){
       if(!validId(key)||!['group','private','scene','voice'].includes(ch.kind)||typeof ch.title!=='string')throw Error();
     }
+    const propExt={src:'png|jpg|jpeg|webp|mp3|ogg|mp4',poster:'png|jpg|jpeg|webp',file:'pdf',html:'html',captions:'vtt'};
     for(const [key,m] of Object.entries(data.messages)){
-      if(!validId(key)||typeof m.speaker!=='string'||(m.channel && !Object.hasOwn(data.channels,m.channel)))throw Error();
+      if(!validId(key)||!m||typeof m!=='object'||typeof m.speaker!=='string'||(m.channel && !Object.hasOwn(data.channels,m.channel)))throw Error();
+      if(m.reactions!==undefined){
+        if(!m.reactions||typeof m.reactions!=='object'||Array.isArray(m.reactions))throw Error();
+        for(const [sym,people] of Object.entries(m.reactions)){
+          if(typeof sym!=='string'||!Array.isArray(people)||people.some(p=>typeof p!=='string'))throw Error();
+        }
+      }
       if(m.media){
         if(!Object.hasOwn(mediaName,m.media.kind))throw Error();
-        for(const k of ['src','file','poster','html','captions']) if(m.media[k] && !/^\.\/(?:assets|game\/media)\/(?:[a-zA-Z0-9_-]+\/)*[\w.-]+\.[a-zA-Z0-9]+$/.test(m.media[k]))throw Error();
+        for(const k of ['src','file','poster','html','captions']){
+          if(m.media[k] && !new RegExp('^\\.\\/(?:assets|game\\/media)\\/(?:[a-zA-Z0-9_-]+\\/)*[\\w.-]+\\.(?:'+propExt[k]+')$','i').test(m.media[k]))throw Error();
+        }
+        if(m.media.kind==='document' && !m.media.file)throw Error();
         if(!m.media.src || typeof words(m)!=='string')throw Error();
       }else if(typeof m.text!=='string')throw Error();
     }
     for(const role of roles){
       const actor=meta.roles[role];
-      if(['name','viewpoint','intro'].some(k=>typeof actor[k]!=='string'))throw Error();
+      if(!actor||['name','viewpoint','intro'].some(k=>typeof actor[k]!=='string'))throw Error();
       const r=data.routes[role],seen=new Set();
-      if(!r.cues||!r.scenes.start||!r.scenes.calm||!r.scenes.pressure)throw Error();
+      if(!r||!r.cues||typeof r.cues!=='object'||Array.isArray(r.cues)||!r.scenes?.start||!r.scenes.calm||!r.scenes.pressure)throw Error();
+      for(const val of Object.values(r.cues)) if(typeof val!=='string')throw Error();
       const visit=step=>{
         if(!validId(step)||!Object.hasOwn(r.scenes,step)||seen.has(step))throw Error();
         seen.add(step);
         const n=r.scenes[step];
         if(!Object.hasOwn(levels,n.mode)||!Array.isArray(n.messages)||n.messages.some(k=>!Object.hasOwn(data.messages,k)))throw Error();
+        if(n.reaction!==undefined){
+          const rx=n.reaction;
+          if(!rx||typeof rx!=='object'||!n.messages.includes(rx.from)||!n.messages.includes(rx.through)||n.messages.indexOf(rx.from)>n.messages.indexOf(rx.through)||typeof rx.summary!=='string')throw Error();
+        }
         if(n.outcome && (!Array.isArray(n.outcome)||!Object.hasOwn(endings,n.outcome[0])))throw Error();
-        if(n.review && (!Array.isArray(n.review.signals)||n.review.signals.some(k=>!Object.hasOwn(r.cues,k))))throw Error();
+        if(n.review && (!Array.isArray(n.review.signals)||n.review.signals.some(k=>!Object.hasOwn(r.cues,k))||(n.review.repair!==undefined && !Object.hasOwn(n.choices||{},n.review.repair))))throw Error();
         for(const [t,label] of Object.entries(n.choices || {})){if(typeof label!=='string')throw Error();visit(t);}
       };
       visit('start');if(seen.size!==Object.keys(r.scenes).length)throw Error();

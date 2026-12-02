@@ -66,9 +66,11 @@ danya-mish-pri-modere-tozhe:
   text: Миш, при модере тоже скажешь?
 remarka-u-imeni-mishi-zagorelsya:
   speaker: Ремарка
+  channel: scene
   text: У имени Миши загорелся значок микрофона. В наушниках тихо. Значок погас.
 moderator-igry-ya-v-komnate:
   speaker: Модератор игры
+  channel: tekstovyy-chat-igry
   text: '[[Я в комнате. Миш, личка тоже открыта.]]'
 ty-u-nas-teper-klyuchik:
   speaker: Ты
@@ -92,6 +94,7 @@ misha-sash-ty-v-tekste:
   text: '[[Саш, ты в тексте? В голос я больше не зайду.]]'
 remarka-misha-vyhodit-iz-gruppy:
   speaker: Ремарка
+  channel: scene
   text: Миша выходит из группы. Следующий раунд начинается втроём.
 ty-ya-tut-mozhem-v:
   speaker: Ты
@@ -117,21 +120,30 @@ ty-lyosh-ya-za-vami:
 lyosha-za-nami-misha-uzhe:
   speaker: Лёша
   text: За нами. Миша уже открыл.
+lyosha-dan-hvatit-mish-otkryvay:
+  speaker: Лёша
+  channel: golosovoy-kanal-komnata-3
+  text: Дань, хватит уже. Миш, у тебя ключ — открывай дверь, погнали дальше.
 danya-ladno-mish-uslyshal-vsyo:
   speaker: Даня
-  channel: golosovoy-kanal-komandy
-  text: Ладно, Миш, услышал. Всё, [[про ключ больше не буду]].
+  channel: golosovoy-kanal-komnata-3
+  text: Ладно, понял, [[про ключ больше не буду]].
 lyosha-dver-otkryta-zahodim:
   speaker: Лёша
-  text: Дверь открыта. Заходим?
+  text: Всё, дверь открыта. Заходим?
 sistema-komanda-prohodit-v-sleduyuschuyu:
   speaker: Система
   text: Команда проходит в следующую комнату.
-remarka-v-lichke-prihodit-otvet:
-  speaker: Ремарка
-  text: 'В личке приходит ответ от Миши: «Давай позже. Спасибо».'
+sasha-dm-misha-text:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-mishey
+  text: Миш, если захочешь доиграть в тексте — я тут.
+misha-dm-later:
+  speaker: Миша
+  text: Давай позже. Спасибо, что написал.
 remarka-ty-vyklyuchaesh-mikrofon-chut:
   speaker: Ремарка
+  channel: scene
   text: 'Ты выключаешь микрофон. Чуть позже Миша сам пишет в командный чат: «Я этот раунд пропущу».'
 ty-est-klyuchik-lyosh-ty:
   speaker: Ты
@@ -149,6 +161,7 @@ ty-dan-hvatit-menya-peredraznivat:
     transcript: Дань, [[хватит меня передразнивать]]. Я играть хочу.
 remarka-ty-vyklyuchaesh-zvuk-golosovogo:
   speaker: Ремарка
+  channel: scene
   text: Ты выключаешь звук голосового канала. Игра продолжается.
 ty-lyosh-ya-v-tekst:
   speaker: Ты
@@ -166,12 +179,15 @@ moderator-igry-da-idu-mozhesh:
   text: Да, иду. Можешь мне сюда написать, если захочешь выйти.
 remarka-zhmu-knopku-mikrofona-znachok:
   speaker: Ремарка
+  channel: scene
   text: Жму кнопку микрофона. Значок загорелся, все меня слышат, а я не могу выдавить ни слова.
 moderator-igry-ya-tut-mozhesh:
   speaker: Модератор игры
+  channel: tekstovyy-chat-igry
   text: '[[Я тут. Можешь ответить в личке, когда захочешь.]]'
 remarka-otpuskayu-knopku-v-lichke:
   speaker: Ремарка
+  channel: scene
   text: Отпускаю кнопку. В личке осталась наша переписка. Напечатать пару букв уже получается.
 ty-da-ladno-vam-lyosh:
   speaker: Ты
@@ -187,12 +203,15 @@ lyosha-mish-my-zh-vchera:
   text: Миш, мы ж вчера вдвоём играли. [[Я тебе одному это сказал]].
 remarka-ty-zovyosh-lyoshu-na:
   speaker: Ремарка
+  channel: scene
   text: Ты зовёшь Лёшу на следующий раунд. Сегодня приглашение так и остаётся без ответа.
 ty-lyosh-zrya-ya-napisal:
   speaker: Ты
+  channel: lichnaya-perepiska-s-lyoshey
   text: Лёш, зря я написал это в общий. Больше рассказывать не буду.
 remarka-soobschenie-otpravleno-lyosha-poka:
   speaker: Ремарка
+  channel: scene
   text: Сообщение отправлено. Лёша пока не ответил.
 remarka-na-etom-dubl-zakanchivaetsya:
   speaker: Ремарка
@@ -204,11 +223,20 @@ ty-dver-sprava-ya-uzhe:
 sasha-vizhu-idu-za-toboy:
   speaker: Саша
   text: Вижу, иду за тобой.
+misha-dm-mod-here:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-moderatorom-igry
+  text: Я тут.
+mod-dm-ok:
+  speaker: Модератор игры
+  text: Вижу тебя, Миш. Можешь закрыть голосовой канал и спокойно написать здесь, когда будешь готов.
 remarka-moderator-otvechaet-v-lichke:
   speaker: Ремарка
-  text: Модератор отвечает в личке. Ты закрываешь общий канал и читаешь в своём темпе.
+  channel: scene
+  text: Ты закрываешь общий канал и читаешь переписку в своём темпе.
 remarka-ty-vyhodish-iz-igry:
   speaker: Ремарка
+  channel: scene
   text: Ты выходишь из игры. Личная переписка с модератором остаётся у тебя.
 sasha-acknowledges-key:
   speaker: Ты
@@ -234,6 +262,7 @@ lyosha-offers-to-join:
   text: Я с тобой. Маякну, как дойду до двери.
 misha-opens-in-silence:
   speaker: Ремарка
+  channel: scene
   text: Ты нажимаешь на дверь. На карте появляется следующая комната, и ты ведёшь персонажа туда.
 sasha-listens-at-door:
   speaker: Даня

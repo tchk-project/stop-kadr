@@ -26,7 +26,7 @@ lyosha-ponyal-ya-dumal-vy:
 ty-ya-ne-skazal-hochesh:
   speaker: Ты
   channel: lichnaya-perepiska-s-aney
-  text: Я не сказал. Хочешь, побыть на связи?
+  text: Я не сказал. Хочешь побыть на связи?
 anya-aga-do-avtobusa-a:
   speaker: Аня
   text: Ага, до автобуса. А то я на каждый звук телефон достаю.
@@ -120,6 +120,7 @@ ty-lyosh-tochku-skidyvat-ne:
   text: Лёш, точку скидывать не буду. Увидимся завтра.
 remarka-ty-ubiraesh-telefon-v:
   speaker: Ремарка
+  channel: scene
   text: Ты убираешь телефон в карман. Геолокация выключена.
 ty-tim-mozhesh-pobyt-na:
   speaker: Ты
@@ -148,12 +149,15 @@ ty-v-magazin-zashla-za:
   text: В магазин зашла, за хлебом.
 remarka-ochered-sdvigaetsya-ty-snova:
   speaker: Ремарка
+  channel: scene
   text: 'Очередь сдвигается. Ты снова смотришь в телефон: вдруг он спросит ещё что-нибудь.'
 remarka-ty-prekraschaesh-delit-sya-geolokatsiey:
   speaker: Ремарка
+  channel: scene
   text: Ты прекращаешь делиться геолокацией.
 sistema-peredacha-geopozitsii-zavershena:
   speaker: Система
+  channel: lichnaya-perepiska-s-lyoshey
   text: Передача геопозиции завершена.
 remarka-na-etom-dubl-zakanchivaetsya:
   speaker: Ремарка
@@ -199,15 +203,17 @@ timur-agrees-to-write:
 anya-arranges-call:
   speaker: Ты
   channel: lichnaya-perepiska-s-timurom
-  text: Тим, гео не включала. Давай я позже тебе наберу?
+  text: Тим, Лёша написал, что сел в автобус — я спокойно еду домой. Давай позже тебе наберу?
 timur-agrees-to-call:
   speaker: Тимур
   text: Давай. Я дома буду.
 anya-pocket-phone:
   speaker: Ремарка
+  channel: scene
   text: Ты убираешь телефон в карман. Когда подъезжает твой автобус, ты садишься у окна.
 timur-works-on-problem:
   speaker: Ремарка
+  channel: scene
   text: Ты откладываешь телефон, открываешь тетрадь и ещё раз считаешь. На полях записываешь ответ, чтобы потом сверить с Аней.
 timur-updates-anya:
   speaker: Ты

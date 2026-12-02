@@ -13,6 +13,7 @@ scenes:
     mode: yellow
     messages:
     - kostya-davayte-golosovat-kto-za
+    - sistema-kostya-zapustil-opros
     continuation: true
     question: Костя открыл голосование. Что ответишь?
     choices:
@@ -137,7 +138,8 @@ scenes:
   observe:
     mode: yellow
     messages:
-    - kostya-stop-mish-uvidel-tvoyo
+    - vera-reminds-kostya
+    - kostya-withdraws-poll
     - sistema-kostya-zakryl-opros
     question: Костя закрыл опрос. Что дальше?
     choices:
@@ -147,7 +149,7 @@ scenes:
       signals:
       - start/misha-kost-etot-v-shkol-nyy
       - pressure/kostya-davayte-golosovat-kto-za
-      effect: Костя услышал просьбу и сам закрыл голосование.
+      effect: Вера напомнила Косте про отказ Миши, и тот сам закрыл голосование.
   observe-ease:
     mode: yellow
     messages:

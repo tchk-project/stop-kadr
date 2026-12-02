@@ -4,6 +4,7 @@ const doc=()=>frame.contentDocument;
 const wait=async(fn,label)=>{for(let i=0;i<350;i++){const result=fn();if(result)return result;await new Promise(r=>setTimeout(r,35));}throw Error(label);};
 const click=(label,root=doc())=>{const b=[...root.querySelectorAll('button')].find(b=>b.textContent===label);if(!b)throw Error('Кнопка '+label);b.click();};
 const field=label=>[...doc().querySelectorAll('dialog[open] label')].find(l=>l.firstChild?.textContent===label)?.querySelector('input,textarea,select');
+const fill=(el,value)=>{el.value=value;el.dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}));};
 function check(ok,text){if(!ok)throw Error(text);log.textContent+=text+'\n';}
 async function run(){
  frame.src='../docs/editor.html';
@@ -15,16 +16,18 @@ async function run(){
  const privateChat=doc().querySelector('.group.private');
  check(!!privateChat,'Личная переписка отделена от общего чата');
  click('Изменить реплику',privateChat);
- const body=field('Реплика');const replacement=body.value+' Медиа для вычитки.';body.value=replacement;
+ const body=field('Реплика');const replacement=body.value+' Медиа для вычитки.';fill(body,replacement);
  click('Сохранить',doc().querySelector('#sheet'));
+ await wait(()=>doc().querySelector('.workhead small')?.textContent.includes('Черновик сохранён'),'Сохранение правки');
  check(doc().querySelector('article').textContent.includes(replacement),'Текст изменён в черновике');
  click('Отметить как проверенное');check(!![...doc().querySelectorAll('button')].find(b=>b.textContent==='Снять отметку «Проверено»'),'Явная отметка вычитки');
+ await wait(()=>doc().querySelector('.workhead small')?.textContent.includes('Черновик сохранён'),'Сохранение отметки');
  const reloaded=new Promise(resolve=>frame.addEventListener('load',resolve,{once:true}));
  frame.contentWindow.location.reload();await reloaded;await wait(()=>doc().querySelector('article')?.textContent.includes(replacement),'Восстановление');
  check(doc().querySelector('.scenehead').textContent.includes('давлением'),'После перезагрузки открыты прежняя ветка и роль');
- click('＋ Добавить вариант ответа');field('Что выберет игрок?').value='Напишу Вере после уроков';click('Сохранить',doc().querySelector('#sheet'));
- click('＋ Добавить реплику');field('Реплика').value='Вер, увидимся у школы.';click('Сохранить',doc().querySelector('#sheet'));
- click('Завершить историю здесь');field('Что произошло?').value='Договорились о встрече';field('Что объяснить игроку?').value='Лера выбрала время разговора.';click('Сохранить',doc().querySelector('#sheet'));
+ click('＋ Добавить вариант ответа');fill(field('Что выберет игрок?'),'Напишу Вере после уроков');click('Сохранить',doc().querySelector('#sheet'));
+ click('＋ Добавить реплику');fill(field('Реплика'),'Вер, увидимся у школы.');click('Сохранить',doc().querySelector('#sheet'));
+ click('Завершить историю здесь');fill(field('Что произошло?'),'Договорились о встрече');fill(field('Что объяснить игроку?'),'Лера выбрала время разговора.');click('Сохранить',doc().querySelector('#sheet'));
  click('Проверить в игре');const game=()=>doc().querySelector('#preview iframe').contentDocument;
  await wait(()=>game()?.querySelector('#outcome-title')?.textContent==='Договорились о встрече','Предпросмотр нового финала');
  check(game().querySelector('#messages').textContent.includes('Вер, увидимся'),'Новая ветка проигрывается настоящим движком');
