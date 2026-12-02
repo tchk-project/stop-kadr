@@ -1,7 +1,8 @@
 'use strict';
 
 const panel = document.querySelector('.panel');
-if (!episode) location.replace(currentFile);
+if (!catalogLoaded) showLoadingError();
+else if (!episode) location.replace(currentFile);
 else launchAttentionScene().catch(error => {
   console.error(error);
   panel.hidden = true;
@@ -9,13 +10,14 @@ else launchAttentionScene().catch(error => {
   showLoadingError();
 });
 
-// Budget reading time after the message is visible, including context and media captions.
+// Budget reading time after the message is visible, ignoring collapsed transcripts.
 function readingPause(row) {
-  const parts = row.querySelectorAll('p, .reply-to, .reaction-label');
-  const text = Array.from(parts, part => part.textContent).join(' ');
+  const parts = Array.from(row.querySelectorAll('p, .reply-to, .reaction-label'))
+    .filter(part => !part.closest('details:not([open])'));
+  const text = parts.map(part => part.textContent).join(' ');
   const words = text.match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu) || [];
-  const mediaTime = row.querySelector('.chat-media, audio, video, .preview') ? 2000 : 0;
-  return Math.max(2300, 500 + words.length * 500) + mediaTime;
+  const visibleMedia = row.querySelector('video, .preview, .sticker img') ? 1200 : row.querySelector('.play-audio') ? 600 : 0;
+  return Math.min(4800, Math.max(1400, 500 + words.length * 240)) + visibleMedia;
 }
 
 function afterPaint() {
@@ -29,7 +31,7 @@ async function launchAttentionScene() {
     const script = document.createElement('script');
     script.onload = resolve;
     script.onerror = () => reject(new Error('Не удалось загрузить историю '+episode.id));
-    script.src = './game/stories/'+episode.id+'.js?v=release-5';
+    script.src = './game/stories/'+episode.id+'.js?v=release-6';
     document.head.append(script);
   });
   if (document.readyState !== 'complete') {
@@ -86,7 +88,9 @@ function playScene() {
   panel.querySelectorAll('.page').forEach(el => el.remove());
   if (episode?.article) {
     const reading = document.createElement('p');
+    reading.className = 'medical-guide-wrap';
     const link = document.createElement('a');
+    link.className = 'medical-guide-link';
     link.href = episode.article;
     link.target = '_blank';
     link.rel = 'noopener';
@@ -123,6 +127,7 @@ function playScene() {
   photo.className = 'photo-dialog';
   photo.setAttribute('aria-label', 'Скриншот переписки');
   const fullImage = document.createElement('img');
+  fullImage.alt = '';
   photo.append(fullImage, button('dismiss', 'Закрыть скриншот', () => photo.close()));
   scene.append(photo);
   function closePhoto() {

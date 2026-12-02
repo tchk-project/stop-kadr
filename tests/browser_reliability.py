@@ -38,6 +38,11 @@ class BrowserReliabilityTest(unittest.TestCase):
         context = self.browser.new_context(reduced_motion="reduce", viewport={"width": 390, "height": 844})
         self.addCleanup(context.close)
         self.page = context.new_page()
+        self.errors = []
+        self.page.on("pageerror", lambda err: self.errors.append(str(err)))
+
+    def tearDown(self):
+        self.assertEqual(self.errors, [])
 
     def retry(self, failed_asset, *, url=None):
         """Interrupt one resource, then restore it and retry using the visible control."""
@@ -249,7 +254,7 @@ class BrowserReliabilityTest(unittest.TestCase):
 
     def test_editor_preview_plays_an_embedded_voice_chat_recording(self):
         def compiled(path):
-            return json.loads(path.read_text().split(" = ", 1)[1].rstrip(";\n"))
+            return json.loads(path.read_text(encoding="utf-8").split(" = ", 1)[1].rstrip(";\n"))
 
         data = compiled(DOCS / "game/stories/voice.js")
         meta = next(m for m in compiled(DOCS / "game/catalog.js") if m["id"] == "voice")
@@ -380,6 +385,40 @@ class BrowserReliabilityTest(unittest.TestCase):
                         row = table.get_by_role("rowheader", name=category).locator("..")
                         expect(row.get_by_role("cell")).to_have_text(count)
                 sheet.close()
+
+    def test_homepage_interactive_onboarding_trial(self):
+        page = self.page
+        page.goto(self.base + "index.html")
+        expect(page.locator(".how-it-works li")).to_have_count(3)
+        phone = page.locator(".take-preview")
+        initial = phone.inner_text()
+        page.locator(".try-demo").click()
+        expect(phone).to_have_attribute("data-code", "orange")
+        expect(page.locator(".preview-trial .preview-choice")).to_have_count(2)
+        page.locator(".preview-trial .preview-choice").first.click()
+        expect(page.locator(".preview-outcome")).to_be_visible()
+        page.locator(".preview-review-btn").click()
+        expect(phone.locator("mark")).to_contain_text("двести")
+        page.locator(".take-toggle").click()
+        expect(phone).to_have_attribute("data-code", "yellow")
+        self.assertEqual(phone.inner_text(), initial)
+
+    def test_first_visit_intro_and_done_marker_in_catalog(self):
+        page = self.page
+        page.goto(self.base + "focus.html?case=money&role=witness#pressure")
+        intro = page.locator(".colour-intro")
+        expect(intro).to_have_attribute("open", "")
+        expect(page.locator(".choices .onboarding-tip")).to_be_visible()
+        # Reload without closing or playing: intro stays available on first visit.
+        page.reload()
+        expect(page.locator(".colour-intro")).to_have_attribute("open", "")
+        page.locator(".choices .coded").first.click()
+        expect(page.locator(".colour-intro")).to_have_count(0)
+        page.goto(self.base + "focus.html?case=money&role=witness#calm-end")
+        expect(page.locator(".choices .onboarding-tip")).to_be_visible()
+        page.goto(self.base + "index.html?view=cases")
+        card = page.locator('.case-card[href*="case=money&role=witness"]')
+        expect(card.locator(".case-done")).to_contain_text("Пройдено")
 
 
 if __name__ == "__main__":

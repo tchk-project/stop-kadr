@@ -138,7 +138,7 @@ function openReadingSheet() {
   document.querySelector('#title').textContent = meta.title;
   document.title = meta.title+' · Сценарий для чтения';
   const script = document.createElement('script');
-  script.src = './game/stories/'+meta.id+'.js?v=release-5';
+  script.src = './game/stories/'+meta.id+'.js?v=release-6';
   script.onload = () => {
     const nav = document.querySelector('#roles');
     for (const role of ['witness','self']) {

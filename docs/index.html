@@ -1,22 +1,40 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Стоп-кадр · Игра</title>
-
-<link rel="stylesheet" href="./attention-colors.css?v=review-3">
-<link rel="stylesheet" href="./scene.css?v=audit-4">
-  <script src="./game/catalog.js?v=audit-4" defer></script>
-  <script src="./attention.js?v=review-3" defer></script>
-  <script src="./catalog.js?v=release-5" defer></script>
-  <script src="./catalog-home.js?v=release-5" defer></script>
-<link rel="stylesheet" href="./studio.css?v=audit-4">
-<link rel="stylesheet" href="./cooper.css?v=review-3">
-</head><body><main class="panel"><header class="top">Стоп-кадр</header><nav class="roles" hidden aria-label="Точка зрения"><a href="./index.html" data-role="witness" aria-current="page">Я очевидец</a><a href="./self.html" data-role="self">Со мной</a></nav>
-<div class="catalog-error" hidden>
-  <p role="status">Не удалось открыть игру.</p>
-  <button type="button" onclick="location.reload()">Повторить загрузку</button>
-</div>
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const error = document.querySelector('.catalog-error');
-    if (error) error.hidden = false;
-  });
-</script>
-<noscript>Включи JavaScript, чтобы открыть истории и выбирать ответы.</noscript></main></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf9f3">
+  <meta name="description" content="Короткие интерактивные истории для подростков о границах, групповом давлении и помощи человеку рядом.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Стоп-кадр · Игра">
+  <meta property="og:description" content="16 ситуаций в двух ролях: кто-то шутит, на кого-то давят, кому-то стало плохо. Что ты заметишь и как поступишь?">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <title>Стоп-кадр · Игра</title>
+  <link rel="stylesheet" href="./attention-colors.css?v=release-6">
+  <link rel="stylesheet" href="./cooper.css?v=release-6">
+  <link rel="stylesheet" href="./scene.css?v=release-6">
+  <link rel="stylesheet" href="./studio.css?v=release-6">
+  <script src="./game/catalog.js?v=release-6" defer></script>
+  <script src="./attention.js?v=release-6" defer></script>
+  <script src="./catalog.js?v=release-6" defer></script>
+  <script src="./catalog-home.js?v=release-6" defer></script>
+</head>
+<body>
+<main class="panel">
+  <header class="top">Стоп-кадр</header>
+  <nav class="roles" hidden aria-label="Точка зрения"><a href="./index.html" data-role="witness" aria-current="page">Я очевидец</a><a href="./self.html" data-role="self">Со мной</a></nav>
+  <div class="catalog-error" hidden>
+    <p role="status">Не удалось открыть игру.</p>
+    <button type="button" onclick="location.reload()">Повторить загрузку</button>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const error = document.querySelector('.catalog-error');
+      if (error) error.hidden = false;
+    });
+  </script>
+  <noscript>Включи JavaScript, чтобы открыть истории и выбирать ответы.</noscript>
+</main>
+</body>
+</html>

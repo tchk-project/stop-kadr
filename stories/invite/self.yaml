@@ -61,13 +61,13 @@ scenes:
     - remarka-pervyy-match-uzhe-zakonchilsya
     question: Что тебе сейчас подходит?
     choices:
-      follow-up: Выйти после первого матча
+      follow-up: Выйду после первого матча.
       pause: Пока отложу телефон.
     review:
       signals:
       - pressure/ty-ya-sama-vyshla-ot
       - pressure/kostya-an-nas-pyatero-na
-      effect: Аня согласилась на один матч. Костя записал её на следующий без вопроса. Даже если первый матч понравился, Аня в любой момент может уйти.
+      effect: Ты согласилась на один матч, а Костя записал тебя на следующий без вопроса. Даже если первый матч понравился, ты в любой момент можешь уйти.
       miss: false
   follow-up:
     mode: orange
@@ -76,12 +76,12 @@ scenes:
     - sistema-ty-vyshla-iz-besedy
     outcome:
     - positive
-    - Аня закончила игру, когда захотела
-    note: После первого матча Аня вышла. Согласие на реванш у неё никто не спрашивал.
+    - Ты закончила игру, когда захотела
+    note: После первого матча ты вышла. Согласие на реванш у тебя никто не спрашивал.
     review:
       signals:
       - alternative/kostya-nu-chto-revansh-sostav
-      effect: После первого матча Аня вышла. Согласие на реванш у неё никто не спрашивал.
+      effect: Ты напомнила про договорённость на один матч и вышла из беседы.
   pause:
     mode: orange
     messages:
@@ -93,7 +93,7 @@ scenes:
     review:
       signals:
       - alternative/kostya-nu-chto-revansh-sostav
-      effect: Можно взять паузу. Решать, возвращаться ли к этому разговору, по-прежнему тебе.
+      effect: Ты отложила телефон после одного матча — на реванш ты не соглашалась и отвечать Косте сейчас не обязана.
   calm:
     mode: yellow
     messages:
@@ -103,7 +103,7 @@ scenes:
     question: Как продолжишь?
     choices:
       calm-end: Выйду из шумной беседы и лягу спать.
-      ask: Договориться про расписание отдельно
+      ask: Договорюсь с Верой про расписание отдельно.
       calm-watch: Утром проверю, вернули ли меня в «После отбоя».
   calm-end:
     mode: white
@@ -112,8 +112,8 @@ scenes:
     - anya-puts-phone-away
     outcome:
     - positive
-    - Аня закончила переписку на ночь
-    note: Костя услышал просьбу. Аня вышла из беседы и легла спать.
+    - Ты закончила переписку на ночь
+    note: Костя услышал просьбу. Ты вышла из беседы и легла спать.
   ask:
     mode: yellow
     messages:
@@ -122,10 +122,11 @@ scenes:
     outcome:
     - positive
     - Вера пришлёт расписание отдельно
-    note: Ребята договорились о турнире отдельно. Ане не пришлось оставаться в ночном чате.
+    note: Вы с Верой договорились про расписание следующих игр в личке — теперь можно спокойно выйти из ночного чата.
   observe:
     mode: yellow
     messages:
+    - misha-kost-anya-vchera-prosila
     - kostya-an-vizhu-vcherashnee-bol-she
     question: Костя нашёл шестого. Как закончишь вечер?
     choices:
@@ -135,19 +136,19 @@ scenes:
       signals:
       - pressure/ty-ya-sama-vyshla-ot
       - pressure/kostya-an-nas-pyatero-na
-      effect: Костя увидел прошлую просьбу. Место в составе он предложил другому игроку.
+      effect: Миша напомнил про твою прошлую просьбу, и Костя позвал на шестое место Тимура.
   observe-ease:
     mode: white
     messages:
     - sistema-ty-vyshla-iz-besedy
     outcome:
     - positive
-    - Аня закончила разговор о турнире
+    - Ты закончила разговор о турнире
     note: Ты вышла из беседы. Система подтвердила выход, и на сегодня можно было закончить переписку.
     review:
       signals:
       - observe/kostya-an-vizhu-vcherashnee-bol-she
-      effect: Ты вышла из беседы. Система подтвердила выход, и на сегодня можно было закончить переписку.
+      effect: Ты спокойно вышла из беседы, не объясняя свой отказ заново.
   observe-watch:
     mode: yellow
     messages:
@@ -155,16 +156,17 @@ scenes:
     - sistema-ty-vyshla-iz-besedy
     outcome:
     - positive
-    - Аня попрощалась и вышла из беседы
+    - Ты попрощалась и вышла из беседы
     note: Ты сама решила, что сказать напоследок. На матч команда позвала другого игрока.
     review:
       signals:
       - observe/kostya-an-vizhu-vcherashnee-bol-she
-      effect: Ты сама решила, что сказать напоследок. На матч команда позвала другого игрока.
+      effect: Ты пожелала ребятам удачи на турнире и вышла из чата.
   focus:
     mode: orange
     messages:
     - anya-arranges-schedule
+    - misha-kost-anya-vchera-prosila
     - kostya-an-vizhu-vcherashnee-bol-she
     question: Костя нашёл шестого. Как закончишь вечер?
     choices:
@@ -174,19 +176,19 @@ scenes:
       signals:
       - pressure/ty-ya-sama-vyshla-ot
       - pressure/kostya-an-nas-pyatero-na
-      effect: Ты договорилась с Верой в личке. В общем чате Костя написал, что позвал Даню.
+      effect: Ты договорилась с Верой в личке, а в общем чате Миша напомнил о вчерашней просьбе, и Костя позвал Тимура.
   focus-ease:
     mode: white
     messages:
     - sistema-ty-vyshla-iz-besedy
     outcome:
     - positive
-    - Аня закончила разговор о турнире
+    - Ты закончила разговор о турнире
     note: Ты вышла из беседы. Система подтвердила выход, и на сегодня можно было закончить переписку.
     review:
       signals:
       - focus/kostya-an-vizhu-vcherashnee-bol-she
-      effect: Ты вышла из беседы. Система подтвердила выход, и на сегодня можно было закончить переписку.
+      effect: Ты спокойно вышла из беседы, зная, что расписание придёт от Веры.
   focus-watch:
     mode: yellow
     messages:
@@ -194,12 +196,12 @@ scenes:
     - sistema-ty-vyshla-iz-besedy
     outcome:
     - positive
-    - Аня попрощалась и вышла из беседы
+    - Ты попрощалась и вышла из беседы
     note: Ты сама решила, что сказать напоследок. На матч команда позвала другого игрока.
     review:
       signals:
       - focus/kostya-an-vizhu-vcherashnee-bol-she
-      effect: Ты сама решила, что сказать напоследок. На матч команда позвала другого игрока.
+      effect: Ты пожелала ребятам удачи на турнире и вышла из чата.
   calm-watch:
     mode: orange
     messages:
@@ -210,8 +212,8 @@ scenes:
     - Утром «После отбоя» не было в списке
     note: После твоего выхода прошла ночь. Утром ты открыла список чатов и проверила его сама.
 cues:
-  pressure/ty-ya-sama-vyshla-ot: Аня объяснила, что вышла сама.
-  pressure/kostya-an-nas-pyatero-na: После её просьбы Костя снова добавил Аню ради команды.
+  pressure/ty-ya-sama-vyshla-ot: Ты объяснила, что вышла сама, и прямо попросила больше тебя не добавлять.
+  pressure/kostya-an-nas-pyatero-na: После твоей просьбы Костя снова добавил тебя ради команды.
   alternative/kostya-nu-chto-revansh-sostav: Костя записал тот же состав на реванш, хотя обещание было только на одну игру.
-  observe/kostya-an-vizhu-vcherashnee-bol-she: Костя прочитал твою прежнюю просьбу и написал, что на шестое место позвал Даню.
-  focus/kostya-an-vizhu-vcherashnee-bol-she: Костя прочитал твою прежнюю просьбу и написал, что на шестое место позвал Даню.
+  observe/kostya-an-vizhu-vcherashnee-bol-she: После напоминания Костя признал твою просьбу и позвал на шестое место Тимура.
+  focus/kostya-an-vizhu-vcherashnee-bol-she: После напоминания Костя признал твою просьбу и позвал на шестое место Тимура.

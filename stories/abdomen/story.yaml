@@ -19,6 +19,7 @@ cast:
 - Диспетчер
 - Миша
 - Тимур
+- Тренер
 channels:
   scene:
     kind: scene

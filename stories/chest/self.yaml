@@ -28,31 +28,30 @@ scenes:
     mode: yellow
     messages:
     - papa-postav-korobku-u-menya
-    - remarka-papa-saditsya-na-stupen-ku
+    - remarka-ty-sadishsya-na-stupen-ku
     - lera-pap-skoruyu-vyzvat
-    - papa-ler-nu-kakuyu-skoruyu
     continuation: true
     question: Что ты сделаешь сейчас?
     choices:
-      call: «Лера, вызови скорую. Я посижу здесь с тобой».
-      wait: Сказать Лере, что надо только отдышаться. Подождать со звонком.
+      call: Попрошу Леру сразу вызвать скорую. Останусь сидеть.
+      wait: Скажу Лере, что надо только отдышаться, и попробую потом сам сесть за руль.
   wait:
     mode: yellow
     messages:
     - self-waits
-    - remarka-papa-svyazyvaet-bol-s
+    - remarka-ty-svyazyvaesh-bol-s
     - remarka-sdavlenie-v-grudi-s
     question: Что сделаешь теперь?
     choices:
-      call-now: «Лера, вызови скорую. Я посижу здесь с тобой».
+      call-now: Попрошу Леру вызвать скорую сейчас и никуда не поеду.
     review:
       signals:
       - pressure/papa-postav-korobku-u-menya
-      - pressure/papa-ler-nu-kakuyu-skoruyu
+      - pressure/lera-pap-skoruyu-vyzvat
       miss: true
-      effect: Вызов отложили, хотя признаки уже были видны.
+      effect: Вы потеряли несколько минут на паузу, а сдавление в груди и одышка не прошли.
       repair: call-now
-      recovery: Потом ты попросил Леру позвонить, и она осталась рядом.
+      recovery: Ты всё-таки попросил Леру позвонить 103, и она осталась рядом.
   call:
     mode: red
     messages:
@@ -62,58 +61,92 @@ scenes:
     - dispetcher-chto-sluchilos
     question: Что подскажешь, пока идёт звонок?
     choices:
-      call-report: Лер, скажи, что в груди давит и в руку отдаёт. Началось, когда мы несли коробку.
+      call-report: Подскажу Лере про сдавление в груди, отдачу в руку и когда началось.
+      call-risk: Попрошу спросить, можно ли выпить таблетки из аптечки или самому доехать до больницы.
     review:
       signals:
       - pressure/papa-postav-korobku-u-menya
-      effect: Диспетчер принял звонок и узнал, куда ехать.
+      effect: Лера сразу набрала 103 на громкой связи и назвала адрес школы.
   call-report:
     mode: red
     messages:
     - ty-ler-skazhi-chto-v
     - lera-u-papy-tol-ko-chto
     - dispetcher-brigada-napravlena-ostavaytes-na
-    - remarka-lera-ostayotsya-ryadom-papa
+    - remarka-lera-ostayotsya-ryadom-self
     outcome:
     - positive
     - Скорую вызвали
-    note: Сдавление в груди с болью, отдающей в руку, одышкой и потом может означать сердечный приступ. Скорую вызывают сразу. За руль при таких симптомах садиться опасно. В России звонят 103 или 112. Рядом с тобой есть человек, который остаётся на связи с диспетчером.
+    note: Сдавление в груди с отдачей в руку, одышкой и холодным потом может означать сердечный приступ. В России сразу звонят 103 или 112. За руль садиться и принимать чужие лекарства нельзя — сиди с опорой под спину рядом с тем, кто держит связь с диспетчером.
     review:
       signals:
       - call/dispetcher-chto-sluchilos
-      effect: Диспетчер услышал, что изменилось и когда это началось.
+      effect: Лера описала диспетчеру симптомы и время начала, бригаду направили, а тебе подсказали устроиться полусидя.
+  call-risk:
+    mode: red
+    messages:
+    - ty-ler-skazhi-risk
+    - lera-u-papy-risk
+    - dispetcher-no-meds-drive
+    - remarka-lera-ostayotsya-ryadom-self
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер остановил рискованный шаг
+    note: При подозрении на сердечный приступ в России сразу звонят 103 или 112. Ехать самому опасно, а чужие таблетки без назначения врача могут резко уронить давление. Сиди с опорой под спину, расстегни воротник и жди бригаду.
+    review:
+      signals:
+      - call/dispetcher-chto-sluchilos
+      miss: true
+      effect: По громкой связи диспетчер запретил ехать самому и пить чужие таблетки и сразу направил бригаду.
   call-now:
     mode: red
     messages:
-    - self-asks-before-call
+    - self-asks-after-wait
     - remarka-lera-nabiraet-103-i
     - lera-my-na-kryl-tse-shkoly
     - dispetcher-chto-sluchilos
     question: Что подскажешь, пока идёт звонок?
     choices:
-      call-now-report: Лер, скажи, что в груди давит и в руку отдаёт. Началось, когда мы несли коробку.
+      call-now-report: Подскажу Лере про сдавление в груди, отдачу в руку и что пауза не помогла.
+      call-now-risk: Попрошу спросить, можно ли выпить таблетки из аптечки или самому доехать до больницы.
     review:
       signals:
-      - wait/remarka-papa-svyazyvaet-bol-s
-      effect: Диспетчер принял звонок и узнал, куда ехать.
+      - wait/remarka-ty-svyazyvaesh-bol-s
+      effect: Лера набрала 103 после паузы и назвала адрес школы.
   call-now-report:
     mode: red
     messages:
     - ty-ler-skazhi-chto-v
     - lera-describes-persistent-pain
     - dispetcher-brigada-napravlena-ostavaytes-na
-    - remarka-lera-ostayotsya-ryadom-papa
+    - remarka-lera-ostayotsya-ryadom-self
     outcome:
     - positive
     - Скорую вызвали
-    note: Сдавление в груди с болью, отдающей в руку, одышкой и потом может означать сердечный приступ. Скорую вызывают сразу. За руль при таких симптомах садиться опасно. В России звонят 103 или 112. Рядом с тобой есть человек, который остаётся на связи с диспетчером.
+    note: Сдавление в груди с отдачей в руку, одышкой и холодным потом может означать сердечный приступ. В России сразу звонят 103 или 112. За руль садиться и принимать чужие лекарства нельзя — сиди с опорой под спину рядом с тем, кто держит связь с диспетчером.
     review:
       signals:
       - call-now/dispetcher-chto-sluchilos
-      effect: Диспетчер услышал, что изменилось и когда это началось.
+      effect: Лера передала диспетчеру, что после отдыха боль осталась, и бригаду сразу направили.
+  call-now-risk:
+    mode: red
+    messages:
+    - ty-ler-skazhi-risk
+    - lera-u-papy-risk
+    - dispetcher-no-meds-drive
+    - remarka-lera-ostayotsya-ryadom-self
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер остановил рискованный шаг
+    note: При подозрении на сердечный приступ в России сразу звонят 103 или 112. Ехать самому опасно, а чужие таблетки без назначения врача могут резко уронить давление. Сиди с опорой под спину, расстегни воротник и жди бригаду.
+    review:
+      signals:
+      - call-now/dispetcher-chto-sluchilos
+      miss: true
+      effect: По громкой связи диспетчер запретил ехать самому и пить чужие таблетки и сразу направил бригаду.
 cues:
-  pressure/papa-postav-korobku-u-menya: Сдавление в груди с болью, отдающей в руку, одышкой и потом может означать сердечный приступ. Скорую вызывают сразу. За руль при таких симптомах садиться опасно.
-  pressure/papa-ler-nu-kakuyu-skoruyu: Папа связывает боль с коробками и собирается вести машину. Боль всё ещё есть.
-  wait/remarka-papa-svyazyvaet-bol-s: Сдавление в груди с болью, отдающей в руку, одышкой и потом может означать сердечный приступ. Скорую вызывают сразу. За руль при таких симптомах садиться опасно.
-  call/dispetcher-chto-sluchilos: Диспетчеру нужны признаки, которые можно описать своими словами.
-  call-now/dispetcher-chto-sluchilos: Диспетчеру нужны признаки, которые можно описать своими словами.
+  pressure/papa-postav-korobku-u-menya: Сдавление в груди с отдачей в руку, одышкой и холодным потом может означать сердечный приступ — скорую вызывают сразу.
+  pressure/lera-pap-skoruyu-vyzvat: Дочка рядом и готова сразу позвонить 103, пока ты сидишь и не садишься за руль.
+  wait/remarka-ty-svyazyvaesh-bol-s: Пауза не сняла сдавление в груди — ждать дальше и садиться за руль опасно.
+  call/dispetcher-chto-sluchilos: Диспетчеру важны симптомы и время начала. До приезда скорой нельзя садиться за руль и принимать чужие лекарства.
+  call-now/dispetcher-chto-sluchilos: Диспетчеру важны симптомы и время начала. До приезда скорой нельзя садиться за руль и принимать чужие лекарства.

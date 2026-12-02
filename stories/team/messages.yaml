@@ -60,11 +60,11 @@ timur-ya-i-tebe-dolzhen:
   text: Я и тебе должен объяснять, почему не хочу?
 remarka-kogda-otkryvayutsya-dveri-avtobusa:
   speaker: Ремарка
-  text: Когда открываются двери автобуса, Тимур проходит мимо места, которое ты ему держал. Садится один.
+  text: Когда ребята заходят в автобус, Тимур проходит мимо места, которое ты ему держал, и садится один.
 timur-mish-u-tebya-ryadom:
   speaker: Тимур
   channel: scene
-  caption: У автобуса
+  caption: В автобусе
   text: '[[Миш, у тебя рядом свободно или тут тоже только с песней?]]'
 sasha-tim-idi-ko-mne:
   speaker: Саша
@@ -118,7 +118,7 @@ ty-mozhno-s-vami-kostya:
   speaker: Ты
   channel: scene
   caption: У багажника · разговор с тренером
-  text: 'Можно с вами? Костя говорит: не споёшь — сиди отдельно. А я хочу с ребятами.'
+  text: 'Тренер, можно на минутку? Костя говорит: не споёшь — сиди отдельно. А я хочу с ребятами.'
 trener-konechno-sadis-s-kem:
   speaker: Тренер
   text: Конечно. Садись с кем хочешь. Я сам подойду к Косте.
@@ -177,16 +177,16 @@ remarka-na-etom-dubl-zakanchivaetsya:
   text: Микрофон снова у Кости. Ты остаёшься на своём месте.
 ty-sash-syadu-s-toboy:
   speaker: Ты
-  text: Саш, сяду с тобой. Мяч под сиденьем твой?
+  text: Саш, сяду с тобой. Рюкзак под сиденье влезет?
 sasha-aga-seychas-uberu:
   speaker: Саша
-  text: Ага, сейчас уберу.
+  text: Ага, только свой мяч чуть подвину.
 remarka-misha-prosit-ubrat-mikrofon:
   speaker: Ремарка
   text: Миша просит убрать микрофон. Тренер выключает колонку до конца посадки.
 remarka-ty-nadevaesh-naushniki-misha:
   speaker: Ремарка
-  text: Ты надеваешь наушники. Миша освобождает место для твоей сумки.
+  text: Ты надеваешь наушники. Миша освобождает место для твоего рюкзака.
 misha-waits-with-timur:
   speaker: Ты
   channel: scene

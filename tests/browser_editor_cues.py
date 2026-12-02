@@ -32,7 +32,12 @@ class EditorCuesTest(unittest.TestCase):
         context = self.browser.new_context(reduced_motion="reduce", viewport={"width": 390, "height": 844})
         self.addCleanup(context.close)
         self.page = context.new_page()
+        self.errors = []
+        self.page.on("pageerror", lambda err: self.errors.append(str(err)))
         self.page.goto(self.url)
+
+    def tearDown(self):
+        self.assertEqual(self.errors, [])
 
     def click(self, name):
         self.page.get_by_role("button", name=name, exact=True).click()
@@ -86,7 +91,7 @@ class EditorCuesTest(unittest.TestCase):
 
     def test_unmarked_answer_in_older_file_opens_the_exact_answer_from_check(self):
         self.open_story("Сбор после уроков")
-        data = json.loads(self.download("Скачать для передачи").read_text())
+        data = json.loads(self.download("Скачать для передачи").read_text(encoding="utf-8"))
         data["work"]["data"]["routes"]["witness"]["scenes"]["pressure"]["choices"]["ignore"] = "Отложу телефон"
         self.click("← Все истории")
         self.page.locator("#import-file").set_input_files({
@@ -124,3 +129,15 @@ class EditorCuesTest(unittest.TestCase):
         expect(row.locator(".sticker img")).to_have_attribute("alt", "Сонный рыжий кот в наушниках. Надпись «УСНУЛ».")
         self.click("Вернуться к тексту")
         self.check_release()
+
+    def test_clearing_unreferenced_cue_removes_marker_and_cue(self):
+        self.open_story("Сбор после уроков")
+        self.click("Читать дальше →")
+        self.page.locator(".choice", has_text="Закрою чат").get_by_text("Изменить ответ").click()
+        self.page.get_by_label("Фраза для разбора").fill("")
+        self.page.get_by_label("Что в этой фразе важно?").fill("")
+        self.click("Сохранить")
+        expect(self.page.locator("#sheet")).to_be_hidden()
+        data = json.loads(self.download("Скачать для передачи").read_text(encoding="utf-8"))
+        self.assertNotIn("ignore/@choice", data["work"]["data"]["routes"]["witness"]["cues"])
+        self.assertNotIn("[[", data["work"]["data"]["routes"]["witness"]["scenes"]["pressure"]["choices"]["ignore"])

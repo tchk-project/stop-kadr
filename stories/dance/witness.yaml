@@ -68,15 +68,15 @@ scenes:
     mode: white
     messages:
     - anya-dan-tam-stul-eschyo
-    question: Аня не слышит тебя из-за музыки. Как ответишь про стул?
+    question: Аня спрашивает в личке про стул. Как ответишь?
     choices:
       stay: Вернуться к музыке, посмотреть потом.
-      rejoin: Помахать Ане и освободить стул.
+      rejoin: Помахать Ане и написать, что стул свободен.
     review:
       miss: true
       signals:
       - pressure/anya-ya-emu-dvazhdy-skazala
-      effect: Аня ищет место за вашим столом. Из-за музыки ответ до неё может не дойти.
+      effect: Аня не видит через зал, свободно ли место за вашим столом, и переспрашивает в личке.
       repair: rejoin
       recovery: Аня знает, где её ждут.
   stay:
@@ -91,16 +91,17 @@ scenes:
       miss: true
       signals:
       - ignore/anya-dan-tam-stul-eschyo
-      effect: Аня нашла компанию Веры сама. Она так и не узнала, оставили ли ей место за столом.
+      effect: Ты так и не ответил, и Аня ушла в гардероб с Верой.
   rejoin:
     mode: orange
     messages:
+    - remarka-ty-mashesh-ane
     - ty-an-syuda-stul-svoboden
     - anya-o-vizhu-seychas-podoydu
     outcome:
     - positive
     - Аня знает, где её ждут
-    note: Даня обозначил свободный стул. Теперь Аня сама может к нему подойти.
+    note: Ты помахал Ане и написал, что место у окна свободно. Теперь она видит, куда подойти.
   calm:
     mode: yellow
     messages:

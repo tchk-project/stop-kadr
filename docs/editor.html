@@ -1,10 +1,17 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Редактор историй · Стоп-кадр</title>
-<link rel="stylesheet" href="./editor.css?v=audit-4">
-<script defer src="./game/catalog.js?v=audit-4"></script><script defer src="./editor-model.js?v=release-5"></script><script defer src="./editor.js?v=release-5"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fbf9f3">
+  <meta name="description" content="Редактор сценариев и черновиков для тренажёра «Стоп-кадр».">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <title>Редактор историй · Стоп-кадр</title>
+  <link rel="stylesheet" href="./attention-colors.css?v=release-6">
+  <link rel="stylesheet" href="./editor.css?v=release-6">
+  <script defer src="./game/catalog.js?v=release-6"></script>
+  <script defer src="./editor-model.js?v=release-6"></script>
+  <script defer src="./editor.js?v=release-6"></script>
 </head>
 <body>
 <header class="mast"><a href="./editor.html" class="brand">Стоп-кадр<span> / Редактор историй</span></a><a class="game-link" href="./index.html">К игре ↗</a></header>
@@ -20,7 +27,7 @@
 <li><span class="cast-avatar" aria-hidden="true" style="background-position:100% 33.333333333333336%"></span><div><strong>Лёша</strong><p>С напарником говорит коротко и по делу, помнит вчерашнюю игру. В конфликте бывает настойчив после отказа. В каждой истории значение имеет конкретный поступок.</p></div></li>
 <li><span class="cast-avatar" aria-hidden="true" style="background-position:66.66666666666667% 66.66666666666667%"></span><div><strong>Лера</strong><p>Держит в голове, кто что приносит и сколько времени осталось. Больше всего её задевает, когда все заметили стикер, а вопрос о клее пропустили.</p></div></li>
 </ul>
-<p class="cast-others"><strong>Другие собеседники.</strong> Марина Сергеевна — учительница, тренер ведёт секцию. В историях также встречаются мама Саши, админ чата и модератор игры.</p>
+<p class="cast-others"><strong>Другие собеседники.</strong> Марина Сергеевна — учительница, тренер ведёт секцию. В историях также встречаются мама Саши, папа Леры, админ чата, модератор игры и диспетчер скорой помощи (103/112).</p>
 </template>
 <main id="app"></main>
 <div id="feedback" role="status" aria-live="polite"></div>
@@ -28,4 +35,5 @@
 <dialog id="preview" aria-label="Предпросмотр игры"><header><b>Предпросмотр черновика</b><button id="close-preview">Вернуться к тексту</button></header><iframe title="Черновик глазами игрока"></iframe></dialog>
 <input type="file" id="import-file" accept=".json,application/json" hidden>
 <noscript>Для редактора нужен JavaScript.</noscript>
-</body></html>
+</body>
+</html>

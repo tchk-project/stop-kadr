@@ -142,6 +142,7 @@ scenes:
     mode: yellow
     messages:
     - misha-tim-stoy-uspel-ler
+    - remarka-lera-otkryvaet-vtoroy-fayl
     - anya-teper-troe-timur-tozhe
     question: На экране три автора. Что сделаешь теперь?
     choices:
@@ -151,7 +152,7 @@ scenes:
       signals:
       - start/timur-a-grafiki-ya-vsyo
       - pressure/misha-ler-otkryvay-chto-skinul
-      effect: Есть новый файл. Аня проверила, какие имена видны на экране.
+      effect: Миша успел прислать новый файл, ты открыла его на экране, и Аня проверила титульный.
   observe-ease:
     mode: yellow
     messages:
@@ -163,7 +164,7 @@ scenes:
     review:
       signals:
       - observe/anya-teper-troe-timur-tozhe
-      effect: Марина Сергеевна увидела на экране имена троих и предложила начать защиту.
+      effect: Марина Сергеевна увидела все три имени на экране и предложила начать защиту.
   observe-watch:
     mode: orange
     messages:
@@ -175,12 +176,13 @@ scenes:
     review:
       signals:
       - observe/anya-teper-troe-timur-tozhe
-      effect: Теперь ты видела обе версии, на экране и в сданном файле. В обеих указан Тимур.
+      effect: После защиты ты сверила сданный файл и убедилась, что все три имени сохранились.
   focus:
     mode: orange
     messages:
     - lera-shows-laptop
     - misha-tim-stoy-uspel-ler
+    - remarka-lera-otkryvaet-vtoroy-fayl
     - anya-teper-troe-timur-tozhe
     question: На экране три автора. Что сделаешь теперь?
     choices:
@@ -190,7 +192,7 @@ scenes:
       signals:
       - start/timur-a-grafiki-ya-vsyo
       - pressure/misha-ler-otkryvay-chto-skinul
-      effect: Ты показала Тимуру экран. Миша прислал исправленный файл, и Аня увидела на титульном третье имя.
+      effect: Ты показала Тимуру экран, Миша прислал исправленный файл, и ты вывела его на проектор.
   focus-ease:
     mode: yellow
     messages:
@@ -202,7 +204,7 @@ scenes:
     review:
       signals:
       - focus/anya-teper-troe-timur-tozhe
-      effect: Марина Сергеевна увидела на экране имена троих и предложила начать защиту.
+      effect: Марина Сергеевна увидела все три имени на экране и предложила начать защиту.
   focus-watch:
     mode: orange
     messages:
@@ -214,15 +216,15 @@ scenes:
     review:
       signals:
       - focus/anya-teper-troe-timur-tozhe
-      effect: Теперь ты видела обе версии, на экране и в сданном файле. В обеих указан Тимур.
+      effect: После защиты ты сверила сданный файл и убедилась, что все три имени сохранились.
   calm-watch:
     mode: orange
     messages:
     - lera-checks-projector
     outcome:
     - positive
-    - Лера проверила список авторов на проекторе
-    note: Лера сверила, что видит класс, с исправленным файлом. На стене были все три имени.
+    - Ты проверила список авторов на проекторе
+    note: Ты сверила, что видит класс, с исправленным файлом — на стене были все три имени.
 cues:
   start/timur-a-grafiki-ya-vsyo: Тимур попросил указать его работу. На выступление он ещё не соглашался.
   pressure/misha-ler-otkryvay-chto-skinul: Класс увидит титульный раньше, чем в нём появится имя.

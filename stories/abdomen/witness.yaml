@@ -33,8 +33,8 @@ scenes:
     continuation: true
     question: Что ты сделаешь сейчас?
     choices:
-      call: «Миш, вижу, как тебе больно. Я останусь с тобой и позвоню 103».
-      wait: «Ладно, тренеру пока ни слова. Посидим до свистка».
+      call: Останусь с Мишей и сразу позвоню 103.
+      wait: Помолчу перед тренером и посидим до свистка.
   wait:
     mode: yellow
     messages:
@@ -43,78 +43,118 @@ scenes:
     - remarka-sil-naya-narastayuschaya-bol-v
     question: Что сделаешь теперь?
     choices:
-      call-now: «Миш, вижу, как тебе больно. Я останусь с тобой и позвоню 103».
+      call-now: Позвоню 103 сейчас и останусь с Мишей.
     review:
       signals:
       - pressure/misha-s-utra-u-pupka
       - pressure/misha-tol-ko-treneru-ne-govori
       miss: true
-      effect: Вызов отложили, хотя признаки уже были видны.
+      effect: Вы потеряли несколько минут до звонка, а боль у Миши усилилась.
       repair: call-now
-      recovery: Потом ты позвонил и остался с Мишей.
+      recovery: Ты всё-таки позвонил 103 и остался с Мишей.
   call:
     mode: red
     messages:
     - witness-asks-before-call
-    - remarka-timur-nabiraet-103-i
+    - remarka-ty-nabiraesh-103
     - ty-my-u-razdevalki-shkol-nogo
     - dispetcher-chto-sluchilos
     question: Что скажешь диспетчеру?
     choices:
-      call-report: Другу 15 лет. С утра у него болел живот около пупка, сейчас сильно болит справа внизу. Ему больно двигаться, его тошнит.
+      call-report: Назву возраст, как сместилась боль и что его тошнит.
+      call-meds: Опишу боль и спрошу, можно ли дать обезболивающее или приложить тёплое.
     review:
       signals:
       - pressure/misha-s-utra-u-pupka
-      effect: Диспетчер принял звонок и узнал, куда ехать.
+      effect: Ты сразу набрал 103 на громкой связи и назвал диспетчеру, куда ехать.
   call-report:
     mode: red
     messages:
     - ty-drugu-15-let-s
     - dispetcher-brigada-napravlena-ostavaytes-na
     - remarka-trener-podhodit
-    - timur-vstrette-u-kalitki
+    - ty-vstrette-u-kalitki
+    - trener-vstrechu-i-pozvonyu
     - remarka-timur-ostayotsya-s-mishey
     outcome:
     - positive
     - Скорую вызвали
-    note: Сильная нарастающая боль в животе требует экстренной оценки. Так может проявляться аппендицит. Даже если место боли другое, сильная боль сама по себе — повод вызвать скорую. В России звонят 103 или 112. Оставайся рядом и следуй указаниям диспетчера.
+    note: Сильная нарастающая боль в животе требует экстренной оценки — так может проявляться аппендицит. В России звонят 103 или 112. До осмотра врача не давай обезболивающее, еду и воду и не прикладывай тепло. Оставайся рядом и следуй указаниям диспетчера.
     review:
       signals:
       - call/dispetcher-chto-sluchilos
-      effect: Диспетчер услышал, что изменилось и когда это началось.
+      effect: Диспетчер узнал возраст, перенос боли вправо вниз и тошноту, направил бригаду и предупредил, чего не делать.
+  call-meds:
+    mode: red
+    messages:
+    - ty-drugu-15-let-meds
+    - dispetcher-no-meds-heat
+    - remarka-trener-podhodit
+    - ty-vstrette-u-kalitki
+    - trener-vstrechu-i-pozvonyu
+    - remarka-timur-ostayotsya-s-mishey
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер остановил опасный совет
+    note: Сильная нарастающая боль в животе требует экстренной оценки — так может проявляться аппендицит. В России звонят 103 или 112. Обезболивающие смазывают картину для врача, тепло усиливает воспаление, а еда и вода мешают при возможной операции.
+    review:
+      signals:
+      - call/dispetcher-chto-sluchilos
+      miss: true
+      effect: Диспетчер запретил обезболивающее, тепло, еду и воду до осмотра врача и сразу направил бригаду.
   call-now:
     mode: red
     messages:
     - witness-asks-before-call
-    - remarka-timur-nabiraet-103-i
+    - remarka-ty-nabiraesh-103
     - ty-my-u-razdevalki-shkol-nogo
     - dispetcher-chto-sluchilos
     question: Что скажешь диспетчеру?
     choices:
-      call-now-report: Другу 15 лет. С утра у него болел живот около пупка, сейчас сильно болит справа внизу. Ему больно двигаться, его тошнит.
+      call-now-report: Назву возраст, что боль усилилась, и расскажу, как всё началось.
+      call-now-meds: Опишу боль и спрошу, можно ли дать обезболивающее или приложить тёплое.
     review:
       signals:
       - wait/remarka-misha-boitsya-propustit-igru
-      effect: Диспетчер принял звонок и узнал, куда ехать.
+      effect: Ты набрал 103 после паузы и назвал адрес стадиона.
   call-now-report:
     mode: red
     messages:
-    - ty-drugu-15-let-s
+    - ty-drugu-15-let-after-wait
     - dispetcher-brigada-napravlena-ostavaytes-na
     - remarka-trener-podhodit
-    - timur-vstrette-u-kalitki
+    - ty-vstrette-u-kalitki
+    - trener-vstrechu-i-pozvonyu
     - remarka-timur-ostayotsya-s-mishey
     outcome:
     - positive
     - Скорую вызвали
-    note: Сильная нарастающая боль в животе требует экстренной оценки. Так может проявляться аппендицит. Даже если место боли другое, сильная боль сама по себе — повод вызвать скорую. В России звонят 103 или 112. Оставайся рядом и следуй указаниям диспетчера.
+    note: Сильная нарастающая боль в животе требует экстренной оценки — так может проявляться аппендицит. В России звонят 103 или 112. До осмотра врача не давай обезболивающее, еду и воду и не прикладывай тепло. Оставайся рядом и следуй указаниям диспетчера.
     review:
       signals:
       - call-now/dispetcher-chto-sluchilos
-      effect: Диспетчер услышал, что изменилось и когда это началось.
+      effect: Диспетчер узнал, что боль не прошла после ожидания, направил бригаду и предупредил, чего не давать.
+  call-now-meds:
+    mode: red
+    messages:
+    - ty-drugu-15-let-meds
+    - dispetcher-no-meds-heat
+    - remarka-trener-podhodit
+    - ty-vstrette-u-kalitki
+    - trener-vstrechu-i-pozvonyu
+    - remarka-timur-ostayotsya-s-mishey
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер остановил опасный совет
+    note: Сильная нарастающая боль в животе требует экстренной оценки — так может проявляться аппендицит. В России звонят 103 или 112. Обезболивающие смазывают картину для врача, тепло усиливает воспаление, а еда и вода мешают при возможной операции.
+    review:
+      signals:
+      - call-now/dispetcher-chto-sluchilos
+      miss: true
+      effect: Диспетчер запретил обезболивающее, тепло, еду и воду до осмотра врача и сразу направил бригаду.
 cues:
-  pressure/misha-s-utra-u-pupka: Сильная нарастающая боль в животе требует экстренной оценки. Так может проявляться аппендицит. Даже если место боли другое, сильная боль сама по себе — повод вызвать скорую.
-  pressure/misha-tol-ko-treneru-ne-govori: Миша боится пропустить игру. Он по-прежнему с трудом встаёт.
-  wait/remarka-misha-boitsya-propustit-igru: Сильная нарастающая боль в животе требует экстренной оценки. Так может проявляться аппендицит. Даже если место боли другое, сильная боль сама по себе — повод вызвать скорую.
-  call/dispetcher-chto-sluchilos: Диспетчеру нужны признаки, которые можно описать своими словами.
-  call-now/dispetcher-chto-sluchilos: Диспетчеру нужны признаки, которые можно описать своими словами.
+  pressure/misha-s-utra-u-pupka: Сильная нарастающая боль в животе требует экстренной оценки — так может проявляться аппендицит. Даже если место боли другое, сильная боль сама по себе — повод вызвать скорую.
+  pressure/misha-tol-ko-treneru-ne-govori: Страх пропустить игру не отменяет опасный симптом — Миша всё равно не может встать.
+  wait/remarka-misha-boitsya-propustit-igru: Когда боль нарастает и мешает встать, ожидание не помогает — нужен срочный осмотр врача.
+  call/dispetcher-chto-sluchilos: Диспетчеру важны возраст, как менялась боль и сопутствующие признаки. До осмотра врача нельзя давать обезболивающие, тепло, еду и воду.
+  call-now/dispetcher-chto-sluchilos: Диспетчеру важны возраст, как менялась боль и сопутствующие признаки. До осмотра врача нельзя давать обезболивающие, тепло, еду и воду.

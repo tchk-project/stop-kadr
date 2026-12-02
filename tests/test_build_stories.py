@@ -73,3 +73,18 @@ cues: {start/hi: The first detail}
         (self.folder / "media/test.mp3").write_bytes(b"sample")
         output = build.build()
         self.assertEqual(output[build.OUTPUT / "media/new-story/test.mp3"], b"sample")
+
+    def test_vtt_captions_normalize_crlf_to_lf(self):
+        (self.folder / "media").mkdir()
+        (self.folder / "media/clip.mp4").write_bytes(b"mp4")
+        (self.folder / "media/clip.webp").write_bytes(b"webp")
+        (self.folder / "media/clip.vtt").write_bytes(b"WEBVTT\r\n\r\n00:00.000 --> 00:01.000\r\nHello\r\n")
+        (self.folder / "messages.yaml").write_text(
+            (self.folder / "messages.yaml").read_text("utf8")
+            + "\nclip: {speaker: Kim, media: {kind: video, src: media/clip.mp4, poster: media/clip.webp, caption: Clip, captions: media/clip.vtt}}",
+            encoding="utf8",
+        )
+        output = build.build()
+        story_js = output[build.OUTPUT / "stories/new-story.js"].decode("utf8")
+        self.assertIn("WEBVTT\\n\\n00:00.000", story_js)
+        self.assertNotIn("\\r\\n", story_js)

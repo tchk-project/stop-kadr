@@ -49,8 +49,8 @@ test('Vera gives Timur as the source of the time and describes what she saw', ()
 
 test('every medical story links to an on-site first-aid article with official sources', () => {
   const clinicalSources = {
-    './stroke.html':['congress-med.ru','www.nhs.uk'],
-    './heart-attack.html':['www.who.int','firstaidchampions.redcross.org.uk'],
+    './stroke.html':['cr.minzdrav.gov.ru','www.nhs.uk'],
+    './heart-attack.html':['www.who.int','www.nhs.uk'],
     './abdominal-pain.html':['www.nhs.uk']
   };
   for (const {id, article} of catalog.filter(s=>s.article)) {
@@ -59,6 +59,8 @@ test('every medical story links to an on-site first-aid article with official so
     for (const label of ['Какие признаки заметить', 'Что делать', 'Что сказать диспетчеру', 'Источники памятки']) {
       assert.ok(html.includes('<h2>' + label + '</h2>'), id + ': ' + label);
     }
+    assert.match(html, /<h2>Чего не делать/, id + ': contraindications');
+    assert.ok(html.includes('class="medical-disclaimer"'), id + ': disclaimer');
     assert.ok(html.includes('103 или 112'), id);
     const urls = [...html.matchAll(/href="(https:\/\/[^"]+)"/g)].map(match => new URL(match[1]));
     if (article === './abdominal-pain.html') {

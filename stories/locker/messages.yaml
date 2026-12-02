@@ -1,6 +1,6 @@
 vera-ty-videl-ryukzak-mishi:
   speaker: Вера
-  text: Ты видел рюкзак Миши? Он уже всю раздевалку обошёл.
+  text: Ты видел рюкзак Миши? Он уже все лавки у раздевалок обошёл.
 danya-vernyom-k-zvonku-u:
   speaker: Даня
   text: Вернём к звонку. У нас игра такая.
@@ -57,12 +57,17 @@ misha-ya-uchitelya-sam-pozval:
   speaker: Миша
   channel: scene
   caption: После урока · у спортзала
-  text: Я учителя сам позвал. На разминку уже не успел.
+  text: Я учительницу сам позвал. На разминку уже не успел.
+remarka-ty-idyosh-k-sportzalu:
+  speaker: Ремарка
+  channel: scene
+  caption: Коридор у спортзала
+  text: Ты доходишь до спортзала и находишь Марину Сергеевну у двери.
 ty-marina-sergeevna-u-mishi:
   speaker: Ты
   channel: scene
-  caption: Коридор у раздевалки
-  text: Марина Сергеевна, у Миши забрали рюкзак. Он у раздевалки.
+  caption: Коридор у спортзала
+  text: Марина Сергеевна, у Миши забрали рюкзак. Он ждёт у раздевалки.
 marina-sergeevna-poydyom-pokazhesh:
   speaker: Марина Сергеевна
   text: Пойдём, покажешь.
@@ -89,13 +94,16 @@ vera-dan-uzhe-pora-pereodevat-sya:
   text: Дань, уже пора переодеваться.
 remarka-danya-stavit-ryukzak-ryadom:
   speaker: Ремарка
-  text: Даня ставит рюкзак рядом с Мишей. [[Миша достаёт форму]].
+  text: Даня снимает рюкзак с крючка за дверью и ставит рядом с Мишей. [[Миша достаёт форму]].
 vera-ya-v-zal-vy:
   speaker: Вера
   text: Я в зал. Вы идёте?
 remarka-v-razdevalke-zvonit-zvonok:
   speaker: Ремарка
-  text: В раздевалке звонит звонок.
+  text: Миша успевает переодеться. Звонок звенит, когда вы уже заходите в зал.
+remarka-ty-uspevaesh-pereodetsya:
+  speaker: Ремарка
+  text: Ты успеваешь переодеться и выходишь в зал. Звонок звенит уже в дверях.
 ty-gde-moy-ryukzak-ya:
   speaker: Ты
   text: Где мой рюкзак? Я оставил его на лавке.
@@ -110,7 +118,7 @@ ty-kakoy-eschyo-kvest-mne:
   text: Какой ещё квест? Мне форму брать. [[Вчера тоже ждал]], пока наиграются.
 ty-dan-otday-ya-v:
   speaker: Ты
-  text: Дань, отдай. Я в квесте не участвую. Мне переодеваться.
+  text: Дань, отдай рюкзак. Мне форму брать, сейчас пойдём к Марине Сергеевне.
 danya-ladno-za-dver-yu-na:
   speaker: Даня
   text: Ладно. За дверью, на крючке.
@@ -167,7 +175,7 @@ misha-ties-shoes:
 misha-points-out-bag:
   speaker: Ты
   channel: scene
-  text: Вер, вон у Дани мой рюкзак. Видишь?
+  text: Вер, ты же видела — рюкзак на этой лавке лежал, пока Даня не забрал?
 misha-asks-vera-to-wait:
   speaker: Ты
   channel: scene

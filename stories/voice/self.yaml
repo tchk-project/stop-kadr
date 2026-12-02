@@ -66,12 +66,12 @@ scenes:
     - remarka-ty-zovyosh-lyoshu-na
     question: Что тебе сейчас подходит?
     choices:
-      follow-up: Написать Лёше отдельно
+      follow-up: Напишу Лёше отдельно.
       pause: Оставлю личку до завтра.
     review:
       signals:
       - pressure/ty-dan-hvatit-menya-peredraznivat
-      effect: 'Тебе хотелось, чтобы Даня переключился. За его насмешки отвечает он. Но Лёша теперь слышит в общем чате слова из вашей вчерашней игры. Можно написать ему отдельно: «Зря я про вчерашнее рассказал».'
+      effect: 'Тебе хотелось, чтобы Даня переключился. За его насмешки отвечает он. Но Лёша теперь видит в общем чате слова из вашей вчерашней игры. Можно написать ему отдельно: «Зря я про вчерашнее рассказал».'
       miss: false
   follow-up:
     mode: orange
@@ -80,12 +80,12 @@ scenes:
     - remarka-soobschenie-otpravleno-lyosha-poka
     outcome:
     - positive
-    - Миша написал Лёше лично
-    note: Миша признал, что вынес личную шутку в общий чат. Лёша сам решит, когда ответить.
+    - Ты написал Лёше лично
+    note: Ты признал, что вынес личную шутку в общий чат. Лёша сам решит, когда ответить.
     review:
       signals:
       - alternative/lyosha-mish-my-zh-vchera
-      effect: Миша признал, что вынес личную шутку в общий чат. Лёша сам решит, когда ответить.
+      effect: Ты извинился перед Лёшей в личке, оставив ему время ответить, когда он будет готов.
   pause:
     mode: orange
     messages:
@@ -97,7 +97,7 @@ scenes:
     review:
       signals:
       - alternative/lyosha-mish-my-zh-vchera
-      effect: Можно взять паузу. Решать, возвращаться ли к этому разговору, по-прежнему тебе.
+      effect: Ты закрыл личку на сегодня — после напряжённого вечера можно выдохнуть, а признать промашку перед Лёшей получится и завтра.
   calm:
     mode: yellow
     messages:
@@ -107,7 +107,7 @@ scenes:
     question: Как продолжишь?
     choices:
       calm-end: Скажу ребятам, что дверь открылась.
-      ask: Подсказать команде, где проход
+      ask: Подскажу команде, где проход.
       calm-watch: Открою дверь и займусь уровнем.
   calm-end:
     mode: yellow
@@ -130,7 +130,9 @@ scenes:
   observe:
     mode: yellow
     messages:
+    - lyosha-dan-hvatit-mish-otkryvay
     - danya-ladno-mish-uslyshal-vsyo
+    - misha-otkryl-zahodim
     - lyosha-dver-otkryta-zahodim
     question: Дверь открыта. Как продолжишь играть?
     choices:
@@ -139,7 +141,7 @@ scenes:
     review:
       signals:
       - pressure/ty-dan-hvatit-menya-peredraznivat
-      effect: Даня прямо откликнулся на просьбу. Лёша вернулся к игре.
+      effect: Лёша переключил разговор на игру, Даня отступил, и ты открыл дверь.
   observe-ease:
     mode: yellow
     messages:
@@ -151,7 +153,7 @@ scenes:
     review:
       signals:
       - observe/danya-ladno-mish-uslyshal-vsyo
-      effect: Твоя команда перешла в следующую комнату. Можно было продолжить раунд.
+      effect: Команда перешла в следующую комнату, и разговор вернулся к раунду.
   observe-watch:
     mode: orange
     messages:
@@ -159,16 +161,17 @@ scenes:
     - lyosha-offers-to-join
     outcome:
     - positive
-    - Миша и Лёша договорились в игровом чате
+    - Вы с Лёшей договорились в игровом чате
     note: Ты спросил в тексте и получил ответ там же. Вы продолжаете играть вместе.
     review:
       signals:
       - observe/danya-ladno-mish-uslyshal-vsyo
-      effect: Ты спросил в тексте и получил ответ там же. Вы продолжаете играть вместе.
+      effect: Ты договорился с Лёшей в текстовом чате, чтобы играть дальше в комфортном формате.
   focus:
     mode: orange
     messages:
     - misha-writes-about-key
+    - lyosha-dan-hvatit-mish-otkryvay
     - danya-ladno-mish-uslyshal-vsyo
     - lyosha-dver-otkryta-zahodim
     question: Дверь открыта. Как продолжишь играть?
@@ -178,7 +181,7 @@ scenes:
     review:
       signals:
       - pressure/ty-dan-hvatit-menya-peredraznivat
-      effect: Ты написал команде про ключ. Даня ответил в голосе, что услышал твою просьбу.
+      effect: Ты написал команде про ключ, Лёша остановил Даню, и тот пообещал больше не передразнивать.
   focus-ease:
     mode: yellow
     messages:
@@ -190,7 +193,7 @@ scenes:
     review:
       signals:
       - focus/danya-ladno-mish-uslyshal-vsyo
-      effect: Твоя команда перешла в следующую комнату. Можно было продолжить раунд.
+      effect: Команда перешла в следующую комнату, и разговор вернулся к раунду.
   focus-watch:
     mode: orange
     messages:
@@ -198,32 +201,34 @@ scenes:
     - lyosha-offers-to-join
     outcome:
     - positive
-    - Миша и Лёша договорились в игровом чате
+    - Вы с Лёшей договорились в игровом чате
     note: Ты спросил в тексте и получил ответ там же. Вы продолжаете играть вместе.
     review:
       signals:
       - focus/danya-ladno-mish-uslyshal-vsyo
-      effect: Ты спросил в тексте и получил ответ там же. Вы продолжаете играть вместе.
+      effect: Ты договорился с Лёшей в текстовом чате, чтобы играть дальше в комфортном формате.
   calm-watch:
     mode: white
     messages:
     - misha-opens-in-silence
     outcome:
     - positive
-    - Миша перешёл в следующую комнату
-    note: Даня расслышал слово «ключ». Миша мог сосредоточиться на игре.
+    - Ты перешёл в следующую комнату
+    note: Даня расслышал слово «ключ», и ты спокойно сосредоточился на игре.
   pressure-act-1-next-0:
     mode: orange
     messages:
+    - misha-dm-mod-here
+    - mod-dm-ok
     - remarka-moderator-otvechaet-v-lichke
     outcome:
     - positive
     - Вы перешли в личку
-    note: Ты сам пригласил модератора. К тому моменту, когда в голосе стало трудно ответить, у вас уже была открыта личка.
+    note: Когда в голосе стало трудно говорить, ты написал модератору пару слов в личке, закрыл общий канал и продолжил в своём темпе.
     review:
       signals:
       - pressure-act-1/moderator-igry-ya-tut-mozhesh
-      effect: Модератор отвечает в личке. Ты закрываешь общий канал и читаешь в своём темпе.
+      effect: Ты ответил модератору в личке, закрыл общий канал и перешёл на комфортный темп.
   pressure-act-1-next-1:
     mode: yellow
     messages:
@@ -231,14 +236,14 @@ scenes:
     outcome:
     - positive
     - Ты вышел из раунда и взял паузу
-    note: Ты сам пригласил модератора. К тому моменту, когда в голосе стало трудно ответить, у вас уже была открыта личка.
+    note: Модератор уже в комнате, а ты выбрал выйти из раунда — личная переписка осталась на случай, если захочешь написать позже.
     review:
       signals:
       - pressure-act-1/moderator-igry-ya-tut-mozhesh
-      effect: Ты выходишь из игры. Личная переписка с модератором остаётся у тебя.
+      effect: Ты вышел из игры и взял паузу, оставив открытой личку с модератором.
 cues:
-  pressure/ty-dan-hvatit-menya-peredraznivat: В голосовом слышна просьба Миши. Ребятам уже известно, хочет ли он продолжать эту шутку.
-  pressure-act-1/moderator-igry-ya-tut-mozhesh: Ты сам пригласил модератора. К тому моменту, когда в голосе стало трудно ответить, у вас уже была открыта личка.
+  pressure/ty-dan-hvatit-menya-peredraznivat: В голосовом слышна твоя просьба остановиться — ребята уже знают, что тебе это неприятно.
+  pressure-act-1/moderator-igry-ya-tut-mozhesh: Модератор уже в комнате и открыл личку — можно ответить текстом или выйти из раунда.
   alternative/lyosha-mish-my-zh-vchera: Лёша напомнил в личке, что вчера вы играли вдвоём. Общая команда раньше об оговорке не слышала.
   observe/danya-ladno-mish-uslyshal-vsyo: Даня ответил тебе про повторение слова. Лёша уже спросил, кто войдёт в дверь.
   focus/danya-ladno-mish-uslyshal-vsyo: Даня ответил тебе про повторение слова. Лёша уже спросил, кто войдёт в дверь.

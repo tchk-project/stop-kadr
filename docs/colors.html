@@ -3,39 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f2e9">
+  <meta name="description" content="Пять цветов внимания в тренажёре «Стоп-кадр»: белый, жёлтый, оранжевый, красный и чёрный.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <title>Цвета в игре · Стоп-кадр</title>
-  <link rel="stylesheet" href="./cooper.css">
+  <link rel="stylesheet" href="./cooper.css?v=release-6">
 </head>
 <body class="reading">
   <main class="game-colours">
-    <nav aria-label="Навигация"><a href="./index.html?view=cases">К списку ситуаций</a></nav>
+    <nav class="reading-nav" aria-label="Навигация"><a href="./index.html?view=cases">К списку ситуаций</a></nav>
     <h1>Цвета в игре</h1>
-    <p>Цвет показывает, куда сейчас направлено внимание твоего героя. Прочитай реплику и реши, что ему подходит. За угрозу отвечает тот, кто угрожает.</p>
+    <p>Цвет показывает, куда сейчас направлено внимание твоего героя. Прочитай реплику и реши, что ему подходит. За угрозу всегда отвечает тот, кто угрожает.</p>
+    <nav class="mode-contents" aria-label="Перейти к цвету">
+      <a href="#white" class="colour-white">Белый</a>
+      <a href="#yellow" class="colour-yellow">Жёлтый</a>
+      <a href="#orange" class="colour-orange">Оранжевый</a>
+      <a href="#red" class="colour-red">Красный</a>
+      <a href="#black" class="colour-black">Чёрный</a>
+    </nav>
 
     <section class="reading-mode" id="white" aria-labelledby="white-title">
       <h2 id="white-title">Белый <span>· занимаюсь своим</span></h2>
+      <img class="mode-picture" src="./assets/cooper/white.webp" width="960" height="640" loading="lazy" decoding="async" alt="Подросток смотрит в телефон на скамейке и отдыхает.">
       <p>Можно отдохнуть или сосредоточиться на своём деле. К разговору можно вернуться позже.</p>
     </section>
     <section class="reading-mode" id="yellow" aria-labelledby="yellow-title">
       <h2 id="yellow-title">Жёлтый <span>· замечаю, что вокруг</span></h2>
-      <p>Ты разговариваешь с друзьями и слышишь, когда после шутки кто-то просит остановиться.</p>
+      <img class="mode-picture" src="./assets/cooper/yellow.webp" width="960" height="640" loading="lazy" decoding="async" alt="У перехода школьница замечает приближающуюся машину.">
+      <p>Ты разговариваешь с друзьями и слышишь, когда после шутки кто-то просит остановиться или человеку рядом вдруг становится не по себе.</p>
     </section>
     <section class="reading-mode" id="orange" aria-labelledby="orange-title">
       <h2 id="orange-title">Оранжевый <span>· обращаю внимание на деталь</span></h2>
-      <p>Саша уже отказался скидываться на подарок, а Даня снова требует деньги. Можно спросить Сашу наедине, нужна ли ему компания.</p>
+      <img class="mode-picture" src="./assets/cooper/orange.webp" width="960" height="640" loading="lazy" decoding="async" alt="Школьник оглядывается и направляется к открытому магазину, где есть люди.">
+      <p>Саша уже отказался скидываться на подарок, а Даня снова требует деньги. Можно спросить Сашу наедине, нужна ли ему компания, или проверить, что именно происходит.</p>
     </section>
     <section class="reading-mode" id="red" aria-labelledby="red-title">
       <h2 id="red-title">Красный <span>· вижу угрозу сейчас</span></h2>
-      <p>Даня перекрыл Саше выход и угрожает. Можно отойти туда, где есть люди, и позвать конкретного взрослого. Например, сказать тренеру: «Подойдите к раздевалке. Даня не выпускает Сашу».</p>
+      <img class="mode-picture" src="./assets/cooper/red.webp?v=2" width="960" height="640" loading="lazy" decoding="async" alt="Подросток схватил школьника за толстовку и замахнулся. Девочка зовёт учительницу на помощь.">
+      <p>Даня перекрыл Саше выход и угрожает — можно отойти туда, где есть люди, и позвать конкретного взрослого. Например, сказать тренеру: «Подойдите к раздевалке. Даня не выпускает Сашу».</p>
+      <p>В медицинских ситуациях красный означает угрозу здоровью прямо сейчас: при внезапных признаках инсульта, инфаркта или сильной боли в животе нужно сразу звонить <strong>103</strong> или <strong>112</strong>.</p>
     </section>
     <section class="reading-mode" id="black" aria-labelledby="black-title">
       <h2 id="black-title">Чёрный <span>· трудно ответить или двинуться</span></h2>
-      <p>Иногда от испуга слова не идут или тело замирает. Это случается само. Друг может побыть рядом и дать тебе время. В игре отвечать можно будет, когда герой снова сможет действовать.</p>
+      <img class="mode-picture" src="./assets/cooper/black.webp" width="960" height="640" loading="lazy" decoding="async" alt="Подросток замер на ступенях. Рядом сидит одноклассница.">
+      <p>Иногда от испуга слова не идут или тело замирает. Это непроизвольная реакция — мы не выбираем и не контролируем её, поэтому в ней нет трусости и стыда. Об этом не нужно молчать: друг или взрослый может побыть рядом и дать тебе время, а потом ты спокойно вернёшься к решению. В игре отвечать можно будет, когда герой снова сможет действовать.</p>
     </section>
 
     <footer class="reading-sources">
-      <p><a href="./cooper.html">Авторский текст о системе Купера</a></p>
-      <p>Примечание редакции, 22 ноября 2026 года. Статья о готовности к нападению вошла в задание к «Стоп-кадру». Здесь мы объясняем, как цвета работают в игровых сценах.</p>
+      <p><a href="./cooper.html">Исходная статья о системе Купера</a></p>
+      <p>Здесь объясняется, как цвета внимания работают в игровых сценах «Стоп-кадра». По ссылке выше — авторская статья о цветовых кодах готовности.</p>
     </footer>
   </main>
 </body>

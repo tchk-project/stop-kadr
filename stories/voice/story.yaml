@@ -30,9 +30,6 @@ channels:
   lichnaya-perepiska-s-mishey:
     kind: private
     title: Личная переписка с Мишей
-  golosovoy-kanal-komandy:
-    kind: voice
-    title: Голосовой канал команды
   lichnaya-perepiska-s-lyoshey:
     kind: private
     title: Личная переписка с Лёшей

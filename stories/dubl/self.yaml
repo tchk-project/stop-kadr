@@ -13,10 +13,11 @@ scenes:
     mode: yellow
     messages:
     - kostya-davayte-golosovat-kto-za
+    - sistema-kostya-zapustil-opros
     continuation: true
     question: Твою запись вынесли на голосование. Что тебе удобнее?
     choices:
-      pressure-act-0: Опрос идёт после моего отказа. Напишу админу.
+      pressure-act-0: Опрос идёт после моего отказа. Напишу Вере — она админ чата.
       pressure-act-1: Я уже ответил. Выключу звук и побуду с Верой.
       alternative: Отложу телефон до конца репетиции. Позже проверю опрос.
       observe: Останусь в чате и дождусь следующего сообщения Кости.
@@ -35,7 +36,7 @@ scenes:
       signals:
       - start/misha-kost-etot-v-shkol-nyy
       - pressure/kostya-davayte-golosovat-kto-za
-      effect: Вера смогла закрыть опрос в вашей группе. Ты сам выбрал, к кому обратиться.
+      effect: Ты написал Вере, и она как админ закрыла голосование.
   pressure-act-1:
     mode: orange
     messages:
@@ -44,15 +45,15 @@ scenes:
     - remarka-ty-vyklyuchaesh-zvuk-u
     outcome:
     - positive
-    - Миша взял паузу и нашёл компанию
-    note: Миша взял паузу и договорился о встрече. Его просьба оставить запись в группе всё ещё в силе.
+    - Ты взял паузу и нашёл компанию
+    note: Ты взял паузу и договорился встретиться с Верой. Твоя просьба оставить запись в группе всё ещё в силе.
     review:
       signals:
       - start/misha-kost-etot-v-shkol-nyy
       - pressure/kostya-davayte-golosovat-kto-za
-      effect: Миша взял паузу и договорился о встрече. Его просьба оставить запись в группе всё ещё в силе.
+      effect: Ты выключил звук чата и пошёл к Вере, не ввязываясь в спор.
   alternative:
-    mode: yellow
+    mode: white
     messages:
     - remarka-ty-ubiraesh-telefon-cherez
     - vera-reminds-kostya
@@ -67,7 +68,7 @@ scenes:
       signals:
       - start/misha-kost-etot-v-shkol-nyy
       - pressure/kostya-davayte-golosovat-kto-za
-      effect: Пока ты играл, Вера напомнила Косте о твоём отказе и он снял опрос. Ты прочитал их разговор после репетиции.
+      effect: Пока ты играл, Вера напомнила Косте о твоём отказе и он закрыл опрос. Ты прочитал их разговор после репетиции.
       miss: false
   follow-up:
     mode: orange
@@ -81,9 +82,9 @@ scenes:
     review:
       signals:
       - alternative/sistema-kostya-zakryl-opros
-      effect: Вера посмотрела школьный чат и сказала тебе, что новых сообщений там пока нет.
+      effect: Вера проверила школьный чат и подтвердила, что дубль туда не выкладывали.
   pause:
-    mode: yellow
+    mode: white
     messages:
     - remarka-na-etom-dubl-zakanchivaetsya
     outcome:
@@ -93,7 +94,7 @@ scenes:
     review:
       signals:
       - alternative/sistema-kostya-zakryl-opros
-      effect: Можно взять паузу. Решать, возвращаться ли к этому разговору, по-прежнему тебе.
+      effect: Ты отложил телефон после репетиции — опрос уже закрыт, а зайти к Вере можно, когда захочешь.
   calm:
     mode: yellow
     messages:
@@ -103,7 +104,7 @@ scenes:
     question: Как продолжишь?
     choices:
       calm-end: Послушаю, как звучит наша группа на записи.
-      ask: Самому указать нужный файл
+      ask: Сам укажу нужный файл.
       calm-watch: Открою школьный чат и проверю, выложил ли Костя последний прогон.
   calm-end:
     mode: yellow
@@ -112,7 +113,7 @@ scenes:
     outcome:
     - positive
     - В общешкольный чат отправили согласованный дубль
-    note: Миша согласился на последний прогон. Именно этот файл появился в общешкольном чате.
+    note: Ты согласился на последний прогон. Именно этот файл появился в общешкольном чате.
   ask:
     mode: orange
     messages:
@@ -130,13 +131,13 @@ scenes:
     - sistema-kostya-zakryl-opros
     question: Костя закрыл опрос. Что теперь?
     choices:
-      observe-ease: Отвечу в группе, можно ли выкладывать последний прогон.
+      observe-ease: Посмотрю, какой дубль Костя предложит вместо первого.
       observe-watch: Уточню, какой дубль разрешаю выложить, и открою школьный чат.
     review:
       signals:
       - start/misha-kost-etot-v-shkol-nyy
       - pressure/kostya-davayte-golosovat-kto-za
-      effect: Ты увидел ответ сразу, в перерыве. Вера напомнила про твой отказ, и Костя снял опрос.
+      effect: Ты увидел ответ сразу, в перерыве. Вера напомнила про твой отказ, и Костя закрыл опрос.
   observe-ease:
     mode: yellow
     messages:
@@ -144,12 +145,12 @@ scenes:
     - self-allows-last-take
     outcome:
     - positive
-    - Миша согласился на последний прогон
-    note: Костя предложил последний прогон. Ты подтвердил, что его можно показать в школьном чате.
+    - Ты согласился на последний прогон
+    note: Костя показал последний прогон. Ты подтвердил, что его можно отправить в школьный чат.
     review:
       signals:
       - observe/sistema-kostya-zakryl-opros
-      effect: Костя предложил последний прогон. Ты подтвердил, что его можно показать в школьном чате.
+      effect: Костя прислал последний прогон на проверку, и ты разрешил его выложить.
   observe-watch:
     mode: orange
     messages:
@@ -157,12 +158,12 @@ scenes:
     - kostya-posledniy-progon-shkol-naya
     outcome:
     - positive
-    - В школьный чат ушёл выбранный Мишей дубль
+    - В школьный чат ушёл выбранный тобой дубль
     note: Ты назвал конкретную запись. Костя отправил её, и ты видишь видео в школьном чате.
     review:
       signals:
       - observe/sistema-kostya-zakryl-opros
-      effect: Ты назвал конкретную запись. Костя отправил её, и ты видишь видео в школьном чате.
+      effect: Ты сам назвал нужный дубль и убедился, что именно он появился в школьном чате.
   focus:
     mode: orange
     messages:
@@ -177,7 +178,7 @@ scenes:
       signals:
       - start/misha-kost-etot-v-shkol-nyy
       - pressure/kostya-davayte-golosovat-kto-za
-      effect: Ты повторил просьбу под опросом. Костя снял голосование и предложил последний прогон.
+      effect: Ты повторил просьбу под опросом. Костя закрыл голосование и предложил последний прогон.
   focus-ease:
     mode: yellow
     messages:
@@ -185,12 +186,12 @@ scenes:
     - self-allows-last-take
     outcome:
     - positive
-    - Миша согласился на последний прогон
-    note: Костя предложил последний прогон. Ты подтвердил, что его можно показать в школьном чате.
+    - Ты согласился на последний прогон
+    note: Костя показал последний прогон. Ты подтвердил, что его можно отправить в школьный чат.
     review:
       signals:
       - focus/sistema-kostya-zakryl-opros
-      effect: Костя предложил последний прогон. Ты подтвердил, что его можно показать в школьном чате.
+      effect: Костя прислал последний прогон на проверку, и ты разрешил его выложить.
   focus-watch:
     mode: orange
     messages:
@@ -198,12 +199,12 @@ scenes:
     - kostya-posledniy-progon-shkol-naya
     outcome:
     - positive
-    - В школьный чат ушёл выбранный Мишей дубль
+    - В школьный чат ушёл выбранный тобой дубль
     note: Ты назвал конкретную запись. Костя отправил её, и ты видишь видео в школьном чате.
     review:
       signals:
       - focus/sistema-kostya-zakryl-opros
-      effect: Ты назвал конкретную запись. Костя отправил её, и ты видишь видео в школьном чате.
+      effect: Ты сам назвал нужный дубль и убедился, что именно он появился в школьном чате.
   calm-watch:
     mode: orange
     messages:
@@ -213,8 +214,8 @@ scenes:
     - В школьном чате появился последний прогон
     note: Ты открыл общешкольный чат. Под видео стоит подпись «Последний прогон», как вы с Костей и договорились.
 cues:
-  start/misha-kost-etot-v-shkol-nyy: Миша разрешил показать запись только внутри группы.
-  pressure/kostya-davayte-golosovat-kto-za: Костя предложил решать за Мишу уже после его ответа.
+  start/misha-kost-etot-v-shkol-nyy: Ты разрешил показать запись только внутри группы.
+  pressure/kostya-davayte-golosovat-kto-za: Костя предложил решать голосованием уже после твоего отказа.
   alternative/sistema-kostya-zakryl-opros: Ты прочитал в чате, что Костя закрыл голосование. Отправлял ли кто-нибудь запись в школьный чат, здесь не видно.
   observe/sistema-kostya-zakryl-opros: Сообщение системы появилось сразу после слов Кости о том, что он снимет опрос.
   focus/sistema-kostya-zakryl-opros: Сообщение системы появилось сразу после слов Кости о том, что он снимет опрос.

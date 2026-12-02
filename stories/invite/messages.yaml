@@ -89,10 +89,14 @@ ty-kost-ya-mogu-na:
 kostya-zapisal-ler:
   speaker: Костя
   text: Записал, Лер.
+misha-kost-anya-vchera-prosila:
+  speaker: Миша
+  channel: chat-posle-otboya
+  text: Кость, пролистни чуть выше — Аня вчера прямо просила её не добавлять.
 kostya-an-vizhu-vcherashnee-bol-she:
   speaker: Костя
   channel: chat-posle-otboya
-  text: Ань, вижу вчерашнее. [[Больше добавлять не буду]]. На шестое место Даню позвал.
+  text: Ань, вижу вчерашнее, сорян. [[Больше добавлять не буду]]. На шестое место Тимура позвал.
 sistema-ty-vyshla-iz-besedy:
   speaker: Система
   text: Ты вышла из беседы.
@@ -110,7 +114,7 @@ sistema-kostya-dobavil-tebya-v-2:
 vera-mogu-utrom-kinut-tebe:
   speaker: Вера
   channel: lichnaya-perepiska-s-veroy
-  text: Могу утром кинуть тебе расписание игр отдельно. Надо?
+  text: Могу кидать тебе расписание следующих игр отдельно, чтобы не сидеть в ночном чате. Надо?
 ty-ya-vchera-spetsial-no-vyshla:
   speaker: Ты
   channel: chat-posle-otboya
@@ -133,9 +137,11 @@ kostya-nu-chto-revansh-sostav:
   text: Ну что, [[реванш]]? Состав тот же, я уже нажал.
 remarka-pervyy-match-uzhe-zakonchilsya:
   speaker: Ремарка
+  channel: scene
   text: 'Первый матч уже закончился. Ты смотришь на время и снова набираешь: «Кость, я же на один…»'
 ty-ya-na-odin-soglashalas:
   speaker: Ты
+  channel: chat-posle-otboya
   text: Я на один соглашалась. Спокойной ночи.
 remarka-na-etom-dubl-zakanchivaetsya:
   speaker: Ремарка
@@ -143,11 +149,12 @@ remarka-na-etom-dubl-zakanchivaetsya:
   text: Ты кладёшь телефон рядом. Костя уже нажал кнопку реванша.
 remarka-utrom-v-spiske-chatov:
   speaker: Ремарка
+  channel: scene
   text: Утром в списке чатов «После отбоя» больше нет.
 ty-ver-kinesh-mne-zavtra:
   speaker: Ты
   channel: lichnaya-perepiska-s-veroy
-  text: Вер, кинешь мне завтра время игры в личку?
+  text: Вер, кинешь мне завтра расписание следующих игр в личку?
 vera-aga-s-utra-prishlyu:
   speaker: Вера
   text: Ага, с утра пришлю.
@@ -165,14 +172,16 @@ anya-says-goodnight:
 anya-arranges-schedule:
   speaker: Ты
   channel: lichnaya-perepiska-s-veroy
-  text: Вер, давай расписание завтра отдельно. Спасибо.
+  text: Вер, давай расписание следующих игр отдельно. Спасибо.
 anya-says-goodnight-to-team:
   speaker: Ты
   channel: chat-posle-otboya
   text: Всё, я спать. Удачи вам на турнире!
 anya-puts-phone-away:
   speaker: Ремарка
+  channel: scene
   text: Ты ставишь телефон на зарядку и выключаешь свет.
 lera-switches-off:
   speaker: Ремарка
+  channel: scene
   text: Ты ставишь телефон на беззвучный и убираешь его с подушки. Состав команды посмотришь утром.

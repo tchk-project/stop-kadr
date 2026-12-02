@@ -52,7 +52,7 @@ scenes:
     review:
       signals:
       - pressure/misha-dan-hvatit-menya-peredraznivat
-      effect: По названию комнаты модератор нашёл разговор. Ты передал слова, которые сам слышал. Мише не пришлось ещё раз повторять их для записи.
+      effect: По названию комнаты модератор нашёл разговор. Ты передал слова, которые сам слышал, и Мише не пришлось заново пересказывать оскорбления.
   alternative:
     mode: yellow
     messages:
@@ -118,12 +118,12 @@ scenes:
     outcome:
     - mixed
     - Команда начала следующий раунд без Миши
-    note: Саша не ответил в личке. Миша вышел из группы, и команда продолжила игру без него.
+    note: Ты не ответил в личке. Миша вышел из группы, и команда продолжила игру без него.
     review:
       miss: true
       signals:
       - ignore/misha-sash-ty-v-tekste
-      effect: Саша не ответил в личке. Миша вышел из группы, и команда продолжила игру без него.
+      effect: Ты не ответил Мише в личке, и он вышел из группы до начала раунда.
   rejoin:
     mode: orange
     messages:
@@ -132,7 +132,7 @@ scenes:
     outcome:
     - positive
     - Миша выбрал текстовый чат
-    note: Саша ответил там, где Мише удобно говорить. Миша сам согласился продолжить игру в тексте.
+    note: Ты ответил там, где Мише удобно говорить. Миша сам согласился продолжить игру в тексте.
   calm:
     mode: yellow
     messages:
@@ -142,7 +142,7 @@ scenes:
     question: Как продолжишь?
     choices:
       calm-end: Пойду в следующую комнату с командой.
-      ask: Уточнить свой ход
+      ask: Уточню свой ход.
       calm-watch: Прислушаюсь, снова ли Даня попросит Мишу повторить это слово.
   calm-end:
     mode: yellow
@@ -165,7 +165,9 @@ scenes:
   observe:
     mode: yellow
     messages:
+    - lyosha-dan-hvatit-mish-otkryvay
     - danya-ladno-mish-uslyshal-vsyo
+    - misha-otkryl-zahodim
     - lyosha-dver-otkryta-zahodim
     question: Лёша зовёт в следующую комнату. Как продолжишь?
     choices:
@@ -174,7 +176,7 @@ scenes:
     review:
       signals:
       - pressure/misha-dan-hvatit-menya-peredraznivat
-      effect: Даня прямо откликнулся на просьбу. Лёша вернулся к игре.
+      effect: Лёша переключил разговор обратно на игру, Даня отступил, а Миша открыл дверь.
   observe-ease:
     mode: yellow
     messages:
@@ -186,7 +188,7 @@ scenes:
     review:
       signals:
       - observe/danya-ladno-mish-uslyshal-vsyo
-      effect: Команда прошла через дверь в следующую комнату. За этот ход Даня больше не повторял Мишино слово.
+      effect: Команда перешла в следующую комнату, и разговор вернулся к раунду.
   observe-watch:
     mode: orange
     messages:
@@ -199,12 +201,14 @@ scenes:
     review:
       signals:
       - observe/danya-ladno-mish-uslyshal-vsyo
-      effect: Вы договорились сыграть вдвоём. Миша сам выбрал, как ему общаться во время игры.
+      effect: Ты написал Мише отдельно, и он выбрал сыграть вдвоём без микрофона.
   focus:
     mode: orange
     messages:
     - sasha-acknowledges-key
+    - lyosha-dan-hvatit-mish-otkryvay
     - danya-ladno-mish-uslyshal-vsyo
+    - misha-otkryl-zahodim
     - lyosha-dver-otkryta-zahodim
     question: Лёша зовёт в следующую комнату. Как продолжишь?
     choices:
@@ -213,7 +217,7 @@ scenes:
     review:
       signals:
       - pressure/misha-dan-hvatit-menya-peredraznivat
-      effect: Ты ответил по игре в текстовом чате. В голосовом канале Даня сам откликнулся на просьбу Миши.
+      effect: Ты поддержал Мишу в текстовом чате, Лёша остановил Даню, и Миша открыл дверь.
   focus-ease:
     mode: yellow
     messages:
@@ -225,7 +229,7 @@ scenes:
     review:
       signals:
       - focus/danya-ladno-mish-uslyshal-vsyo
-      effect: Команда прошла через дверь в следующую комнату. За этот ход Даня больше не повторял Мишино слово.
+      effect: Команда перешла в следующую комнату, и разговор вернулся к раунду.
   focus-watch:
     mode: orange
     messages:
@@ -238,28 +242,30 @@ scenes:
     review:
       signals:
       - focus/danya-ladno-mish-uslyshal-vsyo
-      effect: Вы договорились сыграть вдвоём. Миша сам выбрал, как ему общаться во время игры.
+      effect: Ты написал Мише отдельно, и он выбрал сыграть вдвоём без микрофона.
   calm-watch:
     mode: orange
     messages:
+    - misha-otkryl-zahodim
     - sasha-listens-at-door
     - sistema-komanda-pereshla-na-sleduyuschiy
     outcome:
     - positive
     - Даня заговорил про ход Миши в игре
-    note: На этот раз Даня ответил на то, что сделал Миша в игре. Повторять слово никто не попросил.
+    note: Миша открыл дверь, и Даня на этот раз ответил по игре — повторять слово никто не просил.
   pressure-act-1-next-0:
     mode: orange
     messages:
-    - remarka-v-lichke-prihodit-otvet
+    - sasha-dm-misha-text
+    - misha-dm-later
     outcome:
     - positive
     - Миша предложил вернуться к игре позже
-    note: Ты позвал модератора в нужную комнату. По тишине в наушниках ты мог понять только то, что ответа пока нет.
+    note: Ты написал Мише отдельно и оставил выбор за ним. Он поблагодарил и решил вернуться к игре позже.
     review:
       signals:
       - pressure-act-1/moderator-igry-ya-v-komnate
-      effect: 'В личке приходит ответ от Миши: «Давай позже. Спасибо».'
+      effect: Ты предложил Мише текст в личке, и он спокойно ответил, что вернётся позже.
   pressure-act-1-next-1:
     mode: yellow
     messages:
@@ -267,15 +273,15 @@ scenes:
     outcome:
     - positive
     - Миша сам написал команде
-    note: Ты позвал модератора в нужную комнату. По тишине в наушниках ты мог понять только то, что ответа пока нет.
+    note: Ты убрал лишний шум в голосовом канале и дал Мише паузу. Чуть позже он сам написал команде, что пропустит раунд.
     review:
       signals:
       - pressure-act-1/moderator-igry-ya-v-komnate
-      effect: 'Ты выключаешь микрофон. Чуть позже Миша сам пишет в командный чат: «Я этот раунд пропущу».'
+      effect: Ты выключил свой микрофон, и чуть позже Миша сам написал команде, что пропустит этот раунд.
 cues:
   alternative/misha-sash-hot-ty-to-zachem: Миша спрашивает тебя о твоей шутке. Он уже просил перестать.
   pressure/misha-dan-hvatit-menya-peredraznivat: В голосовом слышна просьба Миши. Ребятам уже известно, хочет ли он продолжать эту шутку.
-  pressure-act-1/moderator-igry-ya-v-komnate: Ты позвал модератора в нужную комнату. По тишине в наушниках ты мог понять только то, что ответа пока нет.
+  pressure-act-1/moderator-igry-ya-v-komnate: Модератор уже в комнате и открыл личку для Миши — можно написать Мише отдельно или дать ему тишину.
   ignore/misha-sash-ty-v-tekste: Миша оставил открытым текстовый канал для игры вдвоём.
   observe/danya-ladno-mish-uslyshal-vsyo: Ты слышал, что Даня пообещал больше не повторять слово Миши, а Лёша заговорил о двери.
   focus/danya-ladno-mish-uslyshal-vsyo: Ты слышал, что Даня пообещал больше не повторять слово Миши, а Лёша заговорил о двери.

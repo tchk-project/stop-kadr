@@ -20,7 +20,7 @@ scenes:
       pressure-act-1: Это уже второй день. Попрошу Веру сходить со мной.
       alternative: Может, один раунд и правда быстрее. Соглашусь на один.
       observe: До звонка ещё есть время. Посмотрю, принесут ли рюкзак.
-      focus: Покажу Вере, у кого мой рюкзак.
+      focus: Попрошу Веру подтвердить, что рюкзак лежал на лавке.
   pressure-act-0:
     mode: orange
     messages:
@@ -59,13 +59,13 @@ scenes:
     - remarka-danya-otdayot-ryukzak-posle
     question: Что тебе сейчас подходит?
     choices:
-      follow-up: Рассказать учительнице, почему опоздал
+      follow-up: Расскажу учительнице, почему опоздал.
       pause: Присоединюсь к игре. Про рюкзак расскажу, если захочу.
     review:
       signals:
       - pressure/danya-proydyosh-nash-kvest-2
       - pressure/ty-kakoy-eschyo-kvest-mne
-      effect: Казалось, так получится быстрее. Но срок по-прежнему назначал Даня, который забрал рюкзак. Можно рассказать учителю, почему ты опоздал, и попросить помочь вернуть вещи сразу, если это повторится.
+      effect: Казалось, так получится быстрее. Но срок по-прежнему назначал Даня, который забрал рюкзак. Можно рассказать учительнице, почему ты опоздал, и попросить помочь вернуть вещи сразу, если это повторится.
       miss: false
   follow-up:
     mode: orange
@@ -74,12 +74,12 @@ scenes:
     - marina-sergeevna-spasibo-chto-skazal
     outcome:
     - positive
-    - Учительница знает, почему Миша опоздал
+    - Учительница знает, почему ты опоздал
     note: Учительница услышала, где была форма, и договорилась подойти после урока.
     review:
       signals:
       - alternative/remarka-danya-otdayot-ryukzak-posle
-      effect: Учительница услышала, где была форма, и договорилась подойти после урока.
+      effect: Ты объяснил учительнице причину опоздания, и она договорилась подойти после урока.
   pause:
     mode: yellow
     messages:
@@ -91,7 +91,7 @@ scenes:
     review:
       signals:
       - alternative/remarka-danya-otdayot-ryukzak-posle
-      effect: Можно взять паузу. Решать, возвращаться ли к этому разговору, по-прежнему тебе.
+      effect: Ты включился в игру после опоздания — рассказать учительнице про рюкзак можно позже, когда сам решишь.
   calm:
     mode: yellow
     messages:
@@ -101,7 +101,7 @@ scenes:
     question: Как продолжишь?
     choices:
       calm-end: Догоню ребят по дороге в зал.
-      ask: Сказать Дане про рюкзак
+      ask: Попрошу Даню больше не убирать рюкзак.
       calm-watch: Форма нашлась. Переоденусь и пойду играть.
   calm-end:
     mode: yellow
@@ -111,7 +111,7 @@ scenes:
     outcome:
     - positive
     - Рюкзак вернули до звонка
-    note: Миша получил рюкзак и достал форму до урока. На этот раз никто не потребовал пройти квест.
+    note: Ты получил рюкзак и достал форму до урока. На этот раз никто не потребовал пройти квест.
   ask:
     mode: yellow
     messages:
@@ -120,7 +120,7 @@ scenes:
     outcome:
     - positive
     - Даня согласился оставлять рюкзак на лавке
-    note: Миша попросил Даню оставлять рюкзак на лавке. Даня согласился.
+    note: Ты попросил Даню оставлять рюкзак на лавке, и он согласился.
   observe:
     mode: yellow
     messages:
@@ -134,20 +134,20 @@ scenes:
       signals:
       - pressure/danya-proydyosh-nash-kvest-2
       - pressure/ty-kakoy-eschyo-kvest-mne
-      effect: Рюкзак вернули. Миша может сам достать свои вещи.
+      effect: Вера напомнила про урок, Даня вернул рюкзак из-за двери, и ты смог достать форму.
   observe-ease:
     mode: yellow
     messages:
     - vera-ya-v-zal-vy
-    - remarka-v-razdevalke-zvonit-zvonok
+    - remarka-ty-uspevaesh-pereodetsya
     outcome:
     - positive
-    - Рюкзак вернулся к хозяину до звонка
-    note: Когда Вера позвала в зал, форма уже была у тебя. Звонок прозвенел, пока вы ещё были в раздевалке.
+    - Ты успел переодеться до звонка
+    note: Ты достал форму и успел переодеться — звонок прозвенел, когда ты уже выходил в зал.
     review:
       signals:
       - observe/remarka-danya-stavit-ryukzak-ryadom
-      effect: Когда Вера позвала в зал, форма уже была у тебя. Звонок прозвенел, пока вы ещё были в раздевалке.
+      effect: Ты быстро переоделся и успел зайти в зал к звонку.
   observe-watch:
     mode: orange
     messages:
@@ -155,12 +155,12 @@ scenes:
     - vera-gets-ball
     outcome:
     - positive
-    - Вера подождёт Мишу у двери
+    - Вера подождёт тебя у двери
     note: Рюкзак вернули. Ты сам решил, с кем пойти на урок.
     review:
       signals:
       - observe/remarka-danya-stavit-ryukzak-ryadom
-      effect: Рюкзак вернули. Ты сам решил, с кем пойти на урок.
+      effect: Ты попросил Веру подождать у двери, чтобы зайти в зал вместе.
   focus:
     mode: orange
     messages:
@@ -175,20 +175,20 @@ scenes:
       signals:
       - pressure/danya-proydyosh-nash-kvest-2
       - pressure/ty-kakoy-eschyo-kvest-mne
-      effect: Ты показал Вере рюкзак. Она заговорила с Даней, и ты получил форму.
+      effect: Вера подтвердила твои слова, напомнила про урок, и Даня вернул рюкзак.
   focus-ease:
     mode: yellow
     messages:
     - vera-ya-v-zal-vy
-    - remarka-v-razdevalke-zvonit-zvonok
+    - remarka-ty-uspevaesh-pereodetsya
     outcome:
     - positive
-    - Рюкзак вернулся к хозяину до звонка
-    note: Когда Вера позвала в зал, форма уже была у тебя. Звонок прозвенел, пока вы ещё были в раздевалке.
+    - Ты успел переодеться до звонка
+    note: Ты достал форму и успел переодеться — звонок прозвенел, когда ты уже выходил в зал.
     review:
       signals:
       - focus/remarka-danya-stavit-ryukzak-ryadom
-      effect: Когда Вера позвала в зал, форма уже была у тебя. Звонок прозвенел, пока вы ещё были в раздевалке.
+      effect: Ты быстро переоделся и успел зайти в зал к звонку.
   focus-watch:
     mode: orange
     messages:
@@ -196,23 +196,23 @@ scenes:
     - vera-gets-ball
     outcome:
     - positive
-    - Вера подождёт Мишу у двери
+    - Вера подождёт тебя у двери
     note: Рюкзак вернули. Ты сам решил, с кем пойти на урок.
     review:
       signals:
       - focus/remarka-danya-stavit-ryukzak-ryadom
-      effect: Рюкзак вернули. Ты сам решил, с кем пойти на урок.
+      effect: Ты попросил Веру подождать у двери, чтобы зайти в зал вместе.
   calm-watch:
     mode: white
     messages:
     - misha-changes-shoes
     outcome:
     - positive
-    - Миша успел к началу урока
-    note: Форма снова у тебя. Ты потратил оставшиеся минуты на то, чтобы переодеться.
+    - Ты успел к началу урока
+    note: Форма снова у тебя. Ты потратил оставшиеся минуты на то, чтобы спокойно переодеться.
 cues:
   pressure/danya-proydyosh-nash-kvest-2: Даня поставил условие, прежде чем вернуть чужую вещь.
-  pressure/ty-kakoy-eschyo-kvest-mne: Миша говорит, что это повторилось.
-  alternative/remarka-danya-otdayot-ryukzak-posle: Пока рюкзак был у Дани, разминка закончилась. Миша может объяснить учителю своё опоздание.
+  pressure/ty-kakoy-eschyo-kvest-mne: Ты уже говорил, что вчера тоже пришлось ждать форму.
+  alternative/remarka-danya-otdayot-ryukzak-posle: Пока рюкзак был у Дани, разминка закончилась. Ты можешь объяснить учительнице своё опоздание.
   observe/remarka-danya-stavit-ryukzak-ryadom: Рюкзак уже рядом. Ты достал из него форму, пока звонок ещё не прозвенел.
   focus/remarka-danya-stavit-ryukzak-ryadom: Рюкзак уже рядом. Ты достал из него форму, пока звонок ещё не прозвенел.

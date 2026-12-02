@@ -48,6 +48,18 @@ test('unfinished story can be reopened; malformed files and external media links
  assert.throws(()=>model.unpack('{"format":"other"}'));
  d.work.data.messages.m={speaker:'Ты',media:{kind:'voice',src:'https://invalid.example/x',transcript:'x'}};
  assert.throws(()=>model.unpack(JSON.stringify(d)));
+ const svgDraft=model.draft(model.blank('SVG','Вера','Лера'),null);
+ svgDraft.work.data.messages.m={speaker:'Ты',media:{kind:'image',src:'./assets/evil.svg',alt:'x'}};
+ assert.throws(()=>model.unpack(JSON.stringify(svgDraft)));
+ const docDraft=model.draft(model.blank('Doc','Вера','Лера'),null);
+ docDraft.work.data.messages.m={speaker:'Ты',media:{kind:'document',src:'./assets/yard-project.webp',alt:'x'}};
+ assert.throws(()=>model.unpack(JSON.stringify(docDraft)));
+ const badReactions=model.draft(model.blank('React','Вера','Лера'),null);
+ badReactions.work.data.messages.m={speaker:'Ты',text:'Привет',reactions:{'👍':'not-an-array'}};
+ assert.throws(()=>model.unpack(JSON.stringify(badReactions)));
+ const badReaction=model.draft(model.blank('Freeze','Вера','Лера'),null);
+ badReaction.work.data.routes.self.scenes.start.reaction={from:123,through:'x',summary:'y'};
+ assert.throws(()=>model.unpack(JSON.stringify(badReaction)));
 });
 
 test('v1 transfer drops unreachable author text and migrates current and stale review snapshots',()=>{

@@ -35,12 +35,13 @@ function withHelp(label, topic, title, explanation){
 }
 function notice(text){const n=document.querySelector('#feedback');n.textContent=text;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>n.textContent='',5500);}
 function download(name,content,type){
-  const url=URL.createObjectURL(new Blob([content],{type})), a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  const safe=(name||'draft').replace(/[<>:"/\\|?*]+/g,' ').trim()||'draft';
+  const url=URL.createObjectURL(new Blob([content],{type})), a=el('a');a.href=url;a.download=safe;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 function exportDraft(){
   download(d.work.meta.title+'.stop-kadr.json',Drafts.pack(d),'application/json');
   if(sheet.open)sheet.close();
-  notice('Отправь скачанный файл Сергею, чтобы он увидел твои правки.');
+  notice('Отправь скачанный файл редактору, чтобы он увидел твои правки.');
 }
 function characters(){
   return document.querySelector('#character-list').content.cloneNode(true);
@@ -98,7 +99,8 @@ function persist(){
   // A reload can cancel a queued Web Lock before it runs. Keep this tab's unsaved edit until it lands.
   try{sessionStorage.setItem(prefix+'pending.'+journalKey,JSON.stringify(draft));}catch{}
   const save=()=>{
-    const stored=JSON.parse(localStorage.getItem(prefix+draft.key));
+    let stored=null;
+    try{stored=JSON.parse(localStorage.getItem(prefix+draft.key));}catch{}
     const fork=stored && stored.revision!==draft.revision;
     const next={...draft,time:Date.now(),revision:(draft.revision||0)+1};
     if(fork){next.key=Drafts.id('draft');next.revision=1;next.parallel=true;}
@@ -186,7 +188,7 @@ window.addEventListener('popstate',()=>{
 window.addEventListener('hashchange',syncHash);
 window.addEventListener('storage',e=>{
   if(d && e.key===prefix+d.key && e.newValue){
-    remoteEdit=JSON.parse(e.newValue).revision!==d.revision;refreshStatus();
+    try{remoteEdit=JSON.parse(e.newValue).revision!==d.revision;refreshStatus();}catch{}
   }
 });
 async function publishedData(path,variable){
@@ -335,8 +337,9 @@ function readText(parent,text){
   else parent.textContent=text;
 }
 function msgView(container,msg){
-  const {role}=d.view;
-  container.append(el('strong',msg.speaker==='Ты'?'Ты · '+d.work.meta.roles[role].name:msg.speaker));
+  const {role}=d.view, selfName=d.work.meta.roles[role].name;
+  const isPlayer=msg.speaker==='Ты' || msg.speaker===selfName;
+  container.append(el('strong',isPlayer?'Ты · '+selfName:msg.speaker));
   if(msg.aside)container.append(el('small',msg.aside));if(msg.caption)container.append(el('small',msg.caption));
   if(msg.reply)container.append(el('small',msg.reply));
   if(msg.media){
@@ -361,10 +364,13 @@ function cueFields(field,body,original,explanation){
   },'quiet');
   detail.parentElement.before(pick);
 }
-function markedInput(text,values,linked,original){
+function cueReferenced(route,ref){
+  return Object.values(route.scenes).some(node=>node.review?.signals.includes(ref));
+}
+function markedInput(text,values,referenced,original){
   const marked=Drafts.markText(text,values.quote);
-  if(!values.quote && (linked || values.why))throw Error('Укажи фразу, к которой относится пояснение в разборе.');
-  if(!values.why && (linked || (values.quote && !Drafts.quote(original))))throw Error('Объясни, что в этой фразе важно для разбора.');
+  if(!values.quote && (referenced || values.why))throw Error('Укажи фразу, к которой относится пояснение в разборе.');
+  if(!values.why && (referenced || (values.quote && !Drafts.quote(original))))throw Error('Объясни, что в этой фразе важно для разбора.');
   return marked;
 }
 function editMessage(key,index){
@@ -385,9 +391,10 @@ function editMessage(key,index){
       field('scope','Где применить правку?','one','',[['one','Только здесь'],['all','Во всех этих местах']]);
     }
   },v=>{
-    const text=markedInput(v.body,v,Object.hasOwn(r.cues,step+'/'+key),old?words(old):'');
+    const refKey=step+'/'+key, referenced=Boolean(old && cueReferenced(r,refKey));
+    const text=markedInput(v.body,v,referenced,old?words(old):'');
     if(v.channel==='+' && v.kind!=='scene')needed(v.name,'Введи название чата.');
-    if(old && !v.quote && shared.some(x=>data.routes[x.role].cues[x.step+'/'+key] && (v.scope==='all'||(x.role===role && x.step===step))))throw Error('Эта фраза уже связана с разбором. Отметь её в новом тексте.');
+    if(old && !v.quote && shared.some(x=>data.routes[x.role].cues[x.step+'/'+key] && ((v.scope==='all' && !(x.role===role && x.step===step)) || (x.role===role && x.step===step && referenced))))throw Error('Эта фраза уже связана с разбором. Отметь её в новом тексте.');
     commit(()=>{
       let target=key;
       if(!old){target=Drafts.id('line');data.messages[target]={};n.messages.splice(index,0,target);}
@@ -398,6 +405,7 @@ function editMessage(key,index){
       if(msg.media){const prop='transcript' in msg.media?'transcript':'caption' in msg.media?'caption':'alt';msg.media[prop]=text;}
       else msg.text=text;
       if(v.why)r.cues[step+'/'+target]=v.why;
+      else if(!v.quote)delete r.cues[step+'/'+target];
     });
   },undefined,()=>document.getElementById('edit-message-'+index)?.focus());
 }
@@ -417,10 +425,11 @@ function branch(target){
     if(!target){field('question','Вопрос игроку',n.question||'Что сделаешь?');field('mode','Уровень после выбора',n.mode,'',Object.entries(Drafts.levels));}
   },v=>{
     const key=target || Drafts.id('answer'),ref=key+'/@choice';
-    const label=markedInput(v.label,v,Object.hasOwn(r.cues,ref),original);
+    const label=markedInput(v.label,v,cueReferenced(r,ref),original);
     commit(()=>{
       n.choices??={};n.choices[key]=label;
       if(v.why)r.cues[ref]=v.why;
+      else if(!v.quote)delete r.cues[ref];
       if(!target){n.question=v.question;r.scenes[key]={mode:v.mode,messages:[]};d.view.step=key;}
     });
   });
@@ -495,7 +504,8 @@ function exportReading(){
       for(const id of n.messages){const m=d.work.data.messages[id];if(m.channel)channel=d.work.data.channels[m.channel];
         if(channel)lines.push('['+(channel.title||'При встрече')+']');
         if(m.caption)lines.push(m.caption);
-        const speaker=m.speaker==='Ты'?'Ты · '+d.work.meta.roles[role].name:m.speaker;
+        const selfName=d.work.meta.roles[role].name;
+        const speaker=m.speaker==='Ты'||m.speaker===selfName?'Ты · '+selfName:m.speaker;
         lines.push([speaker,m.aside].filter(Boolean).join(' · ')+' — '+(m.media?'('+Drafts.mediaLabel(m.media)+') ':'')+plain(words(m)));
         if(m.reply)lines.push(m.reply);
         if(m.media?.alt && m.media.alt!==words(m))lines.push(plain(m.media.alt));

@@ -18,6 +18,9 @@ misha-kost-etot-v-shkol-nyy:
 kostya-davayte-golosovat-kto-za:
   speaker: Костя
   text: '[[Давайте голосовать]]. Кто за то, чтобы в школьный кинуть?'
+sistema-kostya-zapustil-opros:
+  speaker: Система
+  text: 'Костя создал опрос: «Скинуть первый дубль в школьный чат?»'
 ty-kost-misha-uzhe-otvetil:
   speaker: Ты
   text: Кость, Миша уже ответил. Вер, какой ещё дубль есть?
@@ -47,7 +50,7 @@ misha-v-stolovoy-teper-prosyat:
   speaker: Миша
   channel: lichnaya-perepiska-s-mishey
   caption: На следующий день
-  text: В столовой теперь просят спеть «как на видео». Сегодня без меня.
+  text: В столовой теперь просят сыграть «как на видео». Сегодня без меня.
 misha-tim-oni-vsyo-eschyo:
   speaker: Миша
   channel: lichnaya-perepiska-s-mishey
@@ -87,13 +90,20 @@ kostya-da-pervyy-ostavil-u:
   text: Да. Первый оставил у нас.
 kostya-stop-mish-uvidel-tvoyo:
   speaker: Костя
-  text: Стоп, Миш, увидел твоё сообщение. Опрос снимаю. Берём последний прогон.
+  text: Стоп, Миш, увидел твоё сообщение. Опрос закрываю. Берём последний прогон.
 sistema-kostya-zakryl-opros:
   speaker: Система
   text: '[[Костя закрыл опрос]].'
 kostya-vot-posledniy-progon:
   speaker: Костя
-  text: Вот последний прогон.
+  channel: chat-shkol-noy-gruppy
+  media:
+    kind: video
+    src: ./assets/rehearsal.mp4
+    poster: ./assets/rehearsal.webp
+    captions: ./assets/rehearsal.ru.vtt
+    description: Звучит мелодия без слов. В кадре видны руки на электрогитаре и клавишах, позади — барабаны.
+    caption: Вот последний прогон. Такой кидаем?
 misha-da-etot-mozhno:
   speaker: Миша
   text: Да, этот можно.
@@ -117,14 +127,16 @@ vera-konechno-ya-u-kabineta:
   text: Конечно. Я у кабинета музыки.
 remarka-ty-vyklyuchaesh-zvuk-u:
   speaker: Ремарка
+  channel: scene
   text: Ты выключаешь звук у чата и идёшь к Вере.
 remarka-ty-ubiraesh-telefon-cherez:
   speaker: Ремарка
+  channel: scene
   text: Ты убираешь телефон. Через полчаса репетиция заканчивается. Ты открываешь чат и читаешь сообщения с перерыва.
 vera-mish-ya-u-kabineta:
   speaker: Вера
   channel: lichnaya-perepiska-s-veroy
-  text: Миш, я у кабинета музыки. Хочешь, зайди.
+  text: Миш, я после репетиции ещё у кабинета музыки. Хочешь, зайди.
 misha-asks-about-school-chat:
   speaker: Ты
   channel: lichnaya-perepiska-s-veroy
@@ -138,7 +150,7 @@ vera-reminds-kostya:
   text: Кость, Миша же написал, что первый дубль только для нас. Зачем тогда опрос?
 kostya-withdraws-poll:
   speaker: Костя
-  text: И правда. Миш, прости. Первый оставим тут, опрос сейчас сниму.
+  text: И правда. Миш, прости. Первый оставим тут, опрос сейчас закрою.
 remarka-na-etom-dubl-zakanchivaetsya:
   speaker: Ремарка
   channel: scene
@@ -155,7 +167,7 @@ self-allows-last-take:
 timur-abstains:
   speaker: Ты
   channel: chat-shkol-noy-gruppy
-  text: Я в этом опросе не голосую.
+  text: Я голосовать не буду — Миша же просил этот дубль не кидать.
 misha-declines-first-take:
   speaker: Ты
   channel: chat-shkol-noy-gruppy
