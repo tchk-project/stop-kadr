@@ -250,6 +250,7 @@ class PlayerTest(unittest.TestCase):
                 page = self.page(f'focus.html?case={story}&role=self#alternative')
                 page.locator('.choices .coded').last.press('Enter')
                 expect(page).to_have_url(re.compile('#pause$'))
+                page.locator('.choices .coded').last.press('Enter')
                 page.get_by_role('button', name='Разобрать мой выбор').press('Enter')
                 expect(page.locator('.decision-review')).to_contain_text('За его')
         page = self.page('focus.html?case=money&role=witness#silence')

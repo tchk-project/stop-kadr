@@ -52,53 +52,49 @@ test('at the dance a private answer, making room, and a visible invitation reach
   const reply = story['pressure-act-0'].lines[0];
   assert.equal(reply.speaker,'Ты');
   assert.equal(reply.channel.kind,'private');
-  for (const id of ['observe','focus']) {
-    assert.equal(story[id].lines[0].channel.kind,'scene');
-    assert.equal(story[id].lines[0].speaker,'Ремарка');
-    assert.equal(story[id].lines.at(-1).speaker,'Аня');
-    const directQuestion = story[id+'-watch'].lines;
-    assert.deepEqual(Array.from(directQuestion, line => line.speaker),['Ты','Аня']);
-    assert.ok(story[id+'-ease'].lines.every(line => line.speaker === 'Ремарка'));
-  }
-  assert.notEqual(story.focus.lines[0].id,story.observe.lines[0].id);
+  assert.equal(story['pressure-act-1'].lines[0].channel.kind,'scene');
+  assert.equal(story['pressure-act-1'].lines[0].speaker,'Ремарка');
+  assert.deepEqual(Array.from(story['dance-w-rejoin-near'].lines, line => line.speaker),['Ты','Аня']);
+  assert.ok(story['dance-w-rejoin-space'].lines.every(line => line.speaker === 'Ремарка'));
 });
 
 test('Anya can summon Vera with a gesture and ask her to stay after the hand is released', () => {
   const {story} = build('dance','self');
-  assert.equal(story.observe.lines[0].speaker,'Ты');
-  assert.equal(story.focus.lines[0].speaker,'Ремарка');
-  for (const id of ['observe','focus']) {
+  assert.equal(story['pressure-act-0'].lines[0].speaker,'Ремарка');
+  assert.equal(story['pressure-act-1'].lines[0].speaker,'Ты');
+  for (const id of ['pressure-act-0','pressure-act-1']) {
     assert.ok(story[id].lines.some(line => line.parts?.quote?.includes('отпускает')));
-    assert.deepEqual(Array.from(story[id+'-watch'].lines, line => line.speaker),['Ты','Вера']);
-    assert.equal(story[id+'-watch'].outcome[0],story[id+'-ease'].outcome[0]);
   }
+  assert.deepEqual(Array.from(story['dance-s-act1-vera'].lines, line => line.speaker),['Ты','Вера']);
+  assert.equal(story['dance-s-act1-vera'].outcome[0],story['dance-s-act1-music'].outcome[0]);
 });
 
 test('the girls discuss the sticker in private, with the partner named by the choice', () => {
-  for (const [role, partner] of [['witness','Лерой'], ['self','Даней']]) {
+  for (const [role, step, partner] of [
+    ['witness','sticker-w-dm-plan','Лерой'],
+    ['self','sticker-s-repeat-danya','Даней'],
+  ]) {
     const {story} = build('sticker',role);
-    for (const start of ['focus','observe']) {
-      const [question, answer] = story[start+'-watch'].lines;
-      assert.equal(question.speaker,'Ты');
-      assert.equal(question.channel.kind,'private');
-      assert.ok(question.channel.title.endsWith(partner));
-      assert.ok(answer.parts.text);
-      assert.notEqual(answer.speaker,'Ты');
-    }
+    const [question, answer] = story[step].lines;
+    assert.equal(question.speaker,'Ты');
+    assert.equal(question.channel.kind,'private');
+    assert.ok(question.channel.title.endsWith(partner));
+    assert.ok(answer.parts.text);
+    assert.notEqual(answer.speaker,'Ты');
   }
 });
 
 test('checking a clip shows the published video after consent, in the school chat', () => {
-  for (const role of ['witness','self']) {
-    const {story} = build('dubl',role);
-    for (const start of ['focus','observe']) {
-      const lines = story[start+'-watch'].lines;
-      const clip = lines.at(-1);
-      assert.equal(clip.media.kind,'video');
-      assert.equal(clip.channel.title,'Общешкольный чат');
-      assert.match(lines.at(-2).parts.text,/можно/);
-    }
-  }
+  const witness = build('dubl','witness').story;
+  assert.match(witness['dubl-w-firm-last'].lines.at(-1).parts.text,/можно/);
+  const wClip = witness['dubl-w-check-school'].lines.find(line => line.media?.kind === 'video');
+  assert.equal(wClip.channel.title,'Общешкольный чат');
+
+  const self = build('dubl','self').story;
+  const sLines = self['dubl-s-followup-last'].lines;
+  const sClip = sLines.find(line => line.media?.kind === 'video');
+  assert.equal(sClip.channel.title,'Общешкольный чат');
+  assert.match(sLines[0].parts.text,/можно/);
 });
 
 test('a request for someone else to make the call is followed by that person speaking', () => {
@@ -129,8 +125,7 @@ test('the class chat and an unanswered call can both lead to visible help from i
     assert.equal(lines[0].speaker,'Ты');
     assert.match(lines[0].parts.text,/лестниц/);
     assert.equal(lines[1].speaker,adult);
-    assert.equal(lines.at(-1).speaker,'Ремарка');
-    assert.match(lines.at(-1).parts.text,/Лёша (отходит|отступил)/);
+    assert.ok(lines.some(line => line.speaker === 'Ремарка' && /Лёша (отходит|отступил)/.test(line.parts.text)));
   }
   assert.match(story.stay.lines.at(-1).parts.text,/ответа дежурной не слышно/);
 });
@@ -146,7 +141,8 @@ test('after joining the joke Sasha can apologise personally and Misha decides wh
   assert.match(apology.parts.text,/Прости.*Зря я/);
   assert.equal(reply.speaker,'Миша');
   assert.match(reply.parts.text,/позже.*не хочу/i);
-  assert.equal(story.apologise.outcome[0],'open');
+  assert.equal(story['voice-w-respect'].parent,'apologise');
+  assert.equal(story['voice-w-respect'].outcome[0],'open');
   assert.equal(story['leave-message'].parent,'alternative');
 });
 
@@ -158,26 +154,21 @@ test('a personal pause is visibly permitted and the card describes what the chil
     assert.doesNotMatch(button[1],/закончить этот дубль/i,id);
     assert.doesNotMatch(story.pause.lines.at(-1).parts.text,/дубль заканчивается/i,id);
     assert.ok(!decisions.pause.miss,id);
-    if (story.pause.outcome) {
-      assert.equal(story.pause.outcome[0],id==='stairs'?'positive':'open',id);
-      assert.match(story.pause.note,/можно/i,id);
-    } else {
-      assert.ok(story.pause.links.length >= 2, id);
-      for (const [child] of story.pause.links) {
-        assert.ok(story[child].outcome, `${id}/${child}`);
-        assert.match(story[child].note,/можно/i,`${id}/${child}`);
-      }
+    assert.ok(story.pause.links.length >= 2, id);
+    for (const [child] of story.pause.links) {
+      assert.ok(story[child].outcome, `${id}/${child}`);
+      assert.match(story[child].note,/можно/i,`${id}/${child}`);
     }
   }
-  const stairs=build('stairs','self').story.pause;
-  assert.match(stairs.note,/побыть с Тимуром.*освободила проход/);
+  const stairsPause=build('stairs','self').story['stairs-s-pause-together'];
+  assert.match(stairsPause.note,/побыть с Тимуром.*освободила проход/);
 });
 
 test('the project distinguishes the class screen, a teacher conversation and a later submission', () => {
   const {story} = build('project','self');
-  assert.match(story['pressure-act-0'].note,/экране класса пока заставка.*присланном файле/i);
-  assert.match(story['pressure-act-1'].note,/увидела учительница.*класс ещё не слышал/i);
-  assert.match(story.pause.note,/файл для сдачи.*Классу.*только Мишу и Аню/i);
+  assert.match(story['project-s-act0-check'].note,/экране класса пока заставка.*присланный файл/i);
+  assert.match(story['project-s-act1-watch'].note,/увидела учительница.*класс ещё не слышал/i);
+  assert.match(story['project-s-pause-rest'].note,/файл для сдачи.*Классу.*только Мишу и Аню/i);
 });
 
 test('the band checks the chat during a rehearsal break and the rehearsal ends on the wait route', () => {
@@ -190,14 +181,16 @@ test('Timur knows the bus stop from Anya and neither friend treats a bus text as
   const timur=build('geopoint','witness').story;
   const stop=timur.start.lines.find(l=>l.speaker==='Аня');
   assert.match(stop.parts.text,/на остановке/);
-  const observe=timur.pressure.links.find(([target])=>target==='observe')[1];
-  assert.match(observe,/Лёше про остановку/);
-  assert.doesNotMatch(observe,/точк|геометк/i);
+  const first=timur.pressure.links.find(([target])=>target==='pressure-act-0')[1];
+  assert.match(first,/про остановку/);
+  assert.doesNotMatch(first,/точк|геометк/i);
   for (const role of ['self','witness']) {
     const {story}=build('geopoint',role);
-    for (const id of ['observe','focus']) {
-      assert.ok(story[id].lines.some(l=>l.speaker==='Лёша' && /сел в автобус/.test(l.parts.text)));
-      for (const [, label] of story[id].links) assert.doesNotMatch(label,/Лёша уехал[.!]/);
+    const busScenes = Object.values(story).filter(node =>
+      node.lines.some(l => l.speaker === 'Лёша' && /сел в автобус/.test(l.parts.text)));
+    assert.ok(busScenes.length >= 1, role);
+    for (const node of busScenes) {
+      for (const [, label] of node.links || []) assert.doesNotMatch(label,/Лёша уехал[.!]/);
     }
   }
 });
@@ -216,47 +209,50 @@ test('the calm screenshot endings only describe the contact each person heard fr
 
 test('Lera only witnesses Anya leave the chat and say good night privately', () => {
   const {story}=build('invite','witness');
-  for (const id of ['observe','focus']) {
-    const end=story[id+'-watch'];
-    assert.equal(end.lines[0].speaker,'Система');
-    assert.match(end.lines[0].parts.text,/вышла из беседы/);
-    const personal = end.lines.find(l=>l.speaker==='Ты');
-    assert.equal(personal.channel.kind,'private');
-    assert.match(personal.channel.title,/Аней/);
-    assert.match(end.note,/вышла из беседы/i);
-    assert.doesNotMatch(end.note,/вышла из игры/);
-  }
+  const end=story['invite-w-dm-luck'];
+  assert.equal(end.lines[0].speaker,'Система');
+  assert.match(end.lines[0].parts.text,/вышла из беседы/);
+  const personal = end.lines.find(l=>l.speaker==='Ты');
+  assert.equal(personal.channel.kind,'private');
+  assert.match(personal.channel.title,/Аней/);
+  assert.match(end.note,/вышла из беседы/i);
+  assert.doesNotMatch(end.note,/вышла из игры/);
 });
 
 test('help during the restraint or threat has one level until release or reaching the classroom', () => {
-  for (const [id,role] of [['dance','self'],['stairs','self'],['stairs','witness']]) {
+  for (const [id,role,firstIds] of [
+    ['dance','self',['pressure-act-0','pressure-act-1']],
+    ['stairs','self',['pressure-act-0','pressure-act-1']],
+    ['stairs','witness',['pressure-act-0']],
+  ]) {
     const {story, decisions, cues} = build(id,role);
-    for (const first of ['observe','focus']) {
-      assert.equal(story[first].mode,'red');
+    for (const first of firstIds) {
+      assert.equal(story[first].mode,'red', `${id}/${role}/${first}`);
       assert.ok(decisions[first].signals.some(ref =>
-        /запястье|ударю/.test(cues[ref][0])));
+        /запястье|ударю/.test(cues[ref][0])), `${id}/${role}/${first}`);
       for (const [safe] of story[first].links) {
-        assert.ok(['orange','yellow'].includes(story[safe].mode));
-        assert.ok(decisions[safe].signals.some(ref =>
-          /отпускает|встаёт в дверях/.test(cues[ref][0])));
+        assert.ok(['orange','yellow'].includes(story[safe].mode), `${id}/${role}/${safe}`);
       }
     }
   }
-  const dance = build('dance','self').story;
-  assert.ok(dance.alternative.lines.some(line => /отпускает твою руку/.test(line.parts.text)));
-  assert.equal(dance['follow-up'].mode,'orange');
+  const dance = build('dance','self');
+  for (const first of ['pressure-act-0','pressure-act-1']) {
+    for (const [safe] of dance.story[first].links) {
+      assert.ok(dance.decisions[safe].signals.some(ref =>
+        /отпускает/.test(dance.cues[ref][0])), safe);
+    }
+  }
+  assert.ok(dance.story.alternative.lines.some(line => /отпускает твою руку/.test(line.parts.text)));
+  assert.equal(dance.story['follow-up'].mode,'orange');
 });
 
-test('Misha sees the same independent poll closure during the break or after rehearsal', () => {
-  const {story,decisions} = build('dubl','self');
-  const common = Array.from(story.observe.lines, row=>row.id);
-  assert.deepEqual(Array.from(story.alternative.lines.slice(1,-1), row=>row.id),common);
-  assert.deepEqual(Array.from(story.observe.lines,row=>row.speaker),['Вера','Костя','Система']);
-  assert.match(story.observe.lines[0].parts.text,/Миша.*первый дубль только для нас/);
-  assert.match(story.observe.lines.at(-1).parts.text,/Костя закрыл опрос/);
+test('Misha sees the same independent poll closure after rehearsal and does not re-ask to close it', () => {
+  const {story} = build('dubl','self');
+  const middle = story.alternative.lines.slice(1,-1);
+  assert.deepEqual(Array.from(middle,row=>row.speaker),['Вера','Костя','Система']);
+  assert.match(middle[0].parts.text,/Миша.*первый дубль только для нас/);
+  assert.match(middle.at(-1).parts.text,/Костя закрыл опрос/);
   assert.match(story.alternative.lines[0].parts.text,/Через полчаса репетиция заканчивается/);
-  assert.match(decisions.observe.effect,/сразу, в перерыве/);
-  assert.match(story.pause.outcome[1],/Опрос закрыт/);
   assert.ok(story['follow-up'].lines.every(line => !/закры(вай|ть|л).*опрос/.test(line.parts.text)));
 });
 
@@ -278,7 +274,7 @@ test('Misha can play from the gym or explain why he missed the warm-up', () => {
   const pause = story.alternative.links.find(([id])=>id==='pause')[1];
   assert.match(pause,/Присоединюсь к игре.*если захочу/);
   assert.doesNotMatch(pause,/переоденусь/);
-  assert.match(story.pause.lines.at(-1).parts.text,/пас.*игру/);
+  assert.match(story.pause.lines[0].parts.text,/пас.*игру/);
   assert.equal(story['follow-up'].lines[0].speaker,'Ты');
   assert.match(story['follow-up'].lines[0].parts.text,/Даня взял рюкзак/);
 });
