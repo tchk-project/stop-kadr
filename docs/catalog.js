@@ -20,7 +20,7 @@ const TOUR_STORAGE_KEY = 'stop-kadr.cooper.seen.v1';
 
 function focusLink(id, pointOfView) {
   const page = document.body?.hasAttribute('data-preview') ? './editor-preview.html' : './focus.html';
-  return page+'?case='+encodeURIComponent(id)+'&role='+pointOfView+'&v=release-8';
+  return page+'?case='+encodeURIComponent(id)+'&role='+pointOfView+'&v=release-9';
 }
 
 function hasCompletedTour() {
@@ -397,6 +397,7 @@ function showCatalogue(panel) {
     const editor = element('a','catalog-link','Редактор историй');
     editor.href = './editor.html';
     foot.append(article, howToPlay, adults, editor);
+    window.stopKadrPwa?.mountFooter(foot);
     section.append(hero, foot);
     panel.append(section);
     return;
@@ -437,6 +438,7 @@ function showCatalogue(panel) {
   const editor = element('a','catalog-link','Редактор историй');
   editor.href = './editor.html';
   foot.append(article, adults, editor);
+  window.stopKadrPwa?.mountFooter(foot);
   section.append(foot);
   panel.append(section);
 }

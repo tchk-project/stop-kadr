@@ -88,3 +88,20 @@ cues: {start/hi: The first detail}
         story_js = output[build.OUTPUT / "stories/new-story.js"].decode("utf8")
         self.assertIn("WEBVTT\\n\\n00:00.000", story_js)
         self.assertNotIn("\\r\\n", story_js)
+
+    def test_service_worker_precaches_site_and_bumps_version_on_change(self):
+        (build.DOCS / "index.html").write_bytes(b"<!doctype html><title>v1</title>\r\n")
+        first = build.build()[build.DOCS / "sw.js"].decode("utf8")
+        self.assertIn('"./"', first)
+        self.assertIn('"./index.html"', first)
+        self.assertIn('"./game/catalog.js"', first)
+        self.assertIn('"./game/stories/new-story.js"', first)
+        self.assertNotIn('"./sw.js"', first)
+        # CRLF vs LF produces the exact same cache hash across Windows and Linux.
+        (build.DOCS / "index.html").write_bytes(b"<!doctype html><title>v1</title>\n")
+        lf_same = build.build()[build.DOCS / "sw.js"].decode("utf8")
+        self.assertEqual(first, lf_same)
+        # Content change rotates CACHE_NAME.
+        (build.DOCS / "index.html").write_bytes(b"<!doctype html><title>v2</title>\n")
+        second = build.build()[build.DOCS / "sw.js"].decode("utf8")
+        self.assertNotEqual(first, second)

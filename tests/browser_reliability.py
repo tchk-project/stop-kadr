@@ -199,7 +199,14 @@ class BrowserReliabilityTest(unittest.TestCase):
         self.assertEqual(self.page.url, url)
 
     def test_review_retry_restores_step_answer_and_history(self):
-        page = self.page
+        # Exercise the uncached reload-retry path without Service Worker interception.
+        ctx = self.browser.new_context(
+            reduced_motion="reduce", viewport={"width": 390, "height": 844}, service_workers="block"
+        )
+        self.addCleanup(ctx.close)
+        page = ctx.new_page()
+        page.on("pageerror", lambda err: self.errors.append(str(err)))
+        self.page = page
         page.goto(self.base + "focus.html?case=money&role=witness#pressure")
         page.get_by_role("button", name=re.compile("Закрою чат")).click()
         page.get_by_role("button", name=re.compile("Уберу телефон и пойду к выходу")).click()
@@ -280,7 +287,13 @@ class BrowserReliabilityTest(unittest.TestCase):
         expect(preview.locator("audio")).not_to_have_js_property("currentTime", 0)
 
     def test_voice_download_can_retry(self):
-        page = self.page
+        # Exercise audio download failure/retry when offline cache is not active.
+        ctx = self.browser.new_context(
+            reduced_motion="reduce", viewport={"width": 390, "height": 844}, service_workers="block"
+        )
+        self.addCleanup(ctx.close)
+        page = ctx.new_page()
+        page.on("pageerror", lambda err: self.errors.append(str(err)))
         page.goto(self.base + "focus.html?case=voice&role=self#pressure")
         row = page.locator(".live-voice").first
         play = row.get_by_role("button", name=re.compile("Прослушать"))
