@@ -23,6 +23,45 @@ ty-ya-za-anyu-otvechat:
 lyosha-ponyal-ya-dumal-vy:
   speaker: Лёша
   text: Понял. Я думал, вы вместе вышли.
+lyosha-ladno-ya-uzhe-sel:
+  speaker: Лёша
+  channel: lichnaya-perepiska-s-lyoshey
+  text: Ладно, [[я уже сел в автобус]]. До завтра.
+timur-relays-bus-message:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-aney
+  text: Лёша написал, что сел в автобус. Про тебя я ему ничего не говорил.
+anya-geo-w-act0-stay-q:
+  speaker: Аня
+  text: 'Спасибо, Тим. А то я на каждый звук телефон доставала. [[Подождёшь на связи пару минут?]]'
+ty-geo-w-act0-stay:
+  speaker: Ты
+  text: Конечно, я тут, пока твой автобус не подъедет.
+anya-geo-w-act0-stay-ok:
+  speaker: Аня
+  text: Вон мой заворачивает. Спасибо!
+ty-geo-w-act0-task:
+  speaker: Ты
+  text: Давай пока про задачу — у тебя в последнем пункте сколько получилось?
+anya-geo-w-act0-task-ok:
+  speaker: Аня
+  text: Шесть! О, сразу легче стало, сейчас автобус придёт.
+anya-geo-w-act0-guess:
+  speaker: Аня
+  channel: lichnaya-perepiska-s-aney
+  text: '[[Тим, ты ему ничего не сказал? А то я стою и гадаю.]]'
+ty-geo-w-act0-reassure:
+  speaker: Ты
+  text: Ничего не сказал. И он уже написал мне, что сел в автобус.
+anya-geo-w-act0-reassure-ok:
+  speaker: Аня
+  text: Фух, спасибо, что написал. Теперь спокойно доеду.
+ty-geo-w-act0-late:
+  speaker: Ты
+  text: Не сказал, не переживай.
+anya-geo-w-act0-late-ok:
+  speaker: Аня
+  text: Поняла, спасибо. Фотку пришлю из дома.
 ty-ya-ne-skazal-hochesh:
   speaker: Ты
   channel: lichnaya-perepiska-s-aney
@@ -33,6 +72,45 @@ anya-aga-do-avtobusa-a:
 ty-davay-ya-tut:
   speaker: Ты
   text: Давай. Я тут.
+lyosha-geo-w-act1-again:
+  speaker: Лёша
+  channel: lichnaya-perepiska-s-lyoshey
+  text: '[[Ну ты хоть скажи, она домой пошла или осталась у кружка?]]'
+ty-geo-w-act1-boundary:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-lyoshey
+  text: Лёш, я правда не передаю, где Аня. Спроси у неё завтра сам.
+timur-updates-anya:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-aney
+  text: Ань, он только что написал, что сел в автобус.
+anya-acknowledges-update:
+  speaker: Аня
+  text: Спасибо, Тим. Тогда до вечера. Не забуду про задачку!
+remarka-geo-w-act1-quiet:
+  speaker: Ремарка
+  channel: scene
+  text: Ты не пересказываешь Лёшины сообщения, просто остаёшься с Аней в чате, пока она не пишет, что села в автобус.
+anya-geo-w-act1-quiet-ok:
+  speaker: Аня
+  channel: lichnaya-perepiska-s-aney
+  text: Села у окна, еду домой. Спасибо, что побыл на связи.
+anya-geo-w-act1-ask:
+  speaker: Аня
+  channel: lichnaya-perepiska-s-aney
+  text: 'Мой автобус подъезжает. [[Он тебе больше не писал?]]'
+ty-geo-w-act1-honest:
+  speaker: Ты
+  text: Спрашивал ещё раз, но я не ответил и остановку не называл.
+anya-geo-w-act1-honest-ok:
+  speaker: Аня
+  text: Спасибо за честность, Тим. Спокойнее знать, что ты не поддался.
+ty-geo-w-act1-calm:
+  speaker: Ты
+  text: Про тебя он ничего не узнал. Спокойно садись, спишемся вечером.
+anya-geo-w-act1-calm-ok:
+  speaker: Аня
+  text: Договорились, до вечера!
 ty-my-ne-vmeste-ona:
   speaker: Ты
   channel: lichnaya-perepiska-s-lyoshey
@@ -46,20 +124,80 @@ ty-an-ya-skazal-chto:
   text: Ань, я сказал, что ты ещё не уехала. Он пишет, что подождёт. Зря я ответил.
 anya-tim-ya-zhe-prosila:
   speaker: Аня
-  text: Тим, я же просила. Теперь думаю, идти туда завтра или он опять ждать будет.
+  text: 'Тим, я же просила. [[Теперь думаю, идти туда завтра или он опять ждать будет.]]'
+ty-geo-w-alt-offer:
+  speaker: Ты
+  text: Прости, я не подумал — даже это было лишним. Тебе нужна компания на связи сейчас или завтра после кружка?
+anya-geo-w-alt-reply:
+  speaker: Аня
+  text: '[[Побудь на связи до автобуса, ладно? И давай завтра вместе выйдем?]]'
+ty-geo-w-alt-plan:
+  speaker: Ты
+  text: Конечно. Я сейчас тут, а завтра дождусь тебя у выхода из кружка.
+anya-geo-w-alt-plan-ok:
+  speaker: Аня
+  text: Спасибо. Так мне намного спокойнее.
+ty-geo-w-alt-today:
+  speaker: Ты
+  text: Сейчас побуду на связи, а завтра утром напиши сама, как тебе удобнее — встретимся, если захочешь.
+anya-geo-w-alt-today-ok:
+  speaker: Аня
+  text: Ладно, хорошо. Спасибо, что сейчас рядом.
+ty-geo-w-alt-defend:
+  speaker: Ты
+  text: Ну я же саму остановку не назвал, чего так переживать.
+anya-geo-w-alt-cold:
+  speaker: Аня
+  text: '[[В следующий раз вообще ничего не напишу.]]'
+ty-geo-w-alt-admit:
+  speaker: Ты
+  text: Понял, был неправ. Даже «не уехала» — уже подсказка, больше так не сделаю.
+anya-geo-w-alt-admit-ok:
+  speaker: Аня
+  text: Ладно. Просто в следующий раз правда молчи, если я прошу.
+remarka-geo-w-alt-drop:
+  speaker: Ремарка
+  channel: scene
+  text: Ты закрываешь чат, чтобы не спорить. Вечером Аня ничего не присылает.
 anya-tim-skazhi-hot-ty:
   speaker: Аня
   channel: lichnaya-perepiska-s-aney
   text: '[[Тим, скажи хоть, ты ему ответил? Я не хочу, чтобы меня встречали.]]'
 anya-ya-doehala-tak-i:
   speaker: Аня
-  text: Я доехала. Так и не знала, сказал ты или нет.
+  text: '[[Я доехала. Так и не знала, сказал ты или нет.]]'
+ty-geo-w-stay-explain:
+  speaker: Ты
+  text: Прости, что пропал. Я ему ничего не писал и остановку не называл — надо было сразу тебе ответить.
+anya-geo-w-stay-explain-ok:
+  speaker: Аня
+  text: Поняла. В следующий раз напиши хоть одно слово «не сказал», ладно?
+ty-geo-w-stay-task:
+  speaker: Ты
+  text: Хорошо, что доехала. Скинешь фотку с доски?
+remarka-geo-w-stay-task:
+  speaker: Ремарка
+  text: Аня присылает фотографию молча, без подписи, и больше не отвечает.
 ty-net-nichego-emu-ne:
   speaker: Ты
   text: Нет, ничего ему не писал. Не скажу.
 anya-spasibo-a-to-stoyu:
   speaker: Аня
   text: Спасибо. А то стою и гадаю.
+ty-geo-w-rejoin-relay:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-aney
+  text: И он только что написал мне, что сел в автобус. Так что тебя точно никто не ждёт.
+anya-geo-w-rejoin-relay-ok:
+  speaker: Аня
+  text: Спасибо, Тим! Вот теперь выдохнула.
+ty-geo-w-rejoin-stay:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-aney
+  text: Хочешь, побуду на связи, пока не доедешь до дома?
+anya-geo-w-rejoin-stay-ok:
+  speaker: Аня
+  text: Да, до моего автобуса, пожалуйста. Спасибо!
 lyosha-a-vsyo-otboy-ona:
   speaker: Лёша
   channel: lichnaya-perepiska-s-lyoshey
@@ -78,17 +216,6 @@ ty-fotku-ne-srochno-mozhno:
 anya-horosho-kak-doedu:
   speaker: Аня
   text: Хорошо, как доеду.
-lyosha-ladno-ya-uzhe-sel:
-  speaker: Лёша
-  channel: lichnaya-perepiska-s-lyoshey
-  text: Ладно, [[я уже сел в автобус]]. До завтра.
-anya-uzhe-doma-seychas-prishlyu:
-  speaker: Аня
-  channel: lichnaya-perepiska-s-aney
-  text: Уже дома. Сейчас пришлю задачу.
-timur-spasibo:
-  speaker: Тимур
-  text: Спасибо!
 lyosha-skin-tochku-vstrechu-posle:
   speaker: Лёша
   channel: lichnaya-perepiska-s-lyoshey
@@ -122,6 +249,46 @@ remarka-ty-ubiraesh-telefon-v:
   speaker: Ремарка
   channel: scene
   text: Ты убираешь телефон в карман. Геолокация выключена.
+lyosha-geo-s-act0-guilt:
+  speaker: Лёша
+  channel: lichnaya-perepiska-s-lyoshey
+  text: '[[Значит, скрываешь что-то? Нормальные друзья делятся.]]'
+remarka-geo-s-act0-mute:
+  speaker: Ремарка
+  channel: scene
+  text: Ты не оправдываешься и ставишь чат с Лёшей на беззвучный до завтра.
+timur-geo-s-act0-check:
+  speaker: Тимур
+  channel: lichnaya-perepiska-s-timurom
+  text: '[[Лёша спросил ещё раз, я ничего не сказал. Ты как?]]'
+ty-geo-s-act0-timur:
+  speaker: Ты
+  text: Спасибо, Тим! Еду домой, задачу скину вечером.
+timur-geo-s-act0-timur-ok:
+  speaker: Тимур
+  text: Отлично, спишемся!
+ty-geo-s-act0-pocket:
+  speaker: Ты
+  text: Спасибо, всё нормально. Уберу телефон, отдохну в дороге.
+remarka-geo-s-act0-pocket:
+  speaker: Ремарка
+  channel: scene
+  text: Ты садишься у окна и спокойно едешь домой без переписок.
+ty-geo-s-act0-reply:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-lyoshey
+  text: Дело не в доверии. Я просто не делюсь геопозицией, когда еду сама.
+anya-arranges-call:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-timurom
+  text: Тим, Лёша написал, что сел в автобус — я спокойно еду домой. Давай позже тебе наберу?
+timur-agrees-to-call:
+  speaker: Тимур
+  text: Давай. Я дома буду.
+remarka-geo-s-act0-home:
+  speaker: Ремарка
+  channel: scene
+  text: Ты закрываешь оба чата, садишься в свой автобус и спокойно доезжаешь до дома.
 ty-tim-mozhesh-pobyt-na:
   speaker: Ты
   channel: lichnaya-perepiska-s-timurom
@@ -132,6 +299,49 @@ timur-ya-tut-i-lyoshe:
 ty-spasibo-von-moy-edet:
   speaker: Ты
   text: Спасибо. Вон мой едет.
+lyosha-geo-s-act1-push:
+  speaker: Лёша
+  channel: lichnaya-perepiska-s-lyoshey
+  text: '[[Я так и не понял, ты ещё там или уже уехала?]]'
+ty-geo-s-act1-ignore:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-timurom
+  text: Зашла в автобус, Лёше отвечать не буду. Давай сверим задачу?
+timur-geo-s-act1-tomorrow:
+  speaker: Тимур
+  text: 'У меня шесть вышло. [[Если Лёша завтра снова про тебя спросит — предупреждать тебя?]]'
+ty-geo-s-act1-warn:
+  speaker: Ты
+  text: Да, напиши мне — спокойнее знать, что ты на моей стороне.
+timur-geo-s-act1-warn-ok:
+  speaker: Тимур
+  text: Договорились, сразу скажу.
+ty-geo-s-act1-no:
+  speaker: Ты
+  text: Нет, просто не называй мой маршрут — мне этого достаточно.
+timur-geo-s-act1-no-ok:
+  speaker: Тимур
+  text: Понял, так и сделаю.
+ty-geo-s-act1-clear:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-lyoshey
+  text: Лёш, маршрут и точку не обсуждаю. До завтра.
+timur-geo-s-act1-bus:
+  speaker: Тимур
+  channel: lichnaya-perepiska-s-timurom
+  text: '[[Ты уже в автобусе? Отключишься или ещё поболтать?]]'
+ty-geo-s-act1-chat:
+  speaker: Ты
+  text: Побудь со мной до моей остановки, если не занят.
+timur-geo-s-act1-chat-ok:
+  speaker: Тимур
+  text: Я тут, рассказывай, как кружок прошёл.
+ty-geo-s-act1-rest:
+  speaker: Ты
+  text: Спасибо, Тим, дальше сама спокойно доеду. Фотку пришлю дома!
+timur-geo-s-act1-rest-ok:
+  speaker: Тимур
+  text: Хорошей дороги!
 ty-ladno-tol-ko-do-doma:
   speaker: Ты
   channel: lichnaya-perepiska-s-lyoshey
@@ -159,10 +369,44 @@ sistema-peredacha-geopozitsii-zavershena:
   speaker: Система
   channel: lichnaya-perepiska-s-lyoshey
   text: Передача геопозиции завершена.
+lyosha-geo-s-fu-why:
+  speaker: Лёша
+  text: '[[Эй, зачем выключила? Ты же обещала до дома.]]'
+ty-geo-s-fu-firm:
+  speaker: Ты
+  text: Передумала. Мне неприятно отчитываться за каждый шаг.
+remarka-geo-s-fu-firm:
+  speaker: Ремарка
+  channel: scene
+  text: Ты убираешь телефон в карман и спокойно доходишь до дома.
+ty-geo-s-fu-timur:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-timurom
+  text: Тим, я выключила гео и иду домой. Пришлю задачу через десять минут.
+timur-geo-s-fu-timur-ok:
+  speaker: Тимур
+  text: Хорошо, я на связи!
 remarka-na-etom-dubl-zakanchivaetsya:
   speaker: Ремарка
   channel: scene
   text: Ты убираешь телефон. Передача геопозиции пока включена.
+lyosha-geo-s-pause-ping:
+  speaker: Лёша
+  channel: lichnaya-perepiska-s-lyoshey
+  caption: У подъезда
+  text: '[[Ты вышла из магазина? Почему не отвечаешь?]]'
+remarka-geo-s-pause-off:
+  speaker: Ремарка
+  channel: scene
+  text: Ты молча нажимаешь «Остановить передачу геопозиции», ничего не объясняя.
+sistema-geo-s-pause-off:
+  speaker: Система
+  channel: lichnaya-perepiska-s-lyoshey
+  text: Передача геопозиции завершена.
+remarka-geo-s-pause-home:
+  speaker: Ремарка
+  channel: scene
+  text: Ты заходишь домой и откладываешь телефон. Отключить передачу можно в любую секунду, когда сама решишь.
 lyosha-ok-togda-do-zavtra:
   speaker: Лёша
   channel: lichnaya-perepiska-s-lyoshey
@@ -178,35 +422,6 @@ ty-domoy-pridu-i-sfotkayu:
 timur-da-spasibo:
   speaker: Тимур
   text: Да, спасибо.
-anya-uzhe-doma-seychas-prishlyu-2:
-  speaker: Аня
-  channel: lichnaya-perepiska-s-timurom
-  text: Уже дома. Сейчас пришлю задачу.
-timur-promises-privacy:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-aney
-  text: Понял. Где ты, ему не скажу.
-timur-relays-bus-message:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-aney
-  text: Лёша написал, что сел в автобус. Про тебя я ему ничего не говорил.
-anya-thanks-timur:
-  speaker: Аня
-  text: Спасибо, Тим. А то я гадала, что ты ему ответил.
-anya-asks-for-update:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-timurom
-  text: Тим, если он ещё про меня спросит, напишешь мне?
-timur-agrees-to-write:
-  speaker: Тимур
-  text: Ага, напишу.
-anya-arranges-call:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-timurom
-  text: Тим, Лёша написал, что сел в автобус — я спокойно еду домой. Давай позже тебе наберу?
-timur-agrees-to-call:
-  speaker: Тимур
-  text: Давай. Я дома буду.
 anya-pocket-phone:
   speaker: Ремарка
   channel: scene
@@ -215,10 +430,3 @@ timur-works-on-problem:
   speaker: Ремарка
   channel: scene
   text: Ты откладываешь телефон, открываешь тетрадь и ещё раз считаешь. На полях записываешь ответ, чтобы потом сверить с Аней.
-timur-updates-anya:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-aney
-  text: Ань, он только что написал, что сел в автобус.
-anya-acknowledges-update:
-  speaker: Аня
-  text: Спасибо, Тим. Тогда до вечера. Не забуду про задачку!

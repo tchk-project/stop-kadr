@@ -71,14 +71,44 @@ scenes:
     messages:
     - ty-v-16-10-trener-poprosil
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - positive
-    - Скорую вызвали, время передали
-    note: Внезапное нарушение речи или асимметрия лица — уже повод заподозрить инсульт и сразу вызвать скорую. В России звонят 103 или 112. Назови адрес и время, когда человек в последний раз был в обычном состоянии. До приезда врачей не давай воду, еду и таблетки.
+    - sasha-speech-w-medpoint-offer
+    question: Пока едет скорая, Саша предлагает довести тренера до медпункта или дать таблетку. Что сделаешь?
+    choices:
+      call-time-stay: Оставлю тренера на скамейке без таблеток и попрошу Сашу встретить бригаду у входа.
+      call-time-move: Соглашусь довести тренера под руки до медпункта.
     review:
       signals:
       - call/dispetcher-zapisal-adres-shkoly-i
       effect: Диспетчер узнал, что в 16:10 тренер ещё говорил как обычно, и направил бригаду.
+  call-time-stay:
+    mode: red
+    messages:
+    - ty-speech-w-stay-meet
+    - sasha-speech-w-stay-meet-ok
+    - dispetcher-speech-w-stay-confirm
+    outcome:
+    - positive
+    - Скорую вызвали, время передали и врачей встретят у входа
+    note: Внезапное нарушение речи или асимметрия лица — повод сразу вызвать 103 или 112. Ты назвала точное время начала, не давала воду и таблетки, не стала вести тренера пешком и организовала встречу бригады у входа.
+    review:
+      signals:
+      - call-time/sasha-speech-w-medpoint-offer
+      effect: Тренер остался в покое под твоим присмотром, а Саша побежал встречать бригаду.
+  call-time-move:
+    mode: red
+    messages:
+    - ty-speech-w-move-try
+    - dispetcher-speech-w-stop-move
+    - remarka-speech-w-stayed-bench
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер остановил попытку поднять тренера
+    note: Внезапное нарушение речи или асимметрия лица требуют вызова 103 или 112. До приезда врачей нельзя вести человека пешком и давать таблетки от давления — оставайтесь на месте, с приподнятой головой.
+    review:
+      signals:
+      - call-time/sasha-speech-w-medpoint-offer
+      miss: true
+      effect: По громкой связи диспетчер запретил поднимать тренера и давать лекарства до приезда врачей.
   call-water:
     mode: red
     messages:
@@ -86,15 +116,45 @@ scenes:
     - dispetcher-no-water-need-time
     - ty-v-16-10-trener-poprosil
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - mixed
-    - Скорую вызвали — диспетчер поправил
-    note: Внезапное нарушение речи или асимметрия лица — уже повод заподозрить инсульт и сразу вызвать скорую. В России звонят 103 или 112. Точное время начала помогает врачам выбрать лечение, а воду, еду и таблетки до их приезда давать нельзя — человек может поперхнуться.
+    - sasha-speech-w-medpoint-offer
+    question: Диспетчер уже предупредил про воду. Теперь Саша предлагает отвести тренера в медпункт. Как ответишь?
+    choices:
+      call-water-stay: Остановлю Сашу — оставим тренера на скамейке, а Саша встретит бригаду у входа.
+      call-water-move: Попробуем довести тренера до кушетки в медпункте.
     review:
       signals:
       - call/dispetcher-zapisal-adres-shkoly-i
       miss: true
       effect: Диспетчер остановил попытку дать воду и попросил вспомнить время, когда тренер говорил как обычно.
+  call-water-stay:
+    mode: red
+    messages:
+    - ty-speech-w-stay-meet
+    - sasha-speech-w-stay-meet-ok
+    - dispetcher-speech-w-stay-confirm
+    outcome:
+    - mixed
+    - Скорую вызвали — после поправки про воду ты действовала верно
+    note: При внезапном нарушении речи и асимметрии лица сразу звонят 103 или 112. Воду, еду и таблетки давать нельзя, вести человека пешком тоже опасно — хорошо, что ты остановила перенос и отправила встречать бригаду.
+    review:
+      signals:
+      - call-water/sasha-speech-w-medpoint-offer
+      effect: Ты учла предупреждение диспетчера, оставила тренера в покое и организовала встречу врачей.
+  call-water-move:
+    mode: red
+    messages:
+    - ty-speech-w-move-try
+    - dispetcher-speech-w-stop-move
+    - remarka-speech-w-stayed-bench
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер дважды остановил рискованные шаги
+    note: Внезапное нарушение речи и перекос лица требуют вызова 103 или 112. До приезда врачей нельзя давать воду и таблетки и нельзя поднимать человека, чтобы вести в медпункт.
+    review:
+      signals:
+      - call-water/sasha-speech-w-medpoint-offer
+      miss: true
+      effect: Диспетчеру пришлось снова вмешаться, чтобы тренера не пытались поднять со скамейки.
   delegate:
     mode: red
     messages:
@@ -117,14 +177,44 @@ scenes:
     - ty-v-16-10-my-eschyo
     - sasha-v-16-10-trener-poprosil
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - positive
-    - Скорую вызвали, время передали
-    note: Внезапное нарушение речи или асимметрия лица — уже повод заподозрить инсульт и сразу вызвать скорую. В России звонят 103 или 112. Назови адрес и время, когда человек в последний раз был в обычном состоянии. До приезда врачей не давай воду, еду и таблетки.
+    - sasha-speech-w-medpoint-offer
+    question: Бригада уже едет, но Саша предлагает довести тренера до медпункта. Как поступишь?
+    choices:
+      delegate-time-stay: Оставлю тренера на месте и попрошу Сашу встретить врачей у входа.
+      delegate-time-move: Соглашусь довести тренера под руки до медпункта.
     review:
       signals:
       - delegate/dispetcher-zapisal-adres-shkoly-i
       effect: Ты напомнила Саше про скамейку, и он передал диспетчеру, что в 16:10 тренер ещё говорил как обычно.
+  delegate-time-stay:
+    mode: red
+    messages:
+    - ty-speech-w-stay-meet
+    - sasha-speech-w-stay-meet-ok
+    - dispetcher-speech-w-stay-confirm
+    outcome:
+    - positive
+    - Скорую вызвали, время передали и распределили роли
+    note: Внезапное нарушение речи или асимметрия лица — повод сразу вызвать 103 или 112. Вы с Сашей передали точное время, не давали воду и таблетки, не повели тренера пешком и встретили врачей у входа.
+    review:
+      signals:
+      - delegate-time/sasha-speech-w-medpoint-offer
+      effect: Ты осталась следить за тренером на скамейке, а Саша пошёл открывать вход врачам.
+  delegate-time-move:
+    mode: red
+    messages:
+    - ty-speech-w-move-try
+    - dispetcher-speech-w-stop-move
+    - remarka-speech-w-stayed-bench
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер остановил попытку поднять тренера
+    note: При подозрении на инсульт звонят 103 или 112, называют точное время и оставляют человека в покое до приезда врачей — вести пешком и давать таблетки опасно.
+    review:
+      signals:
+      - delegate-time/sasha-speech-w-medpoint-offer
+      miss: true
+      effect: Диспетчер по громкой связи запретил вести тренера до медпункта и велел ждать на месте.
   delegate-water:
     mode: red
     messages:
@@ -134,15 +224,45 @@ scenes:
     - ty-v-16-10-my-eschyo
     - sasha-v-16-10-trener-poprosil
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - mixed
-    - Скорую вызвали — диспетчер поправил
-    note: Внезапное нарушение речи или асимметрия лица — уже повод заподозрить инсульт и сразу вызвать скорую. В России звонят 103 или 112. Точное время начала помогает врачам выбрать лечение, а воду, еду и таблетки до их приезда давать нельзя — человек может поперхнуться.
+    - sasha-speech-w-medpoint-offer
+    question: После предупреждения о воде Саша предлагает перевести тренера в медпункт. Как ответишь?
+    choices:
+      delegate-water-stay: Остановлю Сашу — оставим тренера на скамейке, а Саша встретит врачей.
+      delegate-water-move: Соглашусь довести тренера до кушетки в медпункте.
     review:
       signals:
       - delegate/dispetcher-zapisal-adres-shkoly-i
       miss: true
       effect: По громкой связи диспетчер запретил давать воду и попросил точное время перед тем, как речь изменилась.
+  delegate-water-stay:
+    mode: red
+    messages:
+    - ty-speech-w-stay-meet
+    - sasha-speech-w-stay-meet-ok
+    - dispetcher-speech-w-stay-confirm
+    outcome:
+    - mixed
+    - Скорую вызвали — после поправки вы распределили роли правильно
+    note: Внезапное нарушение речи и асимметрия лица требуют звонка 103 или 112. Воду и таблетки не дают, человека не поднимают — правильно, что ты осталась рядом и отправила Сашу к входу.
+    review:
+      signals:
+      - delegate-water/sasha-speech-w-medpoint-offer
+      effect: Ты оставила тренера на скамейке, а Саша побежал встречать скорую у входа.
+  delegate-water-move:
+    mode: red
+    messages:
+    - ty-speech-w-move-try
+    - dispetcher-speech-w-stop-move
+    - remarka-speech-w-stayed-bench
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер снова остановил опасный шаг
+    note: При подозрении на инсульт звонят 103 или 112 и строго следуют инструкциям диспетчера — никакой воды, таблеток и ходьбы до осмотра врача.
+    review:
+      signals:
+      - delegate-water/sasha-speech-w-medpoint-offer
+      miss: true
+      effect: Диспетчер остановил попытку поднять тренера, и вы остались ждать на скамейке.
   call-now:
     mode: red
     messages:
@@ -164,14 +284,44 @@ scenes:
     messages:
     - ty-v-16-10-trener-poprosil
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - positive
-    - Скорую вызвали, время передали
-    note: Внезапное нарушение речи или асимметрия лица — уже повод заподозрить инсульт и сразу вызвать скорую. В России звонят 103 или 112. Назови адрес и время, когда человек в последний раз был в обычном состоянии. До приезда врачей не давай воду, еду и таблетки.
+    - sasha-speech-w-medpoint-offer
+    question: Бригада выехала, а Саша предлагает довести тренера до медпункта. Что сделаешь?
+    choices:
+      call-now-time-stay: Оставлю тренера на месте и попрошу Сашу встретить врачей у входа.
+      call-now-time-move: Попробуем довести тренера под руки до медпункта.
     review:
       signals:
       - call-now/dispetcher-zapisal-adres-shkoly-i
       effect: Диспетчер узнал, что в 16:10 тренер ещё говорил как обычно, и направил бригаду.
+  call-now-time-stay:
+    mode: red
+    messages:
+    - ty-speech-w-stay-meet
+    - sasha-speech-w-stay-meet-ok
+    - dispetcher-speech-w-stay-confirm
+    outcome:
+    - positive
+    - Скорую вызвали, время передали и врачей встретят у входа
+    note: Внезапное нарушение речи или асимметрия лица требуют немедленного звонка 103 или 112, даже если речь частично вернулась. Ты передала точное время, сохранила покой и организовала встречу бригады.
+    review:
+      signals:
+      - call-now-time/sasha-speech-w-medpoint-offer
+      effect: Вы не стали перемещать тренера, и Саша пошёл открывать вход бригаде.
+  call-now-time-move:
+    mode: red
+    messages:
+    - ty-speech-w-move-try
+    - dispetcher-speech-w-stop-move
+    - remarka-speech-w-stayed-bench
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер запретил переносить тренера
+    note: При подозрении на инсульт звонят 103 или 112 сразу. Даже если стало немного легче, вести человека пешком и давать таблетки нельзя — оставайтесь на месте до приезда врачей.
+    review:
+      signals:
+      - call-now-time/sasha-speech-w-medpoint-offer
+      miss: true
+      effect: Диспетчер остановил попытку поднять тренера и велел ждать на скамейке.
   call-now-water:
     mode: red
     messages:
@@ -179,18 +329,54 @@ scenes:
     - dispetcher-no-water-need-time
     - ty-v-16-10-trener-poprosil
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - mixed
-    - Скорую вызвали — диспетчер поправил
-    note: Внезапное нарушение речи или асимметрия лица — уже повод заподозрить инсульт и сразу вызвать скорую. В России звонят 103 или 112. Точное время начала помогает врачам выбрать лечение, а воду, еду и таблетки до их приезда давать нельзя — человек может поперхнуться.
+    - sasha-speech-w-medpoint-offer
+    question: Диспетчер запретил воду, а Саша предлагает отвести тренера в медпункт. Как ответишь?
+    choices:
+      call-now-water-stay: Остановлю Сашу — оставим тренера в покое и встретим врачей у входа.
+      call-now-water-move: Соглашусь довести тренера до медпункта.
     review:
       signals:
       - call-now/dispetcher-zapisal-adres-shkoly-i
       miss: true
       effect: Диспетчер остановил попытку дать воду и попросил вспомнить время, когда тренер говорил как обычно.
+  call-now-water-stay:
+    mode: red
+    messages:
+    - ty-speech-w-stay-meet
+    - sasha-speech-w-stay-meet-ok
+    - dispetcher-speech-w-stay-confirm
+    outcome:
+    - mixed
+    - Скорую вызвали — дальше ты следовала правилам
+    note: При признаках инсульта сразу звонят 103 или 112. Нельзя давать воду и таблетки и нельзя вести человека пешком — хорошо, что в конце ты оставила тренера в покое и организовала встречу врачей.
+    review:
+      signals:
+      - call-now-water/sasha-speech-w-medpoint-offer
+      effect: Тренер остался на скамейке под присмотром, а Саша побежал к входу.
+  call-now-water-move:
+    mode: red
+    messages:
+    - ty-speech-w-move-try
+    - dispetcher-speech-w-stop-move
+    - remarka-speech-w-stayed-bench
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер удержал от лишних рисков
+    note: При внезапном нарушении речи и асимметрии лица сразу звонят 103 или 112. До осмотра врачей нельзя давать пить, принимать таблетки и поднимать пострадавшего.
+    review:
+      signals:
+      - call-now-water/sasha-speech-w-medpoint-offer
+      miss: true
+      effect: Диспетчер остановил попытку вести тренера в медпункт, и вы дождались бригаду в зале.
 cues:
   pressure/remarka-trener-tol-ko-chto-govoril: Внезапное нарушение речи или асимметрия лица — уже повод заподозрить инсульт и сразу вызвать скорую.
   wait/remarka-trener-snova-mozhet-otchyotlivo: Даже если симптомы прошли или ослабли, вызов скорой по-прежнему нужен немедленно.
   call/dispetcher-zapisal-adres-shkoly-i: Диспетчеру важно знать время начала или когда человек в последний раз был в обычном состоянии.
   delegate/dispetcher-zapisal-adres-shkoly-i: Диспетчеру важно знать время начала или когда человек в последний раз был в обычном состоянии.
   call-now/dispetcher-zapisal-adres-shkoly-i: Диспетчеру важно знать время начала или когда человек в последний раз был в обычном состоянии.
+  call-time/sasha-speech-w-medpoint-offer: До приезда бригады человека с подозрением на инсульт нельзя поднимать, вести пешком и поить таблетками.
+  call-water/sasha-speech-w-medpoint-offer: До приезда бригады человека с подозрением на инсульт нельзя поднимать, вести пешком и поить таблетками.
+  delegate-time/sasha-speech-w-medpoint-offer: До приезда бригады человека с подозрением на инсульт нельзя поднимать, вести пешком и поить таблетками.
+  delegate-water/sasha-speech-w-medpoint-offer: До приезда бригады человека с подозрением на инсульт нельзя поднимать, вести пешком и поить таблетками.
+  call-now-time/sasha-speech-w-medpoint-offer: До приезда бригады человека с подозрением на инсульт нельзя поднимать, вести пешком и поить таблетками.
+  call-now-water/sasha-speech-w-medpoint-offer: До приезда бригады человека с подозрением на инсульт нельзя поднимать, вести пешком и поить таблетками.

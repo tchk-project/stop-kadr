@@ -72,14 +72,43 @@ scenes:
     messages:
     - ty-v-12-25-ya-eschyo
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - positive
-    - Скорую вызвали, время передали
-    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. В России сразу звонят 103 или 112. Назови адрес и время, когда всё было как обычно. До приезда врачей не пей воду и не принимай таблетки.
+    - remarka-vision-s-awkward
+    question: Буквы вроде снова сходятся, а мимо идут ученики. Как поступишь?
+    choices:
+      call-time-stay: Останусь сидеть до приезда врачей и попрошу встретить бригаду у входа.
+      call-time-cancel: Встану к учительской и спрошу диспетчера, можно ли отменить вызов.
     review:
       signals:
       - call/dispetcher-zapisal-adres-shkoly-i
       effect: Диспетчер узнал, что в 12:25 ты ещё видела одну афишу, и направил бригаду.
+  call-time-stay:
+    mode: red
+    messages:
+    - ty-vision-s-stay-safe
+    - timur-vision-s-stay-ok
+    outcome:
+    - positive
+    - Скорую вызвали, время передали, и ты спокойно ждёшь врачей
+    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. В России звонят 103 или 112 и не отменяют вызов, даже если симптомы ослабли.
+    review:
+      signals:
+      - call-time/remarka-vision-s-awkward
+      effect: Ты осталась сидеть с Тимуром, пока Вера встречает бригаду у входа.
+  call-time-cancel:
+    mode: red
+    messages:
+    - ty-vision-s-try-cancel
+    - dispetcher-vision-s-stop-cancel
+    - remarka-vision-s-stayed
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер удержал тебя от отмены
+    note: Внезапное двоение и шаткость требуют вызова 103 или 112. Даже при временном прояснении зрения вставать и отменять бригаду опасно — врачи должны осмотреть тебя.
+    review:
+      signals:
+      - call-time/remarka-vision-s-awkward
+      miss: true
+      effect: Диспетчер запретил отменять вызов и велел дождаться бригаду на скамье.
   call-water:
     mode: red
     messages:
@@ -87,15 +116,44 @@ scenes:
     - dispetcher-no-water-need-time
     - ty-v-12-25-ya-eschyo
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - mixed
-    - Скорую вызвали — диспетчер поправил
-    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. В России звонят 103 или 112. Точное время начала важно для выбора лечения, а воду, еду и таблетки до приезда врачей принимать нельзя — можно поперхнуться.
+    - remarka-vision-s-awkward
+    question: Диспетчер запретил воду, а тебе неловко сидеть в вестибюле. Что сделаешь?
+    choices:
+      call-water-stay: Останусь сидеть до приезда бригады и попрошу встретить врачей у входа.
+      call-water-cancel: Попробую уйти в учительскую и отменить вызов.
     review:
       signals:
       - call/dispetcher-zapisal-adres-shkoly-i
       miss: true
       effect: Диспетчер предупредил, что пить воду нельзя, и попросил назвать точное время до начала двоения.
+  call-water-stay:
+    mode: red
+    messages:
+    - ty-vision-s-stay-safe
+    - timur-vision-s-stay-ok
+    outcome:
+    - mixed
+    - Скорую вызвали — после поправки про воду ты осталась на месте
+    note: При подозрении на инсульт звонят 103 или 112. Воду и таблетки не принимают и вызов не отменяют — хорошо, что ты дождалась бригаду в покое.
+    review:
+      signals:
+      - call-water/remarka-vision-s-awkward
+      effect: Ты осталась на скамье с Тимуром, а Вера пошла встречать бригаду.
+  call-water-cancel:
+    mode: red
+    messages:
+    - ty-vision-s-try-cancel
+    - dispetcher-vision-s-stop-cancel
+    - remarka-vision-s-stayed
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер дважды удержал от риска
+    note: Внезапное двоение и потеря равновесия требуют вызова 103 или 112. До осмотра врачей нельзя пить, уходить в учительскую и отменять скорую.
+    review:
+      signals:
+      - call-water/remarka-vision-s-awkward
+      miss: true
+      effect: Диспетчер не дал отменить вызов и оставил тебя на скамье до приезда врачей.
   delegate:
     mode: red
     messages:
@@ -118,14 +176,43 @@ scenes:
     - ty-my-kak-raz-veshali
     - timur-v-12-25-my-veshali
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - positive
-    - Скорую вызвали, время передали
-    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. В России сразу звонят 103 или 112. Назови адрес и время, когда всё было как обычно. До приезда врачей не пей воду и не принимай таблетки.
+    - remarka-vision-s-awkward
+    question: Буквы снова сходятся, и тебе неловко ждать скорую в вестибюле. Что сделаешь?
+    choices:
+      delegate-time-stay: Останусь сидеть с Тимуром и дождусь бригаду.
+      delegate-time-cancel: Предложу уйти в учительскую и отменить вызов.
     review:
       signals:
       - delegate/dispetcher-zapisal-adres-shkoly-i
       effect: Тимур назвал диспетчеру время, когда вы вешали афишу, и описал, что произошло сразу после этого.
+  delegate-time-stay:
+    mode: red
+    messages:
+    - ty-vision-s-stay-safe
+    - timur-vision-s-stay-ok
+    outcome:
+    - positive
+    - Скорую вызвали, время передали, и ты ждёшь врачей в покое
+    note: Внезапное двоение и потеря равновесия требуют звонка 103 или 112. Ты сразу попросила Тимура позвонить, назвала точное время и осталась на месте без отмены вызова.
+    review:
+      signals:
+      - delegate-time/remarka-vision-s-awkward
+      effect: Ты спокойно осталась на скамье с Тимуром, пока Вера встречает врачей у двери.
+  delegate-time-cancel:
+    mode: red
+    messages:
+    - ty-vision-s-try-cancel
+    - dispetcher-vision-s-stop-cancel
+    - remarka-vision-s-stayed
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер удержал от отмены вызова
+    note: При подозрении на инсульт звонят 103 или 112. Даже если симптомы стихли, уходить в учительскую и отменять скорую нельзя.
+    review:
+      signals:
+      - delegate-time/remarka-vision-s-awkward
+      miss: true
+      effect: Диспетчер запретил отменять бригаду, и вы продолжили ждать на скамье.
   delegate-water:
     mode: red
     messages:
@@ -135,15 +222,44 @@ scenes:
     - ty-my-kak-raz-veshali
     - timur-v-12-25-my-veshali
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - mixed
-    - Скорую вызвали — диспетчер поправил
-    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. В России звонят 103 или 112. Точное время начала важно для выбора лечения, а воду, еду и таблетки до приезда врачей принимать нельзя — можно поперхнуться.
+    - remarka-vision-s-awkward
+    question: Диспетчер запретил воду, а мимо идут ученики — хочется уйти в учительскую. Как поступишь?
+    choices:
+      delegate-water-stay: Останусь сидеть с Тимуром до приезда врачей.
+      delegate-water-cancel: Предложу уйти в учительскую и отменить вызов.
     review:
       signals:
       - delegate/dispetcher-zapisal-adres-shkoly-i
       miss: true
       effect: По громкой связи диспетчер запретил пить воду и попросил точное время, когда вы ещё вешали афишу.
+  delegate-water-stay:
+    mode: red
+    messages:
+    - ty-vision-s-stay-safe
+    - timur-vision-s-stay-ok
+    outcome:
+    - mixed
+    - Скорую вызвали — после поправки ты осталась ждать на месте
+    note: Внезапное двоение и шаткость требуют вызова 103 или 112. Воду до осмотра пить нельзя, а вызов не отменяют даже при улучшении.
+    review:
+      signals:
+      - delegate-water/remarka-vision-s-awkward
+      effect: Ты осталась сидеть на скамье с Тимуром, пока Вера встречает врачей.
+  delegate-water-cancel:
+    mode: red
+    messages:
+    - ty-vision-s-try-cancel
+    - dispetcher-vision-s-stop-cancel
+    - remarka-vision-s-stayed
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер удержал от рискованных шагов
+    note: При признаках инсульта звонят 103 или 112 и строго следуют указаниям диспетчера — никакой воды, ходьбы и отмены бригады до осмотра врача.
+    review:
+      signals:
+      - delegate-water/remarka-vision-s-awkward
+      miss: true
+      effect: Диспетчер остановил попытку отменить вызов, и вы дождались врачей.
   call-now:
     mode: red
     messages:
@@ -165,14 +281,43 @@ scenes:
     messages:
     - ty-v-12-25-ya-eschyo
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - positive
-    - Скорую вызвали, время передали
-    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. В России сразу звонят 103 или 112. Назови адрес и время, когда всё было как обычно. До приезда врачей не пей воду и не принимай таблетки.
+    - remarka-vision-s-awkward
+    question: Бригада уже едет, но в вестибюле много глаз — хочется уйти в учительскую. Как поступишь?
+    choices:
+      call-now-time-stay: Останусь сидеть на скамье до приезда врачей.
+      call-now-time-cancel: Встану в учительскую и спрошу, можно ли отменить вызов.
     review:
       signals:
       - call-now/dispetcher-zapisal-adres-shkoly-i
       effect: Диспетчер узнал, что в 12:25 ты ещё видела одну афишу, и направил бригаду.
+  call-now-time-stay:
+    mode: red
+    messages:
+    - ty-vision-s-stay-safe
+    - timur-vision-s-stay-ok
+    outcome:
+    - positive
+    - Скорую вызвали, время передали, и ты спокойно дождалась врачей
+    note: Внезапное двоение и потеря равновесия требуют вызова 103 или 112 даже после улучшения. Ты передала точное время и не стала уходить до осмотра врачей.
+    review:
+      signals:
+      - call-now-time/remarka-vision-s-awkward
+      effect: Ты осталась сидеть на скамье с Тимуром, а Вера встретит бригаду у входа.
+  call-now-time-cancel:
+    mode: red
+    messages:
+    - ty-vision-s-try-cancel
+    - dispetcher-vision-s-stop-cancel
+    - remarka-vision-s-stayed
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер удержал от отмены вызова
+    note: При подозрении на инсульт звонят 103 или 112. Даже если стало легче, уходить пешком и отменять скорую опасно.
+    review:
+      signals:
+      - call-now-time/remarka-vision-s-awkward
+      miss: true
+      effect: Диспетчер запретил отменять вызов и оставил тебя на скамье.
   call-now-water:
     mode: red
     messages:
@@ -180,18 +325,53 @@ scenes:
     - dispetcher-no-water-need-time
     - ty-v-12-25-ya-eschyo
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - mixed
-    - Скорую вызвали — диспетчер поправил
-    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. В России звонят 103 или 112. Точное время начала важно для выбора лечения, а воду, еду и таблетки до приезда врачей принимать нельзя — можно поперхнуться.
+    - remarka-vision-s-awkward
+    question: Диспетчер запретил воду, а вокруг идут ученики — хочется уйти в учительскую. Что сделаешь?
+    choices:
+      call-now-water-stay: Останусь сидеть с Тимуром до приезда врачей.
+      call-now-water-cancel: Попробую уйти в учительскую и отменить вызов.
     review:
       signals:
       - call-now/dispetcher-zapisal-adres-shkoly-i
       miss: true
       effect: Диспетчер предупредил, что пить воду нельзя, и попросил назвать точное время до начала двоения.
+  call-now-water-stay:
+    mode: red
+    messages:
+    - ty-vision-s-stay-safe
+    - timur-vision-s-stay-ok
+    outcome:
+    - mixed
+    - Скорую вызвали — после поправки ты осталась на месте
+    note: Внезапное двоение и шаткость требуют вызова 103 или 112. Воду не пьют и бригаду не отменяют — хорошо, что ты дождалась врачей в покое.
+    review:
+      signals:
+      - call-now-water/remarka-vision-s-awkward
+      effect: Ты спокойно дождалась врачей на скамье с Тимуром.
+  call-now-water-cancel:
+    mode: red
+    messages:
+    - ty-vision-s-try-cancel
+    - dispetcher-vision-s-stop-cancel
+    - remarka-vision-s-stayed
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер удержал от рискованного шага
+    note: При признаках инсульта сразу звонят 103 или 112. Нельзя пить воду, уходить пешком и отменять вызов до осмотра врачей.
+    review:
+      signals:
+      - call-now-water/remarka-vision-s-awkward
+      miss: true
+      effect: Диспетчер не дал отменить вызов, и вы дождались бригаду в вестибюле.
 cues:
   pressure/remarka-tol-ko-chto-ty-videla: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. Каждый из этих признаков сам по себе требует срочной оценки.
   wait/remarka-poka-ty-sidish-bukvy: Даже если симптомы прошли или ослабли, вызов скорой по-прежнему нужен немедленно.
   call/dispetcher-zapisal-adres-shkoly-i: Диспетчеру важно знать время начала или когда человек в последний раз был в обычном состоянии.
   delegate/dispetcher-zapisal-adres-shkoly-i: Диспетчеру важно знать время начала или когда человек в последний раз был в обычном состоянии.
   call-now/dispetcher-zapisal-adres-shkoly-i: Диспетчеру важно знать время начала или когда человек в последний раз был в обычном состоянии.
+  call-time/remarka-vision-s-awkward: Неловкость перед окружающими не повод отменять бригаду — временное прояснение зрения не снимает риска.
+  call-water/remarka-vision-s-awkward: Неловкость перед окружающими не повод отменять бригаду — временное прояснение зрения не снимает риска.
+  delegate-time/remarka-vision-s-awkward: Неловкость перед окружающими не повод отменять бригаду — временное прояснение зрения не снимает риска.
+  delegate-water/remarka-vision-s-awkward: Неловкость перед окружающими не повод отменять бригаду — временное прояснение зрения не снимает риска.
+  call-now-time/remarka-vision-s-awkward: Неловкость перед окружающими не повод отменять бригаду — временное прояснение зрения не снимает риска.
+  call-now-water/remarka-vision-s-awkward: Неловкость перед окружающими не повод отменять бригаду — временное прояснение зрения не снимает риска.

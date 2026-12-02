@@ -21,6 +21,8 @@ trener-cherez-pyat-minut-edem:
   channel: scene
   caption: У автобуса
   text: Через пять минут едем. Сумки в багажник!
+
+# === WITNESS (МИША): pressure-act-0 (место рядом + ступор Тимура -> 3 шага) ===
 ty-tim-tut-svobodno-syadesh:
   speaker: Ты
   channel: scene
@@ -41,6 +43,45 @@ remarka-timur-priotkryl-rot-i:
 trener-mish-ya-u-peredney:
   speaker: Тренер
   text: '[[Миш, я у передней двери, если нужен.]]'
+remarka-timur-kivaet-ty-peredayosh:
+  speaker: Ремарка
+  text: Тимур кивает. Ты передаёшь просьбу тренеру, и тот выключает колонку до конца посадки.
+kostya-nu-ty-i-tihonya:
+  speaker: Костя
+  text: 'Ну вы и скучные. [[Тим, ты чего, вообще говорить разучился?]]'
+misha-defend-timur-calm:
+  speaker: Ты
+  text: Кость, петь по желанию — это нормально. Кто хочет, тот и поёт, давай закроем тему.
+remarka-sasha-backs-misha:
+  speaker: Ремарка
+  text: Саша подхватывает «правда, давай музыку включим и поедем», и Костя убирает микрофон. Тимур тихо выдыхает у окна.
+misha-laugh-off-kostya:
+  speaker: Ты
+  text: Да он просто стеснительный, отстань от него!
+remarka-timur-turns-window:
+  speaker: Ремарка
+  text: Несколько ребят хихикают. Тимур отворачивается к окну и надевает наушники — ярлык «стеснительный» при всех сделал только неловче.
+remarka-timur-dostayot-telefon-na:
+  speaker: Ремарка
+  text: 'Тимур достаёт телефон. На твоём экране появляется: «Посиди со мной до выезда. [[Стыдно, что голос пропал]]».'
+misha-text-normalize:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-timurom
+  text: Вообще не стыдно — когда в колонку на весь автобус кричат имя, кого угодно переклинивает. Я тут, едем спокойно.
+remarka-timur-smiles-text:
+  speaker: Ремарка
+  channel: scene
+  text: Тимур читает сообщение, плечи опускаются, и к середине дороги вы уже спокойно обсуждаете схему игры.
+misha-text-dismiss:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-timurom
+  text: Да ладно, забей, в следующий раз просто спой припев — быстрее отстанут.
+remarka-timur-stays-quiet:
+  speaker: Ремарка
+  channel: scene
+  text: Тимур убирает телефон в карман. Совет «просто спеть» вернул чувство, что его «нет» здесь не уважают.
+
+# === WITNESS (МИША): pressure-act-1 (тренер перед выездом -> 3 шага) ===
 ty-trener-timuru-skazali-ne:
   speaker: Ты
   channel: scene
@@ -52,6 +93,49 @@ trener-sadites-s-kostey-ya:
 timur-mish-kin-mne-kurtku:
   speaker: Тимур
   text: Миш, кинь мне куртку к окну, ладно? Сейчас зайду.
+kostya-nastuchal-treneru:
+  speaker: Костя
+  channel: scene
+  caption: В автобусе
+  text: 'Миш, ты серьёзно [[побежал жаловаться тренеру]] из-за обычной традиции?'
+misha-explain-tradition:
+  speaker: Ты
+  text: Традиция — это когда человек сам хочет. Заставлять новичка или отсаживать одного — уже не традиция.
+remarka-kostya-backs-down:
+  speaker: Ремарка
+  text: Костя пожимает плечами и уходит к своему ряду. Тимур садится рядом с тобой без чувства вины.
+misha-apologise-to-kostya:
+  speaker: Ты
+  text: Да я просто хотел, чтобы быстрее поехали, не злись.
+timur-heard-misha:
+  speaker: Тимур
+  text: '[[Мне лучше пересесть подальше]], чтобы из-за меня не ругались?'
+misha-reassure-timur:
+  speaker: Ты
+  text: Никуда не пересаживайся — ты вообще ни при чём, едем вместе.
+remarka-timur-stays-ok:
+  speaker: Ремарка
+  text: Ты сразу останавливаешь неловкость и остаёшься рядом с Тимуром. До стадиона вы доезжаете спокойно.
+misha-let-timur-move:
+  speaker: Ты
+  text: Ну как хочешь, вон в конце свободно.
+remarka-timur-moves-back:
+  speaker: Ремарка
+  text: Тимур пересаживается в последний ряд один. Обратиться к тренеру было правильно, но страх поссориться с Костей всё равно оставил новичка одного.
+misha-connect-with-sasha:
+  speaker: Ты
+  text: Саш, сядешь через проход? Тимуру с нами на первом выезде спокойнее.
+remarka-team-friendly:
+  speaker: Ремарка
+  text: Саша тут же перекидывает рюкзак через проход и спрашивает Тимура про позицию на поле. Поездка становится по-настоящему командной.
+misha-keep-quiet-bus:
+  speaker: Ты
+  text: Ничего не отвечу Косте и просто воткну наушники до стадиона.
+remarka-awkward-ride:
+  speaker: Ремарка
+  text: У Тимура есть место, но всю дорогу он сидит напряжённо и молчит, не понимая, приняли его в команду или нет.
+
+# === WITNESS (МИША): alternative (предложить один припев -> 3 шага) ===
 ty-tim-davay-odnu-pesnyu:
   speaker: Ты
   text: Тим, давай одну песню, и поедем все вместе. Я даже подпою.
@@ -60,53 +144,88 @@ timur-ya-i-tebe-dolzhen:
   text: Я и тебе должен объяснять, почему не хочу?
 remarka-kogda-otkryvayutsya-dveri-avtobusa:
   speaker: Ремарка
-  text: Когда ребята заходят в автобус, Тимур проходит мимо места, которое ты ему держал, и садится один.
+  text: Когда ребята заходят в автобус, Тимур проходит мимо места, которое ты ему держал, и [[садится один в самом конце]].
+misha-walk-to-timur:
+  speaker: Ты
+  channel: scene
+  caption: В автобусе
+  text: Тим, прости — я ерунду сказал про песню. Хочешь, я просто пересяду к тебе без всяких условий?
+timur-hesitates-seat:
+  speaker: Тимур
+  text: 'Я правда просто хотел доехать. [[Ты точно не будешь снова про микрофон?]]'
+misha-promise-no-mic:
+  speaker: Ты
+  text: Точно. Хочешь — вообще молча поедем в наушниках, я просто рядом посижу.
+remarka-timur-accepts-misha:
+  speaker: Ремарка
+  text: Тимур убирает сумку с соседнего кресла. Искреннее извинение без условий вернуло контакт до начала матча.
+misha-nudge-again:
+  speaker: Ты
+  text: Не буду, только ты тоже не дуйся — у нас команда дружная!
+remarka-timur-stays-guarded:
+  speaker: Ремарка
+  text: Тимур сухо кивает и отворачивается к стеклу. Фраза «не дуйся» прозвучала так, будто проблема в его обидчивости, а не в давлении.
+remarka-misha-stays-front:
+  speaker: Ремарка
+  channel: scene
+  caption: У стадиона
+  text: Ты остаёшься на своём месте. На стадионе после высадки [[Тимур стоит в стороне один]] и шнурует бутсы.
+misha-invite-warmup:
+  speaker: Ты
+  text: Тим, прости за автобус — зря я с этой песней полез. Пойдём вместе на разминку?
+remarka-warmup-together:
+  speaker: Ремарка
+  text: Тимур сначала смотрит настороженно, но всё-таки берёт мяч и идёт разминаться с тобой. Извиниться позже всё равно лучше, чем промолчать.
+remarka-timur-alone-field:
+  speaker: Ремарка
+  text: Ты проходишь мимо к Косте. Первый выезд в новую команду запоминается Тимуру тем, что его оставили одного за простое «нет».
+
+# === WITNESS (МИША): ignore -> 3 шага ===
 timur-mish-u-tebya-ryadom:
   speaker: Тимур
   channel: scene
   caption: В автобусе
   text: '[[Миш, у тебя рядом свободно или тут тоже только с песней?]]'
-sasha-tim-idi-ko-mne:
-  speaker: Саша
-  text: Тим, иди ко мне. Тут просто садятся.
 ty-svobodno-s-pesney-kostya:
   speaker: Ты
   text: Свободно. С песней Костя придумал. Хочешь у окна?
 timur-aga-poderzhish-myach:
   speaker: Тимур
   text: Ага. Подержишь мяч?
-kostya-nu-ladno-kto-sam:
+kostya-hands-mic-row:
   speaker: Костя
-  text: Ну ладно. Кто сам хочет микрофон?
-sasha-davay-syuda-tim-u:
-  speaker: Саша
-  text: Давай сюда. Тим, у окна свободно.
-remarka-timur-saditsya-u-okna:
-  speaker: Ремарка
-  text: Тимур садится у окна. Саша выбирает песню, автобус трогается.
-ty-tim-tut-tozhe-svobodno:
+  text: 'А вот и наш новичок! [[Держи микрофон, Миша тебе подпоёт!]]'
+misha-return-mic-firm:
   speaker: Ты
-  text: Тим, тут тоже свободно. Куда хочешь?
-timur-ya-u-okna-uvidimsya:
-  speaker: Тимур
-  text: Я у окна. Увидимся на поле!
-sasha-tim-ya-kurtku-ubral:
+  text: Кость, убирай микрофон, мы просто едем на игру. Спой сам, если хочется.
+remarka-kostya-leaves-row:
+  speaker: Ремарка
+  text: Костя хмыкает и уходит в конец салона. Тимур благодарно улыбается — ты не только освободил место, но и удержал границу.
+misha-pass-mic-timur:
+  speaker: Ты
+  text: Давай хоть пару строчек, Тим, а то не отстанет.
+remarka-timur-disappointed:
+  speaker: Ремарка
+  text: Тимур качает головой и отодвигается к окну. Обещание «без песни» сломалось при первом же натиске Кости.
+sasha-tim-idi-ko-mne:
   speaker: Саша
+  text: Тим, иди ко мне. Тут просто садятся.
+remarka-at-field-after-stay:
+  speaker: Ремарка
   channel: scene
-  caption: В автобусе
-  text: Тим, я куртку убрал. Тут у окна свободно, садись.
-remarka-timur-saditsya-ryadom-s:
+  caption: На стадионе
+  text: Ты сделал вид, что занят сумкой, и Тимур поехал с Сашей. Перед матчем он [[разминается в паре только с Сашей]] и в твою сторону не смотрит.
+misha-apologise-field:
+  speaker: Ты
+  text: Тим, прости, что в автобусе замялся — дурацки вышло. Сыграем в пас втроём с Сашей?
+remarka-field-repair:
   speaker: Ремарка
-  text: '[[Тимур садится рядом с Сашей]]. Костя уносит микрофон в конец автобуса.'
-trener-vse-na-mestah-poehali:
-  speaker: Тренер
-  text: Все на местах? Поехали.
-remarka-timur-kivaet-ty-peredayosh:
+  text: Тимур кивает и катит тебе мяч. Признать неловкое молчание помогло не закрепить трещину в команде.
+remarka-stay-distant:
   speaker: Ремарка
-  text: Тимур кивает. Ты передаёшь просьбу тренеру. Тот выключает колонку.
-remarka-timur-dostayot-telefon-na:
-  speaker: Ремарка
-  text: 'Тимур достаёт телефон. На твоём экране появляется: «Посиди со мной до выезда».'
+  text: Ты делаешь вид, что ничего не было. Тимур спокойно играет с Сашей, но на тебя в команде больше не рассчитывает.
+
+# === SELF (ТИМУР): старт и pressure ===
 ty-ya-by-prosto-poehal:
   speaker: Ты
   text: Я бы просто поехал на игру.
@@ -114,6 +233,8 @@ ty-ya-voobsche-uzhe-ehat:
   speaker: Ты
   channel: lichnaya-perepiska-s-mishey
   text: '[[Я вообще уже ехать не хочу]].'
+
+# === SELF (ТИМУР): pressure-act-0 (к тренеру -> 3 шага) ===
 ty-mozhno-s-vami-kostya:
   speaker: Ты
   channel: scene
@@ -126,7 +247,42 @@ sasha-tim-syuda-kurtku-seychas:
   speaker: Саша
   channel: scene
   caption: В автобусе
-  text: Тим, сюда! Куртку сейчас уберу.
+  text: 'Тим, сюда! Куртку сейчас уберу. [[Слышал, тренер уже с Костей говорит]].'
+timur-worry-outcast:
+  speaker: Ты
+  text: Слушай, а ребята теперь не будут злиться, что я тренеру сказал?
+sasha-reassure-self:
+  speaker: Саша
+  text: 'Да ладно, половина команды сама эти песни не любит. [[Ты в воротах сегодня стоишь]] или в поле?'
+timur-join-talk:
+  speaker: Ты
+  text: В первом тайме в защите, во втором могу в ворота. А у соперника сильный правый край?
+remarka-good-team-ride:
+  speaker: Ремарка
+  text: К разговору подключается Миша, и через пять минут вы уже обсуждаете игру. Страх «стать изгоем» оказался напрасным.
+timur-withdraw-seat:
+  speaker: Ты
+  text: Пока не знаю, я лучше в наушниках посижу, чтобы никого не раздражать.
+remarka-safe-but-tense:
+  speaker: Ремарка
+  text: Ты спокойно доезжаешь рядом с Сашей, хотя сам продолжаешь переживать из-за чужой реакции — хотя право отказаться было на твоей стороне.
+kostya-glare-self:
+  speaker: Костя
+  text: 'Молодец, новичок, [[сразу к тренеру побежал]].'
+timur-calm-to-kostya:
+  speaker: Ты
+  text: Я приехал играть в футбол, а не петь в микрофон. Мне на поле с вами нормально, просто без этого.
+remarka-kostya-shrugs-self:
+  speaker: Ремарка
+  text: Саша добавляет «давай уже ехать, игра важнее», и Костя садится на место. Спокойный ответ без извинений закрыл тему.
+timur-apologise-kostya:
+  speaker: Ты
+  text: Прости, Кость, я не хотел тебя подставлять, просто растерялся...
+remarka-awkward-apology-self:
+  speaker: Ремарка
+  text: Костя чувствует слабину и фыркает «то-то же». Ты не обязан извиняться за то, что защитил свои границы.
+
+# === SELF (ТИМУР): pressure-act-1 (к Мише + чёрное замирание -> 3 шага) ===
 ty-mish-u-tebya-ryadom:
   speaker: Ты
   channel: lichnaya-perepiska-s-mishey
@@ -151,6 +307,41 @@ misha-tim-ya-tut-hochesh:
 remarka-v-kolonke-snova-tiho:
   speaker: Ремарка
   text: В колонке снова тихо. Миша сидит рядом и ждёт. Получается повернуться к нему.
+remarka-misha-prosit-ubrat-mikrofon:
+  speaker: Ремарка
+  text: По твоему кивку Миша просит убрать микрофон, и тренер выключает колонку до конца посадки.
+misha-checks-after-freeze:
+  speaker: Миша
+  text: 'Всё, выключили. Ты как? [[Если что, у меня самого на первом выезде ком в горле встал.]]'
+timur-black-honest:
+  speaker: Ты
+  text: Спасибо, Миш. Меня реально на секунду сковало, даже слова не вышли. Хорошо, что ты понял по кивку.
+remarka-black-honest-team:
+  speaker: Ремарка
+  text: Миша кивает и протягивает наушник с музыкой на двоих. Стыд за непроизвольное замирание растворяется, и поездка становится спокойной.
+timur-black-hide:
+  speaker: Ты
+  text: Да нормально, просто горло пересохло — забей.
+remarka-black-hide-team:
+  speaker: Ремарка
+  text: Автобус трогается, но ты ещё полдороги злишься на себя за то, что голос пропал — хотя это автоматическая реакция стресса, а не слабость.
+remarka-ty-nadevaesh-naushniki-misha:
+  speaker: Ремарка
+  text: 'Ты показываешь на наушники и остаёшься у окна. Миша освобождает место под твой рюкзак, а через пять минут в личке приходит сообщение от Саши: [[«Тим, ты в порядке? Костя перегнул»]].'
+timur-reply-sasha-ok:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-mishey
+  text: Написал Саше «да, спасибо, отпустило уже — Миша помог» и включил музыку.
+remarka-two-allies-team:
+  speaker: Ремарка
+  channel: scene
+  text: Ты понял, что в новой команде уже двое на твоей стороне. Когда отпустило, отвечать в своём темпе оказалось совсем не страшно.
+remarka-ignore-sasha-msg:
+  speaker: Ремарка
+  channel: scene
+  text: Ты не открываешь сообщение и смотришь в окно до стадиона. Отдохнуть в наушниках можно, но ответ другу помог бы почувствовать опору в команде.
+
+# === SELF (ТИМУР): alternative (спеть припев -> Костя зовёт Сашу -> 3 шага) ===
 ty-ladno-tol-ko-pripev-i:
   speaker: Ты
   channel: scene
@@ -171,44 +362,54 @@ ty-sash-ko-mne-syadesh:
 sasha-davay-mikrofon-koste-ostav:
   speaker: Саша
   text: Давай. Я у прохода сяду.
+kostya-to-both-boys:
+  speaker: Костя
+  text: 'Эй, [[Тимур же спел, значит и ты давай]], не ломай традицию!'
+timur-stop-chain:
+  speaker: Ты
+  text: Кость, я спел, потому что сам так решил, а Саша сказал «нет» — оставь его в покое.
+remarka-chain-broken:
+  speaker: Ремарка
+  text: Тренер с переднего сиденья подтверждает «хватит с микрофоном, пристёгиваемся». Вы с Сашей спокойно едете рядом — цепочка давления остановлена.
+remarka-silent-chain:
+  speaker: Ремарка
+  text: Ты опускаешь глаза, и Саше приходится отбиваться от Кости одному ещё две минуты до команды тренера.
 remarka-na-etom-dubl-zakanchivaetsya:
   speaker: Ремарка
   channel: scene
-  text: Микрофон снова у Кости. Ты остаёшься на своём месте.
+  text: Микрофон снова у Кости, и ты остаёшься на своём месте. Тренер объявляет выезд, а Саша [[садится на пустое кресло через проход]] и хмурится.
+timur-pause-check-sasha:
+  speaker: Ты
+  text: Саш, всё нормально? Извини, я не думал, что Костя потом к тебе полезет.
+remarka-pause-sasha-ok:
+  speaker: Ремарка
+  text: Саша качает головой — «ты-то при чём, это Костя достал». Перевести дух на своём месте можно, а короткая поддержка сняла неловкость.
+remarka-pause-stay-window:
+  speaker: Ремарка
+  text: Ты надеваешь наушники и смотришь в окно. Остаться на своём месте можно — за решение Кости отвечаешь не ты, хотя Саше пришлось справляться самому.
+
+# === CALM (СПОКОЙНЫЙ ДУБЛЬ) ===
+kostya-nu-ladno-kto-sam:
+  speaker: Костя
+  text: Ну ладно. Кто сам хочет микрофон?
+sasha-davay-syuda-tim-u:
+  speaker: Саша
+  text: Давай сюда. Тим, у окна свободно.
+remarka-timur-saditsya-u-okna:
+  speaker: Ремарка
+  text: Тимур садится у окна. Саша выбирает песню, автобус трогается.
+ty-tim-tut-tozhe-svobodno:
+  speaker: Ты
+  text: Тим, тут тоже свободно. Куда хочешь?
+timur-ya-u-okna-uvidimsya:
+  speaker: Тимур
+  text: Я у окна. Увидимся на поле!
 ty-sash-syadu-s-toboy:
   speaker: Ты
   text: Саш, сяду с тобой. Рюкзак под сиденье влезет?
 sasha-aga-seychas-uberu:
   speaker: Саша
   text: Ага, только свой мяч чуть подвину.
-remarka-misha-prosit-ubrat-mikrofon:
-  speaker: Ремарка
-  text: Миша просит убрать микрофон. Тренер выключает колонку до конца посадки.
-remarka-ty-nadevaesh-naushniki-misha:
-  speaker: Ремарка
-  text: Ты надеваешь наушники. Миша освобождает место для твоего рюкзака.
-misha-waits-with-timur:
-  speaker: Ты
-  channel: scene
-  text: Тим, давай тут вместе подождём.
-misha-checks-in:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-timurom
-  text: Тим, как ты там?
-timur-talks-football:
-  speaker: Тимур
-  text: С Сашей нормально. Уже спорим, кто сегодня первый забьёт.
-timur-asks-sasha-about-seat:
-  speaker: Ты
-  channel: scene
-  text: Саш, у тебя рядом занято?
-timur-asks-about-match:
-  speaker: Ты
-  channel: scene
-  text: Саш, тебя сегодня в ворота поставят?
-sasha-talks-goalkeepers:
-  speaker: Саша
-  text: Первый тайм мой. Ты во втором встанешь?
 timur-listens-by-window:
   speaker: Ремарка
   channel: scene

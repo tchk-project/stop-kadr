@@ -12,66 +12,307 @@ scenes:
     - kostya-zakin-v-chat-komandy
     - anya-tim-ty-videl-chto
     continuation: true
-    question: Костя просит переслать скрин. Что сделаешь?
+    question: Костя просит переслать обрезанный скрин, а Ане уже пишут гадости. Что сделаешь?
     choices:
-      pressure-act-0: Аня спрашивает, где выложили скрин. Напишу ей, что знаю.
-      alternative: Одного куска мало. Спрошу в команде, кто видел остальное.
+      pressure-act-0: Аня спрашивает, откуда скрин. Отвечу ей честно и не стану пересылать.
       pressure-act-1: Ане уже пишут гадости. Попрошу тренера проверить командный чат.
-      ignore: Пока не отвечать Ане. Про скрин скоро забудут.
-      observe: Пока никому не перешлю. Почитаю, что напишут в команде.
-      focus: Отвечу Косте в личке, что не стану пересылать скрин.
+      alternative: Одного куска мало. Спрошу в чате команды, кто видел остальное.
+      ignore: Пока не отвечать Ане — про скрин скоро забудут.
   pressure-act-0:
     mode: orange
     messages:
     - ty-tam-odna-strochka-s
     - anya-teper-ponyala-pro-chto
-    outcome:
-    - positive
-    - Аня узнала, от кого пришёл скрин
-    note: Ты назвал того, кто прислал тебе скрин, и сказал, что места публикации не знаешь. Аня решила спросить Веру.
+    question: Аня поблагодарила и спрашивает, остановишь ли ты Костю. Что сделаешь дальше?
+    choices:
+      rumour-w-stop-kostya: Напишу Косте прямо, что скрин обрезан, Ане пишут гадости, и попрошу остановить рассылку.
+      rumour-w-check-coach: Напишу тренеру проверить командный чат, где могли выложить картинку.
     review:
       signals:
       - pressure/kostya-zakin-v-chat-komandy
       - pressure/anya-tim-ty-videl-chto
-      effect: Ты ответил Ане прямо, назвал отправителя и не стал пересылать скрин дальше.
+      effect: Ты ответил Ане прямо, назвал отправителя и отказался пересылать картинку дальше.
+  rumour-w-stop-kostya:
+    mode: orange
+    messages:
+    - timur-stop-kostya-dm
+    - kostya-reply-rumour
+    question: Костя сомневается («а что, это не про нас?»). Как ответишь?
+    choices:
+      rumour-w-explain-cut: Объясню спокойно, что по обрезанной фразе ничего не ясно, и попрошу остановить цепочку.
+      rumour-w-wash-hands: Отмахнусь — «откуда мне знать, просто меня не втягивай».
+    review:
+      signals:
+      - pressure-act-0/anya-teper-ponyala-pro-chto
+      effect: Ты прямо отказал Косте и сообщил, что из-за скрина Ане уже пишут гадости.
+  rumour-w-explain-cut:
+    mode: yellow
+    messages:
+    - timur-explain-context
+    - remarka-kostya-stops-rumour
+    outcome:
+    - positive
+    - Цепочка рассылки остановлена, а Аня знает, что ты на её стороне
+    note: Не переслать слух — первый шаг. Объяснить отправителю, почему обрезанный скрин опасен, останавливает волну дальше.
+    review:
+      signals:
+      - rumour-w-stop-kostya/kostya-reply-rumour
+      effect: Ты спокойно объяснил, почему вырванной строчке нельзя верить, и Костя перестал рассылать её.
+  rumour-w-wash-hands:
+    mode: white
+    messages:
+    - timur-drop-kostya-chat
+    - remarka-kostya-sends-another
+    outcome:
+    - mixed
+    - Сам ты не переслал, но Костя отправил скрин дальше по команде
+    note: Умыть руки «меня не втягивай» не мешает слуху разойтись дальше через других ребят.
+    review:
+      miss: true
+      signals:
+      - rumour-w-stop-kostya/kostya-reply-rumour
+      effect: Ты ушёл от разговора, и Костя переслал скрин Саше.
+  rumour-w-check-coach:
+    mode: orange
+    messages:
+    - timur-check-coach-after-anya
+    - trener-found-thread-for-timur
+    question: Тренер нашёл и закрыл ветку под расписанием. Как лучше сообщить Ане?
+    choices:
+      rumour-w-both-notify: Попрошу тренера написать ей и сам коротко напишу Ане в личку, что ветку закрыли.
+      rumour-w-coach-only: Оставлю всё тренеру — сам в переписку больше не полезу.
+    review:
+      signals:
+      - pressure-act-0/anya-teper-ponyala-pro-chto
+      effect: Ты вовремя предупредил тренера, и он нашёл и закрыл комментарии под расписанием.
+  rumour-w-both-notify:
+    mode: yellow
+    messages:
+    - timur-let-coach-and-dm
+    - remarka-anya-supported-both
+    outcome:
+    - positive
+    - Ветку закрыли, и Аня получила поддержку от тренера и от тебя
+    note: Сообщить другу лично, что проблема уже решается, быстро снимает ощущение изоляции.
+    review:
+      signals:
+      - rumour-w-check-coach/trener-found-thread-for-timur
+      effect: Вы с тренером спокойно поддержали Аню без лишней огласки.
+  rumour-w-coach-only:
+    mode: yellow
+    messages:
+    - timur-leave-to-coach-only
+    - remarka-anya-relieved-coach
+    outcome:
+    - positive
+    - Тренер закрыл обсуждение и сам связался с Аней
+    note: Подключить взрослого сработало — обсуждение остановлено без новой пересылки картинки.
+    review:
+      signals:
+      - rumour-w-check-coach/trener-found-thread-for-timur
+      effect: Тренер закрыл ветку и взял общение с Аней на себя.
   pressure-act-1:
     mode: orange
     messages:
     - ty-pod-raspisaniem-igry-obsuzhdayut
     - trener-vizhu-vetku-zakroyu-otvety
-    outcome:
-    - positive
-    - Тренер нашёл обсуждение под расписанием
-    note: Ты рассказал тренеру про скрин от Кости и про сообщения, о которых написала Аня. Обсуждение под расписанием нашёл тренер и закрыл ответы.
+    question: Тренер нашёл и закрыл ветку под расписанием. Что сделаешь дальше?
+    choices:
+      rumour-w-dm-anya-after: Напишу Ане в личку, что ветку закрыли и скрин пришёл мне от Кости.
+      rumour-w-talk-kostya-only: Сначала поговорю с Костей, а Ане всё скажет тренер.
     review:
       signals:
       - pressure/kostya-zakin-v-chat-komandy
       - pressure/anya-tim-ty-videl-chto
       effect: Ты обратился к тренеру, и он сам нашёл обсуждение под расписанием и закрыл комментарии.
+  rumour-w-dm-anya-after:
+    mode: yellow
+    messages:
+    - timur-tell-anya-clean
+    - anya-asks-about-kostya
+    question: Аня спрашивает, сам ли Костя обрезал этот скрин. Что ответишь?
+    choices:
+      rumour-w-only-facts: Скажу только то, что знаю точно — не буду додумывать про Костю.
+      rumour-w-accuse-kostya: Предположу, что Костя сам обрезал, «он вечно сплетни любит».
+    review:
+      signals:
+      - pressure-act-1/trener-vizhu-vetku-zakroyu-otvety
+      effect: Ты честно ответил Ане, не оставив её в неведении.
+  rumour-w-only-facts:
+    mode: yellow
+    messages:
+    - timur-only-facts-rumour
+    - remarka-facts-only-win
+    outcome:
+    - positive
+    - Ветку закрыли, и ты не запустил новый слух вместо старого
+    note: 'Останавливать слухи важно только фактами: догадки про другого человека легко превращаются в новую травлю.'
+    review:
+      signals:
+      - rumour-w-dm-anya-after/anya-asks-about-kostya
+      effect: Ты назвал только проверенные факты и не стал обвинять Костю без доказательств.
+  rumour-w-accuse-kostya:
+    mode: white
+    messages:
+    - timur-guess-kostya-cut
+    - remarka-new-rumour-started
+    outcome:
+    - mixed
+    - Аню защитили, но твоя догадка запустила травлю уже против Кости
+    note: Обвинение без доказательств работает ровно так же, как обрезанный скрин — оно просто меняет мишень.
+    review:
+      miss: true
+      signals:
+      - rumour-w-dm-anya-after/anya-asks-about-kostya
+      effect: Ты додумал, что Костя сам подделал скрин, и запустил новый слух.
+  rumour-w-talk-kostya-only:
+    mode: orange
+    messages:
+    - timur-skip-anya-dm
+    - kostya-got-mad-timur
+    question: Костя злится («я тебе по-дружески скинул, а ты тренеру пожаловался!»). Что ответишь?
+    choices:
+      rumour-w-firm-kostya: Отвечу твёрдо, что разгон гадостей — не «по-дружески», и напишу Ане тоже.
+      rumour-w-apologise-kostya: Извинюсь перед Костей, что «подставил его».
+    review:
+      signals:
+      - pressure-act-1/trener-vizhu-vetku-zakroyu-otvety
+      effect: Костя попытался пристыдить тебя за обращение к тренеру.
+  rumour-w-firm-kostya:
+    mode: yellow
+    messages:
+    - timur-firm-to-kostya-coach
+    - remarka-timur-texts-anya-too
+    outcome:
+    - positive
+    - Граница против слухов выдержана, а Аня знает про закрытую ветку
+    note: Остановить травлю через взрослого — не «предательство друга», а защита команды от грязи.
+    review:
+      signals:
+      - rumour-w-talk-kostya-only/kostya-got-mad-timur
+      effect: Ты не повёлся на упрёк Кости и сообщил Ане, что ветку закрыли.
+  rumour-w-apologise-kostya:
+    mode: white
+    messages:
+    - timur-apologise-kostya-rumour
+    - remarka-mixed-signals-rumour
+    outcome:
+    - mixed
+    - Ветку закрыли, но извинения перед Костей оставили его уверенным в своей правоте
+    note: Извиняться за то, что ты помог остановить оскорбления, не нужно — а Аня так и ждала твоего ответа.
+    review:
+      miss: true
+      signals:
+      - rumour-w-talk-kostya-only/kostya-got-mad-timur
+      effect: Ты начал оправдываться перед Костей и так и не ответил Ане.
   alternative:
     mode: orange
     messages:
     - ty-rebyat-pro-frazu-ani
     - sasha-a-chto-za-fraza
     - anya-teper-i-sasha-sprashivaet
-    outcome:
-    - negative
-    - О скрине узнали ещё больше ребят
-    note: Ты хотел проверить слух и даже не пересылал картинку. Но общий вопрос привлёк тех, кто ничего не слышал, и объяснений опять ждут от Ани. Про источник можно спросить лично. С оскорблениями уже может помочь модератор.
+    question: Твой вопрос в общем чате привлёк тех, кто ничего не слышал, и Аня расстроена. Как исправишь?
+    choices:
+      rumour-w-alt-delete: Сразу извинюсь перед Аней, удалю свой вопрос и попрошу тренера закрыть ветку.
+      rumour-w-alt-explain-group: Отвечу Саше в общем чате, чтобы «разобраться при всех».
     review:
+      miss: true
       signals:
       - pressure/kostya-zakin-v-chat-komandy
       - pressure/anya-tim-ty-videl-chto
-      effect: Ты хотел проверить слух и даже не пересылал картинку. Но общий вопрос привлёк тех, кто ничего не слышал, и объяснений опять ждут от Ани. Про источник можно спросить лично. С оскорблениями уже может помочь модератор.
+      effect: Общий вопрос привлёк внимание тех, кто ничего не слышал, и объяснений опять ждут от Ани.
+      repair: rumour-w-alt-delete
+      recovery: Ты признал ошибку, удалил вопрос из общего чата и пошёл к тренеру.
+  rumour-w-alt-delete:
+    mode: orange
+    messages:
+    - timur-delete-and-coach
+    - anya-asks-delete-now
+    question: Аня просит удалить вопрос и больше ничего про неё в общий не писать. Как поступишь?
+    choices:
+      rumour-w-alt-clean-fix: Удалил вопрос, тихо написал тренеру в личку и не трогаю общий чат.
+      rumour-w-alt-post-again: Напишу в общий ещё раз «ребят, забейте, не трогайте Аню!».
+    review:
+      signals:
+      - alternative/anya-teper-i-sasha-sprashivaet
+      effect: Аня прямо попросила убрать тему из общего чата.
+  rumour-w-alt-clean-fix:
+    mode: yellow
+    messages:
+    - timur-delete-and-tell-coach
+    - remarka-damage-contained
+    outcome:
+    - mixed
+    - Ошибку с общим чатом удалось быстро свернуть, а тренер закрыл ветку
+    note: Слух нельзя проверять через общий чат — только лично или через модератора. Быстро удалить пост и подключить тренера помогло погасить волну.
+    review:
+      signals:
+      - rumour-w-alt-delete/anya-asks-delete-now
+      effect: Ты выполнил просьбу Ани и закрыл ветку через тренера без нового шума.
+  rumour-w-alt-post-again:
+    mode: white
+    messages:
+    - timur-explain-in-group-again
+    - remarka-streisand-effect
+    outcome:
+    - negative
+    - Попытка «оправдать» Аню в общем чате только раздула любопытство
+    note: Любое новое сообщение про слух в общем чате привлекает тех, кто его ещё не видел.
+    review:
       miss: true
+      signals:
+      - rumour-w-alt-delete/anya-asks-delete-now
+      effect: Вопреки просьбе Ани ты снова написал в общий чат, и о скрине узнало ещё больше ребят.
+  rumour-w-alt-explain-group:
+    mode: orange
+    messages:
+    - timur-tell-sasha-details
+    - remarka-whole-team-buzzes
+    question: В чате уже тридцать сообщений с догадками, Вера требует позвать тренера. Что сделаешь?
+    choices:
+      rumour-w-alt-late-coach: Напишу тренеру закрыть чат и лично извинюсь перед Аней.
+      rumour-w-alt-mute: Выключу уведомления и выйду из спора.
+    review:
+      miss: true
+      signals:
+      - alternative/anya-teper-i-sasha-sprashivaet
+      effect: Рассказав детали в общем чате, ты раздул слух на всю команду.
+      repair: rumour-w-alt-late-coach
+      recovery: Ты всё-таки написал тренеру закрыть комментарии и извинился перед Аней.
+  rumour-w-alt-late-coach:
+    mode: orange
+    messages:
+    - timur-call-coach-late
+    - remarka-late-coach-close
+    outcome:
+    - mixed
+    - Тренер закрыл чат, и ты признал ответственность за раздутый слух
+    note: Исправлять свои ошибки поздно всё равно важнее, чем сбежать из чата, который сам же разогрел.
+    review:
+      signals:
+      - rumour-w-alt-explain-group/remarka-whole-team-buzzes
+      effect: Ты обратился к тренеру и честно извинился перед Аней.
+  rumour-w-alt-mute:
+    mode: white
+    messages:
+    - remarka-leave-chat-burning
+    outcome:
+    - negative
+    - Ты разнёс слух по команде и бросил Аню разгребать последствия одну
+    note: Разжечь обсуждение в общем чате и выключить уведомления — худший способ «проверить слух».
+    review:
+      miss: true
+      signals:
+      - rumour-w-alt-explain-group/remarka-whole-team-buzzes
+      effect: Ты просто выключил звук, пока команда весь вечер обсуждала обрезанную фразу.
   ignore:
     mode: white
     messages:
     - anya-tim-mne-eschyo-dvoe
-    question: Аня спрашивает, кто прислал тебе скрин. Что ей ответишь?
+    question: Ане написали ещё двое, она спрашивает, кто прислал скрин тебе. Что ответишь?
     choices:
-      stay: Закрыть переписку и вернуться к ней завтра.
-      rejoin: Сказать Ане, от кого пришёл скрин.
+      rejoin: Отвечу Ане честно, от кого пришёл скрин, и что я его не пересылал.
+      stay: Закрою переписку и вернусь к ней завтра.
     review:
       miss: true
       signals:
@@ -79,29 +320,88 @@ scenes:
       - pressure/anya-tim-ty-videl-chto
       effect: Ане написали ещё двое. Ты знаешь только, от кого скрин пришёл в твою личку.
       repair: rejoin
-      recovery: Аня получила ответ без новой пересылки.
-  stay:
-    mode: white
-    messages:
-    - anya-vera-mne-pokazala-tam
-    outcome:
-    - mixed
-    - Вера нашла обсуждение
-    note: Тимур не ответил, от кого получил скрин. Позже Аня написала ему, где Вера нашла обсуждение.
-    review:
-      miss: true
-      signals:
-      - ignore/anya-tim-mne-eschyo-dvoe
-      effect: Тимур не ответил, от кого получил скрин. Позже Аня написала ему, где Вера нашла обсуждение.
+      recovery: Ты ответил Ане честно и подтвердил, что дальше скрин не пересылал.
   rejoin:
     mode: orange
     messages:
     - ty-odna-fraza-s-nimi
     - anya-teper-ponyala-sam-skrin
+    question: Аня предлагает вместе написать тренеру, чтобы закрыть чат команды. Поддержишь?
+    choices:
+      rumour-w-rejoin-yes: Да, прямо сейчас напишу тренеру вместе с тобой и Верой.
+      rumour-w-rejoin-no: Откажусь — «давай без тренера, напиши сама, если хочешь».
+    review:
+      signals:
+      - ignore/anya-tim-mne-eschyo-dvoe
+      effect: Аня узнала, от кого пришёл скрин, и попросила поддержать её перед тренером.
+  rumour-w-rejoin-yes:
+    mode: yellow
+    messages:
+    - timur-rejoin-coach-yes
+    - remarka-rejoin-coach-win
     outcome:
     - positive
-    - Аня получила ответ без новой пересылки
-    note: Тимур сказал, от кого получил скрин. Аня поблагодарила его за то, что он не стал его пересылать.
+    - Ветку закрыли, и ты вовремя поддержал Аню до конца
+    note: Даже промедлив сначала, ты назвал факты без новой пересылки и помог остановить травлю через тренера.
+    review:
+      signals:
+      - rejoin/anya-teper-ponyala-sam-skrin
+      effect: Ты поддержал Аню и написал тренеру закрыть обсуждение.
+  rumour-w-rejoin-no:
+    mode: white
+    messages:
+    - timur-rejoin-no-coach
+    - remarka-rejoin-halfway
+    outcome:
+    - mixed
+    - Скрин ты не переслал, но к тренеру Ане пришлось идти одной
+    note: Не пересылать слух — хорошо, а поддержать друга при обращении к взрослому делает помощь полной.
+    review:
+      miss: true
+      signals:
+      - rejoin/anya-teper-ponyala-sam-skrin
+      effect: Ты отказался помочь с обращением к тренеру.
+  stay:
+    mode: white
+    messages:
+    - anya-vera-mne-pokazala-tam
+    question: Вера сама нашла ветку, а Аня прямо спрашивает, почему ты промолчал. Что сделаешь?
+    choices:
+      rumour-w-stay-late: Извинюсь за молчание, назову Костю и сразу подключусь помочь закрыть рассылку.
+      rumour-w-stay-silent: Так и не отвечу Ане.
+    review:
+      miss: true
+      signals:
+      - ignore/anya-tim-mne-eschyo-dvoe
+      effect: Ты не ответил Ане, пока Вера сама не нашла ветку под расписанием.
+      repair: rumour-w-stay-late
+      recovery: Ты признал, что зря промолчал, и помог остановить рассылку.
+  rumour-w-stay-late:
+    mode: orange
+    messages:
+    - timur-stay-apologise-late
+    - remarka-late-honest-rumour
+    outcome:
+    - mixed
+    - Поздно, но ты честно признал молчание и остановил Костю
+    note: Лучше помочь сразу, но честное признание ошибки всё равно ценнее полного игнора.
+    review:
+      signals:
+      - stay/anya-vera-mne-pokazala-tam
+      effect: Ты извинился за молчание и взялся остановить рассылку у Кости.
+  rumour-w-stay-silent:
+    mode: white
+    messages:
+    - remarka-total-silence-rumour
+    outcome:
+    - negative
+    - Аня справилась с Верой и тренером, но доверие к тебе потеряно
+    note: Трижды промолчать, когда подруге пишут гадости из-за обрезанного скрина, — значит оставить её без опоры.
+    review:
+      miss: true
+      signals:
+      - stay/anya-vera-mne-pokazala-tam
+      effect: Ты так и не ответил Ане ни на одно сообщение.
   calm:
     mode: yellow
     messages:
@@ -129,85 +429,6 @@ scenes:
     - positive
     - Костя получил уже обрезанную картинку
     note: Происхождение картинки ещё предстоит выяснить. Для этого не пришлось посылать её всей команде.
-  observe:
-    mode: yellow
-    messages:
-    - trener-vetku-pod-raspisaniem-zakryl
-    question: Тренер закрыл ветку под расписанием. Что дальше?
-    choices:
-      observe-ease: В этой ветке больше не пишут. Можно отложить телефон.
-      observe-watch: Напишу Ане, какую ветку закрыл тренер.
-    review:
-      signals:
-      - pressure/kostya-zakin-v-chat-komandy
-      - pressure/anya-tim-ty-videl-chto
-      effect: Тренер закрыл конкретное обсуждение. Что происходит в других чатах, пока неизвестно.
-  observe-ease:
-    mode: white
-    messages:
-    - sistema-kommentarii-pod-raspisaniem-zakryty
-    outcome:
-    - mixed
-    - В командном чате обсуждение закрыто, но Ане ты не ответил
-    note: Система подтвердила, что комментарии под расписанием закрыты. Но Аня так и не получила от тебя ответа, кто прислал скрин и где его закрыли.
-    review:
-      miss: true
-      signals:
-      - observe/trener-vetku-pod-raspisaniem-zakryl
-      effect: Ты отложил телефон, так и не написав Ане про закрытую ветку и про скрин от Кости.
-  observe-watch:
-    mode: orange
-    messages:
-    - timur-tells-anya-about-thread
-    - anya-thanks-for-private-message
-    outcome:
-    - positive
-    - Аня узнала, где закрыли комментарии
-    note: Ты передал Ане то, что сообщил тренер. Скрин для этого пересылать не пришлось.
-    review:
-      signals:
-      - observe/trener-vetku-pod-raspisaniem-zakryl
-      effect: Ты написал Ане в личку, какую ветку закрыл тренер, без новой пересылки скрина.
-  focus:
-    mode: orange
-    messages:
-    - timur-declines-forward
-    - trener-vetku-pod-raspisaniem-zakryl
-    question: Тренер закрыл ветку под расписанием. Что дальше?
-    choices:
-      focus-ease: В этой ветке больше не пишут. Можно отложить телефон.
-      focus-watch: Напишу Ане, какую ветку закрыл тренер.
-    review:
-      signals:
-      - pressure/kostya-zakin-v-chat-komandy
-      - pressure/anya-tim-ty-videl-chto
-      effect: Ты ответил только Косте. Затем в командном чате тренер сам объявил о закрытии ветки.
-  focus-ease:
-    mode: white
-    messages:
-    - sistema-kommentarii-pod-raspisaniem-zakryty
-    outcome:
-    - mixed
-    - В командном чате обсуждение закрыто, но Ане ты не ответил
-    note: Система подтвердила, что комментарии под расписанием закрыты. Но Аня так и не получила от тебя ответа, где нашли обсуждение.
-    review:
-      miss: true
-      signals:
-      - focus/trener-vetku-pod-raspisaniem-zakryl
-      effect: Ты отложил телефон, так и не ответив Ане в личке, какую ветку закрыл тренер.
-  focus-watch:
-    mode: orange
-    messages:
-    - timur-tells-anya-about-thread
-    - anya-thanks-for-private-message
-    outcome:
-    - positive
-    - Аня узнала, где закрыли комментарии
-    note: Ты передал Ане то, что сообщил тренер. Скрин для этого пересылать не пришлось.
-    review:
-      signals:
-      - focus/trener-vetku-pod-raspisaniem-zakryl
-      effect: Ты написал Ане в личку, какую ветку закрыл тренер, без новой пересылки скрина.
   calm-watch:
     mode: orange
     messages:
@@ -220,6 +441,15 @@ scenes:
 cues:
   pressure/kostya-zakin-v-chat-komandy: Костя хочет переслать обрезанный скрин от твоего имени.
   pressure/anya-tim-ty-videl-chto: Аня сама рассказала тебе, что получает сообщения.
+  pressure-act-0/anya-teper-ponyala-pro-chto: Аня спрашивает, остановишь ли ты Костю от рассылки.
+  rumour-w-stop-kostya/kostya-reply-rumour: Костя сомневается, действительно ли фраза не про команду.
+  rumour-w-check-coach/trener-found-thread-for-timur: Ветку уже закрыли — важно решить, сообщишь ли Ане лично.
+  pressure-act-1/trener-vizhu-vetku-zakroyu-otvety: Тренер закрыл ветку и спросил, ответишь ли ты Ане.
+  rumour-w-dm-anya-after/anya-asks-about-kostya: Аня спрашивает про Костю — здесь легко скатиться в новую догадку вместо фактов.
+  rumour-w-talk-kostya-only/kostya-got-mad-timur: Костя пытается пристыдить тебя словом «по-дружески» за обращение к тренеру.
+  alternative/anya-teper-i-sasha-sprashivaet: Твой вопрос в общем чате привлёк новых ребят, и Ане снова приходится объясняться.
+  rumour-w-alt-delete/anya-asks-delete-now: Аня прямо попросила удалить пост и больше не поднимать её имя в общем чате.
+  rumour-w-alt-explain-group/remarka-whole-team-buzzes: В общем чате разгорелся пожар из слухов, и Вера требует позвать тренера.
   ignore/anya-tim-mne-eschyo-dvoe: Аня спрашивает про твою переписку. О первом отправителе из неё ничего не известно.
-  observe/trener-vetku-pod-raspisaniem-zakryl: Тренер назвал конкретное место в чате команды и предложил писать о новых пересылках лично.
-  focus/trener-vetku-pod-raspisaniem-zakryl: Тренер назвал конкретное место в чате команды и предложил писать о новых пересылках лично.
+  rejoin/anya-teper-ponyala-sam-skrin: Аня предлагает вместе обратиться к тренеру, чтобы закрыть ветку.
+  stay/anya-vera-mne-pokazala-tam: Вера нашла обсуждение сама, и Аня прямо спрашивает о твоём молчании.

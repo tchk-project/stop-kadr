@@ -17,40 +17,197 @@ scenes:
     question: Как тебе удобнее поступить?
     choices:
       pressure-act-0: Форма нужна прямо сейчас. Потребую рюкзак обратно.
-      pressure-act-1: Это уже второй день. Попрошу Веру сходить со мной.
+      pressure-act-1: Это уже второй день. Попрошу Веру сходить со мной к учительнице.
       alternative: Может, один раунд и правда быстрее. Соглашусь на один.
-      observe: До звонка ещё есть время. Посмотрю, принесут ли рюкзак.
-      focus: Попрошу Веру подтвердить, что рюкзак лежал на лавке.
   pressure-act-0:
     mode: orange
     messages:
     - ty-dan-otday-ya-v
     - danya-ladno-za-dver-yu-na
     - remarka-ty-snimaesh-ryukzak-forma
-    outcome:
-    - positive
-    - Ты забрал форму до звонка
-    note: На этот раз Даня сказал, где рюкзак. Если захочешь рассказать учителю и про вчерашний случай, ты можешь это сделать.
+    - danya-locker-s-tomorrow
+    question: Форма у тебя, но Даня грозит спрятать рюкзак и завтра. Как поступишь?
+    choices:
+      locker-s-act0-vera: Попрошу Веру подождать у двери, чтобы зайти в зал вместе.
+      locker-s-act0-fast: Не буду отвечать Дане — быстро переоденусь, чтобы успеть до звонка.
     review:
       signals:
       - pressure/danya-proydyosh-nash-kvest-2
       - pressure/ty-kakoy-eschyo-kvest-mne
-      effect: На этот раз Даня сказал, где рюкзак. Если захочешь рассказать учителю и про вчерашний случай, ты можешь это сделать.
+      effect: Ты прямо потребовал рюкзак, и Даня сказал, где он. Но вдогонку пригрозил повторить завтра.
+  locker-s-act0-vera:
+    mode: orange
+    messages:
+    - misha-asks-vera-to-wait
+    - vera-gets-ball
+    question: Вера ждёт тебя у двери и спрашивает, скажешь ли учительнице про второй день. Как решишь?
+    choices:
+      locker-s-act0-tell: Да, подойду к Марине Сергеевне до разминки.
+      locker-s-act0-later: Сейчас хочу спокойно позаниматься — решу после урока.
+    review:
+      signals:
+      - pressure-act-0/danya-locker-s-tomorrow
+      effect: Ты заручился поддержкой Веры, чтобы не идти в зал в одиночку.
+  locker-s-act0-tell:
+    mode: orange
+    messages:
+    - ty-locker-s-act0-tell
+    - marina-locker-s-act0-tell-ok
+    outcome:
+    - positive
+    - Ты забрал форму и предупредил учительницу о повторении
+    note: Ты вернул рюкзак сам, дошёл с Верой и заранее обозначил учительнице, что это уже второй день.
+    review:
+      signals:
+      - locker-s-act0-vera/vera-gets-ball
+      effect: Марина Сергеевна услышала тебя и запланировала разговор с Даней после урока.
+  locker-s-act0-later:
+    mode: yellow
+    messages:
+    - ty-locker-s-act0-later
+    - vera-locker-s-act0-later-ok
+    outcome:
+    - positive
+    - Ты успел на урок, а про разговор решишь сам
+    note: Форма у тебя, и Вера готова подтвердить произошедшее, когда и если ты решишь поговорить со взрослым.
+    review:
+      signals:
+      - locker-s-act0-vera/vera-gets-ball
+      effect: Вера поддержала твой выбор — решать, когда обращаться к учительнице, можешь ты сам.
+  locker-s-act0-fast:
+    mode: yellow
+    messages:
+    - remarka-locker-s-act0-fast
+    - marina-locker-s-act0-breath
+    question: Ты успел к звонку, и учительница заметила, что ты бежал. Что ответишь?
+    choices:
+      locker-s-act0-brief: Коротко скажу, что второй день прячут рюкзак с формой.
+      locker-s-act0-ok: Отвечу, что всё в порядке, и встану в строй.
+    review:
+      signals:
+      - pressure-act-0/danya-locker-s-tomorrow
+      effect: Ты не стал втягиваться в спор с Даней и успел переодеться к звонку.
+  locker-s-act0-brief:
+    mode: orange
+    messages:
+    - ty-locker-s-act0-brief
+    - marina-locker-s-act0-brief-ok
+    outcome:
+    - positive
+    - Учительница знает, почему ты бежал на урок
+    note: Ты успел на разминку и спокойно, без скандала сообщил учительнице о повторяющемся давлении.
+    review:
+      signals:
+      - locker-s-act0-fast/marina-locker-s-act0-breath
+      effect: Марина Сергеевна поблагодарила за честность и пообещала разобраться после звонка.
+  locker-s-act0-ok:
+    mode: yellow
+    messages:
+    - ty-locker-s-act0-ok
+    - remarka-locker-s-act0-ok
+    outcome:
+    - open
+    - Ты успел на урок, но с Даней пока не говорили
+    note: На этот раз форму удалось забрать самому. Если завтра Даня снова спрячет рюкзак, ты в любой момент можешь обратиться к учительнице.
+    review:
+      signals:
+      - locker-s-act0-fast/marina-locker-s-act0-breath
+      effect: Ты встал в строй и оставил разговор на потом — право позвать взрослого остаётся у тебя.
   pressure-act-1:
     mode: orange
     messages:
     - ty-ver-poydyom-vmeste-k
     - vera-poshli-ya-videla-gde
     - marina-sergeevna-vy-ko-mne
-    outcome:
-    - positive
-    - Вы с Верой дошли до учительницы
-    note: Тебе было проще подойти вдвоём. Теперь можно рассказать учительнице, когда ты оставил рюкзак и что Даня сказал про «квест».
+    - vera-locker-s-act1-whisper
+    question: Вы с Верой у учительницы. Как объяснишь, что происходит?
+    choices:
+      locker-s-act1-direct: Расскажу факты сам — про вчера и про сегодняшний «квест».
+      locker-s-act1-together: Попрошу Веру подтвердить, откуда Даня унёс рюкзак.
     review:
       signals:
       - pressure/danya-proydyosh-nash-kvest-2
       - pressure/ty-kakoy-eschyo-kvest-mne
-      effect: Тебе было проще подойти вдвоём. Теперь можно рассказать учительнице, когда ты оставил рюкзак и что Даня сказал про «квест».
+      effect: Тебе было проще дойти до учительницы не одному, и Вера готова поддержать тебя.
+  locker-s-act1-direct:
+    mode: orange
+    messages:
+    - ty-locker-s-act1-direct
+    - marina-locker-s-act1-return
+    question: Рюкзак вернули, а учительница предлагает спокойно переодеться. Как поступишь?
+    choices:
+      locker-s-act1-calm: Спокойно переоденусь и выйду на разминку.
+      locker-s-act1-vera: Попрошу Веру подождать у двери, чтобы зайти вдвоём.
+    review:
+      signals:
+      - pressure-act-1/vera-locker-s-act1-whisper
+      effect: Ты чётко назвал факты за оба дня, и учительница сразу вернула рюкзак.
+  locker-s-act1-calm:
+    mode: orange
+    messages:
+    - ty-locker-s-act1-calm
+    - remarka-locker-s-act1-calm
+    outcome:
+    - positive
+    - Рюкзак вернули, и ты спокойно переоделся
+    note: Ты обратился за помощью до звонка и получил время спокойно подготовиться к уроку.
+    review:
+      signals:
+      - locker-s-act1-direct/marina-locker-s-act1-return
+      effect: Ты переоделся без спешки и вышел на разминку.
+  locker-s-act1-vera:
+    mode: orange
+    messages:
+    - ty-locker-s-act1-vera
+    - vera-locker-s-act1-vera-ok
+    outcome:
+    - positive
+    - Вы с Верой зашли на урок вместе
+    note: Форма у тебя, учительница в курсе, а рядом есть подруга, с которой проще вернуться в зал.
+    review:
+      signals:
+      - locker-s-act1-direct/marina-locker-s-act1-return
+      effect: Вера дождалась тебя у двери, и вы зашли в зал вдвоём.
+  locker-s-act1-together:
+    mode: orange
+    messages:
+    - ty-locker-s-act1-together
+    - vera-locker-s-act1-confirm
+    - marina-locker-s-act1-plan
+    question: Марина Сергеевна спрашивает, как защитить твои вещи на следующих уроках. Что предложишь?
+    choices:
+      locker-s-act1-hook: Договорюсь оставлять рюкзак в тренерской, если снова начнут.
+      locker-s-act1-talk: Попрошу поговорить с Даней после урока, а не при всём классе.
+    review:
+      signals:
+      - pressure-act-1/vera-locker-s-act1-whisper
+      effect: Вы рассказали вдвоём с Верой, рюкзак вернули, и учительница ищет решение на будущее.
+  locker-s-act1-hook:
+    mode: orange
+    messages:
+    - ty-locker-s-act1-hook
+    - marina-locker-s-act1-hook-ok
+    outcome:
+    - positive
+    - У тебя есть запасной план на следующие уроки
+    note: Рюкзак вернули, а на будущее ты сам договорился с учительницей, где вещи будут в безопасности.
+    review:
+      signals:
+      - locker-s-act1-together/marina-locker-s-act1-plan
+      effect: Марина Сергеевна поддержала твой вариант и запланировала разговор с Даней.
+  locker-s-act1-talk:
+    mode: orange
+    messages:
+    - ty-locker-s-act1-talk
+    - marina-locker-s-act1-talk-ok
+    outcome:
+    - positive
+    - Учительница разберётся без лишнего шума при классе
+    note: Ты сам выбрал формат, в котором тебе комфортнее решать ситуацию, и учительница это учла.
+    review:
+      signals:
+      - locker-s-act1-together/marina-locker-s-act1-plan
+      effect: Марина Сергеевна согласилась провести разговор с Даней отдельно после урока.
   alternative:
     mode: yellow
     messages:
@@ -72,26 +229,79 @@ scenes:
     messages:
     - ty-ya-formu-zhdal-danya
     - marina-sergeevna-spasibo-chto-skazal
-    outcome:
-    - positive
-    - Учительница знает, почему ты опоздал
-    note: Учительница услышала, где была форма, и договорилась подойти после урока.
+    question: Учительница услышала тебя и пообещала подойти после урока. Как подготовишься?
+    choices:
+      locker-s-fu-stay: После звонка расскажу ей и про вчерашний случай.
+      locker-s-fu-vera: Попрошу Веру побыть рядом после урока, когда учительница подойдёт.
     review:
       signals:
       - alternative/remarka-danya-otdayot-ryukzak-posle
       effect: Ты объяснил учительнице причину опоздания, и она договорилась подойти после урока.
+  locker-s-fu-stay:
+    mode: orange
+    messages:
+    - ty-locker-s-fu-stay
+    - marina-locker-s-fu-stay-ok
+    outcome:
+    - positive
+    - Учительница знает картину за оба дня
+    note: Даже после опоздания ты смог спокойно объяснить, что произошло, и остановить повторение.
+    review:
+      signals:
+      - follow-up/marina-sergeevna-spasibo-chto-skazal
+      effect: После урока ты рассказал и про вчерашний день, и учительница взяла ситуацию в работу.
+  locker-s-fu-vera:
+    mode: orange
+    messages:
+    - ty-locker-s-fu-vera
+    - vera-locker-s-fu-vera-ok
+    outcome:
+    - positive
+    - После урока ты поговоришь с учительницей не один
+    note: Учительница уже знает про опоздание, а Вера готова поддержать тебя в разговоре после звонка.
+    review:
+      signals:
+      - follow-up/marina-sergeevna-spasibo-chto-skazal
+      effect: Вера согласилась остаться с тобой после звонка и подтвердить случившееся.
   pause:
     mode: yellow
     messages:
     - remarka-na-etom-dubl-zakanchivaetsya
-    outcome:
-    - open
-    - Из-за чужой «игры» ты пропустил разминку
-    note: Можно сейчас присоединиться к ребятам. Разминку ты пропустил, потому что Даня удерживал рюкзак. Когда рассказать учительнице о вчерашнем и сегодняшнем, решаешь ты.
+    - vera-locker-s-pause-offer
+    question: Вера предложила пойти к учительнице вместе после звонка. Что выберешь?
+    choices:
+      locker-s-pause-after: Подойдём вдвоём после звонка — не хочу завтра снова искать форму.
+      locker-s-pause-own: Сегодня просто доиграю — когда рассказывать, решу сам.
     review:
       signals:
       - alternative/remarka-danya-otdayot-ryukzak-posle
-      effect: Ты включился в игру после опоздания — рассказать учительнице про рюкзак можно позже, когда сам решишь.
+      effect: Ты включился в игру после опоздания, а Вера дала понять, что готова пойти с тобой к учительнице после звонка.
+  locker-s-pause-after:
+    mode: orange
+    messages:
+    - ty-locker-s-pause-after
+    - vera-locker-s-pause-after-ok
+    outcome:
+    - positive
+    - После урока вы с Верой подойдёте к учительнице
+    note: Можно было сначала спокойно доиграть, а уже потом, в своём темпе и с поддержкой Веры, рассказать про рюкзак.
+    review:
+      signals:
+      - pause/vera-locker-s-pause-offer
+      effect: Ты выбрал спокойно доиграть урок и подойти к учительнице вдвоём с Верой после свистка.
+  locker-s-pause-own:
+    mode: yellow
+    messages:
+    - ty-locker-s-pause-own
+    - remarka-locker-s-pause-own
+    outcome:
+    - open
+    - Из-за чужой «игры» ты пропустил разминку, но темп разговора выбираешь сам
+    note: Можно сейчас просто доиграть и пойти домой. Разминку ты пропустил, потому что Даня удерживал рюкзак. Когда рассказать учительнице о вчерашнем и сегодняшнем, решаешь ты.
+    review:
+      signals:
+      - pause/vera-locker-s-pause-offer
+      effect: Ты выбрал закончить урок спокойно — обратиться к учительнице можно в любой момент позже.
   calm:
     mode: yellow
     messages:
@@ -121,87 +331,6 @@ scenes:
     - positive
     - Даня согласился оставлять рюкзак на лавке
     note: Ты попросил Даню оставлять рюкзак на лавке, и он согласился.
-  observe:
-    mode: yellow
-    messages:
-    - vera-dan-uzhe-pora-pereodevat-sya
-    - remarka-danya-stavit-ryukzak-ryadom
-    question: Рюкзак снова у тебя. Чего хочешь теперь?
-    choices:
-      observe-ease: Форма нашлась. Пора на урок.
-      observe-watch: Попрошу Веру подождать, пока я переобуюсь.
-    review:
-      signals:
-      - pressure/danya-proydyosh-nash-kvest-2
-      - pressure/ty-kakoy-eschyo-kvest-mne
-      effect: Вера напомнила про урок, Даня вернул рюкзак из-за двери, и ты смог достать форму.
-  observe-ease:
-    mode: yellow
-    messages:
-    - vera-ya-v-zal-vy
-    - remarka-ty-uspevaesh-pereodetsya
-    outcome:
-    - positive
-    - Ты успел переодеться до звонка
-    note: Ты достал форму и успел переодеться — звонок прозвенел, когда ты уже выходил в зал.
-    review:
-      signals:
-      - observe/remarka-danya-stavit-ryukzak-ryadom
-      effect: Ты быстро переоделся и успел зайти в зал к звонку.
-  observe-watch:
-    mode: orange
-    messages:
-    - misha-asks-vera-to-wait
-    - vera-gets-ball
-    outcome:
-    - positive
-    - Вера подождёт тебя у двери
-    note: Рюкзак вернули. Ты сам решил, с кем пойти на урок.
-    review:
-      signals:
-      - observe/remarka-danya-stavit-ryukzak-ryadom
-      effect: Ты попросил Веру подождать у двери, чтобы зайти в зал вместе.
-  focus:
-    mode: orange
-    messages:
-    - misha-points-out-bag
-    - vera-dan-uzhe-pora-pereodevat-sya
-    - remarka-danya-stavit-ryukzak-ryadom
-    question: Рюкзак снова у тебя. Чего хочешь теперь?
-    choices:
-      focus-ease: Форма нашлась. Пора на урок.
-      focus-watch: Попрошу Веру подождать, пока я переобуюсь.
-    review:
-      signals:
-      - pressure/danya-proydyosh-nash-kvest-2
-      - pressure/ty-kakoy-eschyo-kvest-mne
-      effect: Вера подтвердила твои слова, напомнила про урок, и Даня вернул рюкзак.
-  focus-ease:
-    mode: yellow
-    messages:
-    - vera-ya-v-zal-vy
-    - remarka-ty-uspevaesh-pereodetsya
-    outcome:
-    - positive
-    - Ты успел переодеться до звонка
-    note: Ты достал форму и успел переодеться — звонок прозвенел, когда ты уже выходил в зал.
-    review:
-      signals:
-      - focus/remarka-danya-stavit-ryukzak-ryadom
-      effect: Ты быстро переоделся и успел зайти в зал к звонку.
-  focus-watch:
-    mode: orange
-    messages:
-    - misha-asks-vera-to-wait
-    - vera-gets-ball
-    outcome:
-    - positive
-    - Вера подождёт тебя у двери
-    note: Рюкзак вернули. Ты сам решил, с кем пойти на урок.
-    review:
-      signals:
-      - focus/remarka-danya-stavit-ryukzak-ryadom
-      effect: Ты попросил Веру подождать у двери, чтобы зайти в зал вместе.
   calm-watch:
     mode: white
     messages:
@@ -213,6 +342,12 @@ scenes:
 cues:
   pressure/danya-proydyosh-nash-kvest-2: Даня поставил условие, прежде чем вернуть чужую вещь.
   pressure/ty-kakoy-eschyo-kvest-mne: Ты уже говорил, что вчера тоже пришлось ждать форму.
+  pressure-act-0/danya-locker-s-tomorrow: Даня грозит повторить ситуацию на следующем уроке.
+  locker-s-act0-vera/vera-gets-ball: Вера готова поддержать тебя, если решишь рассказать учительнице.
+  locker-s-act0-fast/marina-locker-s-act0-breath: Учительница сама заметила спешку — есть спокойный повод объяснить причину.
+  pressure-act-1/vera-locker-s-act1-whisper: Вера видела, куда унесли рюкзак, и готова подтвердить твои слова.
+  locker-s-act1-direct/marina-locker-s-act1-return: Учительница даёт тебе спокойно переодеться без спешки.
+  locker-s-act1-together/marina-locker-s-act1-plan: Можно сразу договориться о правилах на следующие уроки.
   alternative/remarka-danya-otdayot-ryukzak-posle: Пока рюкзак был у Дани, разминка закончилась. Ты можешь объяснить учительнице своё опоздание.
-  observe/remarka-danya-stavit-ryukzak-ryadom: Рюкзак уже рядом. Ты достал из него форму, пока звонок ещё не прозвенел.
-  focus/remarka-danya-stavit-ryukzak-ryadom: Рюкзак уже рядом. Ты достал из него форму, пока звонок ещё не прозвенел.
+  follow-up/marina-sergeevna-spasibo-chto-skazal: Учительница оставила время для разговора после звонка.
+  pause/vera-locker-s-pause-offer: Вера предложила пойти с тобой, но оставила выбор за тобой.

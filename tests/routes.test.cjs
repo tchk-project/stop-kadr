@@ -20,24 +20,8 @@ function assertVisibleCue(story,cues,path,stop,ref) {
   }
 }
 for (const id of ids) for (const role of ['witness','self']) {
-  test(id+' / '+role+' — both takes, all endings, visible signals and retry points',() => {
+  test(id+' / '+role+' — both takes, all endings, 3+ decision steps, visible signals and retry points',() => {
     const {story,cues,decisions} = build(id,role);
-    if (story.observe && story.focus) {
-      // During a physical threat, both ways out respond to the same immediate danger.
-      const sameThreat = id === 'stairs' || (id === 'dance' && role === 'self');
-      const comparison = sameThreat ? 'alternative' : 'observe';
-      assert.notEqual(story[comparison].mode,story.focus.mode);
-      if (sameThreat) assert.equal(story.observe.mode,story.focus.mode);
-      const dialogue = lines => lines.map(({parts,speaker,media})=>[speaker,parts?.text,media?.src]);
-      assert.notEqual(decisions.observe.effect,decisions.focus.effect);
-      for (const key of ['observe','focus']) {
-        const ease = dialogue(story[key+'-ease'].lines);
-        const watch = dialogue(story[key+'-watch'].lines);
-        assert.notDeepEqual(ease,watch);
-        assert.notEqual(story[key+'-ease'].outcome[1],story[key+'-watch'].outcome[1]);
-        assert.ok(decisions[key].signals.length);
-      }
-    }
     const seen = new Set();
     const endings = new Set();
     function walk(key, path) {
@@ -54,6 +38,8 @@ for (const id of ids) for (const role of ['witness','self']) {
         endings.add(path[1]);
         assert.ok(data.note && data.outcome[1]);
         if (path[1] === 'pressure') {
+          const decisionSteps = path.slice(1, -1).filter(step => story[step].links.length >= 2);
+          assert.ok(decisionSteps.length >= 3, `${id}/${role}/${key} has only ${decisionSteps.length} real decision steps`);
           const review = stops(path,story,decisions);
           assert.ok(review.length);
           for (const stop of review) {
@@ -125,6 +111,8 @@ for (const id of medicalIds) for (const role of ['witness','self']) {
         visit(next,[...path,next]);
       }
       if (!node.outcome || path.includes('calm')) return;
+      const decisionSteps = path.slice(1, -1).filter(step => story[step].links.length >= 2);
+      assert.ok(decisionSteps.length >= 3, `${id}/${role}/${key} has only ${decisionSteps.length} real decision steps`);
       assert.ok(path.some(k=>['call','delegate','call-now'].includes(k)));
       assert.match(node.note,/103 или 112/);
       for(const stop of stops(path,story,decisions)) {

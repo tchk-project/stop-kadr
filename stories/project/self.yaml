@@ -17,11 +17,9 @@ scenes:
     continuation: true
     question: Защита вот-вот начнётся. Чего хочешь ты?
     choices:
-      alternative: Может, файла для сдачи хватит. Сейчас соглашусь начать.
       pressure-act-0: Меня всё ещё нет на титульном. Попрошу Леру подождать.
       pressure-act-1: Мои подписи под графиками уже есть. Покажу учительнице.
-      observe: Может, Миша успеет до показа. Посмотрю на экран.
-      focus: Напишу Ане, чтобы придержала выход, пока Миша не вернёт имя.
+      alternative: Может, файла для сдачи хватит. Сейчас соглашусь начать.
   pressure-act-0:
     mode: orange
     messages:
@@ -29,30 +27,187 @@ scenes:
     - lera-u-menya-poka-zastavka
     - misha-gotovo-tim-vot-teper
     - ty-teper-est-ler-mozhno
-    outcome:
-    - positive
-    - Лера дождалась файла с твоим именем
-    note: На экране класса пока заставка. В присланном файле ты увидел своё имя и сказал Лере, что его можно открывать.
+    - anya-project-s-act0-ask
+    question: На экране класса пока заставка, а в присланном файле твоё имя уже есть. Как поступишь с выступлением?
+    choices:
+      project-s-act0-share: Выйду показать второй график сам, а первый возьмёт Аня.
+      project-s-act0-seat: Попрошу Аню озвучить оба графика, а я подскажу из зала.
     review:
       signals:
       - start/ty-a-grafiki-ya-vsyo
       - pressure/misha-ler-otkryvay-chto-skinul
-      effect: На экране класса пока заставка. В присланном файле ты увидел своё имя и сказал Лере, что его можно открывать.
+      effect: Лера придержала экран на заставке, и Миша успел прислать файл с твоим именем.
+  project-s-act0-share:
+    mode: orange
+    messages:
+    - ty-project-s-act0-share
+    - remarka-project-s-act0-usb
+    question: Защита прошла спокойно, а Миша копирует файл на флешку для сдачи. Что сделаешь?
+    choices:
+      project-s-act0-check: Попрошу скинуть сданную версию, чтобы сверить титульный.
+      project-s-act0-done: Закрою тетрадь — на экране имя уже видели, мне достаточно.
+    review:
+      signals:
+      - pressure-act-0/anya-project-s-act0-ask
+      effect: Вы с Аней разделили выступление так, как удобно тебе.
+  project-s-act0-check:
+    mode: orange
+    messages:
+    - timur-asks-for-submission
+    - misha-sends-submission
+    - timur-checks-title
+    outcome:
+    - positive
+    - Твоё имя есть и на экране класса, и в сданной работе
+    note: На экране класса пока заставка держалась, ты проверил присланный файл, а после урока убедился, что та же версия ушла в сдачу.
+    review:
+      signals:
+      - project-s-act0-share/remarka-project-s-act0-usb
+      effect: Ты открыл сданную презентацию и убедился, что все три имени на первом слайде.
+  project-s-act0-done:
+    mode: yellow
+    messages:
+    - remarka-project-s-act0-done
+    outcome:
+    - positive
+    - Класс увидел твоё имя, и ты рассказал свой график
+    note: На экране класса пока заставка не сменилась, ты настоял на присланном файле с твоим именем и спокойно выступил.
+    review:
+      signals:
+      - project-s-act0-share/remarka-project-s-act0-usb
+      effect: Защита завершилась спокойно — ты сам выбрал свою часть выступления.
+  project-s-act0-seat:
+    mode: orange
+    messages:
+    - ty-project-s-act0-seat
+    - marina-project-s-act0-q
+    question: Марина Сергеевна спросила про цифру из твоего графика. Как ответишь?
+    choices:
+      project-s-act0-answer: Отвечу прямо с места, как я собирал данные.
+      project-s-act0-nod: Тихо подскажу Ане, где эта строка в заметках к слайду.
+    review:
+      signals:
+      - pressure-act-0/anya-project-s-act0-ask
+      effect: Ты остался автором, не выходя к доске — Аня взяла озвучку на себя.
+  project-s-act0-answer:
+    mode: orange
+    messages:
+    - ty-project-s-act0-answer
+    - marina-project-s-act0-answer-ok
+    outcome:
+    - positive
+    - Авторство подтверждено, и ты спокойно ответил с места
+    note: На экране класса пока заставка держалась, ты получил присланный файл со своим именем, а отвечать смог в удобном для себя формате.
+    review:
+      signals:
+      - project-s-act0-seat/marina-project-s-act0-q
+      effect: Ты спокойно пояснил расчёт с места, и учительница отметила твою работу.
+  project-s-act0-nod:
+    mode: yellow
+    messages:
+    - remarka-project-s-act0-nod
+    outcome:
+    - positive
+    - Команда ответила на вопрос, а ты остался на месте
+    note: На экране класса пока заставка ещё висела, присланный файл обновили, и ты участвовал в защите в том темпе, который выбрал сам.
+    review:
+      signals:
+      - project-s-act0-seat/marina-project-s-act0-q
+      effect: Ты поддержал Аню с места, не выходя к доске.
   pressure-act-1:
     mode: orange
     messages:
     - ty-marina-sergeevna-eto-moi
     - marina-sergeevna-konechno-ty-hochesh
     - ty-v-nachale-pozhaluysta-grafiki
-    outcome:
-    - positive
-    - Учительница спросила, как представить твой вклад
-    note: Подписи под графиками увидела учительница. Ты попросил её назвать тебя в начале, а выступление оставил Ане. Объявление класс ещё не слышал.
+    - remarka-project-s-act1-screen
+    question: Подписи увидела учительница, но класс ещё не слышал объявления, а на стене старый слайд. Что сделаешь?
+    choices:
+      project-s-act1-update: Попрошу Мишу до старта обновить титульный и для экрана.
+      project-s-act1-enough: Мне хватит, что учительница знает и объявит меня вслух.
     review:
       signals:
       - start/ty-a-grafiki-ya-vsyo
       - pressure/misha-ler-otkryvay-chto-skinul
-      effect: Подписи под графиками увидела учительница. Ты попросил её назвать тебя в начале, а выступление оставил Ане. Объявление класс ещё не слышал.
+      effect: Ты показал подписи учительнице и сам выбрал, как представить твой вклад.
+  project-s-act1-update:
+    mode: orange
+    messages:
+    - ty-project-s-act1-update
+    - remarka-project-s-act1-three
+    question: На стене теперь все три имени. Что проверишь?
+    choices:
+      project-s-act1-watch: Спрошу у Ани, хорошо ли видно моё имя на экране.
+      project-s-act1-submit: После урока уточню у Леры, ушла ли новая версия в сдачу.
+    review:
+      signals:
+      - pressure-act-1/remarka-project-s-act1-screen
+      effect: Миша успел прислать обновлённый титульный, и Лера вывела его на стену.
+  project-s-act1-watch:
+    mode: orange
+    messages:
+    - timur-checks-credit
+    - anya-reads-credit
+    outcome:
+    - positive
+    - И учительница, и класс видят твоё имя
+    note: Подписи увидела учительница, объявление класс ещё не слышал, но теперь на стене чётко видны все три имени.
+    review:
+      signals:
+      - project-s-act1-update/remarka-project-s-act1-three
+      effect: Аня подтвердила, что все три имени хорошо читаются на экране.
+  project-s-act1-submit:
+    mode: orange
+    messages:
+    - ty-project-s-act1-submit
+    - lera-project-s-act1-submit-ok
+    outcome:
+    - positive
+    - Обновлённая версия ушла и на экран, и в сдачу
+    note: Подписи увидела учительница, объявление класс ещё не слышал до старта, а после урока Лера подтвердила, что сдали новый файл.
+    review:
+      signals:
+      - project-s-act1-update/remarka-project-s-act1-three
+      effect: Лера проверила сохранение, и в сдаче осталась версия с тремя авторами.
+  project-s-act1-enough:
+    mode: yellow
+    messages:
+    - remarka-project-s-act1-enough
+    - misha-project-s-act1-archive-q
+    question: После звонка Миша спрашивает, вписать ли тебя в архивный файл. Что ответишь?
+    choices:
+      project-s-act1-archive: Да, впиши — мои графики внутри, значит и имя должно быть.
+      project-s-act1-leave: Оценку уже поставили, делай как хочешь.
+    review:
+      signals:
+      - pressure-act-1/remarka-project-s-act1-screen
+      effect: Марина Сергеевна назвала тебя в начале защиты, хотя на экране оставалась первая версия.
+  project-s-act1-archive:
+    mode: orange
+    messages:
+    - ty-project-s-act1-archive
+    - misha-project-s-act1-archive-ok
+    outcome:
+    - positive
+    - Твоё имя прозвучало у учительницы и вошло в архив
+    note: Подписи увидела учительница, объявление класс ещё не слышал до защиты, а после урока ты закрепил имя и в итоговом документе.
+    review:
+      signals:
+      - project-s-act1-enough/misha-project-s-act1-archive-q
+      effect: Миша согласился вписать твоё имя в архивную презентацию.
+  project-s-act1-leave:
+    mode: yellow
+    messages:
+    - ty-project-s-act1-leave
+    - remarka-project-s-act1-leave
+    outcome:
+    - open
+    - Учительница знает о твоём вкладе, но документ остался старым
+    note: Подписи увидела учительница, объявление класс ещё не слышал до старта, а потом прозвучало твоё имя. Правку файла для архива ты оставил на усмотрение Миши.
+    review:
+      signals:
+      - project-s-act1-enough/misha-project-s-act1-archive-q
+      effect: Ты не стал тратить силы на архивный файл — твоя оценка уже учтена.
   alternative:
     mode: yellow
     messages:
@@ -75,26 +230,80 @@ scenes:
     messages:
     - ty-marina-sergeevna-grafiki-ya
     - marina-sergeevna-da-pokazhesh-kakie
-    outcome:
-    - positive
-    - Учительница узнала о твоей работе
-    note: С классом защита уже закончилась, но теперь о твоём вкладе знает учительница — она попросила показать ей твои графики.
+    question: Марина Сергеевна готова посмотреть твои слайды. Как покажешь?
+    choices:
+      project-s-fu-slides: Открою второй и третий слайды и коротко объясню расчёты.
+      project-s-fu-file: Открою сданный файл — заодно проверим титульный с моим именем.
     review:
       signals:
       - alternative/remarka-posle-zaschity-misha-vpisal
       effect: Ты сказал учительнице про графики после защиты, и она попросила показать твои слайды.
+  project-s-fu-slides:
+    mode: orange
+    messages:
+    - ty-project-s-fu-slides
+    - marina-project-s-fu-slides-ok
+    outcome:
+    - positive
+    - Учительница учла твои графики в оценке
+    note: Классу успели представить только Мишу и Аню, но ты показал учительнице свою часть и получил заслуженную оценку.
+    review:
+      signals:
+      - follow-up/marina-sergeevna-da-pokazhesh-kakie
+      effect: Марина Сергеевна увидела твои расчёты и учла проект для всех троих.
+  project-s-fu-file:
+    mode: orange
+    messages:
+    - ty-project-s-fu-file
+    - remarka-project-s-fu-file-ok
+    outcome:
+    - positive
+    - Учительница увидела и графики, и обновлённый файл
+    note: Миша вписал твоё имя в файл для сдачи. Классу успели представить только Мишу и Аню, но у учительницы теперь полная картина.
+    review:
+      signals:
+      - follow-up/marina-sergeevna-da-pokazhesh-kakie
+      effect: Вы вместе проверили сданную версию, и учительница отметила твой вклад.
   pause:
     mode: yellow
     messages:
     - remarka-na-etom-dubl-zakanchivaetsya
+    - anya-project-s-pause-whisper
+    question: Аня готова подтвердить про графики на перемене. Как тебе удобнее?
+    choices:
+      project-s-pause-check: Попрошу Мишу скинуть сданный файл, чтобы проверить титульный.
+      project-s-pause-rest: Сегодня отдохну — поговорить с учительницей смогу и завтра.
+    review:
+      signals:
+      - alternative/remarka-posle-zaschity-misha-vpisal
+      effect: Ты решил не поднимать спор прямо на уроке, а Аня предложила поддержать тебя на перемене.
+  project-s-pause-check:
+    mode: orange
+    messages:
+    - ty-project-s-pause-check
+    - misha-sends-submission
+    - timur-checks-title
+    outcome:
+    - open
+    - В файле для сдачи твоё имя есть, хотя класс его не видел
+    note: Можно ограничиться проверкой файла. Миша вписал твоё имя в файл для сдачи. Классу успели представить только Мишу и Аню. Подойти ли к учительнице с Аней позже, решаешь ты.
+    review:
+      signals:
+      - pause/anya-project-s-pause-whisper
+      effect: Ты спокойно проверил сданную версию — твоё имя на первом слайде.
+  project-s-pause-rest:
+    mode: yellow
+    messages:
+    - ty-project-s-pause-rest
+    - remarka-project-s-pause-rest
     outcome:
     - open
     - Класс увидел презентацию без твоего имени
     note: Можно пока оставить всё как есть. Миша вписал твоё имя в файл для сдачи. Классу успели представить только Мишу и Аню. Захочешь ли отдельно поговорить с учительницей, решаешь ты.
     review:
       signals:
-      - alternative/remarka-posle-zaschity-misha-vpisal
-      effect: Ты решил не поднимать вопрос прямо на уроке — в сданном файле имя появилось, а поговорить с учительницей можно и позже.
+      - pause/anya-project-s-pause-whisper
+      effect: Ты дал себе передышку — вернуться к разговору с учительницей можно в удобный день.
   calm:
     mode: yellow
     messages:
@@ -124,89 +333,6 @@ scenes:
     - positive
     - Имя на слайде есть. Выступить согласилась Аня
     note: Ты остался автором и смог сам выбрать, выходить ли к доске.
-  observe:
-    mode: yellow
-    messages:
-    - misha-tim-stoy-uspel-ler
-    - remarka-lera-otkryvaet-vtoroy-self
-    - anya-teper-troe-timur-tozhe
-    question: Твоё имя видно классу. Что дальше?
-    choices:
-      observe-ease: Все три имени на месте. Послушаю выступление.
-      observe-watch: После защиты попрошу прислать сданную версию и открою её.
-    review:
-      signals:
-      - start/ty-a-grafiki-ya-vsyo
-      - pressure/misha-ler-otkryvay-chto-skinul
-      effect: Миша успел прислать исправленный файл, Лера открыла его на экране, и Аня подтвердила все три имени.
-  observe-ease:
-    mode: yellow
-    messages:
-    - marina-sergeevna-vizhu-tryoh-avtorov
-    outcome:
-    - positive
-    - Учительница увидела на экране трёх авторов
-    note: Марина Сергеевна сказала, что видит трёх авторов, и спросила, кто начнёт.
-    review:
-      signals:
-      - observe/anya-teper-troe-timur-tozhe
-      effect: Марина Сергеевна увидела все три имени на экране и предложила начать защиту.
-  observe-watch:
-    mode: orange
-    messages:
-    - timur-asks-for-submission
-    - misha-sends-submission
-    - timur-checks-title
-    outcome:
-    - positive
-    - Ты проверил своё имя в сданной работе
-    note: Ты открыл сданную презентацию и увидел своё имя на титульном.
-    review:
-      signals:
-      - observe/anya-teper-troe-timur-tozhe
-      effect: После защиты ты запросил сданный файл и убедился, что твоё имя на первом слайде.
-  focus:
-    mode: orange
-    messages:
-    - timur-asks-anya-to-check
-    - misha-tim-stoy-uspel-ler
-    - remarka-lera-otkryvaet-vtoroy-self
-    - anya-teper-troe-timur-tozhe
-    question: Твоё имя видно классу. Что дальше?
-    choices:
-      focus-ease: Все три имени на месте. Послушаю выступление.
-      focus-watch: После защиты попрошу прислать сданную версию и открою её.
-    review:
-      signals:
-      - start/ty-a-grafiki-ya-vsyo
-      - pressure/misha-ler-otkryvay-chto-skinul
-      effect: Ты попросил Аню не начинать без твоего имени — Миша успел прислать исправленный файл, и Лера вывела его на экран.
-  focus-ease:
-    mode: yellow
-    messages:
-    - marina-sergeevna-vizhu-tryoh-avtorov
-    outcome:
-    - positive
-    - Учительница увидела на экране трёх авторов
-    note: Марина Сергеевна сказала, что видит трёх авторов, и спросила, кто начнёт.
-    review:
-      signals:
-      - focus/anya-teper-troe-timur-tozhe
-      effect: Марина Сергеевна увидела все три имени на экране и предложила начать защиту.
-  focus-watch:
-    mode: orange
-    messages:
-    - timur-asks-for-submission
-    - misha-sends-submission
-    - timur-checks-title
-    outcome:
-    - positive
-    - Ты проверил своё имя в сданной работе
-    note: Ты открыл сданную презентацию и увидел своё имя на титульном.
-    review:
-      signals:
-      - focus/anya-teper-troe-timur-tozhe
-      effect: После защиты ты запросил сданный файл и убедился, что твоё имя на первом слайде.
   calm-watch:
     mode: orange
     messages:
@@ -219,6 +345,12 @@ scenes:
 cues:
   start/ty-a-grafiki-ya-vsyo: Ты попросил указать свою работу, хотя на выступление ещё не соглашался.
   pressure/misha-ler-otkryvay-chto-skinul: Класс увидит титульный раньше, чем в нём появится имя.
+  pressure-act-0/anya-project-s-act0-ask: Твоё имя уже вписали, но формат выступления ты выбираешь сам.
+  project-s-act0-share/remarka-project-s-act0-usb: Важно, чтобы в сдачу ушёл именно исправленный файл.
+  project-s-act0-seat/marina-project-s-act0-q: Вопрос касается твоих данных — ответить можно прямо с места.
+  pressure-act-1/remarka-project-s-act1-screen: Учительница в курсе, но класс пока видит на стене старый титульный.
+  project-s-act1-update/remarka-project-s-act1-three: Обновлённый слайд уже на экране — можно проверить читаемость или сдачу.
+  project-s-act1-enough/misha-project-s-act1-archive-q: Устная оговорка не меняет документ автоматически.
   alternative/remarka-posle-zaschity-misha-vpisal: Миша исправил файл для сдачи уже после выступления. Класс видел другую версию.
-  observe/anya-teper-troe-timur-tozhe: Аня у экрана прочитала имя Тимура на титульном слайде новой версии.
-  focus/anya-teper-troe-timur-tozhe: Аня у экрана прочитала имя Тимура на титульном слайде новой версии.
+  follow-up/marina-sergeevna-da-pokazhesh-kakie: Учительница готова увидеть конкретные слайды, которые ты сделал.
+  pause/anya-project-s-pause-whisper: Аня предлагает поддержку, но не подгоняет тебя.

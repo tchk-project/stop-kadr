@@ -18,40 +18,196 @@ scenes:
     - kostya-an-nas-pyatero-na
     - vera-mogu-utrom-kinut-tebe
     continuation: true
-    question: Ты хотела выспаться перед тренировкой. Как поступишь?
+    question: Ты хотела выспаться перед тренировкой, но Костя снова добавил тебя. Как поступишь?
     choices:
-      alternative: Не хочу подвести команду. Останусь ровно на матч.
       pressure-act-0: Меня снова вернули после отказа. Напомню Косте и выйду.
-      pressure-act-1: Я уже всё сказала. Выйду ещё раз без объяснений.
-      observe: Может, Костя сам заглянет во вчерашний чат. Пока дочитаю.
-      focus: Отвечу Вере в личке про расписание на утро.
+      pressure-act-1: Я уже всё сказала. Выйду без повторных объяснений.
+      alternative: Не хочу подвести команду. Останусь ровно на один матч.
   pressure-act-0:
     mode: orange
     messages:
     - ty-ya-vchera-spetsial-no-vyshla
     - sistema-ty-vyshla-iz-besedy
-    outcome:
-    - positive
-    - Ты вышла и попросила больше тебя не добавлять
-    note: Ты прямо сказала Косте, чего хочешь. Если захочешь вернуться, сможешь сама попросить приглашение.
+    - kostya-dm-after-exit
+    question: После выхода Костя пишет в личку «не будь врединой, нам одного не хватает!». Как ответишь?
+    choices:
+      invite-s-short-privacy: Коротко повторю «нет, я спать» и включу в настройках запрет добавлять меня в группы.
+      invite-s-justify: Подробно объясню ему про подъём, автобус и тренера, чтобы понял.
     review:
       signals:
       - pressure/ty-ya-sama-vyshla-ot
       - pressure/kostya-an-nas-pyatero-na
-      effect: Ты прямо сказала Косте, чего хочешь. Если захочешь вернуться, сможешь сама попросить приглашение.
+      effect: Ты прямо напомнила о просьбе и вышла, но Костя перенёс уговоры в личку.
+  invite-s-short-privacy:
+    mode: yellow
+    messages:
+    - anya-short-no-and-privacy
+    - vera-asks-schedule-self
+    question: Граница закрыта технически, а Вера спрашивает, кидать ли утром расписание дневных игр. Что ответишь?
+    choices:
+      invite-s-schedule-yes: Да, дневные игры отдельно — супер, спасибо!
+      invite-s-schedule-no: Спасибо, но пока мне хватит секции — напишу сама, если захочу.
+    review:
+      signals:
+      - pressure-act-0/kostya-dm-after-exit
+      effect: Короткий отказ без спора и настройки приватности сразу закрыли навязчивые приглашения.
+  invite-s-schedule-yes:
+    mode: yellow
+    messages:
+    - anya-arranges-schedule
+    - remarka-privacy-and-sleep
+    outcome:
+    - positive
+    - Ты выспалась и осталась в курсе дневных игр без ночного чата
+    note: Настройки приватности в мессенджере и личный контакт с тем, кто уважает твой режим, отлично работают вместе.
+    review:
+      signals:
+      - invite-s-short-privacy/vera-asks-schedule-self
+      effect: Вы с Верой договорились про дневное расписание, и ты спокойно легла спать.
+  invite-s-schedule-no:
+    mode: yellow
+    messages:
+    - anya-no-games-now
+    - remarka-full-choice-sleep
+    outcome:
+    - positive
+    - Ты спокойно выбрала отдых и свой ритм без обид
+    note: Можно отказаться и от расписания, если сейчас не до игр — друзья, которые уважают границы, примут это спокойно.
+    review:
+      signals:
+      - invite-s-short-privacy/vera-asks-schedule-self
+      effect: Вера приняла твоё решение без уговоров, и ты легла спать.
+  invite-s-justify:
+    mode: orange
+    messages:
+    - anya-justify-to-kostya
+    - kostya-bargains-back
+    question: Чем подробнее ты объясняешь, тем активнее Костя торгуется («всего 15 минут!»). Что сделаешь?
+    choices:
+      invite-s-stop-bargain: Остановлю торг одной фразой и включу режим «Не беспокоить».
+      invite-s-give-in: Уступлю на «15 минут», лишь бы отстал.
+    review:
+      signals:
+      - pressure-act-0/kostya-dm-after-exit
+      effect: Длинные оправдания дали Косте новые зацепки для торга.
+  invite-s-stop-bargain:
+    mode: yellow
+    messages:
+    - anya-stop-justifying
+    - remarka-stopped-bargain-self
+    outcome:
+    - positive
+    - Ты вовремя свернула торг и легла спать
+    note: Для отказа не нужна «идеально уважительная причина» — достаточно короткого «нет» и выключенных уведомлений.
+    review:
+      signals:
+      - invite-s-justify/kostya-bargains-back
+      effect: Ты прекратила оправдываться и включила «Не беспокоить».
+  invite-s-give-in:
+    mode: white
+    messages:
+    - anya-give-in-tired
+    outcome:
+    - mixed
+    - «15 минут» затянулись за полночь, и на тренировку ты пошла без сна
+    note: Когда пытаешься переспорить настойчивого собеседника оправданиями, легко устать и уступить против своих интересов.
+    review:
+      miss: true
+      signals:
+      - invite-s-justify/kostya-bargains-back
+      effect: Устав от торга, ты согласилась на матч вопреки плану выспаться.
   pressure-act-1:
     mode: orange
     messages:
     - sistema-ty-vyshla-iz-besedy-2
-    outcome:
-    - positive
-    - Ты вышла из чата, когда захотела
-    note: Предложение Веры остаётся в личке. Можно вернуться к нему завтра, если захочешь узнать про игры.
+    - remarka-privacy-setting-hint
+    question: Через две минуты Костя добавил тебя снова. Как закроешь это надёжно?
+    choices:
+      invite-s-lock-privacy: Выйду и сразу поставлю в настройках мессенджера запрет добавлять меня в группы.
+      invite-s-mute-stay: Останусь в беседе и просто выключу звук — надоело выходить.
     review:
       signals:
       - pressure/ty-ya-sama-vyshla-ot
       - pressure/kostya-an-nas-pyatero-na
-      effect: Предложение Веры остаётся в личке. Можно вернуться к нему завтра, если захочешь узнать про игры.
+      effect: Простого выхода Косте оказалось мало — он снова вернул тебя в чат.
+  invite-s-lock-privacy:
+    mode: yellow
+    messages:
+    - anya-enable-privacy-and-exit
+    - vera-praises-setting
+    question: Настройки закрыли автодобавление, Вера спрашивает — передать ли Косте, что ты точно не играешь?
+    choices:
+      invite-s-vera-tell: Да, передай ему коротко, чтобы не ждали меня и искали шестого.
+      invite-s-no-explain: Нет, ничего передавать не надо — я вчера всё сказала. Спокойной ночи!
+    review:
+      signals:
+      - pressure-act-1/remarka-privacy-setting-hint
+      effect: Технический запрет в мессенджере остановил навязчивые добавления.
+  invite-s-vera-tell:
+    mode: yellow
+    messages:
+    - anya-let-vera-say
+    - remarka-clean-boundary-self
+    outcome:
+    - positive
+    - Граница держится настройками, Вера закрыла вопрос, а ты спокойно спишь
+    note: Технические настройки приватности снимают необходимость спорить и доказывать своё «нет» заново.
+    review:
+      signals:
+      - invite-s-lock-privacy/vera-praises-setting
+      effect: Вера коротко предупредила Костю, и ты спокойно уснула.
+  invite-s-no-explain:
+    mode: yellow
+    messages:
+    - anya-no-need-explain-self
+    - remarka-quiet-tech-boundary
+    outcome:
+    - positive
+    - Запрет в настройках сработал без единого лишнего объяснения
+    note: Когда твоё «нет» игнорируют, настройки приватности защищают твоё время молча и надёжно.
+    review:
+      signals:
+      - invite-s-lock-privacy/vera-praises-setting
+      effect: Ты спокойно закрыла телефон, не тратя силы на новые объяснения.
+  invite-s-mute-stay:
+    mode: white
+    messages:
+    - anya-just-mute-stay
+    - remarka-morning-pings-flood
+    question: Утром в чате 94 сообщения и упрёки «мы проиграли из-за тебя». Что сделаешь?
+    choices:
+      invite-s-morning-lock: Спокойно напишу, что предупреждала, выйду и включу запрет на добавление.
+      invite-s-morning-guilt: Извинюсь в чате за то, что «подвела команду».
+    review:
+      signals:
+      - pressure-act-1/remarka-privacy-setting-hint
+      effect: Пока ты оставалась в беседе на беззвучном, команда решила, что ты участвуешь.
+  invite-s-morning-lock:
+    mode: orange
+    messages:
+    - anya-leave-and-lock-morning
+    - remarka-morning-fixed
+    outcome:
+    - mixed
+    - Утро подпортили упрёки, но ты наконец закрыла проблему настройками
+    note: Если не выйти и не поставить запрет, тебя могут записать в состав молча. Хорошо, что ты не взяла на себя чужую вину.
+    review:
+      signals:
+      - invite-s-mute-stay/remarka-morning-pings-flood
+      effect: Ты спокойно обозначила, что не соглашалась играть, и закрыла автодобавление.
+  invite-s-morning-guilt:
+    mode: white
+    messages:
+    - remarka-morning-guilt
+    outcome:
+    - negative
+    - Ты извинилась за то, на что вообще не соглашалась
+    note: Ты заранее отказалась от турнира. Чужое решение записать тебя без спроса — не твоя вина.
+    review:
+      miss: true
+      signals:
+      - invite-s-mute-stay/remarka-morning-pings-flood
+      effect: Ты приняла чужие упрёки и начала извиняться вместо защиты границ.
   alternative:
     mode: orange
     messages:
@@ -59,41 +215,92 @@ scenes:
     - kostya-spasibo-an-togda-ty
     - kostya-nu-chto-revansh-sostav
     - remarka-pervyy-match-uzhe-zakonchilsya
-    question: Что тебе сейчас подходит?
+    question: Костя без спроса запустил реванш, хотя ты соглашалась только на один матч. Что сделаешь?
     choices:
-      follow-up: Выйду после первого матча.
-      pause: Пока отложу телефон.
+      follow-up: Напишу, что соглашалась только на один матч, и выйду.
+      pause: Пока просто отложу телефон.
     review:
       signals:
       - pressure/ty-ya-sama-vyshla-ot
       - pressure/kostya-an-nas-pyatero-na
-      effect: Ты согласилась на один матч, а Костя записал тебя на следующий без вопроса. Даже если первый матч понравился, ты в любой момент можешь уйти.
+      effect: Ты согласилась на один матч, а Костя записал тебя на реванш без вопроса. Даже если первый матч понравился, ты в любой момент можешь уйти.
       miss: false
   follow-up:
     mode: orange
     messages:
     - ty-ya-na-odin-soglashalas
-    - sistema-ty-vyshla-iz-besedy
-    outcome:
-    - positive
-    - Ты закончила игру, когда захотела
-    note: После первого матча ты вышла. Согласие на реванш у тебя никто не спрашивал.
+    - kostya-last-push-revansh
+    question: Костя давит («мы уже в лобби, нам поражение засчитают!»). Как ответишь?
+    choices:
+      invite-s-exit-anyway: Выйду всё равно — я предупреждала про один матч, кнопку нажал он сам.
+      invite-s-play-revansh: Останусь на реванш, чтобы не засчитали поражение.
     review:
       signals:
       - alternative/kostya-nu-chto-revansh-sostav
-      effect: Ты напомнила про договорённость на один матч и вышла из беседы.
+      effect: Ты напомнила про договорённость, но Костя попытался удержать тебя угрозой «поражения».
+  invite-s-exit-anyway:
+    mode: yellow
+    messages:
+    - anya-exit-anyway
+    - remarka-anya-kept-word
+    outcome:
+    - positive
+    - Ты удержала свою договорённость и пошла спать вовремя
+    note: Если кто-то нажал «реванш» за тебя без согласия — за последствия в лобби отвечает он, а не ты.
+    review:
+      signals:
+      - follow-up/kostya-last-push-revansh
+      effect: Ты не поддалась на манипуляцию про поражение и сдержала своё решение.
+  invite-s-play-revansh:
+    mode: white
+    messages:
+    - anya-play-revansh-regret
+    outcome:
+    - mixed
+    - Из-за страха подвести ты осталась на реванш и не выспалась
+    note: Давление «ты подведёшь нас» часто используют именно после того, как ты уступила в первый раз.
+    review:
+      miss: true
+      signals:
+      - follow-up/kostya-last-push-revansh
+      effect: Ты снова уступила давлению Кости в ущерб своей тренировке.
   pause:
     mode: orange
     messages:
     - remarka-na-etom-dubl-zakanchivaetsya
-    outcome:
-    - open
-    - Костя объявил реванш без твоего согласия
-    note: Можно закончить на одном матче и пойти спать. На реванш тебя записал Костя. Согласиться на второй матч ты не обещала.
+    question: Экран вспыхивает тремя сообщениями «Ань, жми готово!». Что сделаешь?
+    choices:
+      invite-s-pause-dnd: Включу «Не беспокоить», выйду из беседы и спокойно посплю.
+      invite-s-pause-stare: Не буду отвечать, но оставлю уведомления включёнными.
     review:
       signals:
       - alternative/kostya-nu-chto-revansh-sostav
-      effect: Ты отложила телефон после одного матча — на реванш ты не соглашалась и отвечать Косте сейчас не обязана.
+      effect: Ты отложила телефон после одного матча — на реванш ты не соглашалась, но чат продолжает жужжать.
+  invite-s-pause-dnd:
+    mode: yellow
+    messages:
+    - anya-pause-dnd-and-vera
+    - remarka-pause-rest-win
+    outcome:
+    - positive
+    - Уведомления выключены, и ты спокойно выспалась перед тренировкой
+    note: Закончить на одном матче и пойти спать можно — на реванш тебя записал Костя без спроса. Режим «Не беспокоить» защищает твой отдых.
+    review:
+      signals:
+      - pause/remarka-na-etom-dubl-zakanchivaetsya
+      effect: Ты выключила уведомления и спокойно легла спать.
+  invite-s-pause-stare:
+    mode: white
+    messages:
+    - remarka-pause-staring-screen
+    outcome:
+    - open
+    - Ты не пошла на реванш, но жужжание чата украло полчаса сна
+    note: Можно закончить на одном матче и не отвечать Косте — ты на реванш не обещала. Но выключить звук или выйти сразу помогает уснуть спокойнее.
+    review:
+      signals:
+      - pause/remarka-na-etom-dubl-zakanchivaetsya
+      effect: Ты отказалась от реванша, но оставила звук включённым и долго слушала пинги.
   calm:
     mode: yellow
     messages:
@@ -123,85 +330,6 @@ scenes:
     - positive
     - Вера пришлёт расписание отдельно
     note: Вы с Верой договорились про расписание следующих игр в личке — теперь можно спокойно выйти из ночного чата.
-  observe:
-    mode: yellow
-    messages:
-    - misha-kost-anya-vchera-prosila
-    - kostya-an-vizhu-vcherashnee-bol-she
-    question: Костя нашёл шестого. Как закончишь вечер?
-    choices:
-      observe-ease: Выйду из беседы и пойду спать.
-      observe-watch: Перед выходом попрощаюсь с ребятами.
-    review:
-      signals:
-      - pressure/ty-ya-sama-vyshla-ot
-      - pressure/kostya-an-nas-pyatero-na
-      effect: Миша напомнил про твою прошлую просьбу, и Костя позвал на шестое место Тимура.
-  observe-ease:
-    mode: white
-    messages:
-    - sistema-ty-vyshla-iz-besedy
-    outcome:
-    - positive
-    - Ты закончила разговор о турнире
-    note: Ты вышла из беседы. Система подтвердила выход, и на сегодня можно было закончить переписку.
-    review:
-      signals:
-      - observe/kostya-an-vizhu-vcherashnee-bol-she
-      effect: Ты спокойно вышла из беседы, не объясняя свой отказ заново.
-  observe-watch:
-    mode: yellow
-    messages:
-    - anya-says-goodnight-to-team
-    - sistema-ty-vyshla-iz-besedy
-    outcome:
-    - positive
-    - Ты попрощалась и вышла из беседы
-    note: Ты сама решила, что сказать напоследок. На матч команда позвала другого игрока.
-    review:
-      signals:
-      - observe/kostya-an-vizhu-vcherashnee-bol-she
-      effect: Ты пожелала ребятам удачи на турнире и вышла из чата.
-  focus:
-    mode: orange
-    messages:
-    - anya-arranges-schedule
-    - misha-kost-anya-vchera-prosila
-    - kostya-an-vizhu-vcherashnee-bol-she
-    question: Костя нашёл шестого. Как закончишь вечер?
-    choices:
-      focus-ease: Выйду из беседы и пойду спать.
-      focus-watch: Перед выходом попрощаюсь с ребятами.
-    review:
-      signals:
-      - pressure/ty-ya-sama-vyshla-ot
-      - pressure/kostya-an-nas-pyatero-na
-      effect: Ты договорилась с Верой в личке, а в общем чате Миша напомнил о вчерашней просьбе, и Костя позвал Тимура.
-  focus-ease:
-    mode: white
-    messages:
-    - sistema-ty-vyshla-iz-besedy
-    outcome:
-    - positive
-    - Ты закончила разговор о турнире
-    note: Ты вышла из беседы. Система подтвердила выход, и на сегодня можно было закончить переписку.
-    review:
-      signals:
-      - focus/kostya-an-vizhu-vcherashnee-bol-she
-      effect: Ты спокойно вышла из беседы, зная, что расписание придёт от Веры.
-  focus-watch:
-    mode: yellow
-    messages:
-    - anya-says-goodnight-to-team
-    - sistema-ty-vyshla-iz-besedy
-    outcome:
-    - positive
-    - Ты попрощалась и вышла из беседы
-    note: Ты сама решила, что сказать напоследок. На матч команда позвала другого игрока.
-    review:
-      signals:
-      - focus/kostya-an-vizhu-vcherashnee-bol-she
-      effect: Ты пожелала ребятам удачи на турнире и вышла из чата.
   calm-watch:
     mode: orange
     messages:
@@ -214,6 +342,12 @@ scenes:
 cues:
   pressure/ty-ya-sama-vyshla-ot: Ты объяснила, что вышла сама, и прямо попросила больше тебя не добавлять.
   pressure/kostya-an-nas-pyatero-na: После твоей просьбы Костя снова добавил тебя ради команды.
+  pressure-act-0/kostya-dm-after-exit: Костя перенёс уговоры в личку и пытается пристыдить словом «вредина».
+  invite-s-short-privacy/vera-asks-schedule-self: Автодобавление закрыто — Вера предлагает удобный формат без ночного чата.
+  invite-s-justify/kostya-bargains-back: Оправдания превратились в торг за «всего 15 минут».
+  pressure-act-1/remarka-privacy-setting-hint: Костя добавил тебя повторно — нужны настройки приватности, а не просто выход.
+  invite-s-lock-privacy/vera-praises-setting: Техническая защита включена — можно решить, предупреждать ли Костю через Веру.
+  invite-s-mute-stay/remarka-morning-pings-flood: Утром команда обвинила тебя в проигрыше, хотя ты не соглашалась играть.
   alternative/kostya-nu-chto-revansh-sostav: Костя записал тот же состав на реванш, хотя обещание было только на одну игру.
-  observe/kostya-an-vizhu-vcherashnee-bol-she: После напоминания Костя признал твою просьбу и позвал на шестое место Тимура.
-  focus/kostya-an-vizhu-vcherashnee-bol-she: После напоминания Костя признал твою просьбу и позвал на шестое место Тимура.
+  follow-up/kostya-last-push-revansh: Костя давит угрозой поражения, чтобы удержать тебя в игре.
+  pause/remarka-na-etom-dubl-zakanchivaetsya: Чат продолжает жужжать пингами после твоего отказа от реванша.

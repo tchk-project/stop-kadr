@@ -112,6 +112,11 @@ async function exercise() {
   check(readNew,'Доступен переход к новым репликам');
   readNew.click();
   check(doc().activeElement.dataset.key === 'alternative-0','Чтение с первой новой реплики');
+  await click(buttons()[0]);
+  await click(buttons()[0]);
+  const readEnding = find('.read-new:not([hidden])');
+  check(readEnding,'Доступен переход к новым репликам в финале');
+  readEnding.click();
   const backToPrompt = find('.prompt-jump');
   check(backToPrompt.textContent === 'К итогу','Переход к итогу из новых реплик');
   backToPrompt.click();

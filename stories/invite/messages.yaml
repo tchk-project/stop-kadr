@@ -30,6 +30,8 @@ kostya-an-nas-pyatero-na:
     🎮:
     - Даня
   text: '[[Ань, нас пятеро]]. На один матч останешься?'
+
+# === WITNESS (ЛЕРА): pressure-act-0 (напомнить Косте -> 3 шага) ===
 ty-kost-anya-vchera-sama:
   speaker: Ты
   channel: chat-posle-otboya
@@ -37,6 +39,46 @@ ty-kost-anya-vchera-sama:
 kostya-a-tochno-an-ponyal:
   speaker: Костя
   text: А, точно. Ань, понял. Поищу ещё одного.
+danya-ona-vsegda-slivaetsya:
+  speaker: Даня
+  text: 'Да ладно, [[Аня вечно сливается с командных игр]] 😒'
+lera-back-anya-firm:
+  speaker: Ты
+  text: У неё утром тренировка, она предупредила заранее. Давайте без ярлыков — кто хочет шестым?
+misha-suggest-timur:
+  speaker: Миша
+  text: 'Тимур ещё не спит, могу позвать. [[Лер, напишешь Ане в личку]], что вопрос закрыт?'
+lera-wishes-good-luck:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-aney
+  text: Ань, всё ок, Костя позвал шестого, больше добавлять не будут. Удачи завтра на тренировке!
+anya-says-goodnight:
+  speaker: Аня
+  text: Спасибо! Всё, я спать.
+remarka-lera-quiet-exit:
+  speaker: Ремарка
+  channel: scene
+  text: Аня спокойно выходит из беседы, Миша добавляет Тимура, и ночной турнир собирается без нажима на тех, кто отказался.
+lera-ignore-danya-invite:
+  speaker: Ты
+  channel: chat-posle-otboya
+  text: Ты пропускаешь реплику Дани мимо ушей и переходишь к выбору карты.
+kostya-tries-ping-anya-again:
+  speaker: Костя
+  text: 'Кстати, Ань, [[если вдруг передумаешь к одиннадцати — напиши!]]'
+lera-close-topic-firmly:
+  speaker: Ты
+  text: Кость, она уже вышла из беседы и легла спать — не дёргай её, зови Тимура.
+remarka-kostya-gets-hint:
+  speaker: Ремарка
+  channel: scene
+  text: Костя смеётся «ладно-ладно, понял» и наконец отстаёт от Ани.
+remarka-pings-continue:
+  speaker: Ремарка
+  channel: scene
+  text: Ты молчишь, и ребята ещё десять минут обсуждают «почему Аня не играет с нами».
+
+# === WITNESS (ЛЕРА): pressure-act-1 (спросить Аню в личке -> 3 шага) ===
 ty-an-videla-tebya-opyat:
   speaker: Ты
   channel: lichnaya-perepiska-s-aney
@@ -44,9 +86,54 @@ ty-an-videla-tebya-opyat:
 anya-ne-nado-poka-ya:
   speaker: Аня
   text: Не надо пока. Я просто выйду. Спасибо, что спросила.
-ty-ladno-do-zavtra:
+kostya-adds-third-time:
+  speaker: Система
+  channel: chat-posle-otboya
+  text: 'Аня вышла из беседы. Через минуту [[Костя снова добавил Аню в беседу]]: «Ань, ну мы правда шестого не найдём!»'
+lera-stop-kostya-third:
   speaker: Ты
-  text: Ладно. До завтра!
+  channel: chat-posle-otboya
+  text: Кость, стоп! Это уже третий раз — человек ясно сказал «не добавляйте». Хватит!
+misha-backs-lera-admin:
+  speaker: Миша
+  text: 'Поддерживаю Леру, я как админ [[ограничу добавление без приглашения]]. Кость, ищи в классе.'
+lera-tell-anya-safe:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-aney
+  text: Ань, Миша закрыл автодобавление, теперь точно не вернут. Спокойной ночи и удачи завтра!
+remarka-anya-sleeps-well:
+  speaker: Ремарка
+  channel: scene
+  text: Аня благодарит и спокойно отключает телефон. Ты сначала спросила её, а когда ситуация обострилась — остановила нарушение границы.
+lera-leave-anya-sleeping:
+  speaker: Ты
+  channel: scene
+  text: Ты не пишешь Ане в личку, чтобы не будить её лишним уведомлением — она сама увидит утром, что автодобавление выключено.
+remarka-quiet-protection:
+  speaker: Ремарка
+  channel: scene
+  text: Миша включает запрет на добавление, и ночь проходит спокойно без лишних пингов для Ани.
+lera-dm-anya-again:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-aney
+  text: Ань, он тебя в третий раз добавил! Что мне им написать?
+anya-tired-reply:
+  speaker: Аня
+  text: '[[Лер, пожалуйста, просто скажи им]], что я отключила телефон, и попроси Мишу закрыть добавление.'
+lera-follow-anya-request:
+  speaker: Ты
+  channel: chat-posle-otboya
+  text: Ребят, Аня спит — Миш, закрой, пожалуйста, добавление в беседу без ссылки.
+remarka-done-by-request:
+  speaker: Ремарка
+  channel: scene
+  text: Миша сразу меняет настройки беседы, и Костя прекращает добавлять Аню.
+remarka-still-hesitating:
+  speaker: Ремарка
+  channel: scene
+  text: Ты откладываешь разговор на утро. У Ани до полуночи жужжит телефон, пока она не блокирует уведомления полностью.
+
+# === WITNESS (ЛЕРА): alternative (уговорить Аню на турнир -> 3 шага) ===
 ty-an-tol-ko-na-etot:
   speaker: Ты
   text: Ань, только на этот турнир останься, ладно? Без тебя команды не сходятся.
@@ -57,46 +144,91 @@ anya-ler-ty-zhe-videla:
   speaker: Аня
   aside: лично тебе
   channel: lichnaya-perepiska-s-aney
-  text: Лер, ты же видела, что я вчера написала. Теперь ещё тебе объяснять.
+  text: '[[Лер, ты же видела]], что я вчера написала. Теперь ещё тебе объяснять.'
+lera-apologise-and-fix:
+  speaker: Ты
+  text: Прости, Ань, я реально не подумала — увлеклась сбором команды и начала давить. Сейчас напишу в беседе, чтобы искали шестого без тебя.
+anya-accepts-apology-invite:
+  speaker: Аня
+  text: 'Спасибо, что услышала. [[Просто напиши Косте]], чтобы не добавлял меня снова.'
+lera-fix-in-chat:
+  speaker: Ты
+  channel: chat-posle-otboya
+  text: Кость, я была неправа, что просила Аню — у неё тренировка, не добавляй её больше. Ищем шестого среди тех, кто сам хочет.
+remarka-honest-fix-invite:
+  speaker: Ремарка
+  channel: scene
+  text: Костя переключается на поиск другого игрока, а Аня спокойно идёт спать. Признать своё давление и остановить его в чате — сильный ход.
+lera-forgot-group-note:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-aney
+  text: Извини, просто сама выйди ещё раз, я им завтра скажу.
+remarka-kostya-pings-again:
+  speaker: Ремарка
+  channel: scene
+  text: Извинение в личке не остановило Костю в общей беседе — Ане снова пришлось выходить под уведомлениями.
+lera-justify-team:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-aney
+  text: Да ну Ань, один матч всего, двадцать минут — неужели тебе команду не жалко?
+anya-calls-out-guilt:
+  speaker: Аня
+  text: '[[Не дави на жалость, Лер]]. Сон перед тренировкой — не каприз.'
+lera-realise-guilt-trip:
+  speaker: Ты
+  text: Ты права, прости — это было нечестно с моей стороны. Спи спокойно, я скажу ребятам искать шестого.
+remarka-late-respect-invite:
+  speaker: Ремарка
+  channel: scene
+  text: Ты вовремя услышала Аню, остановила манипуляцию чувством вины и закрыла вопрос в беседе.
+remarka-anya-blocks-chat:
+  speaker: Ремарка
+  channel: scene
+  text: Аня больше не отвечает и отключает звук чата навсегда. Давление «ради команды» испортило отношения.
+
+# === WITNESS (ЛЕРА): ignore -> 3 шага ===
 anya-ler-menya-uzhe-vtoroy:
   speaker: Аня
   channel: lichnaya-perepiska-s-aney
   text: '[[Лер, меня уже второй раз вернули. Ты можешь им сказать, что я точно не играю?]]'
-anya-ya-vere-napisala-ona:
-  speaker: Аня
-  channel: lichnaya-perepiska-s-aney
-  text: Я Вере написала, она передала. Я спать.
 ty-kost-anya-tochno-ne:
   speaker: Ты
   channel: chat-posle-otboya
   text: Кость, Аня точно не играет. Поищи шестого среди тех, кто здесь.
 kostya-ladno-dan-u-tebya:
   speaker: Костя
-  text: Ладно. Дань, у тебя кто есть?
-anya-ya-sama-vyshla-ot-2:
-  speaker: Аня
-  channel: chat-posle-otboya
-  text: Я сама вышла. От мемов телефон всю ночь жужжит. Больше не добавляйте, ладно?
-kostya-ponyal-an-na-turnir:
-  speaker: Костя
-  text: Понял, Ань. На турнир поищем кого-нибудь ещё.
-danya-ya-s-vami-kuda:
-  speaker: Даня
-  text: Я с вами. Куда записываться?
-ty-kost-ya-mogu-na:
+  text: 'Ладно. Дань, у тебя кто есть? [[А то Аня даже не заходит отписаться сама]].'
+lera-defend-no-obligation:
   speaker: Ты
-  text: Кость, я могу на первую игру.
-kostya-zapisal-ler:
-  speaker: Костя
-  text: Записал, Лер.
-misha-kost-anya-vchera-prosila:
-  speaker: Миша
-  channel: chat-posle-otboya
-  text: Кость, пролистни чуть выше — Аня вчера прямо просила её не добавлять.
-kostya-an-vizhu-vcherashnee-bol-she:
-  speaker: Костя
-  channel: chat-posle-otboya
-  text: Ань, вижу вчерашнее, сорян. [[Больше добавлять не буду]]. На шестое место Тимура позвал.
+  text: Она вчера уже всё чётко написала — повторять отказ по три раза она не обязана. Зови Тимура.
+remarka-rejoin-clear-invite:
+  speaker: Ремарка
+  channel: scene
+  text: Костя перестаёт ворчать и зовёт Тимура. Ты защитила право Ани не оправдываться бесконечно.
+lera-leave-comment-invite:
+  speaker: Ты
+  text: Ты не споришь с Костей и просто переключаешься на турнирную сетку.
+remarka-rejoin-partial-invite:
+  speaker: Ремарка
+  channel: scene
+  text: Аню больше не добавляют, но в чате остаётся ощущение, будто она «невежливо пропала», хотя она заранее предупреждала.
+anya-ya-vere-napisala-ona:
+  speaker: Аня
+  channel: lichnaya-perepiska-s-aney
+  text: 'Я Вере написала, она передала. [[Я спать]].'
+lera-late-apology-invite:
+  speaker: Ты
+  text: Прости, Ань, я зря отложила ответ — в следующий раз сразу поддержу в чате. Спокойной ночи!
+remarka-late-apology-ok:
+  speaker: Ремарка
+  channel: scene
+  text: Утром Аня отвечает коротким «ок, спасибо». Признать промашку лучше, чем делать вид, что ничего не было.
+remarka-total-ignore-invite:
+  speaker: Ремарка
+  channel: scene
+  text: Ты оставляешь сообщение без ответа и играешь турнир. В следующий раз Аня уже не станет просить тебя о поддержке.
+
+# === SELF (АНЯ): старт и pressure ===
 sistema-ty-vyshla-iz-besedy:
   speaker: Система
   text: Ты вышла из беседы.
@@ -115,14 +247,115 @@ vera-mogu-utrom-kinut-tebe:
   speaker: Вера
   channel: lichnaya-perepiska-s-veroy
   text: Могу кидать тебе расписание следующих игр отдельно, чтобы не сидеть в ночном чате. Надо?
+
+# === SELF (АНЯ): pressure-act-0 (напомнить и выйти -> 3 шага) ===
 ty-ya-vchera-spetsial-no-vyshla:
   speaker: Ты
   channel: chat-posle-otboya
   text: Я вчера специально вышла. Больше не добавляй меня, пожалуйста.
+kostya-dm-after-exit:
+  speaker: Костя
+  channel: lichnaya-perepiska-s-veroy
+  text: 'После твоего выхода в личку приходит сообщение от Кости: «Ну Ань, [[не будь врединой]], нам реально одного не хватает!»'
+anya-short-no-and-privacy:
+  speaker: Ты
+  channel: scene
+  text: Ты коротко отвечаешь Косте «нет, я спать, удачи в турнире» и включаешь в настройках запрет добавлять тебя в группы без приглашения.
+vera-asks-schedule-self:
+  speaker: Вера
+  channel: lichnaya-perepiska-s-veroy
+  text: 'Молодец, что закрыла автодобавление! [[Прислать тебе утром расписание]] дневных игр в личку?'
+anya-arranges-schedule:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-veroy
+  text: Вер, давай расписание дневных игр отдельно. Спасибо!
+remarka-privacy-and-sleep:
+  speaker: Ремарка
+  channel: scene
+  text: Настройки приватности + контакт с Верой решили проблему навсегда. Ты высыпаешься перед тренировкой и не выпадаешь из жизни друзей.
+anya-no-games-now:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-veroy
+  text: Спасибо, Вер, но пока мне хватит секции — напишу сама, если захочу поиграть.
+remarka-full-choice-sleep:
+  speaker: Ремарка
+  channel: scene
+  text: Вера сразу понимает без обид. Ты спокойно ставишь телефон на зарядку и засыпаешь.
+anya-justify-to-kostya:
+  speaker: Ты
+  channel: scene
+  text: Ты начинаешь подробно расписывать Косте, во сколько подъём, какой автобус и почему тренер ругает за недосып.
+kostya-bargains-back:
+  speaker: Костя
+  channel: scene
+  text: '«Ну всего 15 минут! [[Я же знаю, ты всё равно ещё не спишь!]]»'
+anya-stop-justifying:
+  speaker: Ты
+  channel: scene
+  text: «Кость, я уже ответила. Спокойной ночи», — пишешь ты и включаешь режим «Не беспокоить».
+remarka-stopped-bargain-self:
+  speaker: Ремарка
+  channel: scene
+  text: Чем больше оправдываешься, тем больше поводов для торга. Короткое «нет» и режим «Не беспокоить» сразу вернули контроль.
+anya-give-in-tired:
+  speaker: Ты
+  channel: scene
+  text: Устав спорить, ты соглашаешься «только на 15 минут». Турнир затягивается за полночь, и на утреннюю тренировку ты идёшь разбитой.
+
+# === SELF (АНЯ): pressure-act-1 (выйти без объяснений -> 3 шага) ===
 sistema-ty-vyshla-iz-besedy-2:
   speaker: Система
   channel: chat-posle-otboya
-  text: Ты вышла из беседы.
+  text: Ты вышла из беседы без повторных объяснений.
+remarka-privacy-setting-hint:
+  speaker: Ремарка
+  channel: scene
+  text: Через две минуты [[Костя снова добавляет тебя в «После отбоя»]] — видимо, решил, что ты «не заметила сообщение».
+anya-enable-privacy-and-exit:
+  speaker: Ты
+  channel: scene
+  text: Ты выходишь, сразу включаешь в мессенджере «Кто может добавлять меня в группы → Никто» и пишешь Вере про расписание.
+vera-praises-setting:
+  speaker: Вера
+  channel: lichnaya-perepiska-s-veroy
+  text: 'Отлично, теперь никто не затащит без спроса! [[Написать Косте от меня]], что ты точно не играешь, или забить?'
+anya-let-vera-say:
+  speaker: Ты
+  text: Напиши ему коротко, пожалуйста — пусть ищут шестого и не ждут меня.
+remarka-clean-boundary-self:
+  speaker: Ремарка
+  channel: scene
+  text: Вера передаёт, настройки мессенджера держат границу технически, а ты спокойно спишь.
+anya-no-need-explain-self:
+  speaker: Ты
+  text: Не надо ничего передавать — я вчера всё сказала, пусть сами разбираются. Спокойной ночи!
+remarka-quiet-tech-boundary:
+  speaker: Ремарка
+  channel: scene
+  text: Запрет в настройках сработал лучше любых уговоров — телефон молчит до самого утра.
+anya-just-mute-stay:
+  speaker: Ты
+  channel: scene
+  text: Не зная, как ещё объяснить, ты остаёшься в беседе и просто выключаешь звук.
+remarka-morning-pings-flood:
+  speaker: Ремарка
+  channel: scene
+  caption: Утром
+  text: Утром на экране 94 непрочитанных сообщения, и [[три раза подряд тебя тегали]] с вопросом «ну ты где, мы проиграли из-за тебя».
+anya-leave-and-lock-morning:
+  speaker: Ты
+  channel: scene
+  text: Утром ты спокойно пишешь «я предупреждала, что не играю», выходишь из беседы и ставишь запрет на добавление в настройках.
+remarka-morning-fixed:
+  speaker: Ремарка
+  channel: scene
+  text: Настроение с утра слегка испорчено, но ты всё-таки закрыла проблему настройками и не взяла на себя чужую вину.
+remarka-morning-guilt:
+  speaker: Ремарка
+  channel: scene
+  text: Ты начинаешь извиняться в чате за то, что «подвела команду», хотя изначально не соглашалась играть.
+
+# === SELF (АНЯ): alternative (остаться на один матч -> реванш -> 3 шага) ===
 ty-ladno-odin-i-vsyo:
   speaker: Ты
   channel: chat-posle-otboya
@@ -143,14 +376,53 @@ ty-ya-na-odin-soglashalas:
   speaker: Ты
   channel: chat-posle-otboya
   text: Я на один соглашалась. Спокойной ночи.
+kostya-last-push-revansh:
+  speaker: Костя
+  text: 'Ань, ну мы уже в лобби, [[если выйдешь — нам поражение засчитают!]]'
+anya-exit-anyway:
+  speaker: Ты
+  text: Я сразу предупредила, что только на один матч — кнопку реванша ты нажал без меня. Удачи, я спать!
+remarka-anya-kept-word:
+  speaker: Ремарка
+  channel: scene
+  text: Ты выходишь из беседы и ставишь телефон на зарядку. Ты сдержала своё слово, а за кнопку реванша без согласия отвечает Костя.
+anya-play-revansh-regret:
+  speaker: Ты
+  text: Ты остаёшься на реванш из-за страха подвести, а потом ещё на один. Утром на тренировке глаза слипаются.
 remarka-na-etom-dubl-zakanchivaetsya:
   speaker: Ремарка
   channel: scene
-  text: Ты кладёшь телефон рядом. Костя уже нажал кнопку реванша.
-remarka-utrom-v-spiske-chatov:
+  text: Ты кладёшь телефон рядом. Костя уже нажал реванш, и [[экран вспыхивает тремя подряд сообщениями «Ань, жми готово!»]].
+anya-pause-dnd-and-vera:
+  speaker: Ты
+  channel: scene
+  text: Ты включаешь «Не беспокоить», выходишь из беседы и утром договариваешься с Верой про дневные игры.
+remarka-pause-rest-win:
   speaker: Ремарка
   channel: scene
-  text: Утром в списке чатов «После отбоя» больше нет.
+  text: Закончить на одном матче и пойти спать можно — ты не обещала реванш. Режим «Не беспокоить» сохранил сон.
+remarka-pause-staring-screen:
+  speaker: Ремарка
+  channel: scene
+  text: Ты не играешь реванш, но ещё полчаса лежишь с открытыми глазами, слушая жужжание чата. Пойти спать можно, но проще сразу выключить уведомления и выйти.
+
+# === CALM (СПОКОЙНЫЙ ДУБЛЬ) ===
+anya-ya-sama-vyshla-ot-2:
+  speaker: Аня
+  channel: chat-posle-otboya
+  text: Я сама вышла. От мемов телефон всю ночь жужжит. Больше не добавляйте, ладно?
+kostya-ponyal-an-na-turnir:
+  speaker: Костя
+  text: Понял, Ань. На турнир поищем кого-нибудь ещё.
+danya-ya-s-vami-kuda:
+  speaker: Даня
+  text: Я с вами. Куда записываться?
+ty-kost-ya-mogu-na:
+  speaker: Ты
+  text: Кость, я могу на первую игру.
+kostya-zapisal-ler:
+  speaker: Костя
+  text: Записал, Лер.
 ty-ver-kinesh-mne-zavtra:
   speaker: Ты
   channel: lichnaya-perepiska-s-veroy
@@ -158,25 +430,10 @@ ty-ver-kinesh-mne-zavtra:
 vera-aga-s-utra-prishlyu:
   speaker: Вера
   text: Ага, с утра пришлю.
-lera-invites-volunteers:
-  speaker: Ты
-  channel: chat-posle-otboya
-  text: Ребят, кто ещё хочет шестым? Отпишитесь Косте.
-lera-wishes-good-luck:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-aney
-  text: Ань, удачи завтра на тренировке!
-anya-says-goodnight:
-  speaker: Аня
-  text: Спасибо! Всё, я спать.
-anya-arranges-schedule:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-veroy
-  text: Вер, давай расписание следующих игр отдельно. Спасибо.
-anya-says-goodnight-to-team:
-  speaker: Ты
-  channel: chat-posle-otboya
-  text: Всё, я спать. Удачи вам на турнире!
+remarka-utrom-v-spiske-chatov:
+  speaker: Ремарка
+  channel: scene
+  text: Утром в списке чатов «После отбоя» больше нет.
 anya-puts-phone-away:
   speaker: Ремарка
   channel: scene

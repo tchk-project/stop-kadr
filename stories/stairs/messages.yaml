@@ -16,6 +16,8 @@ sasha-propusti-ya-hochu-k:
 lyosha-eschyo-shag-udaryu:
   speaker: Лёша
   text: '[[Ещё шаг — ударю]].'
+
+# === WITNESS (КОСТЯ): pressure-act-0 -> 3 шага ===
 ty-marina-sergeevna-k-lestnitse:
   speaker: Ты
   text: Марина Сергеевна, к лестнице! Лёша Сашу не выпускает, грозится ударить.
@@ -34,12 +36,55 @@ remarka-sasha-vzdrognul-i-stoit:
 marina-sergeevna-sash-ya-pobudu:
   speaker: Марина Сергеевна
   text: '[[Саш, я побуду тут с тобой. Про матч можно потом.]]'
-remarka-ty-othodish-k-dveri:
+ty-hochesh-my-s-timurom:
+  speaker: Ты
+  text: Саш, хочешь, мы с Тимуром тут посидим?
+remarka-sasha-kivaet-na-skameyku:
   speaker: Ремарка
-  text: 'В шуме коридора не видно, слышит ли дежурная. Ты отходишь за дверь кабинета и звонишь 112: называешь адрес школы и этаж, рассказываешь, что происходит у лестницы.'
-remarka-operator-prinimaet-soobschenie-i:
+  text: Саша кивает на скамейку. Вы садитесь рядом с ним и дежурной.
+lyosha-my-prosto-shutili:
+  speaker: Лёша
+  text: Да мы просто шутили про матч, никто никого не трогал.
+marina-sergeevna-kto-slyshal-ugrozu:
+  speaker: Марина Сергеевна
+  text: 'Кость, ты был рядом. [[Ты точно слышал, что сказал Лёша?]]'
+kostya-confirm-words:
+  speaker: Ты
+  text: Да, Марина Сергеевна. Саша сказал, что идёт на урок, а Лёша преградил проход и сказал «ещё шаг — ударю».
+remarka-marina-sergeevna-zapisala:
   speaker: Ремарка
-  text: Оператор принимает сообщение и задаёт вопросы. Пока ты отвечаешь, Тимур успевает позвать дежурную, и она подходит к Саше.
+  text: Марина Сергеевна кивает и спокойно говорит Лёше пройти с ней к классному. Саша выдыхает рядом с Тимуром.
+kostya-silence-bench:
+  speaker: Ты
+  text: Я, если честно, только крик слышал, слов не разобрал.
+remarka-lyosha-uhmylnulsya:
+  speaker: Ремарка
+  text: Лёша ухмыляется и уходит в класс. Марина Сергеевна остаётся с Сашей, но зафиксировать угрозу без твоего подтверждения не удаётся.
+remarka-ty-prohodish-v-klass:
+  speaker: Ремарка
+  text: Ты проходишь в класс, чтобы вокруг Саши не собиралась толпа. С порога видно, как Саша и дежурная садятся на скамейку.
+lera-chto-tam-sasha-zastyl:
+  speaker: Лера
+  channel: obschiy-chat-klassa
+  text: Ребят, что у лестницы? Говорят, Саша вообще [[замер и слова сказать не мог]] 😳
+kostya-stop-gossip:
+  speaker: Ты
+  channel: obschiy-chat-klassa
+  text: Лер, не разгоняй слухи, пожалуйста. Лёша не пускал его на урок, уже подошла дежурная.
+remarka-lera-stiraet-soobschenie:
+  speaker: Ремарка
+  channel: scene
+  text: Лера удаляет сообщение и извиняется. Когда Саша заходит в класс, никто не смотрит на него косо, и ты спокойно предлагаешь ему место рядом.
+kostya-spread-gossip:
+  speaker: Ты
+  channel: obschiy-chat-klassa
+  text: Да там дверь хлопнула, и он реально как вкопанный встал, даже повернуться не мог.
+remarka-sasha-chitaet-chat:
+  speaker: Ремарка
+  channel: scene
+  text: Через минуту в чате появляются смеющиеся стикеры. Помочь у лестницы получилось, но пересказ замирания в общем чате больно ударил по Саше.
+
+# === WITNESS (КОСТЯ): alternative -> 3 шага ===
 ty-u-lestnitsy-sashu-ne:
   speaker: Ты
   channel: obschiy-chat-klassa
@@ -54,17 +99,7 @@ remarka-u-lestnitsy-vsyo-eschyo:
   speaker: Ремарка
   channel: scene
   caption: У лестницы
-  text: С порога класса видно, что у лестницы [[всё ещё нет взрослого]]. Саша снова просит пропустить его.
-timur-kost-dezhurnaya-tebya-vidit:
-  speaker: Тимур
-  channel: scene
-  caption: В коридоре
-  text: '[[Кость, дежурная тебя видит! Позови её, он Сашу не пускает.]]'
-timur-marina-sergeevna-k-lestnitse:
-  speaker: Тимур
-  channel: scene
-  caption: В коридоре у лестницы
-  text: Марина Сергеевна! К лестнице, пожалуйста!
+  text: С порога класса видно, что у лестницы [[всё ещё нет взрослого]]. Саша снова просит пропустить его, а дверь в соседний кабинет открыта.
 ty-marina-sergeevna-sashe-u:
   speaker: Ты
   channel: scene
@@ -73,45 +108,89 @@ ty-marina-sergeevna-sashe-u:
 marina-sergeevna-slyshu-idu:
   speaker: Марина Сергеевна
   text: Слышу. Иду.
-lyosha-ladno-na-urok-tak:
-  speaker: Лёша
-  text: Ладно, на урок так на урок.
-remarka-lyosha-otoshyol-k-oknu:
-  speaker: Ремарка
-  text: Лёша отошёл к окну. Саша проходит к лестнице.
-remarka-sasha-oglyadyvaetsya:
-  speaker: Ремарка
-  text: С лестницы видно, что Лёша всё ещё у окна.
-timur-sash-u-nas-na:
-  speaker: Тимур
-  text: Саш, у нас сейчас география?
-sasha-aga-geografiya:
-  speaker: Саша
-  text: Ага, тут рядом, в соседнем кабинете.
-ty-sash-ya-tozhe-na:
+marina-sergeevna-s-chego-nachalos:
+  speaker: Марина Сергеевна
+  text: 'Лёша говорит, вы просто спорили про футбол. [[Кость, что здесь произошло на самом деле?]]'
+kostya-tell-facts-after-chat:
   speaker: Ты
-  text: Саш, я тоже на географию. Вместе?
-sasha-davay-do-zvonka-minuta:
-  speaker: Саша
-  text: Давай, до звонка минута.
+  text: Саша уходил на урок, а Лёша перегородил лестницу и сказал, что ударит. Я и Тимур это слышали.
+remarka-teacher-resolves:
+  speaker: Ремарка
+  text: Марина Сергеевна просит Лёшу отойти и обещает передать ситуацию классному. Саша спокойно идёт в класс вместе с тобой и Тимуром.
+kostya-let-it-slide:
+  speaker: Ты
+  text: Да главное разошлись уже, мне на урок надо.
+remarka-lyosha-mumbles:
+  speaker: Ремарка
+  text: Ты уходишь в класс, а Лёша вполголоса бросает Саше, что они ещё не договорили. Дежурная не услышала, что была прямая угроза ударить.
 ty-sash-syuda-mozhno-dver:
   speaker: Ты
-  text: Саш, сюда можно! Смотри, дверь открыта.
+  channel: scene
+  text: Саш, сюда можно! Смотри, дверь открыта, заходи!
 remarka-sasha-othodit-ot-lestnitsy:
   speaker: Ремарка
   text: Саша отходит от лестницы и заходит в класс. Марина Сергеевна замечает шум у прохода — [[дежурная встаёт в дверях]].
+kostya-describes-threat:
+  speaker: Ты
+  channel: scene
+  text: Марина Сергеевна, я слышал, как Лёша сказал Саше, что ударит.
+teacher-promises-to-call:
+  speaker: Марина Сергеевна
+  text: Я услышала. Побудьте пока здесь, я позову классного руководителя.
 marina-sergeevna-ya-pobudu-zdes:
   speaker: Марина Сергеевна
   text: Я побуду здесь, ребята. Прикройте дверь, пожалуйста.
-ty-hochesh-my-s-timurom:
+
+# === WITNESS (КОСТЯ): ignore -> 3 шага ===
+timur-kost-dezhurnaya-tebya-vidit:
+  speaker: Тимур
+  channel: scene
+  caption: В коридоре
+  text: '[[Кость, дежурная тебя видит! Позови её, он Сашу не пускает.]]'
+timur-after-rejoin-warning:
+  speaker: Тимур
+  channel: scene
+  text: 'Спасибо, что позвал. Только Лёша перед уходом буркнул, что [[после географии ещё поймает Сашу]].'
+kostya-rejoin-plan:
   speaker: Ты
-  text: Саш, хочешь, мы с Тимуром тут посидим?
-remarka-sasha-kivaet-na-skameyku:
+  text: Тогда давай прямо сейчас скажем Марине Сергеевне про угрозу и после географии пойдём с Сашей вместе.
+remarka-rejoin-safe:
   speaker: Ремарка
-  text: Саша кивает на скамейку. Вы остаётесь рядом с ним и дежурной.
-remarka-ty-prohodish-v-klass:
+  text: Вы предупреждаете дежурную, и после урока к кабинету подходит классный руководитель. Саша выходит спокойно рядом с вами.
+kostya-rejoin-brush:
+  speaker: Ты
+  text: Да остынет он за урок, не накручивай. Главное сейчас разошлись.
+remarka-rejoin-tense:
   speaker: Ремарка
-  text: Ты проходишь в класс. С порога видишь, как Саша и дежурная садятся на скамейку.
+  text: Весь урок Саша сидит как на иголках и смотрит на часы — без плана на перемену тревога никуда не делась.
+timur-marina-sergeevna-k-lestnitse:
+  speaker: Тимур
+  channel: scene
+  caption: В коридоре у лестницы
+  text: Марина Сергеевна! К лестнице, пожалуйста!
+kostya-hears-no-answer:
+  speaker: Ремарка
+  channel: scene
+  caption: В классе
+  text: Из класса ты слышишь голос Тимура, но ответа дежурной не слышно. [[Учитель географии здесь]], у доски.
+kostya-tells-geography-teacher:
+  speaker: Ты
+  channel: scene
+  caption: В классе
+  text: У лестницы Лёша загородил Саше дорогу и грозит ударить. Тимур звал дежурную. Вы подойдёте?
+teacher-goes-to-stairs:
+  speaker: Учитель географии
+  text: Да, сейчас подойду. Кость, побудь пока здесь.
+kostya-sees-teacher-at-stairs:
+  speaker: Ремарка
+  text: Из кабинета ты видишь, как учитель подошёл к лестнице. Лёша отступил, и Саша прошёл к Тимуру.
+remarka-kostya-opens-atlas:
+  speaker: Ремарка
+  channel: scene
+  caption: В классе
+  text: Ты садишься за парту и открываешь атлас. Через минуту в класс заходит бледный Саша с Тимуром — Тимуру пришлось бежать за дежурной в другой конец коридора.
+
+# === SELF (САША): старт и pressure ===
 ty-ya-ne-hochu-dal-she:
   speaker: Ты
   text: Я не хочу дальше спорить, мне на урок.
@@ -124,6 +203,8 @@ remarka-lyosha-vstayot-poperyok-prohoda-2:
 ty-propusti-ya-hochu-k:
   speaker: Ты
   text: Пропусти, я хочу к учителю.
+
+# === SELF (САША): pressure-act-0 (с чёрным замиранием -> 3 шага) ===
 ty-marina-sergeevna-pomogite-mne:
   speaker: Ты
   text: Марина Сергеевна, помогите! Мне угрожают, не дают пройти.
@@ -142,6 +223,45 @@ remarka-ya-dyornulsya-i-zastyl:
 remarka-ya-uznayu-eyo-golos:
   speaker: Ремарка
   text: Я узнаю её голос. Получается отвести взгляд от двери и посмотреть на скамейку.
+remarka-vy-sadites-marina-sergeevna:
+  speaker: Ремарка
+  text: Вы садитесь на скамейку. Дыхание постепенно выравнивается, и рядом присаживается Тимур.
+timur-ne-parsya-chto-zastyl:
+  speaker: Тимур
+  text: 'Ты как? [[Не переживай, что застыл]] — когда так орут и хлопает дверь, кого угодно сковывает. Расскажем Марине Сергеевне про угрозу или хочешь пока помолчать?'
+sasha-black-honest:
+  speaker: Ты
+  text: Честно, ноги вообще как ватные стали. Марина Сергеевна, Лёша сказал «ещё шаг — ударю», Тимур слышал. Я молчать об этом не хочу.
+remarka-black-honest-end:
+  speaker: Ремарка
+  text: Марина Сергеевна спокойно кивает и записывает время, чтобы сразу передать классному. Стыд за замирание отступает — ситуация под контролем.
+sasha-black-hide:
+  speaker: Ты
+  text: Да всё нормально, просто устал. Ничего не было, я на урок пойду.
+remarka-black-hide-end:
+  speaker: Ремарка
+  text: Ты заходишь в класс и весь урок злишься на себя за то, что застыл — хотя это непроизвольная реакция, в которой нет трусости, а угрозу Лёши никто так и не разобрал.
+remarka-dezhurnaya-prohodit-s-toboy:
+  speaker: Ремарка
+  text: Дежурная проходит с тобой до класса. У порога ты сам берёшься за ручку двери и садишься за парту.
+lyosha-msg-posle-geografii:
+  speaker: Лёша
+  channel: obschiy-chat-klassa
+  text: 'Саш, [[после географии на перемене договорим]], не убегай к учителям.'
+sasha-show-teacher-screen:
+  speaker: Ты
+  channel: scene
+  text: Извините, можно на минуту? После угрозы у лестницы Лёша написал вот это в чат.
+remarka-teacher-handles-msg:
+  speaker: Ремарка
+  channel: scene
+  text: Учитель читает экран и просит тебя после звонка не уходить одному — к кабинету подойдут дежурная и классный. Ты спокойно досиживаешь урок.
+remarka-sasha-hides-phone:
+  speaker: Ремарка
+  channel: scene
+  text: Ты убираешь телефон в рюкзак, надеясь, что Лёша остынет. К концу урока сердце снова бьётся чаще — выходить одному в коридор тяжело.
+
+# === SELF (САША): pressure-act-1 (через Тимура -> 3 шага) ===
 ty-timur-pozovi-dezhurnuyu-seychas:
   speaker: Ты
   text: Тимур, позови дежурную сейчас!
@@ -150,13 +270,49 @@ timur-marina-sergeevna-syuda-u:
   text: Марина Сергеевна, сюда! У лестницы!
 remarka-dezhurnaya-podhodit-lyosha-dayot:
   speaker: Ремарка
-  text: Дежурная подходит. Лёша даёт тебе пройти.
+  text: Дежурная подходит. Лёша даёт тебе пройти, а Марина Сергеевна спрашивает, всё ли в порядке.
+sasha-invites-timur:
+  speaker: Ты
+  channel: scene
+  text: Тим, пойдём со мной в класс и сразу расскажем дежурной, какие слова он сказал.
+timur-agrees-to-come:
+  speaker: Тимур
+  text: Иду с тобой. Я сам слышал про «ударю».
+marina-sergeevna-pozovu-klassnogo:
+  speaker: Марина Сергеевна
+  text: 'Хорошо, что сказали прямо. Я позову классного руководителя. [[Родителям сообщить сейчас]] или разберём сначала в школе?'
+sasha-tell-parents-too:
+  speaker: Ты
+  text: Давайте предупредим и маму, чтобы не было сюрпризов, если Лёша снова полезет после уроков.
+remarka-parents-and-school:
+  speaker: Ремарка
+  text: Марина Сергеевна звонит классному, а ты спокойно пишешь маме. В школе и дома в курсе — идти дальше намного легче.
+sasha-school-first:
+  speaker: Ты
+  text: Давайте сначала с классным в школе, а дома я сам расскажу вечером.
+remarka-school-first-end:
+  speaker: Ремарка
+  text: Марина Сергеевна кивает и остаётся рядом до прихода классного. Ты сам задал темп разговора и остался в безопасности.
 ty-tim-pobudesh-so-mnoy:
   speaker: Ты
-  text: Тим, побудешь со мной?
+  text: Тим, давай просто у окна побудем до звонка — не хочу, чтобы весь класс слушал.
 timur-do-zvonka-tochno-idyom:
   speaker: Тимур
   text: До звонка точно. Идём.
+lyosha-yabeda-na-peremene:
+  speaker: Лёша
+  text: 'О, с охранником ходишь? [[На следующей перемене всё равно поговорим.]]'
+sasha-return-to-marina:
+  speaker: Ты
+  text: Тим, пойдём обратно к Марине Сергеевне — он только что снова пригрозил.
+remarka-marina-stops-lyosha:
+  speaker: Ремарка
+  text: Вы сразу возвращаетесь к дежурной, и она пресекает продолжение до звонка. Вовремя обратиться к взрослому не слабость, а защита.
+remarka-sasha-far-stairs:
+  speaker: Ремарка
+  text: Ты молчишь и после урока идёшь в обход по дальней лестнице один. День превращается в прятки, хотя угрожать не имел права Лёша.
+
+# === SELF (САША): alternative (объясниться -> 3 шага) ===
 ty-lyosh-day-skazhu-chto:
   speaker: Ты
   text: Лёш, дай скажу, что вчера на матче было. Потом разойдёмся.
@@ -178,75 +334,68 @@ ty-tim-poydyosh-so-mnoy:
 timur-konechno-ya-sam-slyshal:
   speaker: Тимур
   text: Конечно. Я сам слышал, как он тебе угрожал.
+marina-sergeevna-choice-followup:
+  speaker: Марина Сергеевна
+  text: 'Спасибо, что подошли вместе. [[Позовём классного сейчас]] или договоримся на разговор с родителями после уроков?'
+sasha-followup-now:
+  speaker: Ты
+  text: Позовём классного сейчас, пока все ещё здесь и Тимур может подтвердить слова.
+remarka-followup-now-end:
+  speaker: Ремарка
+  text: Классный руководитель приходит на перемену и разбирает угрозу сразу. Проблема закрыта до конца дня.
+sasha-followup-after:
+  speaker: Ты
+  text: Давайте после уроков вместе с родителями — сейчас хочу спокойно пойти на географию.
+remarka-followup-after-end:
+  speaker: Ремарка
+  text: Марина Сергеевна записывает договорённость и обещает проводить тебя до класса. Ты сохранил опору и свой ритм.
 remarka-na-etom-dubl-zakanchivaetsya:
   speaker: Ремарка
   channel: scene
-  text: Вы с Тимуром остаётесь вместе до звонка. Проход свободен.
+  text: Вы с Тимуром остаётесь у окна до звонка. Проход уже свободен, и Тимур спрашивает, [[как лучше пойти после урока]].
+sasha-pause-together:
+  speaker: Ты
+  text: Давай после географии тоже выйдем вместе, а там решу, когда рассказать классному.
+remarka-pause-together-end:
+  speaker: Ремарка
+  text: Тимур кивает — вы договорились держаться вместе. Можно просто побыть с другом, перевести дух и решить про разговор со взрослым позже.
+sasha-pause-alone:
+  speaker: Ты
+  text: Иди на урок вперёд, я сам дойду — не хочу тебя дёргать.
+remarka-pause-alone-end:
+  speaker: Ремарка
+  text: Тимур уходит первым, а ты стоишь у лестницы один и прислушиваешься к шагам. Взять паузу можно, но оставаться без поддержки рядом с угрозой тяжелее.
+
+# === CALM (СПОКОЙНЫЙ ДУБЛЬ) ===
+lyosha-ladno-na-urok-tak:
+  speaker: Лёша
+  text: Ладно, на урок так на урок.
+remarka-lyosha-otoshyol-k-oknu:
+  speaker: Ремарка
+  text: Лёша отошёл к окну. Саша проходит к лестнице.
+remarka-sasha-oglyadyvaetsya:
+  speaker: Ремарка
+  text: С лестницы видно, что Лёша всё ещё у окна.
+timur-sash-u-nas-na:
+  speaker: Тимур
+  text: Саш, у нас сейчас география?
+sasha-aga-geografiya:
+  speaker: Саша
+  text: Ага, тут рядом, в соседнем кабинете.
+ty-sash-ya-tozhe-na:
+  speaker: Ты
+  text: Саш, я тоже на географию. Вместе?
+sasha-davay-do-zvonka-minuta:
+  speaker: Саша
+  text: Давай, до звонка минута.
 ty-tim-podozhdi-u-tebya:
   speaker: Ты
   text: Тим, подожди. У тебя атлас с собой?
 timur-da-poshli:
   speaker: Тимур
   text: Да. Пошли.
-remarka-ty-othodish-ot-lestnitsy:
-  speaker: Ремарка
-  text: Ты отходишь от лестницы и заходишь в класс к ребятам. Марина Сергеевна слышит крик из коридора — [[дежурная встаёт в дверях]].
-remarka-vy-sadites-marina-sergeevna:
-  speaker: Ремарка
-  text: Вы садитесь. Марина Сергеевна остаётся с тобой до звонка.
-remarka-dezhurnaya-prohodit-s-toboy:
-  speaker: Ремарка
-  text: Дежурная проходит с тобой до класса. У порога ты сам берёшься за ручку двери.
-timur-enters-with-sasha:
-  speaker: Ремарка
-  text: Тимур заходит в кабинет рядом с тобой.
-kostya-enters-class:
-  speaker: Ремарка
-  channel: scene
-  text: Ты заходишь в открытый класс. От двери Саша тебя видит.
-kostya-calls-from-door:
-  speaker: Ты
-  channel: scene
-  text: Саш, я здесь. Иди ко мне!
-kostya-describes-threat:
-  speaker: Ты
-  channel: scene
-  text: Марина Сергеевна, я слышал, как Лёша сказал Саше, что ударит.
-teacher-promises-to-call:
-  speaker: Марина Сергеевна
-  text: Я услышала. Побудьте пока здесь, я позову классного руководителя.
-sasha-invites-timur:
-  speaker: Ты
-  channel: scene
-  text: Тим, пойдём со мной в класс, пожалуйста.
-timur-agrees-to-come:
-  speaker: Тимур
-  text: Иду с тобой.
-sasha-asks-teacher-to-stay:
-  speaker: Ты
-  channel: scene
-  text: Марина Сергеевна, можно я с вами тут побуду?
-teacher-offers-seat:
-  speaker: Марина Сергеевна
-  text: Конечно, Саш. Давай здесь сядем.
 kostya-goes-to-class:
   speaker: Ремарка
   channel: scene
   caption: В кабинете географии
   text: Ты заходишь в кабинет географии, достаёшь из рюкзака атлас и находишь нужную карту.
-kostya-hears-no-answer:
-  speaker: Ремарка
-  channel: scene
-  caption: В классе
-  text: Из класса ты слышишь голос Тимура, но ответа дежурной не слышно. [[Учитель географии здесь]], у доски.
-kostya-tells-geography-teacher:
-  speaker: Ты
-  channel: scene
-  caption: В классе
-  text: У лестницы Лёша загородил Саше дорогу и грозит ударить. Тимур звал дежурную. Вы подойдёте?
-teacher-goes-to-stairs:
-  speaker: Учитель географии
-  text: Да, сейчас подойду. Кость, побудь пока здесь.
-kostya-sees-teacher-at-stairs:
-  speaker: Ремарка
-  text: Из кабинета ты видишь, как учитель подошёл к лестнице. Лёша отступил, и Саша прошёл к Тимуру.
