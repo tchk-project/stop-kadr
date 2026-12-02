@@ -2,7 +2,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 main { max-width: 56rem; margin: auto; padding: clamp(1rem,4vw,3rem); overflow-wrap: anywhere; }
-h1,h2,h3 { font-family: Georgia,serif; line-height: 1.16; }
+h1,h2,h3 { font-family: 'Montserrat','Roboto','Segoe UI',system-ui,sans-serif; font-weight: 800; letter-spacing: -.025em; line-height: 1.18; }
 h1 { font-size: clamp(2rem,5vw,3.1rem); margin-bottom: .3em; }
 h2 { font-size: 1.85rem; }
 h3 { font-size: 1.35rem; margin: .4rem 0 1rem; }

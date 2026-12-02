@@ -34,7 +34,7 @@
 .action svg { height: 19px; width: 19px; flex: none; }
 .forward { background: #145541; color: white; border: 1px solid #145541; font-weight: 620 !important; }
 .forward:hover { background: #0b4132; }
-.rewind { color: #304897; border: 1px solid #a9b9de; background: #f2f5ff; }
+.rewind { color: #175447; border: 1px solid #67b69f; background: #ebf6f2; }
 .rewind:hover { background: #e4ebff; }
 .finish { color: #6e4143; border: 1px solid transparent; background: transparent; }
 .finish:hover { background: #fbefee; }
@@ -176,7 +176,7 @@
 .medical-guide-wrap { margin-top:10px; }
 .medical-guide-link {
   display:inline-flex; align-items:center; min-height:44px; padding:6px 0;
-  border:0; background:transparent; color:#304897; font-size:.88rem; font-weight:600;
+  border:0; background:transparent; color:#175447; font-size:.88rem; font-weight:650;
   text-decoration:underline; text-underline-offset:3px;
 }
-.medical-guide-link:hover, .medical-guide-link:focus-visible { background:transparent; color:#211a78; }
+.medical-guide-link:hover, .medical-guide-link:focus-visible { background:transparent; color:#0f3d33; }
