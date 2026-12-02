@@ -78,7 +78,7 @@ async function exercise() {
   check(phone.dataset.code==='yellow' && phone.textContent===initial,'Возврат первого ответа и цвета');
   const article=find('.cooper-link').href;
   const loaded = new Promise(resolve => frame.addEventListener('load',resolve,{once:true}));
-  check(!find('.roles') && doc().querySelectorAll('a[href="./colors.html"]').length === 1 && find('.home-colours-link').textContent === 'Цвета в игре','С главной доступна памятка по игровым цветам');
+  check(!find('.roles') && doc().querySelectorAll('a[href="./cooper.html"]').length === 1 && find('.home-colours-link').textContent === 'Цвета в игре','С главной доступна статья о цветах Купера');
   named('Играть').click();
   await loaded;
   check(find('.scene-loader:not([hidden])') && find('.panel[hidden]') && !find('.thread .item'),'Загрузчик до показа сцены');
@@ -145,9 +145,8 @@ async function exercise() {
   const catalogSize=doc().querySelectorAll('a.case-card').length;
   check(catalogSize>=16,'В списке есть все исходные истории');
   await openPage(article,'main h1');
-  check(find('main h1').textContent === 'Цвета в игре','Открылась игровая памятка о цветах');
-  check(['white','yellow','orange','red','black'].every(id => find('#'+id+' h2')), 'В памятке есть пять цветов');
-  check(find('main a[href="./cooper.html"]'), 'Доступен исходный авторский текст');
+  check(find('main h1').textContent === 'Цветовые коды Купера, 5 цветов подготовки','Открылась авторская статья о цветах Купера');
+  check(['white','yellow','orange','red','black'].every(id => find('#'+id+' h2')), 'В статье есть пять цветов');
   for (const role of ['witness','self']) {
     const catalog=new URL(role==='self'?'docs/self.html':'docs/index.html',root);
     catalog.search=root.search;

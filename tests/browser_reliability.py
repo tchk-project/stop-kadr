@@ -312,7 +312,7 @@ class BrowserReliabilityTest(unittest.TestCase):
         for path, selector in [
             ("index.html", ".start-game"),
             ("index.html?view=cases", ".case-card"),
-            ("colors.html", "#black"),
+            ("cooper.html", "#black"),
             ("focus.html?case=sticker&role=witness#pressure", ".action.coded"),
         ]:
             with self.subTest(path=path):

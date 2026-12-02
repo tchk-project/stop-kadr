@@ -394,7 +394,7 @@ function showCatalogue(panel) {
   masthead.replaceChildren(home);
   document.title = listOpen ? 'Выбор ситуации · Стоп-кадр' : 'Стоп-кадр · Игра';
   const article = element('a','cooper-link','Цвета в игре');
-  article.href = './colors.html';
+  article.href = './cooper.html';
   article.target = '_blank';
   article.rel = 'noopener';
   if (!listOpen) {
