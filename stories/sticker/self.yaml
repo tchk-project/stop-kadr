@@ -19,38 +19,195 @@ scenes:
     question: Вера предложила помощь. Что ответишь?
     choices:
       pressure-act-0: В общем чате пока не ответили про клей. Попрошу Веру написать только об этом.
-      alternative: Похоже, он не понимает, как это звучит. Попрошу Веру пошутить в ответ.
       pressure-act-1: Кот появился снова после моей просьбы. Поговорю с админом вместе с Верой.
-      observe: Вера уже у кабинета. Посмотрю, кто ответит в общем чате.
-      focus: Попрошу Веру отложить разговор про кота до встречи.
+      alternative: Похоже, он не понимает, как это звучит. Попрошу Веру пошутить в ответ.
   pressure-act-0:
     mode: orange
     messages:
     - ty-da-napishi-v-klasse
     - vera-ler-kley-u-menya
     - ty-o-super-my-za
-    outcome:
-    - positive
-    - Клей нашёлся, ваша переписка осталась в личке
-    note: Вера написала только про клей, как ты просила. Ваша переписка осталась между вами. Даня пока не ответил на просьбу прекратить со стикерами.
+    - anya-private-check-lera
+    question: Клей нашёлся, а Аня в личке замечает, что стикер повторяется второй день. Как поступишь?
+    choices:
+      sticker-s-repeat-danya: Спокойно повторю Дане в личке, что стикер мешает рабочим вопросам.
+      sticker-s-save-screens: Сохраню оба скрина и договорюсь с Верой и Аней написать админу.
     review:
       signals:
       - pressure/ty-ya-emu-vchera-napisala
-      effect: Вера написала только про клей, как ты просила. Ваша переписка осталась между вами. Даня пока не ответил на просьбу прекратить со стикерами.
+      effect: Вера написала только про клей, личка осталась между вами, а Аня поддержала тебя отдельно.
+  sticker-s-repeat-danya:
+    mode: orange
+    messages:
+    - lera-repeat-boundary-danya
+    - danya-self-excuse
+    question: Даня отмахивается «да я просто по приколу, чего ты сразу». Что ответишь?
+    choices:
+      sticker-s-clear-limit: Обозначу ясно — прикол, когда смешно обоим, иначе обращусь к админу.
+      sticker-s-soften-sorry: Извинюсь, что «нервничаю из-за стенгазеты».
+    review:
+      signals:
+      - pressure-act-0/anya-private-check-lera
+      effect: Ты спокойно повторила просьбу Дане, и он попытался свести всё к «приколу».
+  sticker-s-clear-limit:
+    mode: yellow
+    messages:
+    - lera-clear-final-boundary
+    - remarka-danya-stops-self
+    outcome:
+    - positive
+    - Спокойная чёткая граница остановила стикеры без скандала
+    note: Спокойно назвать последствие («ещё раз — пишу админу») без крика и оправданий работает лучше любых споров.
+    review:
+      signals:
+      - sticker-s-repeat-danya/danya-self-excuse
+      effect: Ты чётко обозначила границу, и Даня признал «ок, понял».
+  sticker-s-soften-sorry:
+    mode: white
+    messages:
+    - lera-soften-sorry-self
+    - remarka-danya-keeps-smug
+    outcome:
+    - mixed
+    - Клей нашёлся, но извинения за свою границу оставили Дане преимущество
+    note: Тебе не за что извиняться, когда ты просишь не срывать рабочие сообщения насмешками.
+    review:
+      miss: true
+      signals:
+      - sticker-s-repeat-danya/danya-self-excuse
+      effect: Ты начала извиняться перед Даней за то, что обозначила границу.
+  sticker-s-save-screens:
+    mode: yellow
+    messages:
+    - lera-save-screens-with-vera
+    - vera-asks-timing-self
+    question: Вера и Аня готовы поддержать обращение к админу. Когда отправите?
+    choices:
+      sticker-s-after-poster: Как только доклеим стенгазету — спокойно и без суеты.
+      sticker-s-send-now: Прямо сейчас — за две минуты, чтобы сразу навести порядок.
+    review:
+      signals:
+      - pressure-act-0/anya-private-check-lera
+      effect: Вместо спора с Даней вы собрали факты вместе с союзницами.
+  sticker-s-after-poster:
+    mode: yellow
+    messages:
+    - lera-send-after-poster-self
+    - remarka-poster-and-admin-self
+    outcome:
+    - positive
+    - И стенгазета готова, и обращение к админу отправлено спокойно
+    note: Когда факты сохранены на скринах, можно спокойно закончить важное дело и решить вопрос в своём темпе.
+    review:
+      signals:
+      - sticker-s-save-screens/vera-asks-timing-self
+      effect: Вы доделали стенгазету и спокойно передали скрины админу.
+  sticker-s-send-now:
+    mode: orange
+    messages:
+    - lera-send-now-self
+    - remarka-fast-order-self
+    outcome:
+    - positive
+    - Админ быстро навёл порядок, а вы спокойно доделали стенгазету
+    note: Быстро подключить модератора с доказательствами экономит силы и сразу возвращает чату рабочий тон.
+    review:
+      signals:
+      - sticker-s-save-screens/vera-asks-timing-self
+      effect: Вы сразу отправили скрины админу и спокойно вернулись к заголовку.
   pressure-act-1:
     mode: orange
     messages:
     - ty-spasibo-a-posle-stengazety
     - vera-davay-podozhdu-tebya-poka
     - ty-dogovorilis-tut-glavnoe
-    outcome:
-    - positive
-    - Вера поможет тебе после стенгазеты
-    note: Вера согласилась побыть рядом. Какие сообщения показать и что попросить у админа, ты сможешь решить сама.
+    - vera-draft-check-self
+    question: Стенгазета готова. Прикладывать ли к обращению админу скрин вчерашней лички с Даней?
+    choices:
+      sticker-s-attach-all: Да, приложу оба стикера и вчерашнюю просьбу — только факты, без наездов.
+      sticker-s-group-only: Покажу только два скрина из общего чата, личку трогать не хочу.
     review:
       signals:
       - pressure/ty-ya-emu-vchera-napisala
-      effect: Вера согласилась побыть рядом. Какие сообщения показать и что попросить у админа, ты сможешь решить сама.
+      effect: Вера осталась рядом после стенгазеты, а решение о содержании обращения осталось за тобой.
+  sticker-s-attach-all:
+    mode: orange
+    messages:
+    - lera-attach-both-calm
+    - remarka-admin-asks-lera
+    question: Админ готов помочь и спрашивает, поговорить ли с Даней лично или напомнить правила всему классу. Как лучше?
+    choices:
+      sticker-s-personal-talk: Попрошу поговорить с Даней лично, без публичной разборки.
+      sticker-s-class-rule: Попрошу общее напоминание про правила чата без имён — полезно для всех.
+    review:
+      signals:
+      - pressure-act-1/vera-draft-check-self
+      effect: С фактами и скрином просьбы админ сразу увидел картину целиком.
+  sticker-s-personal-talk:
+    mode: yellow
+    messages:
+    - lera-ask-personal-talk
+    - remarka-quiet-fix-self
+    outcome:
+    - positive
+    - Админ поговорил с Даней лично, и стикеры прекратились
+    note: Ты сама выбрала спокойный формат решения без лишнего внимания класса.
+    review:
+      signals:
+      - sticker-s-attach-all/remarka-admin-asks-lera
+      effect: Ты попросила о личном разговоре с Даней, и вопрос закрылся тихо.
+  sticker-s-class-rule:
+    mode: yellow
+    messages:
+    - lera-ask-class-rule
+    - remarka-rule-helps-all
+    outcome:
+    - positive
+    - В чате закрепили правила общения без имён, и стало спокойнее всем
+    note: Ясные правила чата защищают не только тебя, но и любого одноклассника, который пишет по делу.
+    review:
+      signals:
+      - sticker-s-attach-all/remarka-admin-asks-lera
+      effect: Общее напоминание про правила помогло вернуть рабочую атмосферу всему классу.
+  sticker-s-group-only:
+    mode: orange
+    messages:
+    - lera-only-group-screens
+    - remarka-admin-asks-details
+    question: Админ уточняет, пробовала ли ты уже говорить Дане, что тебе неприятно. Что ответишь?
+    choices:
+      sticker-s-confirm-brief: Коротко подтвержу словами, что вчера уже просила — без пересылки переписки.
+      sticker-s-cancel: Отменю жалобу — не хочу ничего объяснять.
+    review:
+      signals:
+      - pressure-act-1/vera-draft-check-self
+      effect: Ты оставила личную переписку при себе, а админ уточнил один важный факт.
+  sticker-s-confirm-brief:
+    mode: yellow
+    messages:
+    - lera-confirm-briefly
+    - remarka-admin-respects-privacy
+    outcome:
+    - positive
+    - Админ помог, не требуя открывать личную переписку
+    note: Свои границы можно защищать даже без публикации личных чатов — достаточно коротко назвать факты.
+    review:
+      signals:
+      - sticker-s-group-only/remarka-admin-asks-details
+      effect: Ты коротко подтвердила вчерашнюю просьбу, и админ разобрался с Даней.
+  sticker-s-cancel:
+    mode: white
+    messages:
+    - lera-cancel-complaint
+    - remarka-self-backed-out
+    outcome:
+    - open
+    - Ты отменила обращение, и стикеры остались без оценки админа
+    note: Остановиться в любой момент — твоё право, но один короткий ответ «да, просила» помог бы закрыть проблему сразу.
+    review:
+      signals:
+      - sticker-s-group-only/remarka-admin-asks-details
+      effect: Ты закрыла обращение перед самым финальным уточнением.
   alternative:
     mode: orange
     messages:
@@ -58,10 +215,10 @@ scenes:
     - vera-dan-a-ty-u
     - danya-a-ty-zdes-pri
     - vera-on-teper-i-mne
-    question: Что тебе сейчас подходит?
+    question: После ответной шутки Даня начал цепляться и к Вере. Что тебе сейчас подходит?
     choices:
-      follow-up: Договорюсь с Верой в личке.
-      pause: Пока отложу телефон.
+      follow-up: Договорюсь с Верой в личке остановить перепалку.
+      pause: Пока отложу телефон, чтобы не раздувать спор.
     review:
       signals:
       - pressure/ty-ya-emu-vchera-napisala
@@ -72,26 +229,78 @@ scenes:
     messages:
     - ty-ver-davay-bol-she-emu
     - vera-da-nesu-pro-kotov
-    outcome:
-    - positive
-    - Вы с Верой вернулись к стенгазете
-    note: Вы договорились про клей и отложили разговор о стикерах до конца работы.
+    question: Вера несёт клей, но переживает, что Даня теперь цепляется и к ней. Что ответишь?
+    choices:
+      sticker-s-apologise-vera: Извинюсь перед Верой, что втянула в колкость, и предложу вместе написать админу.
+      sticker-s-blame-only: Скажу «сам первый начал, пусть теперь расхлёбывает».
     review:
       signals:
       - alternative/vera-on-teper-i-mne
-      effect: Вы остановили перепалку и договорились сначала сделать стенгазету.
+      effect: Вы остановили перепалку в общем чате, но подруга оказалась под ударом из-за ответной колкости.
+  sticker-s-apologise-vera:
+    mode: yellow
+    messages:
+    - lera-apologise-to-vera
+    - remarka-vera-relieved-self
+    outcome:
+    - positive
+    - Ты извинилась перед подругой, и вы перешли к спокойному решению
+    note: Ответная колкость редко останавливает насмешки — чаще она втягивает друзей. Честный разговор сохранил вашу дружбу.
+    review:
+      signals:
+      - follow-up/vera-da-nesu-pro-kotov
+      effect: Ты признала, что втягивать Веру в колкость было лишним, и предложила пойти к админу спокойно.
+  sticker-s-blame-only:
+    mode: white
+    messages:
+    - lera-blame-danya-only
+    - remarka-vera-cools-self
+    outcome:
+    - mixed
+    - Клей у вас, но между тобой и Верой остался осадок
+    note: За стикеры отвечает Даня, но просьбу подколоть его через подругу важно признать, чтобы не оставлять её виноватой.
+    review:
+      miss: true
+      signals:
+      - follow-up/vera-da-nesu-pro-kotov
+      effect: Ты не поддержала Веру, когда ей стало неловко из-за ответной шутки.
   pause:
     mode: white
     messages:
     - remarka-na-etom-dubl-zakanchivaetsya
-    outcome:
-    - open
-    - После ответной шутки Даня пишет и Вере
-    note: Можно прерваться. Вера получила сообщения после своей ответной шутки. За стикеры и расспросы отвечает Даня. О клее вы с Верой можете договориться отдельно.
+    question: Вера заходит с клеем и неловко ставит его на край стола. Как поступишь?
+    choices:
+      sticker-s-pause-thank: Поблагодарю и коротко извинюсь, что попросила подколоть его сгоряча.
+      sticker-s-pause-silent: Молча возьму клей и займусь стенгазетой — поговорим потом.
     review:
       signals:
       - alternative/vera-on-teper-i-mne
-      effect: Ты отложила телефон, чтобы не раздувать перепалку — с Верой можно списаться чуть позже, когда станет спокойнее.
+      effect: Ты отложила телефон, чтобы не раздувать перепалку, и Вера пришла с клеем.
+  sticker-s-pause-thank:
+    mode: yellow
+    messages:
+    - lera-pause-thank-vera
+    - remarka-pause-repaired-self
+    outcome:
+    - positive
+    - Пауза помогла выдохнуть, а честное слово сняло неловкость с Верой
+    note: Взять паузу, когда всё кипит, можно. Вернувшись спокойно, вы сразу сохранили дружбу.
+    review:
+      signals:
+      - pause/remarka-na-etom-dubl-zakanchivaetsya
+      effect: Ты спокойно поблагодарила Веру и признала, что просила о колкости сгоряча.
+  sticker-s-pause-silent:
+    mode: white
+    messages:
+    - remarka-pause-silent-work
+    outcome:
+    - open
+    - Вы доделали стенгазету, но разговор с Верой остался на потом
+    note: Можно прерваться и не разбирать конфликт прямо сейчас — за стикеры отвечает Даня. Но позже стоит сказать Вере спасибо и обсудить случившееся.
+    review:
+      signals:
+      - pause/remarka-na-etom-dubl-zakanchivaetsya
+      effect: Вы работали почти молча, оставив разговор на более спокойный момент.
   calm:
     mode: yellow
     messages:
@@ -120,83 +329,6 @@ scenes:
     - positive
     - Даня ответил тебе про вчерашний стикер
     note: До этого Даня ответил только про клей. В личном разговоре ты узнала, что он прочитал и вчерашнюю просьбу.
-  observe:
-    mode: yellow
-    messages:
-    - anya-rebyat-vy-golosovoe-slushali
-    - danya-u-menya-tyubik-seychas
-    question: Клей уже несут. Чего тебе хочется дальше?
-    choices:
-      observe-ease: С клеем разобрались. Вернусь к стенгазете.
-      observe-watch: Отвечу Дане лично про кота.
-    review:
-      signals:
-      - pressure/ty-ya-emu-vchera-napisala
-      effect: Появился ответ на вопрос из голосового. Про вчерашнюю просьбу Даня пока ничего не сказал.
-  observe-ease:
-    mode: yellow
-    messages:
-    - remarka-danya-kladyot-kley-na
-    outcome:
-    - mixed
-    - Клей принесли. Услышал ли Даня твою просьбу — пока непонятно
-    note: Даня положил тюбик на стол, и вы смогли разложить листы. Разговора о вчерашнем стикере у стола не было.
-    review:
-      signals:
-      - observe/danya-u-menya-tyubik-seychas
-      effect: Даня принёс клей на стол, но про стикеры разговора так и не было.
-  observe-watch:
-    mode: orange
-    messages:
-    - lera-repeats-request
-    - danya-acknowledges-request
-    outcome:
-    - positive
-    - Даня ответил тебе про стикеры
-    note: Ты сама решила написать Дане. Теперь ты знаешь, что он прочитал просьбу и пообещал больше не кидать кота.
-    review:
-      signals:
-      - observe/danya-u-menya-tyubik-seychas
-      effect: Ты спокойно повторила просьбу в личке, и Даня признал, что перегнул.
-  focus:
-    mode: orange
-    messages:
-    - lera-defers-cat-talk
-    - anya-rebyat-vy-golosovoe-slushali
-    - danya-u-menya-tyubik-seychas
-    question: Клей уже несут. Чего тебе хочется дальше?
-    choices:
-      focus-ease: С клеем разобрались. Вернусь к стенгазете.
-      focus-watch: Отвечу Дане лично про кота.
-    review:
-      signals:
-      - pressure/ty-ya-emu-vchera-napisala
-      effect: Ты ответила Вере про клей и перенесла разговор о коте. Тем временем Аня повторила твой вопрос в общем чате, и Даня отозвался.
-  focus-ease:
-    mode: yellow
-    messages:
-    - remarka-danya-kladyot-kley-na
-    outcome:
-    - mixed
-    - Клей принесли. Услышал ли Даня твою просьбу — пока непонятно
-    note: Даня положил тюбик на стол, и вы смогли разложить листы. Разговора о вчерашнем стикере у стола не было.
-    review:
-      signals:
-      - focus/danya-u-menya-tyubik-seychas
-      effect: Даня принёс клей на стол, но про стикеры разговора так и не было.
-  focus-watch:
-    mode: orange
-    messages:
-    - lera-repeats-request
-    - danya-acknowledges-request
-    outcome:
-    - positive
-    - Даня ответил тебе про стикеры
-    note: Ты сама решила написать Дане. Теперь ты знаешь, что он прочитал просьбу и пообещал больше не кидать кота.
-    review:
-      signals:
-      - focus/danya-u-menya-tyubik-seychas
-      effect: Ты спокойно повторила просьбу в личке, и Даня признал, что перегнул.
   calm-watch:
     mode: white
     messages:
@@ -209,6 +341,12 @@ scenes:
     note: Сегодня Даня ответил про клей. Ты вернулась к стенгазете, а про вчерашнего кота вы в этот раз не говорили.
 cues:
   pressure/ty-ya-emu-vchera-napisala: Ты уже просила об этом в личке. Сегодня тот же кот снова появился под голосовым.
+  pressure-act-0/anya-private-check-lera: Аня заметила повторяющийся стикер и предложила поддержку.
+  sticker-s-repeat-danya/danya-self-excuse: Даня сводит повторяющуюся насмешку к «просто по приколу».
+  sticker-s-save-screens/vera-asks-timing-self: Союзницы готовы помочь — можно выбрать удобный момент отправить скрины админу.
+  pressure-act-1/vera-draft-check-self: Ты сама решаешь, показывать ли админу скрин личной переписки или только общий чат.
+  sticker-s-attach-all/remarka-admin-asks-lera: Админ предлагает выбрать формат решения — личный разговор с Даней или общее правило.
+  sticker-s-group-only/remarka-admin-asks-details: Админ уточняет, просила ли ты уже перестать.
   alternative/vera-on-teper-i-mne: Вера сказала в личке, что теперь Даня пишет и ей. Ты можешь выбрать, продолжать ли перепалку.
-  observe/danya-u-menya-tyubik-seychas: Даня обещал занести тюбик. Твою вчерашнюю просьбу про стикеры в этом сообщении он не упомянул.
-  focus/danya-u-menya-tyubik-seychas: Даня обещал занести тюбик. Твою вчерашнюю просьбу про стикеры в этом сообщении он не упомянул.
+  follow-up/vera-da-nesu-pro-kotov: Вера оказалась под ударом из-за ответной шутки и переживает об этом.
+  pause/remarka-na-etom-dubl-zakanchivaetsya: Вера пришла с клеем, но между вами чувствуется неловкость.

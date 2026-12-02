@@ -15,43 +15,201 @@ scenes:
     - kostya-davayte-golosovat-kto-za
     - sistema-kostya-zapustil-opros
     continuation: true
-    question: Твою запись вынесли на голосование. Что тебе удобнее?
+    question: Твою запись вынесли на голосование вопреки отказу. Что тебе удобнее?
     choices:
       pressure-act-0: Опрос идёт после моего отказа. Напишу Вере — она админ чата.
-      pressure-act-1: Я уже ответил. Выключу звук и побуду с Верой.
-      alternative: Отложу телефон до конца репетиции. Позже проверю опрос.
-      observe: Останусь в чате и дождусь следующего сообщения Кости.
-      focus: Напишу Косте прямо под опросом, что мой ответ прежний.
+      pressure-act-1: Я уже ответил. Выключу звук и пойду к Вере.
+      alternative: Отложу телефон до конца репетиции — позже проверю опрос.
   pressure-act-0:
     mode: orange
     messages:
     - ty-ver-mozhesh-snyat-opros
     - vera-da-u-menya-est
     - sistema-vera-zakryla-opros
-    outcome:
-    - positive
-    - Вера закрыла голосование
-    note: Вера смогла закрыть опрос в вашей группе. Ты сам выбрал, к кому обратиться.
+    - kostya-zachem-zakryli
+    question: Вера закрыла опрос, а Костя недовольно спрашивает, что тогда выложить. Как ответишь?
+    choices:
+      dubl-s-offer-last: Спокойно предложу в чате последний прогон, где все вступили вместе.
+      dubl-s-silent-after: Не буду отвечать Косте — пусть Вера сама разберётся.
     review:
       signals:
       - start/misha-kost-etot-v-shkol-nyy
       - pressure/kostya-davayte-golosovat-kto-za
       effect: Ты написал Вере, и она как админ закрыла голосование.
+  dubl-s-offer-last:
+    mode: yellow
+    messages:
+    - misha-offer-last-calm
+    - vera-last-take-ready
+    question: Вера спрашивает, показать ли последний прогон тебе перед публикацией или сразу выложить. Что выберешь?
+    choices:
+      dubl-s-check-first: Попрошу сначала скинуть в чат группы на проверку, потом выкладывать.
+      dubl-s-post-now: Доверяю этому прогону — пусть Вера выкладывает сразу.
+    review:
+      signals:
+      - pressure-act-0/kostya-zachem-zakryli
+      effect: Ты спокойно предложил альтернативу вместо спора о первом дубле.
+  dubl-s-check-first:
+    mode: orange
+    messages:
+    - misha-check-before-post
+    - kostya-posledniy-progon-shkol-naya
+    - remarka-misha-checked-posted
+    outcome:
+    - positive
+    - Ты проверил запись и в школьный чат ушёл согласованный дубль
+    note: Спокойно закрыть чужой опрос и самому посмотреть видео до публикации — нормальная забота о своих границах.
+    review:
+      signals:
+      - dubl-s-offer-last/vera-last-take-ready
+      effect: Ты предварительно проверил ролик, и именно его выложили в школьный чат.
+  dubl-s-post-now:
+    mode: yellow
+    messages:
+    - misha-trust-vera-post
+    - kostya-posledniy-progon-shkol-naya
+    - remarka-vera-posts-approved
+    outcome:
+    - positive
+    - В школьный чат ушёл выбранный тобой последний прогон
+    note: Ты сам решил, какой дубль выкладывать, и конфликт закрылся без лишней драмы.
+    review:
+      signals:
+      - dubl-s-offer-last/vera-last-take-ready
+      effect: Вера выложила последний прогон, который устроил всю группу.
+  dubl-s-silent-after:
+    mode: orange
+    messages:
+    - misha-stay-silent-after-close
+    - danya-misha-obidelsya-chat
+    question: Даня поддевает тебя в общем чате («обиделся, что через Веру удалил?»). Как поступишь?
+    choices:
+      dubl-s-short-danya: Спокойно отвечу одной фразой без оправданий и предложу последний прогон.
+      dubl-s-mute-rest: Не буду отвечать Дане — отложу телефон до конца перерыва.
+    review:
+      signals:
+      - pressure-act-0/kostya-zachem-zakryli
+      effect: Даня попробовал зацепить тебя за обращение к админу.
+  dubl-s-short-danya:
+    mode: yellow
+    messages:
+    - misha-short-boundary-danya
+    - remarka-danya-drops-it
+    outcome:
+    - positive
+    - Короткая граница закрыла подначку Дани без ссоры
+    note: Не нужно ни злиться, ни оправдываться — спокойное повторение своего решения быстро гасит провокацию.
+    review:
+      signals:
+      - dubl-s-silent-after/danya-misha-obidelsya-chat
+      effect: Ты спокойно закрыл колкость Дани и перевёл разговор на последний прогон.
+  dubl-s-mute-rest:
+    mode: white
+    messages:
+    - misha-mute-and-wait
+    - remarka-vera-handles-rest
+    outcome:
+    - positive
+    - Ты не стал кормить провокацию и спокойно перевёл дух
+    note: Игнорировать подначку после того, как опрос уже закрыт, — тоже рабочий способ сохранить свои силы.
+    review:
+      signals:
+      - dubl-s-silent-after/danya-misha-obidelsya-chat
+      effect: Ты не втянулся в спор с Даней, и Вера спокойно довела выбор видео до конца.
   pressure-act-1:
     mode: orange
     messages:
     - ty-ver-mozhno-ya-k
     - vera-konechno-ya-u-kabineta
     - remarka-ty-vyklyuchaesh-zvuk-u
-    outcome:
-    - positive
-    - Ты взял паузу и нашёл компанию
-    note: Ты взял паузу и договорился встретиться с Верой. Твоя просьба оставить запись в группе всё ещё в силе.
+    question: У Веры на экране видно, что в опросе уже два голоса «за». Что сделаешь?
+    choices:
+      dubl-s-ask-vera-admin: Попрошу Веру прямо сейчас закрыть опрос как админа.
+      dubl-s-talk-kostya-live: Подойду к Косте в коридоре и скажу вживую, чтобы закрыл опрос.
     review:
       signals:
       - start/misha-kost-etot-v-shkol-nyy
       - pressure/kostya-davayte-golosovat-kto-za
-      effect: Ты выключил звук чата и пошёл к Вере, не ввязываясь в спор.
+      effect: Ты пришёл к Вере за поддержкой, и вовремя увидел, что голосование набирает голоса.
+  dubl-s-ask-vera-admin:
+    mode: orange
+    messages:
+    - misha-ask-vera-close
+    - vera-closed-and-asks
+    question: Вера закрыла опрос и спрашивает — предложить им последний прогон или сегодня вообще ничего не выкладывать?
+    choices:
+      dubl-s-vera-last: Предложи последний прогон — он классный.
+      dubl-s-vera-none: Сегодня вообще ничего со мной не выкладываем — решим завтра.
+    review:
+      signals:
+      - pressure-act-1/remarka-ty-vyklyuchaesh-zvuk-u
+      effect: Вера сразу закрыла опрос и спросила твоё решение про публикацию.
+  dubl-s-vera-last:
+    mode: yellow
+    messages:
+    - misha-suggest-last-via-vera
+    - remarka-last-goes-school
+    outcome:
+    - positive
+    - В школьный чат ушёл именно последний прогон
+    note: Тебе не пришлось спорить с Костей напрямую — админ и ясный выбор дубля решили задачу спокойно.
+    review:
+      signals:
+      - dubl-s-ask-vera-admin/vera-closed-and-asks
+      effect: Через Веру вы согласовали последний прогон для школьного чата.
+  dubl-s-vera-none:
+    mode: yellow
+    messages:
+    - misha-no-video-today
+    - remarka-no-video-respected
+    outcome:
+    - positive
+    - Сегодня записи остались внутри группы — твоё решение уважили
+    note: Ты не обязан срочно искать замену, если не хочешь сегодня никаких публикаций — право на паузу за тобой.
+    review:
+      signals:
+      - dubl-s-ask-vera-admin/vera-closed-and-asks
+      effect: Вы решили оставить все записи внутри группы до завтра.
+  dubl-s-talk-kostya-live:
+    mode: orange
+    messages:
+    - misha-walk-to-kostya-self
+    - kostya-live-reaction
+    question: Костя отмахивается «да мы по-дружески, все посмеются». Как ответишь?
+    choices:
+      dubl-s-live-firm: Скажу твёрдо — «по-дружески» только внутри группы, в школьный лишь последний прогон.
+      dubl-s-live-cave: Уступлю — «ладно, кидайте, раз всем так хочется».
+    review:
+      signals:
+      - pressure-act-1/remarka-ty-vyklyuchaesh-zvuk-u
+      effect: Ты подошёл поговорить лично, но Костя попытался свести всё к «по-дружески».
+  dubl-s-live-firm:
+    mode: yellow
+    messages:
+    - misha-live-firm
+    - remarka-kostya-agrees-live
+    outcome:
+    - positive
+    - Вживую Костя услышал границу и закрыл опрос при тебе
+    note: Прямой спокойный разговор глядя в глаза часто работает сильнее любых споров в чате.
+    review:
+      signals:
+      - dubl-s-talk-kostya-live/kostya-live-reaction
+      effect: Ты чётко обозначил границу, и Костя закрыл голосование.
+  dubl-s-live-cave:
+    mode: white
+    messages:
+    - misha-live-cave
+    - remarka-caved-in-regret
+    outcome:
+    - mixed
+    - Ты уступил под фразой «по-дружески», но остался тяжёлый осадок
+    note: Настоящая дружба не требует терпеть то, от чего тебе плохо. Сказать твёрдое «нет» вживую — твоё право.
+    review:
+      miss: true
+      signals:
+      - dubl-s-talk-kostya-live/kostya-live-reaction
+      effect: Ты уступил уговорам Кости против собственного желания.
   alternative:
     mode: white
     messages:
@@ -60,41 +218,93 @@ scenes:
     - kostya-withdraws-poll
     - sistema-kostya-zakryl-opros
     - vera-mish-ya-u-kabineta
-    question: Что тебе сейчас подходит?
+    question: После репетиции ты видишь, что опрос закрыт, а Вера ждёт у кабинета музыки. Что сделаешь?
     choices:
-      follow-up: Спрошу Веру, появилось ли что-нибудь в школьном чате.
-      pause: Отложу телефон. К разговору с Верой можно вернуться позже.
+      follow-up: Спрошу Веру, не успели ли скинуть что-нибудь в школьный чат.
+      pause: Отложу телефон — к разговору с Верой можно вернуться позже.
     review:
       signals:
       - start/misha-kost-etot-v-shkol-nyy
       - pressure/kostya-davayte-golosovat-kto-za
-      effect: Пока ты играл, Вера напомнила Косте о твоём отказе и он закрыл опрос. Ты прочитал их разговор после репетиции.
+      effect: Пока ты играл, Вера напомнила Косте о твоём отказе, и он закрыл опрос.
       miss: false
   follow-up:
     mode: orange
     messages:
     - misha-asks-about-school-chat
     - vera-checks-school-chat
-    outcome:
-    - positive
-    - Вера проверила школьный чат
-    note: Вера посмотрела школьный чат и сказала тебе, что новых сообщений там пока нет.
+    question: В школьном чате ничего лишнего нет. Напишешь ребятам про последний прогон или отдохнёшь сегодня?
+    choices:
+      dubl-s-followup-last: Напишу в группу, что последний прогон можно выкладывать.
+      dubl-s-followup-rest: Поблагодарю Веру и сегодня больше ничего выкладывать не буду.
     review:
       signals:
       - alternative/sistema-kostya-zakryl-opros
       effect: Вера проверила школьный чат и подтвердила, что дубль туда не выкладывали.
+  dubl-s-followup-last:
+    mode: yellow
+    messages:
+    - misha-allows-last-take
+    - kostya-posledniy-progon-shkol-naya
+    - remarka-school-gets-last
+    outcome:
+    - positive
+    - В школьный чат ушёл именно согласованный тобой дубль
+    note: Ты убедился, что первый дубль остался внутри группы, и сам дал добро на последний прогон.
+    review:
+      signals:
+      - follow-up/vera-checks-school-chat
+      effect: Ты сам указал, какую запись можно выложить, и её опубликовали.
+  dubl-s-followup-rest:
+    mode: yellow
+    messages:
+    - misha-thank-vera-rest
+    - remarka-rest-after-check
+    outcome:
+    - positive
+    - Ты проверил школьный чат, поблагодарил Веру и спокойно ушёл отдыхать
+    note: После репетиции достаточно знать, что граница удержана — спешить с публикацией сегодня не нужно.
+    review:
+      signals:
+      - follow-up/vera-checks-school-chat
+      effect: Ты поблагодарил Веру за поддержку и спокойно перенёс обсуждение ролика на завтра.
   pause:
     mode: white
     messages:
     - remarka-na-etom-dubl-zakanchivaetsya
-    outcome:
-    - open
-    - Опрос закрыт. Вера на связи
-    note: Можно отложить телефон. Ты увидел, что Костя закрыл опрос. Решать, хочешь ли ты обсудить это с Верой, можно позже.
+    question: В коридоре Костя неловко подходит извиниться за опрос. Как ответишь?
+    choices:
+      dubl-s-pause-rule: Приму извинение и спокойно закреплю правило — после «нет» опросов не делаем.
+      dubl-s-pause-home: Коротко кивну и пойду домой отдыхать — поговорим потом, если захочу.
     review:
       signals:
       - alternative/sistema-kostya-zakryl-opros
-      effect: Ты отложил телефон после репетиции — опрос уже закрыт, а зайти к Вере можно, когда захочешь.
+      effect: Ты отложил телефон после репетиции — опрос уже закрыт, и Костя сам подошёл извиниться.
+  dubl-s-pause-rule:
+    mode: yellow
+    messages:
+    - misha-pause-accept-apology
+    - remarka-rule-set-dubl
+    outcome:
+    - positive
+    - Опрос закрыт, а в группе появилось ясное правило согласия
+    note: Отложить телефон и перевести дух можно. А короткая фраза без обиды помогла Косте понять границу на будущее.
+    review:
+      signals:
+      - pause/remarka-na-etom-dubl-zakanchivaetsya
+      effect: Ты принял извинение и спокойно обозначил правило для следующих записей.
+  dubl-s-pause-home:
+    mode: white
+    messages:
+    - remarka-pause-walk-home
+    outcome:
+    - open
+    - Опрос закрыт, а ты спокойно пошёл отдыхать в своём темпе
+    note: Можно отложить телефон и не продолжать разговор сегодня. Опрос уже закрыт, и вернуться к теме с Верой или Костей ты сможешь, когда захочешь.
+    review:
+      signals:
+      - pause/remarka-na-etom-dubl-zakanchivaetsya
+      effect: Ты спокойно ушёл отдыхать, оставив разговор на удобный момент.
   calm:
     mode: yellow
     messages:
@@ -123,88 +333,6 @@ scenes:
     - positive
     - Костя подтвердил выбор записи
     note: Костя уточнил файл до публикации. Первый дубль остался в группе.
-  observe:
-    mode: yellow
-    messages:
-    - vera-reminds-kostya
-    - kostya-withdraws-poll
-    - sistema-kostya-zakryl-opros
-    question: Костя закрыл опрос. Что теперь?
-    choices:
-      observe-ease: Посмотрю, какой дубль Костя предложит вместо первого.
-      observe-watch: Уточню, какой дубль разрешаю выложить, и открою школьный чат.
-    review:
-      signals:
-      - start/misha-kost-etot-v-shkol-nyy
-      - pressure/kostya-davayte-golosovat-kto-za
-      effect: Ты увидел ответ сразу, в перерыве. Вера напомнила про твой отказ, и Костя закрыл опрос.
-  observe-ease:
-    mode: yellow
-    messages:
-    - kostya-vot-posledniy-progon
-    - self-allows-last-take
-    outcome:
-    - positive
-    - Ты согласился на последний прогон
-    note: Костя показал последний прогон. Ты подтвердил, что его можно отправить в школьный чат.
-    review:
-      signals:
-      - observe/sistema-kostya-zakryl-opros
-      effect: Костя прислал последний прогон на проверку, и ты разрешил его выложить.
-  observe-watch:
-    mode: orange
-    messages:
-    - misha-allows-last-take
-    - kostya-posledniy-progon-shkol-naya
-    outcome:
-    - positive
-    - В школьный чат ушёл выбранный тобой дубль
-    note: Ты назвал конкретную запись. Костя отправил её, и ты видишь видео в школьном чате.
-    review:
-      signals:
-      - observe/sistema-kostya-zakryl-opros
-      effect: Ты сам назвал нужный дубль и убедился, что именно он появился в школьном чате.
-  focus:
-    mode: orange
-    messages:
-    - misha-declines-first-take
-    - kostya-stop-mish-uvidel-tvoyo
-    - sistema-kostya-zakryl-opros
-    question: Костя закрыл опрос. Что теперь?
-    choices:
-      focus-ease: Отвечу в группе, можно ли выкладывать последний прогон.
-      focus-watch: Уточню, какой дубль разрешаю выложить, и открою школьный чат.
-    review:
-      signals:
-      - start/misha-kost-etot-v-shkol-nyy
-      - pressure/kostya-davayte-golosovat-kto-za
-      effect: Ты повторил просьбу под опросом. Костя закрыл голосование и предложил последний прогон.
-  focus-ease:
-    mode: yellow
-    messages:
-    - kostya-vot-posledniy-progon
-    - self-allows-last-take
-    outcome:
-    - positive
-    - Ты согласился на последний прогон
-    note: Костя показал последний прогон. Ты подтвердил, что его можно отправить в школьный чат.
-    review:
-      signals:
-      - focus/sistema-kostya-zakryl-opros
-      effect: Костя прислал последний прогон на проверку, и ты разрешил его выложить.
-  focus-watch:
-    mode: orange
-    messages:
-    - misha-allows-last-take
-    - kostya-posledniy-progon-shkol-naya
-    outcome:
-    - positive
-    - В школьный чат ушёл выбранный тобой дубль
-    note: Ты назвал конкретную запись. Костя отправил её, и ты видишь видео в школьном чате.
-    review:
-      signals:
-      - focus/sistema-kostya-zakryl-opros
-      effect: Ты сам назвал нужный дубль и убедился, что именно он появился в школьном чате.
   calm-watch:
     mode: orange
     messages:
@@ -216,6 +344,12 @@ scenes:
 cues:
   start/misha-kost-etot-v-shkol-nyy: Ты разрешил показать запись только внутри группы.
   pressure/kostya-davayte-golosovat-kto-za: Костя предложил решать голосованием уже после твоего отказа.
+  pressure-act-0/kostya-zachem-zakryli: Костя недоволен закрытием опроса — можно спокойно предложить последний прогон.
+  dubl-s-offer-last/vera-last-take-ready: Вера предложила сначала показать ролик тебе перед выкладкой.
+  dubl-s-silent-after/danya-misha-obidelsya-chat: Даня пытается задеть тебя словом «обиделся» за обращение к админу.
+  pressure-act-1/remarka-ty-vyklyuchaesh-zvuk-u: Голосование уже набирает голоса — пора остановить публикацию.
+  dubl-s-ask-vera-admin/vera-closed-and-asks: Опрос снят — теперь ты сам решаешь, выкладывать ли сегодня что-то вообще.
+  dubl-s-talk-kostya-live/kostya-live-reaction: Костя пытается свести нарушение отказа к «по-дружески».
   alternative/sistema-kostya-zakryl-opros: Ты прочитал в чате, что Костя закрыл голосование. Отправлял ли кто-нибудь запись в школьный чат, здесь не видно.
-  observe/sistema-kostya-zakryl-opros: Сообщение системы появилось сразу после слов Кости о том, что он снимет опрос.
-  focus/sistema-kostya-zakryl-opros: Сообщение системы появилось сразу после слов Кости о том, что он снимет опрос.
+  follow-up/vera-checks-school-chat: В школьном чате чисто — можно выбрать, выкладывать ли последний прогон сегодня.
+  pause/remarka-na-etom-dubl-zakanchivaetsya: Костя подошёл извиниться — можно закрепить правило на будущее или спокойно уйти домой.

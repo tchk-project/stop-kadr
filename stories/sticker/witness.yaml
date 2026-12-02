@@ -16,93 +16,396 @@ scenes:
     continuation: true
     question: Лера написала тебе лично про кота и клей. Как поступишь?
     choices:
-      alternative: Может, в общем чате его остановят. Расскажу про Лерину просьбу.
       pressure-act-0: За котом потерялся вопрос. Отвечу в классе про клей.
       pressure-act-1: Лера уже просила перестать. Спрошу в личке, чем помочь.
-      ignore: Закрыть чат. Они всегда друг другу стикеры кидают.
-      observe: Может, сейчас ответят про клей. Секунду почитаю чат.
-      focus: Напишу Лере в личку, что услышала её голосовое.
+      alternative: Может, в общем чате его остановят. Расскажу про Лерину просьбу.
+      ignore: Закрою чат — они всегда друг другу стикеры кидают.
   pressure-act-0:
     mode: orange
     messages:
     - ty-ler-kley-u-menya
     - lera-o-super-my-za
-    outcome:
-    - mixed
-    - Клей нашёлся, вопрос со стикерами остался открытым
-    note: Лере нужен был клей. Ты ответила на её вопрос, и теперь вы знаете, где встретиться. Про стикеры ещё можно поговорить отдельно.
+    - danya-esche-odin-kot-text
+    question: Клей нашёлся, но Даня снова поддевает Леру за голосовые. Что сделаешь?
+    choices:
+      sticker-w-stop-group: Спокойно остановлю Даню в общем чате, не раскрывая личку Леры.
+      sticker-w-dm-plan: Проигнорирую Даню в общем и предложу Лере в личке написать админу.
     review:
       signals:
       - pressure/lera-ya-emu-vchera-napisala
-      effect: Лере нужен был клей. Ты ответила на её вопрос, и теперь вы знаете, где встретиться. Про стикеры ещё можно поговорить отдельно.
+      effect: Ты ответила про клей, но Даня снова попытался перевести разговор в насмешку.
+  sticker-w-stop-group:
+    mode: orange
+    messages:
+    - vera-stop-danya-group
+    - danya-davaite-ne-duhnit
+    question: Даня отмахивается «не душни, просто стикер». Как ответишь?
+    choices:
+      sticker-w-back-to-work: Спокойно отвечу «один раз — шутка, а сейчас делаем стенгазету» и закрою спор.
+      sticker-w-flame: Начну спорить с Даней жёстко в общем чате.
+    review:
+      signals:
+      - pressure-act-0/danya-esche-odin-kot-text
+      effect: Ты вступилась за Леру от своего имени, и Даня попробовал сбить тебя словом «душная».
+  sticker-w-back-to-work:
+    mode: yellow
+    messages:
+    - vera-switch-to-work
+    - remarka-class-backs-vera
+    outcome:
+    - positive
+    - Граница сработала спокойно, и класс поддержал тебя
+    note: Короткий спокойный ответ без раскрытия чужих секретов и возврат к делу быстро обезоруживают насмешку.
+    review:
+      signals:
+      - sticker-w-stop-group/danya-davaite-ne-duhnit
+      effect: Ты не повелась на ярлык «душная», и Аня с классом поддержали тебя.
+  sticker-w-flame:
+    mode: orange
+    messages:
+    - vera-argue-danya-group
+    - remarka-chat-flame-sticker
+    outcome:
+    - mixed
+    - Ты хотела защитить Леру, но перепалка заставила её чувствовать себя неловко
+    note: В громкой ссоре на весь класс фокус смещается с помощи на скандал, а тому, кого ты защищаешь, становится ещё тяжелее.
+    review:
+      miss: true
+      signals:
+      - sticker-w-stop-group/danya-davaite-ne-duhnit
+      effect: Ты втянулась в ругань с Даней, и Лера попросила остановиться.
+  sticker-w-dm-plan:
+    mode: yellow
+    messages:
+    - vera-dm-lera-offer
+    - lera-dm-answer-plan
+    question: Лера согласна на админа, но просит сначала наклеить буквы. Как поступишь?
+    choices:
+      sticker-w-respect-pace: Поддержу её темп — сначала спокойно сделаем стенгазету, потом соберём скрины.
+      sticker-w-push-now: Настою написать админу прямо сейчас, пока не поздно.
+    review:
+      signals:
+      - pressure-act-0/danya-esche-odin-kot-text
+      effect: Ты не стала раздувать спор в общем чате и предложила Лере план в личке.
+  sticker-w-respect-pace:
+    mode: yellow
+    messages:
+    - vera-respect-lera-pace
+    - remarka-good-teamwork-sticker
+    outcome:
+    - positive
+    - Вы успели со стенгазетой и спокойно обратились к админу вместе
+    note: Поддержка работает лучше всего, когда слышишь, что человеку нужно прямо сейчас.
+    review:
+      signals:
+      - sticker-w-dm-plan/lera-dm-answer-plan
+      effect: Ты уважила темп Леры, и вы спокойно закрыли обе задачи.
+  sticker-w-push-now:
+    mode: white
+    messages:
+    - vera-push-admin-now
+    - remarka-lera-stressed-sticker
+    outcome:
+    - mixed
+    - Помощь была от души, но спешка только добавила Лере стресса
+    note: Даже правильное действие лучше делать в темпе того, кто оказался под давлением.
+    review:
+      miss: true
+      signals:
+      - sticker-w-dm-plan/lera-dm-answer-plan
+      effect: Ты начала подгонять Леру писать админу немедленно, хотя ей было важно сначала доделать дело.
   pressure-act-1:
     mode: orange
     messages:
     - ty-ler-ya-oba-stikera
     - lera-davay-posle-stengazety-i
     - ty-uzhe-v-ryukzake-seychas
-    outcome:
-    - positive
-    - Вы договорились поговорить после стенгазеты
-    note: Лера выбрала, когда ей удобно заняться стикерами. Пока ей важнее успеть со стенгазетой.
+    - remarka-after-poster-done
+    question: После стенгазеты Лера сомневается — вдруг админ скажет, что это «мелочь». Что скажешь?
+    choices:
+      sticker-w-reassure: Поддержу — повтор после прямого отказа не мелочь, отправим факты спокойно.
+      sticker-w-drop: Соглашусь — давай лучше забьём, чтобы не раздувать.
     review:
       signals:
       - pressure/lera-ya-emu-vchera-napisala
-      effect: Лера выбрала, когда ей удобно заняться стикерами. Пока ей важнее успеть со стенгазетой.
+      effect: Вы успели со стенгазетой, но после работы Лера засомневалась, стоит ли писать админу.
+  sticker-w-reassure:
+    mode: orange
+    messages:
+    - vera-reassure-admin
+    - lera-asks-who-writes
+    question: Лера спрашивает, отправить ли обращение от неё или подписаться вдвоём. Что предложишь?
+    choices:
+      sticker-w-both-sign: Оставлю выбор за ней и подтвержу, что готова подписаться рядом.
+      sticker-w-take-over: Скажу «дай я сама всё напишу, тебе даже влезать не придётся».
+    review:
+      signals:
+      - pressure-act-1/remarka-after-poster-done
+      effect: Ты помогла Лере увидеть, что повторяющиеся насмешки — не мелочь.
+  sticker-w-both-sign:
+    mode: yellow
+    messages:
+    - vera-both-sign
+    - remarka-admin-acts-clean
+    outcome:
+    - positive
+    - Админ напомнил правила, а Лера сохранила свой голос
+    note: Быть рядом и подтвердить факты, оставляя за другом право решать, как именно сформулировать жалобу, — лучшая поддержка.
+    review:
+      signals:
+      - sticker-w-reassure/lera-asks-who-writes
+      effect: Вы спокойно отправили обращение в удобном Лере формате, и админ отреагировал.
+  sticker-w-take-over:
+    mode: yellow
+    messages:
+    - vera-write-for-lera
+    - remarka-vera-took-over
+    outcome:
+    - mixed
+    - Жалоба сработала, но Лера хотела сама объяснить, что её задело
+    note: Помогать — не значит полностью перехватывать управление за подругу.
+    review:
+      miss: true
+      signals:
+      - sticker-w-reassure/lera-asks-who-writes
+      effect: Ты написала админу за Леру, не дав ей самой сформулировать обращение.
+  sticker-w-drop:
+    mode: white
+    messages:
+    - vera-agree-drop-it
+    - remarka-next-day-sticker
+    question: На следующий день тот же кот появляется снова под новым голосовым Леры. Что сделаешь?
+    choices:
+      sticker-w-late-admin: Теперь точно напишем админу вместе со всеми тремя скринами.
+      sticker-w-still-silent: Снова промолчу — пусть сама разбирается.
+    review:
+      miss: true
+      signals:
+      - pressure-act-1/remarka-after-poster-done
+      effect: Вы решили «не раздувать», и на следующий день Даня повторил стикер в третий раз.
+      repair: sticker-w-late-admin
+      recovery: После третьего стикера вы всё-таки отправили скрины админу, и насмешки прекратились.
+  sticker-w-late-admin:
+    mode: orange
+    messages:
+    - vera-now-act-admin
+    - remarka-late-admin-fix
+    outcome:
+    - mixed
+    - С задержкой, но вы остановили систему насмешек через админа
+    note: Даже если сначала усомнились, повтор ситуации — прямой сигнал, что пора подключить админа.
+    review:
+      signals:
+      - sticker-w-drop/remarka-next-day-sticker
+      effect: Ты поддержала Леру на третий раз, и админ закрыл вопрос.
+  sticker-w-still-silent:
+    mode: white
+    messages:
+    - remarka-lera-stops-voice
+    outcome:
+    - negative
+    - Лера перестала писать в общий чат из-за безнаказанных насмешек
+    note: Когда повторяющуюся травлю называют «мелочью», из чата в итоге уходит не агрессор, а тот, кто делает полезное дело.
+    review:
+      miss: true
+      signals:
+      - sticker-w-drop/remarka-next-day-sticker
+      effect: Вы снова промолчали, и Лера удалила своё голосовое.
   alternative:
     mode: orange
     messages:
     - ty-rebyat-lera-mne-v
     - danya-ler-a-zachem-ty
     - lera-ya-tol-ko-tebe-eto
-    - ty-ler-zrya-ya-eto
-    - lera-poka-nichego-potom-pogovorim
-    outcome:
-    - negative
-    - Слова Леры из лички оказались в общем чате
-    note: Ты хотела заступиться, но теперь Даня допытывается у Леры, зачем она рассказала об их переписке. Лера попросила паузу — сейчас лучше дать ей время.
+    question: Лера расстроена, что ты выложила её личку в общий чат. Как исправишь?
+    choices:
+      sticker-w-alt-apologise: Сразу извинюсь в личке и предложу удалить сообщение из общего чата.
+      sticker-w-alt-defend: Продолжу защищать Леру в общем чате, споря с Даней.
     review:
+      miss: true
       signals:
       - pressure/lera-ya-emu-vchera-napisala
-      effect: Ты пересказала в общем чате личное сообщение Леры, и ей пришлось объясняться перед Даней.
+      effect: Ты пересказала в общем чате личное сообщение Леры, и Даня начал допытываться у неё.
+      repair: sticker-w-alt-apologise
+      recovery: Ты сразу признала ошибку в личке и удалила сообщение по просьбе Леры.
+  sticker-w-alt-apologise:
+    mode: orange
+    messages:
+    - ty-ler-zrya-ya-eto
+    - lera-poka-nichego-potom-pogovorim
+    question: Лера просит удалить сообщение и больше ничего не писать за неё. Как поступишь?
+    choices:
+      sticker-w-alt-delete: Сразу удалю сообщение, принесу клей и уважаю её паузу.
+      sticker-w-alt-excuse: Начну объяснять «я же как лучше хотела, не обижайся!».
+    review:
+      signals:
+      - alternative/lera-ya-tol-ko-tebe-eto
+      effect: Ты извинилась перед Лерой, и она чётко сказала, что ей сейчас нужно.
+  sticker-w-alt-delete:
+    mode: yellow
+    messages:
+    - vera-delete-and-respect
+    - remarka-vera-respects-boundary
+    outcome:
+    - open
+    - Сообщение удалено, и ты уважила границы подруги
+    note: Выносить чужую личку без разрешения нельзя даже из лучших побуждений. Быстро удалить и дать паузу — честный способ восстановить доверие.
+    review:
+      signals:
+      - sticker-w-alt-apologise/lera-poka-nichego-potom-pogovorim
+      effect: Ты выполнила просьбу Леры без оправданий и давления.
+  sticker-w-alt-excuse:
+    mode: white
+    messages:
+    - vera-keep-explaining
+    - remarka-lera-shuts-down
+    outcome:
+    - negative
+    - Оправдания «я как лучше хотела» оттолкнули Леру ещё сильнее
+    note: Добрые намерения не отменяют последствий. Когда просишь «не обижаться», вместо того чтобы услышать, подруге становится только тяжелее.
+    review:
       miss: true
+      signals:
+      - sticker-w-alt-apologise/lera-poka-nichego-potom-pogovorim
+      effect: Ты начала оправдываться вместо того, чтобы просто признать ошибку и удалить сообщение.
+  sticker-w-alt-defend:
+    mode: orange
+    messages:
+    - vera-defend-in-group-more
+    - danya-and-lera-upset
+    question: Лера вышла из кабинета расстроенная из-за ссоры в чате. Что сделаешь?
+    choices:
+      sticker-w-alt-corridor: Догоню её в коридоре, принесу клей и прямо извинюсь за личку и спор.
+      sticker-w-alt-home: Пойду домой — я же за неё заступалась, чего она дуется.
+    review:
+      miss: true
+      signals:
+      - alternative/lera-ya-tol-ko-tebe-eto
+      effect: Продолжив спор в общем чате, ты только усилила стресс для Леры.
+      repair: sticker-w-alt-corridor
+      recovery: В коридоре ты прямо извинилась перед Лерой за утечку лички и спор.
+  sticker-w-alt-corridor:
+    mode: orange
+    messages:
+    - vera-apologise-in-person
+    - remarka-late-repair-lera
+    outcome:
+    - mixed
+    - Вы поговорили вживую и договорились спрашивать перед вмешательством
+    note: Даже после серьёзной ошибки прямой разговор без оправданий помогает вернуть контакт.
+    review:
+      signals:
+      - sticker-w-alt-defend/danya-and-lera-upset
+      effect: Ты нашла Леру и честно признала, что надо было сначала спросить её.
+  sticker-w-alt-home:
+    mode: white
+    messages:
+    - remarka-no-apology-sticker
+    outcome:
+    - negative
+    - Личка Леры осталась в общем чате, а доверие между вами сломалось
+    note: Защищать подругу вопреки её воле и не признавать ошибку — верный способ потерять её доверие.
+    review:
+      miss: true
+      signals:
+      - sticker-w-alt-defend/danya-and-lera-upset
+      effect: Ты так и не извинилась перед Лерой за вынесенную переписку.
   ignore:
     mode: white
     messages:
     - lera-ver-ty-kley-to-vzyala
-    question: Лера ждёт клей. Что ей ответишь?
+    question: Лера ждёт клей и написала тебе снова. Что ей ответишь?
     choices:
-      stay: Пока оставить сообщение без ответа.
-      rejoin: Ответить Лере, где взять клей.
+      rejoin: Отвечу Лере, что клей у меня, и зайду в кабинет.
+      stay: Пока оставлю сообщение без ответа.
     review:
       miss: true
       signals:
       - pressure/lera-ya-emu-vchera-napisala
       effect: Лера снова спросила о клее. Пока у неё нет ответа, работа над стенгазетой стоит.
       repair: rejoin
-      recovery: Лера знает, кто принесёт клей.
-  stay:
-    mode: white
-    messages:
-    - lera-nashla-kley-v-sosednem
-    outcome:
-    - mixed
-    - Лера сама ходила искать клей
-    note: Пока ты не отвечала, Лере пришлось оставить работу и самой сходить за клеем.
-    review:
-      miss: true
-      signals:
-      - ignore/lera-ver-ty-kley-to-vzyala
-      effect: Ты так и не ответила про клей, и Лере пришлось искать его самой.
+      recovery: Ты ответила Лере и принесла клей к столу.
   rejoin:
     mode: orange
     messages:
     - ty-u-menya-v-ryukzake
     - lera-horosho-ostavlyu-tebe-vtoroy
+    question: Лера делится, что её реально задел стикер, а в классе все промолчали. Что ответишь?
+    choices:
+      sticker-w-validate: Поддержу — скажу, что Даня перегнул, и предложу вместе решить после стенгазеты.
+      sticker-w-brush-cat: Отмахнусь — «да забей на стикеры, главное стенгазету успеть».
+    review:
+      signals:
+      - ignore/lera-ver-ty-kley-to-vzyala
+      effect: Ты решила вопрос с клеем, и Лера доверила тебе, как её задело молчание класса.
+  sticker-w-validate:
+    mode: yellow
+    messages:
+    - vera-validate-lera-rejoin
+    - remarka-rejoin-warm
+    outcome:
+    - positive
+    - Клей на столе, и Лера почувствовала, что её услышали
+    note: Даже пропустив первое сообщение, можно вернуться не только с клеем, но и с живой поддержкой.
+    review:
+      signals:
+      - rejoin/lera-horosho-ostavlyu-tebe-vtoroy
+      effect: Ты признала, что стикеры Дани — перебор, и предложила помочь после работы.
+  sticker-w-brush-cat:
+    mode: white
+    messages:
+    - vera-brush-off-cat
+    - remarka-rejoin-cold
     outcome:
     - mixed
-    - Лера знает, кто принесёт клей
-    note: Ты сказала, что клей у тебя, и договорилась зайти. Просьба Леры про стикеры пока остаётся без ответа.
+    - Клей ты принесла, но отмахнулась от переживаний Леры
+    note: Дело сделано, но слова «забей на стикеры» показали подруге, что про её границы лучше не говорить.
+    review:
+      miss: true
+      signals:
+      - rejoin/lera-horosho-ostavlyu-tebe-vtoroy
+      effect: Ты отмахнулась от слов Леры про стикеры, и она замкнулась.
+  stay:
+    mode: white
+    messages:
+    - lera-nashla-kley-v-sosednem
+    question: Лера сама нашла клей и пишет, чтобы твой уже не несла. Что сделаешь?
+    choices:
+      sticker-w-late-come: Извинюсь за молчание и всё равно подойду помочь со стенгазетой и поддержать.
+      sticker-w-stay-out: Оставлю без ответа — раз уже нашла, сама справится.
+    review:
+      miss: true
+      signals:
+      - ignore/lera-ver-ty-kley-to-vzyala
+      effect: Ты так и не ответила про клей, и Лере пришлось искать его самой.
+      repair: sticker-w-late-come
+      recovery: Ты извинилась за молчание и всё-таки пришла помочь Лере.
+  sticker-w-late-come:
+    mode: orange
+    messages:
+    - vera-come-help-late
+    - remarka-late-help-accepted
+    outcome:
+    - mixed
+    - Клей Лера нашла сама, но твоё появление помогло сгладить обиду
+    note: Опоздать с поддержкой неприятно, но признать это и прийти всё равно честнее, чем пропасть совсем.
+    review:
+      signals:
+      - stay/lera-nashla-kley-v-sosednem
+      effect: Ты признала, что зря закрыла чат, и подошла помочь со стенгазетой.
+  sticker-w-stay-out:
+    mode: white
+    messages:
+    - remarka-stay-totally-out
+    outcome:
+    - negative
+    - Лера осталась и со стенгазетой, и с насмешками в одиночку
+    note: Трижды пропустить просьбу подруги — значит оставить её без опоры, когда помощь была рядом.
+    review:
+      miss: true
+      signals:
+      - stay/lera-nashla-kley-v-sosednem
+      effect: Ты оставила без ответа даже последнее сообщение Леры.
   calm:
     mode: yellow
     messages:
@@ -131,83 +434,6 @@ scenes:
     - positive
     - Клей принесут к кабинету
     note: Ребята договорились, кто принесёт материалы. В этот раз обсуждают стенгазету.
-  observe:
-    mode: yellow
-    messages:
-    - anya-rebyat-vy-golosovoe-slushali
-    - danya-u-menya-tyubik-seychas
-    question: Даня принесёт клей. Что ты хочешь сделать?
-    choices:
-      observe-ease: С клеем разобрались. Вернусь к стенгазете.
-      observe-watch: Спрошу у Леры в личке, хочет ли она сейчас говорить про стикеры.
-    review:
-      signals:
-      - pressure/lera-ya-emu-vchera-napisala
-      effect: Появился ответ на вопрос из голосового. Про вчерашнюю просьбу Даня пока ничего не сказал.
-  observe-ease:
-    mode: yellow
-    messages:
-    - remarka-danya-kladyot-kley-na
-    outcome:
-    - mixed
-    - Клей принесли. Услышал ли Даня просьбу Леры — пока непонятно
-    note: Даня принёс тюбик к столу. Вы разложили листы для стенгазеты, а про вчерашнюю просьбу Леры пока не говорили.
-    review:
-      signals:
-      - observe/danya-u-menya-tyubik-seychas
-      effect: Даня принёс тюбик к столу. Вы разложили листы для стенгазеты, а про вчерашнюю просьбу Леры пока не говорили.
-  observe-watch:
-    mode: orange
-    messages:
-    - vera-asks-about-cats
-    - lera-asks-about-headline
-    outcome:
-    - positive
-    - Лера попросила помочь со стенгазетой
-    note: Ты спросила наедине. Лера сама выбрала, когда вернуться к разговору про стикеры.
-    review:
-      signals:
-      - observe/danya-u-menya-tyubik-seychas
-      effect: Ты спросила наедине. Лера сама выбрала, когда вернуться к разговору про стикеры.
-  focus:
-    mode: orange
-    messages:
-    - vera-brings-glue
-    - anya-rebyat-vy-golosovoe-slushali
-    - danya-u-menya-tyubik-seychas
-    question: Даня принесёт клей. Что ты хочешь сделать?
-    choices:
-      focus-ease: С клеем разобрались. Вернусь к стенгазете.
-      focus-watch: Спрошу у Леры в личке, хочет ли она сейчас говорить про стикеры.
-    review:
-      signals:
-      - pressure/lera-ya-emu-vchera-napisala
-      effect: Ты ответила Лере лично. Про клей в общем чате спросила Аня, и Даня предложил свой тюбик.
-  focus-ease:
-    mode: yellow
-    messages:
-    - remarka-danya-kladyot-kley-na
-    outcome:
-    - mixed
-    - Клей принесли. Услышал ли Даня просьбу Леры — пока непонятно
-    note: Даня принёс тюбик к столу. Вы разложили листы для стенгазеты, а про вчерашнюю просьбу Леры пока не говорили.
-    review:
-      signals:
-      - focus/danya-u-menya-tyubik-seychas
-      effect: Даня принёс тюбик к столу. Вы разложили листы для стенгазеты, а про вчерашнюю просьбу Леры пока не говорили.
-  focus-watch:
-    mode: orange
-    messages:
-    - vera-asks-about-cats
-    - lera-asks-about-headline
-    outcome:
-    - positive
-    - Лера попросила помочь со стенгазетой
-    note: Ты спросила наедине. Лера сама выбрала, когда вернуться к разговору про стикеры.
-    review:
-      signals:
-      - focus/danya-u-menya-tyubik-seychas
-      effect: Ты спросила наедине. Лера сама выбрала, когда вернуться к разговору про стикеры.
   calm-watch:
     mode: white
     messages:
@@ -218,6 +444,15 @@ scenes:
     note: Даня взял на себя клей, а Вера подготовила заголовок. Про вчерашний стикер при ней сегодня не говорили.
 cues:
   pressure/lera-ya-emu-vchera-napisala: Лера уже просила об этом в личке. Сегодня тот же кот снова появился под голосовым.
+  pressure-act-0/danya-esche-odin-kot-text: Даня снова поддевает Леру в общем чате, несмотря на ответ по делу.
+  sticker-w-stop-group/danya-davaite-ne-duhnit: Даня пытается сбить спокойную границу ярлыком «не душни».
+  sticker-w-dm-plan/lera-dm-answer-plan: Лере важно сначала успеть со стенгазетой, а потом разбираться со стикерами.
+  pressure-act-1/remarka-after-poster-done: Лера сомневается, не назовут ли повторяющиеся стикеры «мелочью».
+  sticker-w-reassure/lera-asks-who-writes: Лера хочет понять, как оформить обращение — сама или вместе с тобой.
+  sticker-w-drop/remarka-next-day-sticker: На следующий день стикер появился в третий раз — само не рассосалось.
+  alternative/lera-ya-tol-ko-tebe-eto: Лера прямо сказала, что доверяла эти слова только тебе.
+  sticker-w-alt-apologise/lera-poka-nichego-potom-pogovorim: Лера попросила удалить сообщение и дать ей паузу.
+  sticker-w-alt-defend/danya-and-lera-upset: Спор в общем чате довёл Леру до того, что она ушла из кабинета.
   ignore/lera-ver-ty-kley-to-vzyala: Лера уже разложила бумагу и ждёт клей.
-  observe/danya-u-menya-tyubik-seychas: Даня ответил на вопрос из голосового и пообещал принести клей. Про кота он ничего не написал.
-  focus/danya-u-menya-tyubik-seychas: Даня ответил на вопрос из голосового и пообещал принести клей. Про кота он ничего не написал.
+  rejoin/lera-horosho-ostavlyu-tebe-vtoroy: Лера поделилась, что её задело молчание класса.
+  stay/lera-nashla-kley-v-sosednem: Лере пришлось бегать за клеем самой, пока ты молчала.

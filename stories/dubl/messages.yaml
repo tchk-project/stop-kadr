@@ -21,57 +21,33 @@ kostya-davayte-golosovat-kto-za:
 sistema-kostya-zapustil-opros:
   speaker: Система
   text: 'Костя создал опрос: «Скинуть первый дубль в школьный чат?»'
+
+# === WITNESS (ТИМУР): pressure-act-0 -> 3 шага ===
 ty-kost-misha-uzhe-otvetil:
   speaker: Ты
   text: Кость, Миша уже ответил. Вер, какой ещё дубль есть?
 misha-posledniy-mozhno:
   speaker: Миша
   text: Последний можно.
-kostya-ok-beru-posledniy:
-  speaker: Костя
-  text: Ок, беру последний.
-ty-mish-hochesh-ya-napishu:
+danya-pervyy-smeshnee:
+  speaker: Даня
+  text: 'Да ладно, [[первый же смешнее]], Миш, не будь скучным!'
+timur-back-misha-firm:
   speaker: Ты
-  channel: lichnaya-perepiska-s-mishey
-  text: Миш, хочешь, я напишу в общий?
-misha-v-obschiy-poka-ne:
-  speaker: Миша
-  text: В общий пока не пиши. Просто посиди со мной.
-ty-aga-ya-ryadom:
-  speaker: Ты
-  text: Ага, я рядом.
-ty-ya-za-ya-tam:
-  speaker: Ты
-  text: Я за. Я там тоже не вовремя вступил.
-kostya-vsyo-kidayu:
-  speaker: Костя
-  text: Всё, кидаю.
-misha-v-stolovoy-teper-prosyat:
-  speaker: Миша
-  channel: lichnaya-perepiska-s-mishey
-  caption: На следующий день
-  text: В столовой теперь просят сыграть «как на видео». Сегодня без меня.
-misha-tim-oni-vsyo-eschyo:
-  speaker: Миша
-  channel: lichnaya-perepiska-s-mishey
-  text: '[[Тим, они всё ещё голосуют? Я же просил не выкладывать.]]'
-kostya-nu-troe-za-otpravil:
+  text: Смешнее — пока мы сами смеёмся в группе. В школьный выкладываем только то, на что согласны все.
+kostya-vot-posledniy-progon:
   speaker: Костя
   channel: chat-shkol-noy-gruppy
-  text: Ну, трое за. Отправил в школьный.
-ty-mish-videl-hochesh-poproshu:
-  speaker: Ты
-  channel: lichnaya-perepiska-s-mishey
-  text: Миш, видел. Хочешь, попрошу Костю снять голосование?
-misha-da-pozhaluysta-ya-emu:
+  media:
+    kind: video
+    src: ./assets/rehearsal.mp4
+    poster: ./assets/rehearsal.webp
+    captions: ./assets/rehearsal.ru.vtt
+    description: Звучит мелодия без слов. В кадре видны руки на электрогитаре и клавишах, позади — барабаны.
+    caption: Вот последний прогон. [[Такой кидаем?]]
+misha-da-etot-mozhno:
   speaker: Миша
-  text: Да, пожалуйста. Я ему уже написал.
-kostya-ok-togda-posledniy-progon:
-  speaker: Костя
-  text: Ок. Тогда последний прогон?
-misha-da-vot-ego-mozhno:
-  speaker: Миша
-  text: Да, вот его можно.
+  text: Да, этот можно.
 kostya-posledniy-progon-shkol-naya:
   speaker: Костя
   channel: shkolnyy-chat
@@ -82,31 +58,191 @@ kostya-posledniy-progon-shkol-naya:
     captions: ./assets/rehearsal.ru.vtt
     description: Звучит мелодия без слов. В кадре видны руки на электрогитаре и клавишах, позади — барабаны.
     caption: Последний прогон · школьная музыкальная группа
-ty-kost-tot-gde-vstupili:
+remarka-timur-checked-school:
+  speaker: Ремарка
+  channel: scene
+  text: Ты открываешь общешкольный чат и убеждаешься, что там действительно последний прогон, а первый остался только у вас.
+remarka-timur-closes-chat-ok:
+  speaker: Ремарка
+  channel: scene
+  text: Костя закрывает опрос, Миша подтверждает последний прогон, и вы возвращаетесь к репетиции без обид.
+timur-offer-trim:
   speaker: Ты
-  text: Кость, тот, где вступили вместе?
-kostya-da-pervyy-ostavil-u:
-  speaker: Костя
-  text: Да. Первый оставил у нас.
-kostya-stop-mish-uvidel-tvoyo:
-  speaker: Костя
-  text: Стоп, Миш, увидел твоё сообщение. Опрос закрываю. Берём последний прогон.
-sistema-kostya-zakryl-opros:
-  speaker: Система
-  text: '[[Костя закрыл опрос]].'
-kostya-vot-posledniy-progon:
+  text: Ну давайте хоть кусок с ошибкой обрежем и выложим первый?
+misha-ne-hochu-pervyy-voobsche:
+  speaker: Миша
+  text: 'Я [[вообще первый дубль выкладывать не хочу]], даже обрезанный.'
+timur-accept-last-take:
+  speaker: Ты
+  text: Понял, извини — тогда точно только последний прогон. Кость, закрывай опрос.
+remarka-poll-closed-last:
+  speaker: Ремарка
+  channel: scene
+  text: Костя закрывает опрос и берёт последний прогон. Ты вовремя остановил торг и уважил прямой отказ.
+timur-push-trim:
+  speaker: Ты
+  text: Да там же вообще ничего не видно будет, чего ты завёлся!
+remarka-misha-quits-chat-trim:
+  speaker: Ремарка
+  channel: scene
+  text: Миша перестаёт отвечать в чате и после перерыва играет молча. Попытка «сторговаться» за чужое согласие испортила репетицию.
+
+# === WITNESS (ТИМУР): pressure-act-1 (личка с Мишей -> 3 шага) ===
+ty-mish-hochesh-ya-napishu:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-mishey
+  text: Миш, хочешь, я напишу в общий?
+misha-v-obschiy-poka-ne:
+  speaker: Миша
+  text: В общий пока не пиши. Просто посиди со мной.
+kostya-molchite-kidayu:
   speaker: Костя
   channel: chat-shkol-noy-gruppy
-  media:
-    kind: video
-    src: ./assets/rehearsal.mp4
-    poster: ./assets/rehearsal.webp
-    captions: ./assets/rehearsal.ru.vtt
-    description: Звучит мелодия без слов. В кадре видны руки на электрогитаре и клавишах, позади — барабаны.
-    caption: Вот последний прогон. Такой кидаем?
-misha-da-etot-mozhno:
+  text: 'Двое уже «за», [[раз Миша молчит — через минуту скину в школьный]]!'
+timur-ask-misha-again:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-mishey
+  text: Миш, Костя пишет, что сейчас скинет! Можно я всё-таки напишу ему стоп от себя или позову Веру?
+misha-da-ostanovi-ego:
   speaker: Миша
-  text: Да, этот можно.
+  text: 'Да, [[напиши Косте или Вере]], только про нашу личку не говори.'
+timur-write-group-self:
+  speaker: Ты
+  channel: chat-shkol-noy-gruppy
+  text: Кость, стоп! Я против — Миша ещё выше написал «не кидать», опрос это не отменяет.
+remarka-vera-closes-poll-group:
+  speaker: Ремарка
+  channel: scene
+  text: Вера сразу поддерживает тебя и закрывает опрос правами админа. Личная переписка осталась между вами, а ролик не ушёл в школьный чат.
+timur-dm-vera-admin:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-veroy
+  text: Вер, Костя сейчас выложит первый дубль, хотя Миша был против. Можешь как админ снять опрос?
+remarka-vera-stops-quietly:
+  speaker: Ремарка
+  channel: scene
+  text: Вера тихо снимает опрос и предлагает Косте выложить последний прогон. Миша спокойно возвращается с перерыва.
+timur-say-nothing-watch:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-mishey
+  text: Ты решаешь не лезть в общий чат, чтобы не нарушать первую просьбу Миши.
+kostya-skinal-v-shkolnyy-late:
+  speaker: Костя
+  channel: chat-shkol-noy-gruppy
+  text: 'Всё, [[скинул в школьный]]! Ловите реакции 😂'
+timur-demand-delete:
+  speaker: Ты
+  channel: chat-shkol-noy-gruppy
+  text: Кость, удали немедленно из школьного — Миша прямо запрещал. Вера, помоги убрать!
+remarka-deleted-fast:
+  speaker: Ремарка
+  channel: scene
+  text: Через минуту Вера и Костя удаляют ролик из школьного чата. Успели убрать быстро, хотя остановить до публикации было бы спокойнее.
+remarka-stayed-silent-posted:
+  speaker: Ремарка
+  channel: scene
+  text: Видео остаётся в школьном чате. Обстановка изменилась, но ты так и не переспросил Мишу и не остановил Костю.
+
+# === WITNESS (ТИМУР): alternative (проголосовал за -> 3 шага) ===
+ty-ya-za-ya-tam:
+  speaker: Ты
+  text: Я за. Я там тоже не вовремя вступил.
+kostya-vsyo-kidayu:
+  speaker: Костя
+  text: Всё, кидаю.
+misha-v-stolovoy-teper-prosyat:
+  speaker: Миша
+  channel: lichnaya-perepiska-s-mishey
+  caption: На следующий день
+  text: 'В столовой теперь просят сыграть «как на видео». [[Сегодня без меня]].'
+timur-apologise-and-delete:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-mishey
+  text: Миш, прости — я вообще не подумал, что на тебя это так ударит. Сейчас напишу Косте и Вере, чтобы удалили ролик из школьного.
+misha-udalyat-horosho-no-pauza:
+  speaker: Миша
+  text: 'Если удалят — спасибо. Но [[на сегодняшнюю репетицию я всё равно не пойду]].'
+timur-respect-rehearsal-skip:
+  speaker: Ты
+  text: Понял, без вопросов. Ролик убрали — приходи, когда сам захочешь, я всегда за то, чтобы спрашивать всех.
+remarka-trust-rebuilding:
+  speaker: Ремарка
+  channel: scene
+  text: Костя с Верой удаляют ролик, а ты не давишь на Мишу. Признать ошибку, исправить последствия и уважить паузу — честный путь.
+timur-push-rehearsal:
+  speaker: Ты
+  text: Да ладно, мы же удалим! Без тебя репетиция сорвётся, приходи!
+remarka-misha-steps-back:
+  speaker: Ремарка
+  channel: scene
+  text: Миша закрывает переписку. Когда после своей ошибки начинаешь давить чувством вины, друг отдаляется ещё сильнее.
+timur-dismiss-canteen:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-mishey
+  text: Да забей, через пару дней все забудут, я там тоже накосячил.
+misha-ne-to-zhe-samoe:
+  speaker: Миша
+  text: 'Тебя в кадре почти не видно, а [[смеются именно надо мной]].'
+timur-realise-late:
+  speaker: Ты
+  text: Блин, ты прав. Извини, я не с той стороны смотрел. Пойду прямо сейчас попрошу Костю удалить видео.
+remarka-late-delete:
+  speaker: Ремарка
+  channel: scene
+  text: Ты признал, что сравнивать себя с Мишей было нечестно, и добился удаления ролика из школьного чата.
+remarka-double-down-end:
+  speaker: Ремарка
+  channel: scene
+  text: Ты откладываешь телефон с мыслью «сам накручивает». Миша перестаёт ходить на репетиции вашей группы.
+
+# === WITNESS (ТИМУР): ignore -> 3 шага ===
+misha-tim-oni-vsyo-eschyo:
+  speaker: Миша
+  channel: lichnaya-perepiska-s-mishey
+  text: '[[Тим, они всё ещё голосуют? Я же просил не выкладывать.]]'
+ty-mish-videl-hochesh-poproshu:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-mishey
+  text: Миш, видел. Хочешь, попрошу Костю снять голосование?
+misha-da-pozhaluysta-ya-emu:
+  speaker: Миша
+  text: Да, пожалуйста. Я ему уже написал.
+kostya-bolshinstvo-za:
+  speaker: Костя
+  channel: chat-shkol-noy-gruppy
+  text: 'Тим, ну у нас демократия — [[большинство уже проголосовало за первый дубль]]!'
+timur-consent-not-vote:
+  speaker: Ты
+  text: Чужое видео в общий чат — это не вопрос большинства. Если человек на записи против, выкладывать нельзя.
+remarka-kostya-agrees-consent:
+  speaker: Ремарка
+  channel: scene
+  text: Вера поддерживает твою мысль, и Костя закрывает опрос. В школьный чат уходит последний прогон, который устроил всех.
+timur-shrug-democracy:
+  speaker: Ты
+  text: Ну раз большинство за, тогда решайте сами, я в стороне.
+remarka-majority-posts:
+  speaker: Ремарка
+  channel: scene
+  text: Костя выкладывает первый дубль, прикрывшись «демократией». Согласие участника не заменяется голосованием.
+kostya-nu-troe-za-otpravil:
+  speaker: Костя
+  channel: chat-shkol-noy-gruppy
+  text: 'Ну, трое за. [[Отправил в школьный]].'
+timur-late-fix-posted:
+  speaker: Ты
+  channel: chat-shkol-noy-gruppy
+  text: Кость, зря отправил — удали, пожалуйста, Миша же просил не выкладывать.
+remarka-late-remove-after-stay:
+  speaker: Ремарка
+  channel: scene
+  text: Костя с неохотой удаляет запись, а ты пишешь Мише в личку, что зря не ответил сразу. Остановить раньше было бы легче, но исправлять всё равно важно.
+remarka-stay-silent-dubl:
+  speaker: Ремарка
+  channel: scene
+  text: Ты закрываешь чат и возвращаешься к нотам. Видео уже разошлось по школьному чату, а Миша так и не получил ответа на личное сообщение.
+
+# === SELF (МИША): pressure-act-0 (к Вере-админу -> 3 шага) ===
 ty-ver-mozhesh-snyat-opros:
   speaker: Ты
   channel: lichnaya-perepiska-s-veroy
@@ -118,6 +254,54 @@ sistema-vera-zakryla-opros:
   speaker: Система
   channel: chat-shkol-noy-gruppy
   text: Вера закрыла опрос.
+kostya-zachem-zakryli:
+  speaker: Костя
+  text: 'Эй, зачем опрос снесли? [[Что мы тогда в школьный выложим?]]'
+misha-offer-last-calm:
+  speaker: Ты
+  text: Кость, первый дубль — только для нас. А последний прогон, где все вместе вступили, можно выложить.
+vera-last-take-ready:
+  speaker: Вера
+  text: 'Отлично, последний прогон у меня на телефоне. [[Скинуть тебе сначала посмотреть]] или сразу в школьный?'
+misha-check-before-post:
+  speaker: Ты
+  text: Скинь сюда в группу, я гляну секунду — и сразу выкладываем.
+remarka-misha-checked-posted:
+  speaker: Ремарка
+  channel: scene
+  text: Вера присылает последний прогон, ты киваешь, и ролик появляется в школьном чате. Ты сам проконтролировал публикацию со своим участием.
+misha-trust-vera-post:
+  speaker: Ты
+  text: Я этот прогон слышал, выкладывай сразу — спасибо, что закрыла опрос!
+remarka-vera-posts-approved:
+  speaker: Ремарка
+  channel: scene
+  text: В школьном чате появляется последний прогон. Граница сработала спокойно и без лишнего конфликта.
+misha-stay-silent-after-close:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-veroy
+  text: Не буду отвечать Косте в общем — устал спорить.
+danya-misha-obidelsya-chat:
+  speaker: Даня
+  channel: chat-shkol-noy-gruppy
+  text: 'Миш, [[ты обиделся что ли]], раз через Веру опрос удалил?'
+misha-short-boundary-danya:
+  speaker: Ты
+  text: Не обиделся, просто просил этот дубль не выкладывать. Давайте последний прогон зальём и пойдём доигрывать.
+remarka-danya-drops-it:
+  speaker: Ремарка
+  channel: scene
+  text: Короткий спокойный ответ без оправданий закрывает подначку Дани, и репетиция продолжается нормально.
+misha-mute-and-wait:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-veroy
+  text: Пусть сами выбирают последний прогон, я до конца перерыва телефон отложу.
+remarka-vera-handles-rest:
+  speaker: Ремарка
+  channel: scene
+  text: Вера спокойно договаривается про последний прогон, а ты переводишь дух без лишнего шума.
+
+# === SELF (МИША): pressure-act-1 (к Вере лично -> 3 шага) ===
 ty-ver-mozhno-ya-k:
   speaker: Ты
   channel: lichnaya-perepiska-s-veroy
@@ -128,11 +312,65 @@ vera-konechno-ya-u-kabineta:
 remarka-ty-vyklyuchaesh-zvuk-u:
   speaker: Ремарка
   channel: scene
-  text: Ты выключаешь звук у чата и идёшь к Вере.
+  text: Ты выключаешь звук у чата и приходишь к Вере. У неё на экране видно, что [[в опросе Кости уже два голоса «за»]].
+misha-ask-vera-close:
+  speaker: Ты
+  channel: scene
+  text: Вер, раз уже голосуют — можешь закрыть опрос как админ? Я в общий заходить не хочу.
+vera-closed-and-asks:
+  speaker: Вера
+  text: 'Готово, закрыла. [[Предложить им последний прогон]] или вообще сегодня ничего не выкладывать?'
+misha-suggest-last-via-vera:
+  speaker: Ты
+  text: Предложи последний прогон — он классный, пусть его выложат.
+remarka-last-goes-school:
+  speaker: Ремарка
+  channel: scene
+  text: Вера пишет в группу про последний прогон, и через пять минут в школьном чате появляется именно он.
+misha-no-video-today:
+  speaker: Ты
+  text: Давай сегодня вообще ничего со мной не выкладывать — завтра решим спокойно.
+remarka-no-video-respected:
+  speaker: Ремарка
+  channel: scene
+  text: Вера передаёт, что сегодня записи остаются внутри группы. Ты имеешь полное право взять паузу на публикацию.
+misha-walk-to-kostya-self:
+  speaker: Ты
+  channel: scene
+  text: Ладно, лучше подойду сам к Косте в коридоре и скажу вживую, чтобы закрыл опрос.
+kostya-live-reaction:
+  speaker: Костя
+  text: 'О, Миш, ты чего — [[мы же по-дружески, все посмеются]]!'
+misha-live-firm:
+  speaker: Ты
+  text: По-дружески — это здесь между нами. В школьный только последний прогон, договорились?
+remarka-kostya-agrees-live:
+  speaker: Ремарка
+  channel: scene
+  text: Вживую Костя сразу понимает, что ты серьёзно, и закрывает опрос при тебе.
+misha-live-cave:
+  speaker: Ты
+  text: Ну ладно, кидайте, если всем так хочется...
+remarka-caved-in-regret:
+  speaker: Ремарка
+  channel: scene
+  text: Костя радостно отправляет первый дубль, а тебе неприятно весь остаток дня. Уступать под фразой «по-дружески» против своего желания больно.
+
+# === SELF (МИША): alternative (убрать телефон до конца репетиции -> 3 шага) ===
 remarka-ty-ubiraesh-telefon-cherez:
   speaker: Ремарка
   channel: scene
   text: Ты убираешь телефон. Через полчаса репетиция заканчивается. Ты открываешь чат и читаешь сообщения с перерыва.
+vera-reminds-kostya:
+  speaker: Вера
+  channel: chat-shkol-noy-gruppy
+  text: Кость, Миша же написал, что первый дубль только для нас. Зачем тогда опрос?
+kostya-withdraws-poll:
+  speaker: Костя
+  text: И правда. Миш, прости. Первый оставим тут, опрос сейчас закрою.
+sistema-kostya-zakryl-opros:
+  speaker: Система
+  text: '[[Костя закрыл опрос]].'
 vera-mish-ya-u-kabineta:
   speaker: Вера
   channel: lichnaya-perepiska-s-veroy
@@ -143,36 +381,56 @@ misha-asks-about-school-chat:
   text: Вер, а пока я играл, в школьный что-нибудь кинули?
 vera-checks-school-chat:
   speaker: Вера
-  text: Сейчас гляну. Нет, после расписания там ничего нового.
-vera-reminds-kostya:
-  speaker: Вера
+  text: 'Сейчас гляну. Нет, после расписания там ничего нового. [[Напишешь ребятам про последний прогон]] или пока отдохнёшь?'
+misha-allows-last-take:
+  speaker: Ты
   channel: chat-shkol-noy-gruppy
-  text: Кость, Миша же написал, что первый дубль только для нас. Зачем тогда опрос?
-kostya-withdraws-poll:
-  speaker: Костя
-  text: И правда. Миш, прости. Первый оставим тут, опрос сейчас закрою.
+  text: Последний, где все вместе вступили, можно выкладывать.
+remarka-school-gets-last:
+  speaker: Ремарка
+  channel: scene
+  text: Ты спокойно задал правило на будущее, и в школьный чат ушёл именно согласованный последний прогон.
+misha-thank-vera-rest:
+  speaker: Ты
+  channel: lichnaya-perepiska-s-veroy
+  text: Спасибо, Вер, что напомнила Косте. Сегодня уже не хочу ничего выкладывать — завтра обсудим.
+remarka-rest-after-check:
+  speaker: Ремарка
+  channel: scene
+  text: Вера соглашается, и вы спокойно расходитесь после репетиции.
 remarka-na-etom-dubl-zakanchivaetsya:
   speaker: Ремарка
   channel: scene
-  text: Ты гасишь экран. Вера написала, где её найти.
+  text: Ты гасишь экран. Вера написала, где её найти, а [[Костя в коридоре неловко подходит извиниться]].
+misha-pause-accept-apology:
+  speaker: Ты
+  channel: scene
+  text: Принято, Кость. Просто на будущее — если кто-то сказал «не выкладывать», опросы делать не надо.
+remarka-rule-set-dubl:
+  speaker: Ремарка
+  channel: scene
+  text: Костя кивает. Отложить телефон можно, а короткое правило на будущее сделало группу безопаснее для всех.
+remarka-pause-walk-home:
+  speaker: Ремарка
+  channel: scene
+  text: Ты коротко киваешь и идёшь домой отдыхать. Отложить разговор на завтра тоже можно — опрос уже закрыт, а твоё «нет» услышали.
+
+# === CALM (СПОКОЙНЫЙ ДУБЛЬ) ===
+kostya-ok-togda-posledniy-progon:
+  speaker: Костя
+  text: Ок. Тогда последний прогон?
+misha-da-vot-ego-mozhno:
+  speaker: Миша
+  text: Да, вот его можно.
+ty-kost-tot-gde-vstupili:
+  speaker: Ты
+  text: Кость, тот, где вступили вместе?
+kostya-da-pervyy-ostavil-u:
+  speaker: Костя
+  text: Да. Первый оставил у нас.
 ty-posledniy-gde-my:
   speaker: Ты
   text: Последний — где мы все вместе вступаем.
 kostya-aga-ego-i-vzyal:
   speaker: Костя
   text: Ага, его и взял.
-self-allows-last-take:
-  speaker: Ты
-  text: Да, этот можно.
-timur-abstains:
-  speaker: Ты
-  channel: chat-shkol-noy-gruppy
-  text: Я голосовать не буду — Миша же просил этот дубль не кидать.
-misha-declines-first-take:
-  speaker: Ты
-  channel: chat-shkol-noy-gruppy
-  text: Кость, я уже ответил. Первый дубль оставь в группе.
-misha-allows-last-take:
-  speaker: Ты
-  channel: chat-shkol-noy-gruppy
-  text: Последний, где все вместе вступили, можно выкладывать.

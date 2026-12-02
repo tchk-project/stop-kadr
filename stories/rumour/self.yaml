@@ -14,48 +14,201 @@ scenes:
     - remarka-timur-ne-v-seti
     - vera-ya-uzhe-reshila-chto
     continuation: true
-    question: Вера рассказала про тренера. Что ты решишь?
+    question: Вера нашла скрин под расписанием и напомнила про тренера. Что ты решишь?
     choices:
-      pressure-act-0: Уже пишут гадости. Покажу тренеру, где идёт обсуждение.
-      pressure-act-1: Вера знает, где скрин. Попрошу её связаться с тренером.
-      alternative: Хочу понять, кто мне верит. Попрошу ребят поставить плюс.
-      observe: Пока не буду писать в чат команды. Посмотрю, что там происходит.
-      focus: Попрошу Веру пока побыть со мной в личке.
+      pressure-act-0: Уже пишут гадости. Сама покажу тренеру, где идёт обсуждение.
+      pressure-act-1: Вера знает, где скрин. Попрошу её написать тренеру, а сама выключу уведомления.
+      alternative: Хочу понять, кто мне верит. Попрошу ребят в чате поставить плюс.
   pressure-act-0:
     mode: orange
     messages:
     - ty-pod-raspisaniem-peresylayut-skrin
     - trener-vizhu-otvety-pod-raspisaniem
-    - ty-davayte-zavtra
-    outcome:
-    - positive
-    - Тренер закрыл ответы. Вы договорились поговорить завтра
-    note: Ты смогла показать конкретное место и выбрать, когда поговорить. Тебе не понадобилось открывать личные переписки команде.
+    question: Тренер уже закрыл ответы под расписанием и спрашивает, когда удобно поговорить. Как лучше?
+    choices:
+      rumour-s-talk-tomorrow: Договорюсь поговорить завтра на тренировке — сейчас хочу выдохнуть.
+      rumour-s-talk-now: Коротко поговорю с тренером сейчас, чтобы сразу передать скрины из лички.
     review:
       signals:
       - pressure/vera-ya-uzhe-reshila-chto
-      effect: Ты показала тренеру ветку под расписанием, он закрыл ответы и оставил выбор времени разговора за тобой.
+      effect: Ты сразу указала тренеру на ветку под расписанием, и он закрыл комментарии.
+  rumour-s-talk-tomorrow:
+    mode: orange
+    messages:
+    - ty-davayte-zavtra
+    - anya-dm-harassment-alert
+    question: Ветку закрыли, но в личку прилетает новое грубое сообщение. Как отреагируешь?
+    choices:
+      rumour-s-block-save: Сделаю скрин, заблокирую отправителя и перешлю тренеру — спорить не буду.
+      rumour-s-argue-hater: Напишу длинное объяснение в ответ, что фраза была вообще не про команду.
+    review:
+      signals:
+      - pressure-act-0/trener-vizhu-otvety-pod-raspisaniem
+      effect: Ты выбрала спокойный темп на завтра, но в личку снова написал грубиян.
+  rumour-s-block-save:
+    mode: yellow
+    messages:
+    - anya-save-and-block
+    - remarka-anya-protected-self
+    outcome:
+    - positive
+    - Ветка закрыта, грубиян заблокирован, а скрины у тренера
+    note: Спорить с теми, кто пишет гадости в личку, бесполезно. Скриншот, блокировка и передача взрослому сразу возвращают тишину.
+    review:
+      signals:
+      - rumour-s-talk-tomorrow/anya-dm-harassment-alert
+      effect: Ты зафиксировала оскорбление, заблокировала отправителя и передала скрин тренеру.
+  rumour-s-argue-hater:
+    mode: white
+    messages:
+    - anya-reply-to-hater
+    - remarka-hater-screenshots-reply
+    outcome:
+    - mixed
+    - Ветку в команде закрыли, но оправдания перед грубияном забрали силы
+    note: Когда кто-то пишет гадости по обрезанному скрину, он не ищет правду — лучше сразу блокировать и сохранять доказательства.
+    review:
+      miss: true
+      signals:
+      - rumour-s-talk-tomorrow/anya-dm-harassment-alert
+      effect: Ты втянулась в оправдания в личке, и собеседник снова заскринил твои слова.
+  rumour-s-talk-now:
+    mode: orange
+    messages:
+    - anya-talk-coach-now
+    - trener-asks-parents-self
+    question: Тренер зафиксировал всё и спрашивает, расскажешь ли дома сегодня. Как поступишь?
+    choices:
+      rumour-s-tell-home: Расскажу дома тоже — не хочу носить это в себе одна.
+      rumour-s-coach-first: Сначала разберём в секции, а дома расскажу сама, когда всё уляжется.
+    review:
+      signals:
+      - pressure-act-0/trener-vizhu-otvety-pod-raspisaniem
+      effect: Ты сразу передала тренеру доказательства из лички.
+  rumour-s-tell-home:
+    mode: yellow
+    messages:
+    - anya-tell-home-too
+    - remarka-home-and-coach-support
+    outcome:
+    - positive
+    - Поддержка есть и дома, и у тренера — на тренировку идёшь спокойно
+    note: Вынести историю из тайны и поделиться с теми, кто на твоей стороне, снимает тревогу быстрее всего.
+    review:
+      signals:
+      - rumour-s-talk-now/trener-asks-parents-self
+      effect: Ты не осталась с историей наедине и заручилась поддержкой дома.
+  rumour-s-coach-first:
+    mode: yellow
+    messages:
+    - anya-handle-with-coach-first
+    - remarka-coach-handles-calmly
+    outcome:
+    - positive
+    - Тренер закрыл ветку, а ты сама выбрала темп разговора дома
+    note: Доказательства уже у взрослого в секции, и ты сама контролируешь, когда и как рассказать родителям.
+    review:
+      signals:
+      - rumour-s-talk-now/trener-asks-parents-self
+      effect: Ты договорилась с тренером о разборе в секции в комфортном для себя темпе.
   pressure-act-1:
     mode: orange
     messages:
     - ty-ver-napishi-emu-ladno
     - vera-uzhe-napisala-gde-iskat
-    - remarka-ty-vyklyuchaesh-zvuk-u
-    outcome:
-    - positive
-    - Вера написала тренеру. Ты взяла паузу
-    note: Вера согласилась связаться с тренером, а ты сама решила, сколько сообщений читать сегодня.
+    question: Вера передала тренеру, он закрыл ветку и спрашивает, можно ли написать тебе лично. Как лучше?
+    choices:
+      rumour-s-allow-coach: Разрешу тренеру написать мне — отвечу, когда буду готова.
+      rumour-s-stay-vera: Пока не хочу говорить даже с тренером — останусь на связи только с Верой.
     review:
       signals:
       - pressure/vera-ya-uzhe-reshila-chto
-      effect: Вера передала тренеру, где искать ветку, не пересылая твоих личных сообщений, а ты выключила звук чата.
+      effect: Вера передала тренеру, где искать ветку, не пересылая твоих личных сообщений.
+  rumour-s-allow-coach:
+    mode: yellow
+    messages:
+    - anya-allow-coach-dm
+    - trener-writes-gently-self
+    question: Тренер написал мягко и предложил скинуть скрины гадостей, если они есть. Что сделаешь?
+    choices:
+      rumour-s-send-screens: Отправлю ему два скрина и спокойно пойду отдыхать.
+      rumour-s-rest-first: Поблагодарю и выключу телефон на вечер — пришлю завтра, если продолжится.
+    review:
+      signals:
+      - pressure-act-1/vera-uzhe-napisala-gde-iskat
+      effect: Ты согласилась на спокойный контакт с тренером в своём темпе.
+  rumour-s-send-screens:
+    mode: yellow
+    messages:
+    - anya-send-screens-coach
+    - remarka-safe-handoff-self
+    outcome:
+    - positive
+    - Доказательства у тренера, а ты даже не заходила в токсичный чат
+    note: Через подругу и короткий обмен с тренером ты защитила себя, сохранив силы.
+    review:
+      signals:
+      - rumour-s-allow-coach/trener-writes-gently-self
+      effect: Ты передала тренеру скрины оскорблений и спокойно закрыла вечер.
+  rumour-s-rest-first:
+    mode: yellow
+    messages:
+    - anya-decline-screens-rest
+    - remarka-rest-with-safety-net
+    outcome:
+    - positive
+    - Ветка закрыта, опора есть, а вечер остался тихим
+    note: Взять паузу, зная, что тренер и Вера на твоей стороне, помогает не выгореть из-за чужих слухов.
+    review:
+      signals:
+      - rumour-s-allow-coach/trener-writes-gently-self
+      effect: Ты поблагодарила тренера и спокойно убрала телефон на вечер.
+  rumour-s-stay-vera:
+    mode: orange
+    messages:
+    - anya-stay-offline-with-vera
+    - vera-offers-walk-tomorrow
+    question: Вера предлагает завтра дойти до тренировки вместе. Согласишься?
+    choices:
+      rumour-s-walk-vera: Да, пойдём вместе — вдвоём заходить в зал спокойнее.
+      rumour-s-skip-gym: Нет, вообще не пойду завтра на тренировку, пока всё не забудут.
+    review:
+      signals:
+      - pressure-act-1/vera-uzhe-napisala-gde-iskat
+      effect: Вера осталась с тобой на связи и предложила живую поддержку на завтра.
+  rumour-s-walk-vera:
+    mode: yellow
+    messages:
+    - anya-walk-with-vera
+    - remarka-walk-together-win
+    outcome:
+    - positive
+    - Ветку закрыли, и на тренировку ты пойдёшь с подругой
+    note: Когда рядом есть хотя бы один человек, который точно верит тебе, возвращаться в коллектив намного легче.
+    review:
+      signals:
+      - rumour-s-stay-vera/vera-offers-walk-tomorrow
+      effect: Вы с Верой договорились идти на тренировку вместе.
+  rumour-s-skip-gym:
+    mode: white
+    messages:
+    - anya-skip-training-alone
+    - remarka-skip-training-open
+    outcome:
+    - open
+    - Ты осталась дома, хотя ветку уже закрыли
+    note: Прятаться из-за чужого обрезанного скрина нечестно по отношению к себе — с поддержкой Веры и тренера возвращаться проще.
+    review:
+      signals:
+      - rumour-s-stay-vera/vera-offers-walk-tomorrow
+      effect: Ты решила пропустить тренировку в одиночку, хотя поддержка уже была рядом.
   alternative:
     mode: orange
     messages:
     - ty-kto-mne-verit-postav-te
     - vera-ya-veryu-tebe-an
     - remarka-dva-cheloveka-stavyat-plyus
-    question: Что тебе сейчас подходит?
+    question: Двое поставили плюс, остальные молчат, а Вера зовёт в личку. Что тебе сейчас подходит?
     choices:
       follow-up: Перейду с Верой в личку.
       pause: Закрою чат команды на сегодня.
@@ -63,33 +216,84 @@ scenes:
       signals:
       - start/vera-an-mne-vot-takoy
       - pressure/ty-tim-mne-uzhe-pishut
-      effect: Двое поставили плюс. По этим ответам нельзя узнать, о ком была фраза на скрине. Об оскорблениях ты можешь рассказать Вере или тренеру, даже если больше никто не ответит.
+      effect: Двое поставили плюс, но счётчик не объясняет, откуда взялся скрин. Об оскорблениях можно рассказать Вере или тренеру, даже если остальные молчат.
       miss: false
   follow-up:
     mode: orange
     messages:
     - ty-ver-davay-v-lichke
     - vera-ya-tut-hochesh-zavtra
-    outcome:
-    - positive
-    - Вера осталась с тобой на связи
-    note: После разговора в команде вы с Верой списались вдвоём. Отвечать дальше можно тогда, когда захочешь.
+    question: Вера предлагает завтра дойти вместе и всё-таки написать тренеру про ветку. Что ответишь?
+    choices:
+      rumour-s-followup-coach: Соглашусь — плюсы ничего не решают, напишем тренеру и пойдём завтра вместе.
+      rumour-s-followup-walk: Тренеру пока не хочу — просто дойдём завтра вместе.
     review:
       signals:
       - alternative/vera-ya-veryu-tebe-an
-      effect: Вы с Верой перешли в личку, и она предложила завтра вместе дойти до тренировки.
+      effect: Вы с Верой перешли в личку, и она предложила реальные шаги вместо подсчёта плюсов.
+  rumour-s-followup-coach:
+    mode: yellow
+    messages:
+    - anya-followup-coach-yes
+    - remarka-followup-win-rumour
+    outcome:
+    - positive
+    - Тренер закрыл ветку, а вы с Верой идёте на тренировку вместе
+    note: Опора на настоящего друга и взрослого сильнее любого голосования в общем чате.
+    review:
+      signals:
+      - follow-up/vera-ya-tut-hochesh-zavtra
+      effect: Ты отказалась от подсчёта плюсов и вместе с Верой подключила тренера.
+  rumour-s-followup-walk:
+    mode: yellow
+    messages:
+    - anya-followup-just-walk
+    - remarka-followup-walk-ok
+    outcome:
+    - positive
+    - Вера рядом, и на тренировку ты пойдёшь не одна
+    note: Вдвоём проще не зацикливаться на чате, а при необходимости подойти к тренеру вы сможете прямо в зале.
+    review:
+      signals:
+      - follow-up/vera-ya-tut-hochesh-zavtra
+      effect: Ты приняла поддержку Веры на завтра, оставив решение о тренере за собой.
   pause:
     mode: orange
     messages:
     - remarka-na-etom-dubl-zakanchivaetsya
-    outcome:
-    - open
-    - Счётчик остался в чате. Вера предложила написать лично
-    note: Можно взять паузу и вернуться к Вере позже. Число плюсов не объясняет, откуда взялся скрин. За пересылки отвечают те, кто его рассылает.
+    question: Перед сном Вера пишет лично с предложением дойти завтра вместе. Как поступишь?
+    choices:
+      rumour-s-pause-reply: Отвечу Вере «спасибо, встретимся у входа» и спокойно лягу спать.
+      rumour-s-pause-off: Уберу телефон на ночь — отвечу ей утром.
     review:
       signals:
       - alternative/vera-ya-veryu-tebe-an
-      effect: Ты закрыла командный чат на сегодня — передышка нужна, а личное сообщение Веры останется ждать твоего ответа.
+      effect: Ты закрыла командный чат на сегодня — передышка нужна, а Вера протянула руку в личке.
+  rumour-s-pause-reply:
+    mode: yellow
+    messages:
+    - anya-pause-reply-vera
+    - remarka-pause-reconnected
+    outcome:
+    - positive
+    - Пауза от общего чата и договорённость с Верой вернули спокойствие
+    note: Взять паузу от общего чата и не проверять счётчик плюсов можно — а поддержка подруги в личке делает завтрашний день проще.
+    review:
+      signals:
+      - pause/remarka-na-etom-dubl-zakanchivaetsya
+      effect: Ты ответила Вере в личке и спокойно закрыла вечер.
+  rumour-s-pause-off:
+    mode: white
+    messages:
+    - remarka-pause-phone-off
+    outcome:
+    - open
+    - Ты убрала телефон на ночь — ответить подруге получится утром
+    note: Можно взять паузу и вернуться к Вере позже. Число плюсов не объясняет, откуда взялся скрин, и за пересылки отвечают те, кто его рассылает.
+    review:
+      signals:
+      - pause/remarka-na-etom-dubl-zakanchivaetsya
+      effect: Ты убрала телефон до утра, оставив личное сообщение Веры ждать тебя.
   calm:
     mode: yellow
     messages:
@@ -118,82 +322,6 @@ scenes:
     - positive
     - Вера проверит источник в личке
     note: Происхождение картинки ещё предстоит выяснить. Для этого не пришлось посылать её всей команде.
-  observe:
-    mode: yellow
-    messages:
-    - trener-vetku-pod-raspisaniem-zakryl
-    question: Под расписанием больше не пишут. Что тебе сейчас подходит?
-    choices:
-      observe-ease: В этой ветке больше не пишут. Можно отложить телефон.
-      observe-watch: Скажу тренеру в личке, что мне уже приходили сообщения.
-    review:
-      signals:
-      - start/vera-an-mne-vot-takoy
-      effect: Тренер закрыл конкретное обсуждение. Что происходит в других чатах, пока неизвестно.
-  observe-ease:
-    mode: white
-    messages:
-    - sistema-kommentarii-pod-raspisaniem-zakryty
-    outcome:
-    - positive
-    - Ветку закрыли, ты отложила телефон
-    note: Комментарии под расписанием закрыты, и ты выбрала не сидеть в чате дальше. Если сообщения снова придут в личку, тренеру можно написать отдельно.
-    review:
-      signals:
-      - observe/trener-vetku-pod-raspisaniem-zakryl
-      effect: Комментарии под расписанием закрылись, и ты отложила телефон, чтобы перевести дух.
-  observe-watch:
-    mode: orange
-    messages:
-    - anya-asks-coach-about-dms
-    - coach-confirms-contact
-    outcome:
-    - positive
-    - Ты договорилась, куда писать при новых сообщениях
-    note: Тренер подтвердил, что ты можешь написать ему лично. Про другие чаты он обещаний не давал.
-    review:
-      signals:
-      - observe/trener-vetku-pod-raspisaniem-zakryl
-      effect: Ты предупредила тренера про сообщения в личку, и он подтвердил, что можно писать ему напрямую.
-  focus:
-    mode: orange
-    messages:
-    - anya-asks-vera-to-stay
-    - vera-stays-in-chat
-    - trener-vetku-pod-raspisaniem-zakryl
-    question: Под расписанием больше не пишут. Что тебе сейчас подходит?
-    choices:
-      focus-ease: В этой ветке больше не пишут. Можно отложить телефон.
-      focus-watch: Скажу тренеру в личке, что мне уже приходили сообщения.
-    review:
-      signals:
-      - pressure/ty-tim-mne-uzhe-pishut
-      effect: Вера осталась с тобой на связи. Сообщение о закрытой ветке пришло от тренера в чате команды.
-  focus-ease:
-    mode: white
-    messages:
-    - sistema-kommentarii-pod-raspisaniem-zakryty
-    outcome:
-    - positive
-    - Ветку закрыли, ты отложила телефон
-    note: Комментарии под расписанием закрыты, Вера на связи, и ты выбрала не сидеть в чате дальше. При новых сообщениях в личку тренеру можно написать отдельно.
-    review:
-      signals:
-      - focus/trener-vetku-pod-raspisaniem-zakryl
-      effect: Комментарии под расписанием закрылись, и ты отложила телефон, зная, что Вера рядом.
-  focus-watch:
-    mode: orange
-    messages:
-    - anya-asks-coach-about-dms
-    - coach-confirms-contact
-    outcome:
-    - positive
-    - Ты договорилась, куда писать при новых сообщениях
-    note: Тренер подтвердил, что ты можешь написать ему лично. Про другие чаты он обещаний не давал.
-    review:
-      signals:
-      - focus/trener-vetku-pod-raspisaniem-zakryl
-      effect: Ты предупредила тренера про сообщения в личку, и он подтвердил, что можно писать ему напрямую.
   calm-watch:
     mode: white
     messages:
@@ -207,6 +335,12 @@ cues:
   start/vera-an-mne-vot-takoy: На скрине видна одна фраза. По ней непонятно, о ком шёл разговор.
   pressure/ty-tim-mne-uzhe-pishut: Тебе уже приходят оскорбления в личку, и ты спросила Тимура, где выложили скрин.
   pressure/vera-ya-uzhe-reshila-chto: Вера назвала человека, который может закрыть обсуждение под расписанием.
+  pressure-act-0/trener-vizhu-otvety-pod-raspisaniem: Тренер уже закрыл ветку и оставил выбор времени разговора за тобой.
+  rumour-s-talk-tomorrow/anya-dm-harassment-alert: В личку снова прилетела грубость — здесь помогает блокировка и скрин, а не спор.
+  rumour-s-talk-now/trener-asks-parents-self: Тренер зафиксировал факты и уточняет, подключать ли родителей сейчас.
+  pressure-act-1/vera-uzhe-napisala-gde-iskat: Вера всё передала тренеру, ветка закрыта, и тренер готов спокойно написать тебе.
+  rumour-s-allow-coach/trener-writes-gently-self: Тренер не заставляет ничего объяснять команде и предлагает просто прислать скрины.
+  rumour-s-stay-vera/vera-offers-walk-tomorrow: Вера предлагает зайти на тренировку вместе, чтобы не идти одной.
   alternative/vera-ya-veryu-tebe-an: Вера предложила поговорить отдельно. Счётчик в общем чате не объясняет, откуда взялся скрин.
-  observe/trener-vetku-pod-raspisaniem-zakryl: Тренер написал про одну ветку под расписанием и оставил возможность написать ему лично.
-  focus/trener-vetku-pod-raspisaniem-zakryl: Тренер написал про одну ветку под расписанием и оставил возможность написать ему лично.
+  follow-up/vera-ya-tut-hochesh-zavtra: Вера предлагает и дойти вместе, и всё-таки закрыть ветку через тренера.
+  pause/remarka-na-etom-dubl-zakanchivaetsya: Вера написала лично перед сном с предложением пройти завтра вместе.
