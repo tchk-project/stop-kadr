@@ -87,8 +87,8 @@ class BrowserReliabilityTest(unittest.TestCase):
 
     def test_home_retry(self):
         self.retry("**/catalog-home.js*", url=self.base + "index.html")
-        expect(self.page.get_by_role("button", name="Играть")).to_be_visible()
-        self.page.get_by_role("button", name="Играть").click()
+        expect(self.page.get_by_role("button", name="Начать игру")).to_be_visible()
+        self.page.get_by_role("button", name="Начать игру").click()
         expect(self.page.locator(".action.coded").first).to_be_visible()
 
     def test_editor_character_help_and_handoff(self):
@@ -313,6 +313,7 @@ class BrowserReliabilityTest(unittest.TestCase):
             ("index.html", ".start-game"),
             ("index.html?view=cases", ".case-card"),
             ("cooper.html", "#black"),
+            ("for-adults.html", "h1"),
             ("focus.html?case=sticker&role=witness#pressure", ".action.coded"),
         ]:
             with self.subTest(path=path):
@@ -386,36 +387,51 @@ class BrowserReliabilityTest(unittest.TestCase):
                         expect(row.get_by_role("cell")).to_have_text(count)
                 sheet.close()
 
-    def test_homepage_interactive_onboarding_trial(self):
+    def test_homepage_teasers_adults_page_and_starter_launch(self):
         page = self.page
         page.goto(self.base + "index.html")
-        expect(page.locator(".how-it-works li")).to_have_count(3)
-        phone = page.locator(".take-preview")
-        initial = phone.inner_text()
-        page.locator(".try-demo").click()
-        expect(phone).to_have_attribute("data-code", "orange")
-        expect(page.locator(".preview-trial .preview-choice")).to_have_count(2)
-        page.locator(".preview-trial .preview-choice").first.click()
-        expect(page.locator(".preview-outcome")).to_be_visible()
-        page.locator(".preview-review-btn").click()
-        expect(phone.locator("mark")).to_contain_text("двести")
-        page.locator(".take-toggle").click()
-        expect(phone).to_have_attribute("data-code", "yellow")
-        self.assertEqual(phone.inner_text(), initial)
+        expect(page.locator(".teaser-card")).to_have_count(4)
+        expect(page.locator('a[href="./cooper.html"]')).to_have_count(1)
+        expect(page.locator('a[href="./for-adults.html"]')).to_be_visible()
+        page.locator('a[href="./for-adults.html"]').click()
+        expect(page.locator("h1")).to_have_text("Родителям и учителям")
+        page.goto(self.base + "index.html")
+        page.get_by_role("button", name="Начать игру").click()
+        expect(page).to_have_url(re.compile(r"focus\.html\?case=money&role=witness.*#pressure$"))
+        expect(page.locator('.tour-card[data-step="2"]')).to_be_visible()
 
-    def test_first_visit_intro_and_done_marker_in_catalog(self):
-        page = self.page
+    def test_event_driven_spotlight_tour_and_done_markers(self):
+        ctx = self.browser.new_context(reduced_motion="no-preference", viewport={"width": 390, "height": 844})
+        self.addCleanup(ctx.close)
+        page = ctx.new_page()
+        page.on("pageerror", lambda err: self.errors.append(str(err)))
         page.goto(self.base + "focus.html?case=money&role=witness#pressure")
-        intro = page.locator(".colour-intro")
-        expect(intro).to_have_attribute("open", "")
-        expect(page.locator(".choices .onboarding-tip")).to_be_visible()
-        # Reload without closing or playing: intro stays available on first visit.
-        page.reload()
-        expect(page.locator(".colour-intro")).to_have_attribute("open", "")
-        page.locator(".choices .coded").first.click()
-        expect(page.locator(".colour-intro")).to_have_count(0)
-        page.goto(self.base + "focus.html?case=money&role=witness#calm-end")
-        expect(page.locator(".choices .onboarding-tip")).to_be_visible()
+        # Step 1 appears during live playback below the mode bar with backdrop dimming.
+        expect(page.locator('.tour-card[data-step="1"]')).to_be_visible()
+        expect(page.locator(".tour-backdrop")).to_be_visible()
+        expect(page.locator('.tour-card[data-step="1"] .tour-badge')).to_have_text("Шаг 1 из 3")
+        page.locator(".tape-skip").click()
+        # Step 2 appears at Stop-Frame above the question and highlights question + choices.
+        expect(page.locator('.tour-card[data-step="2"]')).to_be_visible()
+        expect(page.locator(".tour-backdrop")).to_be_visible()
+        expect(page.locator('.tour-card[data-step="2"] .tour-badge')).to_have_text("Шаг 2 из 3")
+        expect(page.locator(".choices.tour-target")).to_be_visible()
+        # Clicking a choice completes Step 2; let's pick 'pay' which goes directly to an ending with review!
+        page.get_by_role("button", name=re.compile("Предложу заплатить")).click()
+        page.locator(".tape-skip").click()
+        # Step 3 appears under the review button in the ending.
+        expect(page.locator('.tour-card[data-step="3"]')).to_be_visible()
+        expect(page.locator(".tour-backdrop")).to_be_visible()
+        expect(page.locator('.tour-card[data-step="3"] .tour-badge')).to_have_text("Шаг 3 из 3")
+        expect(page.locator(".share-story")).to_be_visible()
+        page.locator(".review-primary").click()
+        # Clicking review finishes the tour permanently; backdrop and tour cards are removed.
+        expect(page.locator(".tour-card")).to_have_count(0)
+        expect(page.locator(".tour-backdrop")).to_have_count(0)
+        page.goto(self.base + "focus.html?case=money&role=witness#pressure")
+        page.locator(".tape-skip").click()
+        expect(page.locator(".tour-card")).to_have_count(0)
+        # Catalog displays done marker for money/witness.
         page.goto(self.base + "index.html?view=cases")
         card = page.locator('.case-card[href*="case=money&role=witness"]')
         expect(card.locator(".case-done")).to_contain_text("Пройдено")

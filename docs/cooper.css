@@ -3,6 +3,7 @@
 .reading h1 { font-size:clamp(2rem,5vw,3.4rem); line-height:1.06; letter-spacing:-.045em; }
 .reading article { overflow-wrap:anywhere; }
 .reading a { color:#25574c; text-underline-offset:.18em; }
+.reading-nav { display:flex; flex-wrap:wrap; gap:0 18px; }
 .reading-nav a, .reading main > a:first-child { display:inline-flex; align-items:center; min-height:44px; padding:6px 0; }
 .cooper-link { font-size:.82rem; color:#285651; text-decoration:underline; background:transparent; border:0; padding:6px 4px; }
 .catalog-foot .cooper-link { display:inline-flex; align-items:center; min-height:44px; margin:0; }
