@@ -13,83 +13,302 @@ scenes:
     - danya-togda-s-tebya-dvesti
     - sasha-mish-oni-vchera-tozhe-2
     continuation: true
-    question: Последний урок ещё не кончился. Что тебе сейчас подойдёт?
+    question: Последний урок ещё не кончился. Что ты сделаешь сейчас?
     choices:
-      pressure-act-0: После отказа мне угрожают встречей. Подойду к дежурной до звонка.
-      alternative: Может, если договорюсь о сотне, меня не будут ждать. Попробую сторговаться.
-      pressure-act-1: Попрошу маму меня встретить. До встречи побуду у дежурной.
-      observe: Может, разговор вернётся к подарку. Пока почитаю чат секции.
-      focus: Перечитаю, что именно Даня написал про деньги.
       meet-at-door: Вчера они ждали у раздевалки. Останусь в классе с учительницей и попрошу Мишу прийти с тренером.
-  pressure-act-0:
-    mode: red
+      alternative: Может, если договорюсь о сотне, отстанут. Попробую сторговаться.
+      self-adult: После отказа мне угрожают встречей. Сразу подойду к дежурной до звонка.
+  meet-at-door:
+    mode: orange
     messages:
-    - ty-marina-sergeevna-s-menya
-    - marina-sergeevna-konechno-davay-zdes
-    - ty-ya-sam-mame-napishu
-    - marina-sergeevna-da-ya-zdes
-    outcome:
-    - positive
-    - Марина Сергеевна остаётся с тобой
-    note: Дежурная услышала, чего ты опасаешься, и осталась рядом. Можно вместе решить, с кем ты пойдёшь после уроков.
+    - ty-mish-vstret-menya-u
+    - misha-da-ya-s-trenerom
+    - sasha-waits-in-class
+    - danya-sash-a-den-gi-2
+    - remarka-ya-sobiralsya-skazat-chto
+    - trener-vsyo-spokoyno-ya-zdes
+    - misha-ya-zdes-trener-tozhe
+    - remarka-misha-zhdyot-u-otkrytoy
+    question: Слова застряли, но Миша и тренер уже рядом. Как ответишь?
+    reaction:
+      from: remarka-ya-sobiralsya-skazat-chto
+      through: misha-ya-zdes-trener-tozhe
+      summary: Я собирался сказать, что мы уходим. Даже знал, какими словами. А сейчас стою и не могу их выговорить.
+    choices:
+      meet-at-door-next-0: Кивну и выйду вместе с Мишей.
+      meet-at-door-next-1: Покажу Мише на тренера. Хочу подождать рядом с ним.
     review:
       signals:
       - pressure/danya-togda-s-tebya-dvesti
-      effect: Дежурная услышала, чего ты опасаешься, и осталась рядом. Можно вместе решить, с кем ты пойдёшь после уроков.
-  pressure-act-1:
-    mode: red
+      - pressure/sasha-mish-oni-vchera-tozhe-2
+      effect: Ты остался в классе с учительницей и попросил Мишу прийти с тренером. Когда Даня заговорил, взрослый и друг уже были рядом.
+  meet-at-door-next-0:
+    mode: yellow
     messages:
-    - remarka-u-uchitel-skoy-ty-nahodish
-    - ty-mam-smozhesh-menya-vstretit
-    - mama-sashi-da-podozhdi-u
-    outcome:
-    - positive
-    - Вы договорились, где встретитесь после уроков
-    note: Дома знают и про угрозу, и где тебя найти. До встречи рядом есть взрослый, которому можно сказать, если станет страшно.
+    - remarka-ty-kivaesh-misha-zhdyot
+    - misha-menya-samogo-tryaslo
+    question: На улице тебя отпустило. Что скажешь Мише про то, что замер?
+    choices:
+      self-black-open: Скажу честно, что меня парализовало, но завтра расскажу тренеру и молчать не буду.
+      self-black-hide: Скажу «да нормально, просто устал» — стыдно признаваться, что слова пропали.
     review:
       signals:
-      - pressure/danya-togda-s-tebya-dvesti
-      effect: Дома знают и про угрозу, и где тебя найти. До встречи рядом есть взрослый, которому можно сказать, если станет страшно.
+      - meet-at-door/misha-ya-zdes-trener-tozhe
+      effect: Когда слова застряли, хватило короткого кивка — вы вышли на улицу вместе.
+  self-black-open:
+    mode: yellow
+    messages:
+    - ty-menya-paralizovalo-no-ne-molchu
+    - misha-uvazhayu-sash
+    outcome:
+    - positive
+    - Ты не стал стыдиться замирания и договорился о следующем шаге
+    note: Непроизвольное замирание бывает и у подростков, и у взрослых — в нём нет трусости. Когда не застреваешь в стыде, проще вернуть уверенность и решить задачу.
+    review:
+      signals:
+      - meet-at-door-next-0/misha-menya-samogo-tryaslo
+      effect: Ты честно сказал другу о том, что случилось, получил поддержку и не отложил решение проблемы.
+  self-black-hide:
+    mode: white
+    messages:
+    - ty-da-norm-prosto-ustal
+    - remarka-styd-ostalsya-vnutri
+    outcome:
+    - mixed
+    - Вы вышли в безопасности, но стыд за замирание остался внутри
+    note: В момент опасности нервная система может включить замирание сама. Молчать об этом и считать себя слабым не нужно — честный разговор с тем, кому доверяешь, снимает лишний груз.
+    review:
+      miss: true
+      signals:
+      - meet-at-door-next-0/misha-menya-samogo-tryaslo
+      effect: Ты скрыл от друга, что тебя парализовало, и остался прокручивать стыд в одиночку.
+  meet-at-door-next-1:
+    mode: orange
+    messages:
+    - remarka-misha-ponimaet-zhest-vy
+    - trener-mozhesh-pokazat-ekran
+    question: Дыхание выравнивается, тренер рядом. Как тебе сейчас удобнее?
+    choices:
+      self-black-show: Молча открою переписку и покажу тренеру экран — говорить ещё тяжело.
+      self-black-later: Попрошу тренера сначала позвонить маме, а завтра спокойно всё разберём.
+    review:
+      signals:
+      - meet-at-door/misha-ya-zdes-trener-tozhe
+      effect: Миша понял жест без слов, и вы остались рядом с тренером.
+  self-black-show:
+    mode: orange
+    messages:
+    - remarka-sasha-pokazal-ekran
+    outcome:
+    - positive
+    - Даже без слов ты передал тренеру все факты
+    note: Если после стресса трудно говорить, достаточно показать экран — это рабочий способ решить задачу в своём темпе.
+    review:
+      signals:
+      - meet-at-door-next-1/trener-mozhesh-pokazat-ekran
+      effect: Ты воспользовался экраном вместо долгого объяснения, и тренер сразу увидел угрозу.
+  self-black-later:
+    mode: yellow
+    messages:
+    - ty-pozvonim-mame-snachala
+    - trener-horosho-ya-ryadom
+    outcome:
+    - positive
+    - Тренер остался рядом, пока ты связался с мамой
+    note: После резкого стресса нормально сначала вернуться в безопасность и только потом разбирать ситуацию с холодным умом.
+    review:
+      signals:
+      - meet-at-door-next-1/trener-mozhesh-pokazat-ekran
+      effect: Ты спокойно обозначил, что сейчас тебе нужно сначала доехать домой.
   alternative:
     mode: orange
     messages:
     - ty-davay-sto-kak-vnachale
     - danya-sto-segodnya-pro-zavtra
     - remarka-pered-poslednim-zvonkom-ty
-    question: Что тебе сейчас подходит?
+    question: Торг не снял угрозу — Даня ждёт после шестого у раздевалки. Что сделаешь?
     choices:
-      follow-up: Подойду к учительнице в классе, пока не пошёл к выходу.
-      pause: Останусь в классе с учительницей. Пока не хочу рассказывать.
+      follow-up: Подойду к учительнице прямо сейчас и расскажу про деньги и угрозу.
+      pause: Останусь в классе с учительницей, но ничего рассказывать не буду.
     review:
+      miss: true
       signals:
       - pressure/danya-togda-s-tebya-dvesti
-      effect: Торг был попыткой выиграть время. Обещания оставить тебя в покое ты так и не получил. За угрозу отвечает Даня. Можно остаться возле взрослого, показать сообщение и попросить встретить тебя после уроков.
-      miss: false
+      effect: Попытка сторговаться не дала гарантии безопасности — Даня сразу намекнул, что завтра потребует снова.
+      repair: follow-up
+      recovery: Ты отказался от торга и рассказал учительнице до выхода из класса.
   follow-up:
     mode: red
     messages:
     - ty-marina-sergeevna-u-menya
     - marina-sergeevna-konechno-ostanus-s
-    outcome:
-    - positive
-    - Рядом с тобой осталась учительница
-    note: Ты рассказал про деньги и про то, что тебя обещали ждать после уроков. Учительница согласилась побыть рядом и предложила вместе решить, кого позвать.
+    question: Марина Сергеевна рядом и готова помочь. Кого подключишь дальше?
+    choices:
+      follow-up-both: Позвоню маме, чтобы встретила, и напишу Мише предупредить тренера.
+      follow-up-quiet: Попрошу Марину Сергеевну проводить до крыльца — дома расскажу сам вечером.
     review:
       signals:
       - alternative/danya-sto-segodnya-pro-zavtra
       effect: Ты рассказал учительнице об угрозе до выхода из класса, и она осталась рядом.
+  follow-up-both:
+    mode: red
+    messages:
+    - ty-mam-vstret-i-mish-trenera
+    - mama-sashi-edu-uzhe
+    - remarka-sasha-predupredil-mishu
+    outcome:
+    - positive
+    - И семья, и школа знают об угрозе — торг закрыт
+    note: Когда об угрозе знают и дома, и в секции, у вымогателя не остаётся рычага давления.
+    review:
+      signals:
+      - follow-up/marina-sergeevna-konechno-ostanus-s
+      effect: Ты подключил маму и тренера, не оставляя ситуацию на «авось».
+  follow-up-quiet:
+    mode: orange
+    messages:
+    - ty-provozhite-do-kryltsa
+    - marina-sergeevna-konechno-poydem
+    outcome:
+    - positive
+    - Ты безопасно вышел со взрослым и сам решил, как рассказать дома
+    note: Учительница довела тебя до крыльца, и при этом ты сохранил контроль над тем, как поговорить с родителями вечером.
+    review:
+      signals:
+      - follow-up/marina-sergeevna-konechno-ostanus-s
+      effect: Ты попросил сопровождение до выхода и договорился показать сообщения, если давление повторится.
   pause:
     mode: orange
     messages:
-    - remarka-na-etom-dubl-zakanchivaetsya
-    outcome:
-    - open
-    - Даня продолжает требовать деньги
-    note: Можно побыть рядом с учительницей и решить, когда говорить. Даня всё ещё требует деньги. За его угрозу отвечает он.
+    - remarka-klass-opustel
+    - danya-my-na-pervom-etazhe
+    question: Кабинет закрывают через пять минут, а Даня ждёт внизу. Что сделаешь?
+    choices:
+      pause-tell: Покажу Марине Сергеевне сообщение Дани и попрошу помочь позвонить маме или тренеру.
+      pause-sneak: Скажу, что никого не жду, и попробую проскочить через запасной выход один.
     review:
       signals:
       - alternative/danya-sto-segodnya-pro-zavtra
-      effect: Ты остался в классе рядом с учительницей, не ввязываясь в торг, хотя угроза Дани после уроков ещё не снята.
+      effect: Ты переждал в классе, но через пять минут кабинет закрывают, а Даня всё ещё ждёт на первом этаже.
+  pause-tell:
+    mode: red
+    messages:
+    - remarka-sasha-pokazal-marine
+    outcome:
+    - positive
+    - Даже после паузы ты показал угрозу взрослому
+    note: Подождать и собраться с мыслями можно. Как только ты показал экран учительнице, ситуация перестала быть твоей одиночной проблемой.
+    review:
+      signals:
+      - pause/danya-my-na-pervom-etazhe
+      effect: Ты показал новое сообщение Дани учительнице до того, как вышел в коридор.
+  pause-sneak:
+    mode: white
+    messages:
+    - remarka-sasha-proskochil-odin
+    outcome:
+    - open
+    - Сегодня проскочил, но угроза перенеслась на завтра
+    note: За угрозу отвечает Даня, но в одиночку прятаться каждый день выматывает. Завтра всё ещё можно показать переписку тренеру или родителям.
+    review:
+      miss: true
+      signals:
+      - pause/danya-my-na-pervom-etazhe
+      effect: Ты промолчал и ушёл через запасной выход, поэтому Даня продолжил писать про завтра.
+  self-adult:
+    mode: red
+    messages:
+    - ty-marina-sergeevna-s-menya
+    - marina-sergeevna-konechno-davay-zdes
+    - danya-kuda-propal-zhdem
+    question: Ты в безопасности у учительской, но Даня продолжает писать в чат. Что дальше?
+    choices:
+      self-adult-mom: Напишу маме, чтобы встретила, и сохраню скриншоты переписки.
+      self-adult-coach: Попрошу Марину Сергеевну сразу позвать нашего тренера сюда.
+    review:
+      signals:
+      - pressure/danya-togda-s-tebya-dvesti
+      effect: Ты сразу перевёл ситуацию к взрослому до звонка, не дожидаясь встречи в коридоре.
+  self-adult-mom:
+    mode: red
+    messages:
+    - ty-mam-smozhesh-menya-vstretit
+    - mama-sashi-da-podozhdi-u
+    - misha-skazat-treneru-self
+    question: Мама уже идёт к крыльцу, а Миша спрашивает, предупредить ли тренера. Что ответишь?
+    choices:
+      self-adult-mom-yes: Да, скажи тренеру — я у учительской жду маму, скрины сохранил.
+      self-adult-mom-no: Напишу Мише, что я в безопасности и мама едет — с тренером поговорю сам завтра.
+    review:
+      signals:
+      - self-adult/marina-sergeevna-konechno-davay-zdes
+      effect: Мама уже в пути, а переписка сохранена на скриншотах.
+  self-adult-mom-yes:
+    mode: red
+    messages:
+    - ty-da-skazhi-treneru-skriny
+    - remarka-vse-v-kurse
+    outcome:
+    - positive
+    - Ситуация полностью под контролем — в курсе мама, дежурная, тренер и друг
+    note: 'Ты спокойно выстроил защиту со всех сторон: доказательства на руках, дома знают, а в секции вопрос решает тренер.'
+    review:
+      signals:
+      - self-adult-mom/misha-skazat-treneru-self
+      effect: Ты скоординировал действия Миши и тренера, пока ждал маму.
+  self-adult-mom-no:
+    mode: orange
+    messages:
+    - ty-ya-v-bezopasnosti-sam-zavtra
+    - misha-ponyal-derzhis
+    outcome:
+    - positive
+    - Ты безопасно дождался маму и сам задал темп разговора с тренером
+    note: Ты предупредил друга, чтобы он не переживал, и оставил за собой решение, когда показать скрины в секции.
+    review:
+      signals:
+      - self-adult-mom/misha-skazat-treneru-self
+      effect: Ты успокоил Мишу и спокойно выбрал время для разговора с тренером.
+  self-adult-coach:
+    mode: red
+    messages:
+    - ty-pozovite-trenera-syuda
+    - remarka-trener-prishel-k-uchitelskoy
+    - trener-ya-pogovoryu-s-daney
+    question: Тренер берёт разговор с Даней на себя. Как завершишь день?
+    choices:
+      self-adult-coach-mom: Позвоню маме, чтобы знала, что произошло, и спокойно дойду домой.
+      self-adult-coach-stay: Подожду тут с Мариной Сергеевной и напишу Мише, что тренер разбирается.
+    review:
+      signals:
+      - self-adult/marina-sergeevna-konechno-davay-zdes
+      effect: Ты сразу показал переписку тренеру, и он взял разговор с Даней на себя.
+  self-adult-coach-mom:
+    mode: yellow
+    messages:
+    - ty-pozvonyu-mame-rasskazhu
+    - remarka-sasha-pozvonil-mame
+    outcome:
+    - positive
+    - В школе разбирается тренер, а дома тебя поддержала мама
+    note: Вынести историю из «тайны» — лучший способ не оставаться с тревогой наедине.
+    review:
+      signals:
+      - self-adult-coach/trener-ya-pogovoryu-s-daney
+      effect: Ты не стал скрывать случившееся дома и спокойно ушёл с мамой.
+  self-adult-coach-stay:
+    mode: orange
+    messages:
+    - ty-podozhdu-tut-napishu-mishe
+    - remarka-misha-vydohnul
+    outcome:
+    - positive
+    - Тренер закрыл конфликт, а Миша знал, что ты в порядке
+    note: Ты спокойно дождался тренера рядом с дежурной и не забыл написать другу, который переживал за тебя.
+    review:
+      signals:
+      - self-adult-coach/trener-ya-pogovoryu-s-daney
+      effect: Ты остался в безопасном месте и предупредил Мишу.
   calm:
     mode: yellow
     messages:
@@ -119,90 +338,6 @@ scenes:
     - positive
     - Вера принесёт открытку на тренировку
     note: Ты предложил свой способ поучаствовать, и Вера подхватила идею.
-  observe:
-    mode: yellow
-    messages:
-    - vera-asks-about-card
-    - trener-pro-podarok-uvidel-sash
-    question: Тренер уже у кабинета. Как тебе удобнее?
-    choices:
-      observe-ease: Выйду с тренером. Пока ни о чём говорить не хочу.
-      observe-watch: Попрошу тренера побыть со мной в классе, пока не придёт Миша.
-    review:
-      signals:
-      - pressure/danya-togda-s-tebya-dvesti
-      effect: Ты дочитал разговор про открытку. После звонка тренер написал тебе в личку и предложил встретить у кабинета.
-  observe-ease:
-    mode: yellow
-    messages:
-    - sasha-accepts-walk
-    - remarka-trener-i-sasha-vmeste
-    outcome:
-    - positive
-    - Вы с тренером дошли до крыльца
-    note: Ты согласился выйти с тренером. Вы дошли до крыльца вместе, разговор о деньгах можно оставить на потом.
-    review:
-      signals:
-      - observe/trener-pro-podarok-uvidel-sash
-      effect: Ты согласился выйти вместе. Тренер шёл рядом до самого крыльца.
-  observe-watch:
-    mode: orange
-    messages:
-    - sasha-asks-coach-to-wait
-    - coach-waits-with-sasha
-    - sasha-asks-misha-to-come
-    - misha-comes-to-class
-    - misha-joins-sasha-and-coach
-    outcome:
-    - positive
-    - Вы с тренером дождались Миши в классе
-    note: Ты попросил тренера подождать. Он остался с тобой, и Миша пришёл за тобой в класс.
-    review:
-      signals:
-      - observe/trener-pro-podarok-uvidel-sash
-      effect: Тренер остался с тобой по твоей просьбе. Ты написал Мише в личку, и через пару минут он пришёл.
-  focus:
-    mode: orange
-    messages:
-    - sasha-rereads-threat
-    - trener-pro-podarok-uvidel-sash
-    question: Тренер уже у кабинета. Как тебе удобнее?
-    choices:
-      focus-ease: Выйду с тренером. Пока ни о чём говорить не хочу.
-      focus-watch: Попрошу тренера побыть со мной в классе, пока не придёт Миша.
-    review:
-      signals:
-      - pressure/danya-togda-s-tebya-dvesti
-      effect: Перечитав угрозу, ты увидел личное сообщение от тренера — Вера показала ему слова Дани, и он уже подошёл к кабинету.
-  focus-ease:
-    mode: yellow
-    messages:
-    - sasha-accepts-walk
-    - sasha-walk-in-silence
-    outcome:
-    - positive
-    - Вы с тренером дошли до крыльца
-    note: Ты согласился выйти с тренером. Вы дошли до крыльца вместе, разговор о деньгах можно оставить на потом.
-    review:
-      signals:
-      - focus/trener-pro-podarok-uvidel-sash
-      effect: Ты согласился выйти вместе. Тренер шёл рядом до самого крыльца.
-  focus-watch:
-    mode: orange
-    messages:
-    - sasha-asks-coach-to-wait
-    - coach-waits-with-sasha
-    - sasha-asks-misha-to-come
-    - misha-comes-to-class
-    - misha-joins-sasha-and-coach
-    outcome:
-    - positive
-    - Вы с тренером дождались Миши в классе
-    note: Ты попросил тренера подождать. Он остался с тобой, и Миша пришёл за тобой в класс.
-    review:
-      signals:
-      - focus/trener-pro-podarok-uvidel-sash
-      effect: Тренер остался с тобой по твоей просьбе. Ты написал Мише в личку, и через пару минут он пришёл.
   calm-watch:
     mode: white
     messages:
@@ -211,58 +346,15 @@ scenes:
     - positive
     - Ты собрался на тренировку
     note: Даня вычеркнул тебя из списка. Ты отложил переписку и собрался на тренировку.
-  meet-at-door:
-    mode: orange
-    messages:
-    - ty-mish-vstret-menya-u
-    - misha-da-ya-s-trenerom
-    - sasha-waits-in-class
-    - danya-sash-a-den-gi-2
-    - remarka-ya-sobiralsya-skazat-chto
-    - trener-vsyo-spokoyno-ya-zdes
-    - misha-ya-zdes-trener-tozhe
-    - remarka-misha-zhdyot-u-otkrytoy
-    question: Как ответишь Мише?
-    reaction:
-      from: remarka-ya-sobiralsya-skazat-chto
-      through: misha-ya-zdes-trener-tozhe
-      summary: Я собирался сказать, что мы уходим. Даже знал, какими словами. А сейчас стою и не могу их выговорить.
-    choices:
-      meet-at-door-next-0: Кивну и выйду вместе с Мишей.
-      meet-at-door-next-1: Покажу Мише на тренера. Хочу подождать рядом с ним.
-    review:
-      signals:
-      - pressure/danya-togda-s-tebya-dvesti
-      - pressure/sasha-mish-oni-vchera-tozhe-2
-      effect: Ты дождался Миши и тренера в классе с учительницей. Когда ты услышал Даню, Миша уже стоял рядом и мог увидеть твой ответ.
-  meet-at-door-next-0:
-    mode: yellow
-    messages:
-    - remarka-ty-kivaesh-misha-zhdyot
-    outcome:
-    - positive
-    - Вы с Мишей вышли вместе
-    note: Когда слова застряли, хватило короткого кивка — Миша подождал тебя у двери, и вы вышли вместе.
-    review:
-      signals:
-      - meet-at-door/misha-ya-zdes-trener-tozhe
-      effect: Ты кивнул, Миша подождал, пока ты поравняешься с ним, и вы вышли вдвоём.
-  meet-at-door-next-1:
-    mode: orange
-    messages:
-    - remarka-misha-ponimaet-zhest-vy
-    outcome:
-    - positive
-    - Тренер остался с вами
-    note: Даже без слов ты смог показать, что хочешь побыть рядом со взрослым — Миша понял жест, и тренер остался с вами.
-    review:
-      signals:
-      - meet-at-door/misha-ya-zdes-trener-tozhe
-      effect: Миша понял твой жест, и вы подошли к тренеру в коридоре.
 cues:
   pressure/danya-togda-s-tebya-dvesti: За отказ Даня повысил сумму и сказал, что будет ждать после уроков.
-  pressure/sasha-mish-oni-vchera-tozhe-2: У раздевалки тебя ждали вчера. Сегодня ты можешь попросить Мишу и тренера прийти к тебе в класс.
-  alternative/danya-sto-segodnya-pro-zavtra: Даже на предложение заплатить Даня ответил новой угрозой. Ты ещё можешь обратиться к взрослому до выхода из школы.
-  observe/trener-pro-podarok-uvidel-sash: Тренер уже у кабинета. Ты можешь выйти с ним или попросить его остаться.
-  focus/trener-pro-podarok-uvidel-sash: Тренер уже у кабинета. Ты можешь выйти с ним или попросить его остаться.
-  meet-at-door/misha-ya-zdes-trener-tozhe: Миша и тренер уже рядом. Можно ответить жестом и выбрать, куда идти.
+  pressure/sasha-mish-oni-vchera-tozhe-2: У раздевалки тебя ждали вчера. Сегодня ты можешь позвать Мишу и тренера прямо к классу.
+  meet-at-door/misha-ya-zdes-trener-tozhe: Миша и тренер уже рядом. Можно ответить жестом, не заставляя себя говорить через силу.
+  meet-at-door-next-0/misha-menya-samogo-tryaslo: Миша сам признался, что нервничал, и спокойно спросил о следующем шаге.
+  meet-at-door-next-1/trener-mozhesh-pokazat-ekran: Тренер предложил простой выход без долгих объяснений — просто показать переписку.
+  alternative/danya-sto-segodnya-pro-zavtra: Даже на согласие заплатить Даня ответил новой угрозой на завтра.
+  follow-up/marina-sergeevna-konechno-ostanus-s: Учительница осталась рядом и предложила на выбор подключить маму или тренера.
+  pause/danya-my-na-pervom-etazhe: Даня не ушёл, а кабинет скоро закроют — самое время показать экран учительнице.
+  self-adult/marina-sergeevna-konechno-davay-zdes: Дежурная приняла сигнал всерьёз и осталась с тобой у учительской.
+  self-adult-mom/misha-skazat-treneru-self: Миша уже рядом с тренером и спрашивает, как лучше действовать.
+  self-adult-coach/trener-ya-pogovoryu-s-daney: Тренер взял конфликт на себя и предложил спокойно выбрать, как дойти домой.

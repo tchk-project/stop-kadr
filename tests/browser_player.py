@@ -76,12 +76,13 @@ class PlayerTest(unittest.TestCase):
                 page = self.page('focus.html?case=money&role=witness#silence', 320, height)
                 page.locator('button.inspect').press('Enter')
                 heading = page.locator('.decision-review h2')
-                for index, move in [(1, 'Дальше'), (2, 'Назад'), (1, None)]:
-                    expect(heading).to_have_text(f'Остановка {index} из 2')
+                for index, move in [(1, 'Дальше'), (2, 'Дальше'), (3, 'Назад'), (2, 'Назад'), (1, None)]:
+                    expect(heading).to_have_text(f'Остановка {index} из 3')
                     expect(heading).to_be_focused()
                     visible = heading.evaluate('''h => {
                       const b = document.querySelector('.mode-bar');
-                      const top = getComputedStyle(b).position === 'sticky' ? b.getBoundingClientRect().bottom : 0;
+                      const top = getComputedStyle(b).position === 'sticky' ? barTop(b) : 0;
+                      function barTop(el) { return el.getBoundingClientRect().bottom; }
                       const r = h.getBoundingClientRect(), first = h.nextElementSibling.firstElementChild.getBoundingClientRect();
                       return r.top >= Math.max(0,top) && r.bottom <= innerHeight && first.top < innerHeight
                         && h.contains(document.elementFromPoint(r.left+r.width/2, r.top+r.height/2));
@@ -103,7 +104,7 @@ class PlayerTest(unittest.TestCase):
         page.get_by_role('button', name='Назад', exact=True).press('Enter')
         expect(page.locator('.tape-direction')).to_contain_text('Назад · 3×')
         skip.press('Enter')
-        expect(page.locator('.decision-review h2')).to_have_text('Остановка 1 из 2')
+        expect(page.locator('.decision-review h2')).to_have_text('Остановка 1 из 3')
         self.assertTrue(first_choice.evaluate('e => e.isConnected'))
         page.get_by_role('button', name='Дальше', exact=True).press('Enter')
         skip.press('Enter')
@@ -122,7 +123,7 @@ class PlayerTest(unittest.TestCase):
                 page.get_by_role('button', name='Дальше', exact=True).press('Enter')
                 if motion != 'reduce':
                     page.locator('.tape-skip').press('Enter')
-                heading = page.get_by_role('heading', name='Остановка 2 из 2')
+                heading = page.get_by_role('heading', name='Остановка 2 из 3')
                 expect(heading).to_be_visible()
                 page.reload()
                 expect(heading).to_be_focused()
@@ -139,15 +140,38 @@ class PlayerTest(unittest.TestCase):
         }'''))
 
     def test_forced_line_is_readable_with_its_decision_and_retry_is_precise(self):
+        # 1. Real 3-step money#meet path: all 3 decisions are reviewable and retry jumps to the exact parent.
         page = self.page('focus.html?case=money&role=witness#meet')
         page.locator('button.inspect').press('Enter')
+        expect(page.locator('.decision-review h2')).to_have_text('Остановка 1 из 3')
         page.get_by_role('button', name='Дальше', exact=True).press('Enter')
-        expect(page.locator('.decision-review h2')).to_have_text('Остановка 2 из 2')
-        page.get_by_text('Что произошло дальше', exact=True).click()
-        expect(page.locator('.review-continuation')).to_contain_text('Саша уже вышел')
+        expect(page.locator('.decision-review h2')).to_have_text('Остановка 2 из 3')
         page.get_by_role('button', name='Попробовать другой ответ').press('Enter')
         expect(page).to_have_url(re.compile('#check$'))
-        expect(page.locator('.choices .coded')).to_have_count(4)
+        expect(page.locator('.choices .coded')).to_have_count(3)
+
+        # 2. Single-link continuation UI still renders cleanly when a story has a forced step.
+        forced = self.browser.new_page(viewport={'width': 390, 'height': 844},
+                                       reduced_motion='reduce', has_touch=True)
+        self.addCleanup(forced.close)
+        forced.on('pageerror', lambda err: self.errors.append(str(err)))
+
+        def force_single_choice(route):
+            resp = route.fetch()
+            body = resp.text()
+            body = re.sub(r',\s*"call-argue"\s*:\s*"[^"]*"', '', body)
+            route.fulfill(response=resp, body=body)
+
+        forced.route('**/game/stories/money.js*', force_single_choice)
+        forced.goto(self.base + 'focus.html?case=money&role=witness#meet')
+        forced.locator('button.inspect').press('Enter')
+        forced.get_by_role('button', name='Дальше', exact=True).press('Enter')
+        expect(forced.locator('.decision-review h2')).to_have_text('Остановка 2 из 2')
+        forced.get_by_text('Что произошло дальше', exact=True).click()
+        expect(forced.locator('.review-continuation')).to_contain_text('В перепалку с Даней')
+        forced.get_by_role('button', name='Попробовать другой ответ').press('Enter')
+        expect(forced).to_have_url(re.compile('#check$'))
+        expect(forced.locator('.choices .coded')).to_have_count(3)
 
     def test_outcome_opens_reader_at_the_same_role_and_keyboard_position(self):
         for role in ('witness', 'self'):
@@ -184,17 +208,17 @@ class PlayerTest(unittest.TestCase):
                 expect(page.locator('.choices .coded').first).to_be_focused()
         page = self.page('focus.html?case=money&role=witness#silence', 360, 640)
         page.locator('button.inspect').press('Enter')
-        for index, step in enumerate(('ignore', 'silence'), 1):
+        for index, step in enumerate(('ignore', 'ignore-stall', 'silence'), 1):
             page.get_by_role('link', name='Читать этот момент текстом').press('Enter')
             article = page.locator(f'#witness-{step}')
             expect(article.locator('.review')).to_be_focused()
             expect(article.locator('.review')).to_be_in_viewport()
             article.get_by_role('link', name='Открыть этот момент в игре').press('Enter')
             expect(page).to_have_url(re.compile(r'role=witness#silence$'))
-            heading = page.get_by_role('heading', name=f'Остановка {index} из 2')
+            heading = page.get_by_role('heading', name=f'Остановка {index} из 3')
             expect(heading).to_be_focused()
             self.assert_reading_position(heading)
-            if index == 1:
+            if index < 3:
                 page.get_by_role('button', name='Дальше', exact=True).press('Enter')
 
     def test_reader_restore_respects_focus_taken_while_the_game_opens(self):

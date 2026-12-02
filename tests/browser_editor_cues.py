@@ -78,6 +78,7 @@ class EditorCuesTest(unittest.TestCase):
         self.click("Отложу телефон →")
         self.page.locator(".open-choice", has_text="Уберу телефон").click()
         self.link_to_review("телефон")
+        self.page.locator(".open-choice", has_text="Сброшу сообщение").click()
         self.click("Проверить в игре")
         game = self.page.frame_locator("#preview iframe")
         game.get_by_role("button", name="Что можно было сделать иначе?").click()
@@ -85,7 +86,7 @@ class EditorCuesTest(unittest.TestCase):
         game.get_by_role("button", name="Дальше", exact=True).click()
         expect(game.locator(".signal-list")).to_contain_text("«телефон» — Саша продолжает ждать ответа.")
         expect(game.locator('[data-ref="ignore/@choice"] mark')).to_have_text("телефон")
-        expect(game.locator('[data-ref="silence/@choice"] mark')).to_have_count(0)
+        expect(game.locator('[data-ref="ignore-stall/@choice"] mark')).to_have_count(0)
         self.click("Вернуться к тексту")
         self.check_release()
 

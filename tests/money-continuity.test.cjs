@@ -35,70 +35,56 @@ test('both friends read the same threat and private request, then Sasha can wait
   assert.equal(arrive.speaker,'Ремарка');
   assert.match(arrive.parts.text,/Марина Сергеевна.*в классе.*приходят Миша и тренер/);
   assert.equal(threat.speaker,'Даня');
-  assert.doesNotMatch(self.story['follow-up'].note,/назвал место|у раздевалки/);
-});
-
-test('meeting details stay out of group chat and each friend hears from their own contact', () => {
-  for (const parent of ['observe','focus']) {
-    const prefix = ['start','pressure',parent];
-    const own = withAudience(self.story,prefix);
-    const coach = own.findIndex(row=>row.speaker==='Тренер');
-    assert.ok(coach>=0);
-    assert.match(own[coach].text,/у твоего кабинета/);
-    for (const row of own.slice(coach)) {
-      assert.equal(row.channel.kind,'private');
-      assert.match(row.channel.title,/тренером/);
-    }
-    assert.equal(coach,own.length-1, 'Sasha has not accepted either plan before his choice');
-    assert.match(own[coach].text,/вместе выйдем.*подождать/);
-    assert.match(self.story[parent].links.find(([id])=>id===parent+'-ease')[1],/Выйду с тренером/);
-    assert.match(self.story[parent].links.find(([id])=>id===parent+'-watch')[1],/побыть со мной в классе.*Миша/);
-    const received = withAudience(witness.story,prefix);
-    assert.ok(received.every(row=>row.speaker!=='Тренер'));
-    const update = received.at(-1);
-    assert.equal(update.speaker,'Саша');
-    assert.equal(update.channel.kind,'private');
-    assert.match(update.channel.title,/Сашей/);
-    assert.match(update.text,/тренер.*подошёл/i);
-    for (const {story} of [self,witness]) {
-      for (const suffix of ['-ease','-watch']) {
-        const path = [...prefix,parent+suffix];
-        for (const row of withAudience(story,path).filter(r=>r.channel.kind==='group')) {
-          assert.doesNotMatch(row.text,/крыльц|кабинет|раздевалк|жду у|вижу вас|у двер/iu);
-        }
-      }
-    }
-    const waited = witness.story[parent+'-ease'];
-    assert.ok(waited.lines.every(row => row.speaker !== 'Ты'));
-    assert.match(waited.lines.at(-1).parts.text,/с тренером вышел/);
-    const answered = witness.story[parent+'-watch'];
-    assert.equal(answered.lines[0].channel.kind,'private');
-    assert.deepEqual(Array.from(answered.lines,row => row.speaker),['Ты','Саша','Ремарка']);
-    assert.match(answered.lines.at(-1).parts.text,/Саша выходит с тренером/);
-    const ownWalk = self.story[parent+'-ease'];
-    assert.deepEqual(Array.from(ownWalk.lines,row=>row.speaker),['Ты','Ремарка']);
-    assert.equal(ownWalk.lines[0].channel.kind,'private');
-    assert.match(ownWalk.lines[0].parts.text,/пойдёмте вместе/);
-    assert.match(ownWalk.lines.at(-1).parts.text,/крыльц/);
-    const waiting = withAudience(self.story,[...prefix,parent+'-watch']).slice(own.length);
-    assert.deepEqual(waiting.map(row=>row.speaker),['Ты','Тренер','Ты','Миша','Ремарка']);
-    assert.match(waiting[0].text,/Мишу хочу дождаться/);
-    assert.match(waiting[1].text,/я с тобой/);
-    assert.deepEqual(waiting.slice(0,4).map(row=>row.channel.kind),Array(4).fill('private'));
-    assert.match(waiting[0].channel.title,/тренером/);
-    assert.match(waiting[2].channel.title,/Мишей/);
-    assert.equal(waiting[4].channel.kind,'scene');
-    assert.match(waiting[4].text,/Тренер садится рядом с тобой.*Миша заглядывает в дверь/);
+  for (const id of ['follow-up-both','follow-up-quiet']) {
+    assert.doesNotMatch(self.story[id].note,/назвал место|у раздевалки/,id);
   }
 });
 
-test('the person at the door can choose either gesture and can read the calm chat in silence', () => {
+test('every pressure branch has 3–4 real decisions and safety plans stay out of group chat', () => {
+  for (const [role,{story}] of [['witness',witness],['self',self]]) {
+    let pressureEndings = 0;
+    function walk(id, path) {
+      const node = story[id];
+      if (node.outcome) {
+        if (path[1] === 'pressure') {
+          pressureEndings++;
+          const choices = path.length - 2;
+          assert.ok(choices >= 3 && choices <= 4, `${role}/${id} has ${choices} choices (${path.join(' -> ')})`);
+          const ownGroupLines = withAudience(story, path).filter(
+            r => r.channel.kind === 'group' && ['Ты','Саша','Миша'].includes(r.speaker)
+          );
+          for (const row of ownGroupLines) {
+            assert.doesNotMatch(row.text,/крыльц|кабинет|учительск|жду у|вижу вас|у двер/iu, `${role}/${id}: ${row.text}`);
+          }
+        }
+        return;
+      }
+      if (path[1] === 'pressure') {
+        assert.ok(node.links.length >= 2, `${role}/${id} should have >=2 real choices`);
+      }
+      for (const [next] of node.links) walk(next, [...path, next]);
+    }
+    walk('start',['start']);
+    assert.ok(pressureEndings >= 12, `${role} should have rich multi-step endings, got ${pressureEndings}`);
+  }
+  assert.ok(!witness.story.pay.outcome, 'paying for Sasha escalates instead of ending in 1 click');
+  assert.match(witness.story.pay.lines.find(l => l.speaker === 'Даня').parts.text, /двести/i);
+  assert.match(witness.story['pay-transfer'].lines.find(l => l.speaker === 'Даня').parts.text, /триста/i);
+});
+
+test('the person at the door can choose either gesture, recover without shame, and read the calm chat in silence', () => {
   const atDoor = self.story['meet-at-door'];
   assert.ok(atDoor.reaction);
   for (const [id,label] of atDoor.links) {
     assert.match(label,/Кивну|Покажу/);
-    assert.ok(self.story[id].lines.every(row => row.speaker === 'Ремарка'));
+    assert.equal(self.story[id].lines[0].speaker,'Ремарка',id);
+    assert.equal(self.story[id].links.length,2,id);
+    for (const [endId] of self.story[id].links) {
+      assert.ok(self.story[endId].outcome, `${id} -> ${endId}`);
+    }
   }
+  assert.match(self.story['self-black-open'].note,/замирание.*нет трусости/i);
+  assert.match(self.story['self-black-hide'].note,/непроизвол|нервная система/i);
   assert.equal(witness.story['meet-at-door'].reaction,undefined);
   for (const ending of ['calm-end','calm-watch']) {
     assert.ok(self.story[ending].lines.every(row => !['Ты','Саша'].includes(row.speaker)));
