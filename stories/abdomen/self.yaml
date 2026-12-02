@@ -73,37 +73,91 @@ scenes:
     - ty-tim-skazhi-chto-snachala
     - timur-mishe-15-let-on
     - dispetcher-brigada-napravlena-ostavaytes-na
-    - remarka-trener-podhodit
+    - remarka-abdomen-s-tempt
+    question: Подошёл тренер с термосом, во рту пересохло. Что сделаешь?
+    choices:
+      call-report-meet: Останусь сидеть без воды и попрошу тренера встретить скорую у калитки.
+      call-report-drink: Попрошу глоток воды и попробую дойти до дивана в тренерской.
+    review:
+      signals:
+      - call/dispetcher-chto-sluchilos
+      effect: Тимур передал диспетчеру, как сместилась боль, а диспетчер направил бригаду и предупредил про запрет лекарств и тепла.
+  call-report-meet:
+    mode: red
+    messages:
+    - ty-abdomen-s-stay-safe
     - timur-vstrette-u-kalitki
     - trener-vstrechu-i-pozvonyu-self
     - remarka-timur-ostayotsya-s-toboy
     outcome:
     - positive
-    - Скорую вызвали
-    note: Сильная нарастающая боль в животе требует экстренной оценки — так может проявляться аппендицит. В России звонят 103 или 112. До осмотра врача нельзя принимать обезболивающие, прикладывать тепло, есть и пить.
+    - Скорую вызвали, ты в покое, и тренер встречает врачей
+    note: Сильная нарастающая боль в животе требует вызова 103 или 112 — так может проявляться аппендицит. Ты не стал пить, принимать обезболивающие и ходить до осмотра врача, а тренер встретит бригаду и предупредит родителей.
     review:
       signals:
-      - call/dispetcher-chto-sluchilos
-      effect: Тимур передал диспетчеру, как сместилась боль, а диспетчер направил бригаду и предупредил про запрет лекарств и тепла.
+      - call-report/remarka-abdomen-s-tempt
+      effect: Ты остался сидеть с Тимуром, а тренер пошёл к калитке и набрал родителям.
+  call-report-drink:
+    mode: red
+    messages:
+    - ty-abdomen-s-try-drink
+    - dispetcher-abdomen-s-stop
+    - remarka-abdomen-s-stopped
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер запретил пить и вставать
+    note: При сильной нарастающей боли в животе звонят 103 или 112. Даже один глоток воды мешает при возможной операции под наркозом, а ходьба усиливает боль — жди врачей на месте.
+    review:
+      signals:
+      - call-report/remarka-abdomen-s-tempt
+      miss: true
+      effect: Диспетчер по громкой связи остановил попытку попить и встать, и ты остался ждать на месте.
   call-meds:
     mode: red
     messages:
     - ty-tim-skazhi-meds
     - timur-mishe-15-let-meds
     - dispetcher-no-meds-heat
-    - remarka-trener-podhodit
-    - timur-vstrette-u-kalitki
-    - trener-vstrechu-i-pozvonyu-self
-    - remarka-timur-ostayotsya-s-toboy
-    outcome:
-    - mixed
-    - Скорую вызвали — диспетчер остановил опасный совет
-    note: Сильная нарастающая боль в животе требует экстренной оценки — так может проявляться аппендицит. В России звонят 103 или 112. Обезболивающие смазывают картину для врача, тепло усиливает воспаление, а еда и вода мешают при возможной операции.
+    - remarka-abdomen-s-tempt
+    question: Диспетчер запретил лекарства, но во рту пересохло и хочется лечь в тренерской. Что выберешь?
+    choices:
+      call-meds-meet: Останусь сидеть без воды и попрошу тренера встретить скорую у калитки.
+      call-meds-drink: Попрошу глоток воды и попробую дойти до дивана в тренерской.
     review:
       signals:
       - call/dispetcher-chto-sluchilos
       miss: true
       effect: По громкой связи диспетчер запретил пить обезболивающее, прикладывать тепло, есть и пить до осмотра врача.
+  call-meds-meet:
+    mode: red
+    messages:
+    - ty-abdomen-s-stay-safe
+    - timur-vstrette-u-kalitki
+    - trener-vstrechu-i-pozvonyu-self
+    - remarka-timur-ostayotsya-s-toboy
+    outcome:
+    - mixed
+    - Скорую вызвали — после поправки ты остался на месте без воды
+    note: Сильная боль в животе требует вызова 103 или 112. Обезболивающие, тепло, еда и вода до осмотра опасны — хорошо, что ты послушал диспетчера и не стал пить и вставать.
+    review:
+      signals:
+      - call-meds/remarka-abdomen-s-tempt
+      effect: Ты остался рядом с Тимуром, пока тренер пошёл к калитке встречать врачей.
+  call-meds-drink:
+    mode: red
+    messages:
+    - ty-abdomen-s-try-drink
+    - dispetcher-abdomen-s-stop
+    - remarka-abdomen-s-stopped
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер снова удержал от воды и ходьбы
+    note: При подозрении на аппендицит сразу звонят 103 или 112. До осмотра врача нельзя принимать обезболивающие, прикладывать тепло, есть, пить и ходить.
+    review:
+      signals:
+      - call-meds/remarka-abdomen-s-tempt
+      miss: true
+      effect: Диспетчер повторно запретил пить и вставать, и вы дождались бригаду у ступенек.
   call-now:
     mode: red
     messages:
@@ -125,40 +179,98 @@ scenes:
     - ty-tim-skazhi-chto-snachala
     - timur-mishe-15-let-after-wait
     - dispetcher-brigada-napravlena-ostavaytes-na
-    - remarka-trener-podhodit
+    - remarka-abdomen-s-tempt
+    question: Подошёл тренер с термосом, во рту сухо. Как поступишь?
+    choices:
+      call-now-report-meet: Останусь сидеть без воды и попрошу тренера встретить скорую у калитки.
+      call-now-report-drink: Попрошу глоток воды и попробую дойти до дивана в тренерской.
+    review:
+      signals:
+      - call-now/dispetcher-chto-sluchilos
+      effect: Тимур передал диспетчеру, что после ожидания боль только усилилась, и бригаду направили.
+  call-now-report-meet:
+    mode: red
+    messages:
+    - ty-abdomen-s-stay-safe
     - timur-vstrette-u-kalitki
     - trener-vstrechu-i-pozvonyu-self
     - remarka-timur-ostayotsya-s-toboy
     outcome:
     - positive
-    - Скорую вызвали
-    note: Сильная нарастающая боль в животе требует экстренной оценки — так может проявляться аппендицит. В России звонят 103 или 112. До осмотра врача нельзя принимать обезболивающие, прикладывать тепло, есть и пить.
+    - Скорую вызвали, и ты спокойно ждёшь врачей на месте
+    note: 'Сильная нарастающая боль в животе требует звонка 103 или 112 сразу. После вызова ты действовал верно: без лекарств, воды и лишних шагов, а тренер встретит врачей у калитки.'
     review:
       signals:
-      - call-now/dispetcher-chto-sluchilos
-      effect: Тимур передал диспетчеру, что после ожидания боль только усилилась, и бригаду направили.
+      - call-now-report/remarka-abdomen-s-tempt
+      effect: Ты остался на ступеньках с Тимуром, пока тренер пошёл встречать бригаду.
+  call-now-report-drink:
+    mode: red
+    messages:
+    - ty-abdomen-s-try-drink
+    - dispetcher-abdomen-s-stop
+    - remarka-abdomen-s-stopped
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер остановил попытку попить и встать
+    note: При подозрении на аппендицит звонят 103 или 112. До осмотра врача нельзя пить, есть, принимать обезболивающие и ходить.
+    review:
+      signals:
+      - call-now-report/remarka-abdomen-s-tempt
+      miss: true
+      effect: Диспетчер запретил пить и вставать, и ты остался на ступеньках рядом с Тимуром.
   call-now-meds:
     mode: red
     messages:
     - ty-tim-skazhi-meds
     - timur-mishe-15-let-meds
     - dispetcher-no-meds-heat
-    - remarka-trener-podhodit
-    - timur-vstrette-u-kalitki
-    - trener-vstrechu-i-pozvonyu-self
-    - remarka-timur-ostayotsya-s-toboy
-    outcome:
-    - mixed
-    - Скорую вызвали — диспетчер остановил опасный совет
-    note: Сильная нарастающая боль в животе требует экстренной оценки — так может проявляться аппендицит. В России звонят 103 или 112. Обезболивающие смазывают картину для врача, тепло усиливает воспаление, а еда и вода мешают при возможной операции.
+    - remarka-abdomen-s-tempt
+    question: Диспетчер запретил лекарства, но хочется пить и лечь в тренерской. Что сделаешь?
+    choices:
+      call-now-meds-meet: Останусь сидеть без воды и попрошу тренера встретить скорую у калитки.
+      call-now-meds-drink: Попрошу глоток воды и попробую дойти до дивана.
     review:
       signals:
       - call-now/dispetcher-chto-sluchilos
       miss: true
       effect: По громкой связи диспетчер запретил пить обезболивающее, прикладывать тепло, есть и пить до осмотра врача.
+  call-now-meds-meet:
+    mode: red
+    messages:
+    - ty-abdomen-s-stay-safe
+    - timur-vstrette-u-kalitki
+    - trener-vstrechu-i-pozvonyu-self
+    - remarka-timur-ostayotsya-s-toboy
+    outcome:
+    - mixed
+    - Скорую вызвали — в конце ты выполнил правила ожидания
+    note: При сильной нарастающей боли в животе звонят 103 или 112. Обезболивающие, тепло, вода и ходьба до осмотра опасны — хорошо, что ты остался на месте.
+    review:
+      signals:
+      - call-now-meds/remarka-abdomen-s-tempt
+      effect: Ты остался рядом с Тимуром, а тренер пошёл к калитке и позвонил родителям.
+  call-now-meds-drink:
+    mode: red
+    messages:
+    - ty-abdomen-s-try-drink
+    - dispetcher-abdomen-s-stop
+    - remarka-abdomen-s-stopped
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер удержал от воды и ходьбы
+    note: При подозрении на аппендицит сразу звонят 103 или 112. До осмотра врача нельзя пить, есть, принимать обезболивающие, прикладывать тепло и ходить.
+    review:
+      signals:
+      - call-now-meds/remarka-abdomen-s-tempt
+      miss: true
+      effect: Диспетчер удержал тебя от воды и ходьбы, и вы дождались бригаду у раздевалки.
 cues:
   pressure/misha-s-utra-u-pupka: Сильная нарастающая боль в животе требует экстренной оценки — так может проявляться аппендицит. Даже если место боли другое, сильная боль сама по себе — повод вызвать скорую.
   pressure/timur-u-tebya-serezno-bolit: Друг видит, что ты не можешь разогнуться, и готов сразу вызвать помощь.
   wait/remarka-misha-boitsya-propustit-self: Страх пропустить игру не отменяет опасный симптом — боль только усилилась.
   call/dispetcher-chto-sluchilos: Диспетчеру важны возраст, как менялась боль и сопутствующие признаки. До осмотра врача нельзя принимать обезболивающие, прикладывать тепло, есть и пить.
   call-now/dispetcher-chto-sluchilos: Диспетчеру важны возраст, как менялась боль и сопутствующие признаки. До осмотра врача нельзя принимать обезболивающие, прикладывать тепло, есть и пить.
+  call-report/remarka-abdomen-s-tempt: Даже один глоток воды может помешать при экстренной операции, а лишние шаги усиливают боль.
+  call-meds/remarka-abdomen-s-tempt: Даже один глоток воды может помешать при экстренной операции, а лишние шаги усиливают боль.
+  call-now-report/remarka-abdomen-s-tempt: Даже один глоток воды может помешать при экстренной операции, а лишние шаги усиливают боль.
+  call-now-meds/remarka-abdomen-s-tempt: Даже один глоток воды может помешать при экстренной операции, а лишние шаги усиливают боль.

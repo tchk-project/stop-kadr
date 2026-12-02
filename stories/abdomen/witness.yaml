@@ -73,35 +73,89 @@ scenes:
     - ty-drugu-15-let-s
     - dispetcher-brigada-napravlena-ostavaytes-na
     - remarka-trener-podhodit
+    - trener-abdomen-w-offer
+    question: Тренер предлагает отвезти Мишу на машине или дать тёплого чая. Как ответишь?
+    choices:
+      call-report-meet: Откажусь от чая и машины — попрошу тренера встретить скорую у калитки и позвонить родителям.
+      call-report-drive: Соглашусь довести Мишу до машины тренера и дать глоток чая.
+    review:
+      signals:
+      - call/dispetcher-chto-sluchilos
+      effect: Диспетчер узнал возраст, перенос боли вправо вниз и тошноту, направил бригаду и предупредил, чего не делать.
+  call-report-meet:
+    mode: red
+    messages:
     - ty-vstrette-u-kalitki
     - trener-vstrechu-i-pozvonyu
     - remarka-timur-ostayotsya-s-mishey
     outcome:
     - positive
-    - Скорую вызвали
-    note: Сильная нарастающая боль в животе требует экстренной оценки — так может проявляться аппендицит. В России звонят 103 или 112. До осмотра врача не давай обезболивающее, еду и воду и не прикладывай тепло. Оставайся рядом и следуй указаниям диспетчера.
+    - Скорую вызвали, Миша в покое, а тренер встречает бригаду
+    note: Сильная нарастающая боль в животе требует вызова 103 или 112 — так может проявляться аппендицит. Ты описал симптомы, не дал обезболивающее, тепло и чай, не стал переносить Мишу и организовал встречу бригады и звонок родителям.
     review:
       signals:
-      - call/dispetcher-chto-sluchilos
-      effect: Диспетчер узнал возраст, перенос боли вправо вниз и тошноту, направил бригаду и предупредил, чего не делать.
+      - call-report/trener-abdomen-w-offer
+      effect: Тренер пошёл к калитке встречать скорую и звонить родителям, а ты остался рядом с Мишей.
+  call-report-drive:
+    mode: red
+    messages:
+    - ty-abdomen-w-try-drive
+    - dispetcher-abdomen-w-stop
+    - remarka-abdomen-w-stopped
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер остановил чай и поездку
+    note: При сильной нарастающей боли в животе звонят 103 или 112. До осмотра врача нельзя пить, есть, принимать обезболивающие, прикладывать тепло и трясти человека в машине.
+    review:
+      signals:
+      - call-report/trener-abdomen-w-offer
+      miss: true
+      effect: Диспетчер запретил поить Мишу чаем и везти самим — вы дождались бригаду у раздевалки.
   call-meds:
     mode: red
     messages:
     - ty-drugu-15-let-meds
     - dispetcher-no-meds-heat
     - remarka-trener-podhodit
-    - ty-vstrette-u-kalitki
-    - trener-vstrechu-i-pozvonyu
-    - remarka-timur-ostayotsya-s-mishey
-    outcome:
-    - mixed
-    - Скорую вызвали — диспетчер остановил опасный совет
-    note: Сильная нарастающая боль в животе требует экстренной оценки — так может проявляться аппендицит. В России звонят 103 или 112. Обезболивающие смазывают картину для врача, тепло усиливает воспаление, а еда и вода мешают при возможной операции.
+    - trener-abdomen-w-offer
+    question: Диспетчер уже запретил лекарства и тепло. Теперь тренер предлагает чай и свою машину. Как поступишь?
+    choices:
+      call-meds-meet: Остановлю — попрошу тренера встретить скорую у калитки и позвонить родителям, а я останусь с Мишей.
+      call-meds-drive: Соглашусь на чай из термоса и машину тренера.
     review:
       signals:
       - call/dispetcher-chto-sluchilos
       miss: true
       effect: Диспетчер запретил обезболивающее, тепло, еду и воду до осмотра врача и сразу направил бригаду.
+  call-meds-meet:
+    mode: red
+    messages:
+    - ty-vstrette-u-kalitki
+    - trener-vstrechu-i-pozvonyu
+    - remarka-timur-ostayotsya-s-mishey
+    outcome:
+    - mixed
+    - Скорую вызвали — после поправки про лекарства ты действовал верно
+    note: Сильная боль в животе требует вызова 103 или 112. Обезболивающие, тепло, еда и напитки до осмотра опасны — хорошо, что ты остановил идею с чаем и машиной и отправил тренера к калитке.
+    review:
+      signals:
+      - call-meds/trener-abdomen-w-offer
+      effect: Ты передал запрет диспетчера тренеру, и он пошёл встречать бригаду у калитки.
+  call-meds-drive:
+    mode: red
+    messages:
+    - ty-abdomen-w-try-drive
+    - dispetcher-abdomen-w-stop
+    - remarka-abdomen-w-stopped
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер дважды остановил рискованные советы
+    note: При подозрении на аппендицит сразу звонят 103 или 112. До приезда врачей нельзя давать обезболивающее, прикладывать тепло, поить и везти самим.
+    review:
+      signals:
+      - call-meds/trener-abdomen-w-offer
+      miss: true
+      effect: Диспетчер снова вмешался по громкой связи и остановил попытку напоить и увезти Мишу.
   call-now:
     mode: red
     messages:
@@ -123,38 +177,96 @@ scenes:
     - ty-drugu-15-let-after-wait
     - dispetcher-brigada-napravlena-ostavaytes-na
     - remarka-trener-podhodit
+    - trener-abdomen-w-offer
+    question: Подошёл тренер и предлагает тёплый чай или отвезти Мишу самому. Что скажешь?
+    choices:
+      call-now-report-meet: Откажусь — попрошу тренера встретить скорую у калитки и позвонить родителям.
+      call-now-report-drive: Соглашусь на чай и машину тренера.
+    review:
+      signals:
+      - call-now/dispetcher-chto-sluchilos
+      effect: Диспетчер узнал, что боль не прошла после ожидания, направил бригаду и предупредил, чего не давать.
+  call-now-report-meet:
+    mode: red
+    messages:
     - ty-vstrette-u-kalitki
     - trener-vstrechu-i-pozvonyu
     - remarka-timur-ostayotsya-s-mishey
     outcome:
     - positive
-    - Скорую вызвали
-    note: Сильная нарастающая боль в животе требует экстренной оценки — так может проявляться аппендицит. В России звонят 103 или 112. До осмотра врача не давай обезболивающее, еду и воду и не прикладывай тепло. Оставайся рядом и следуй указаниям диспетчера.
+    - Скорую вызвали, и вы спокойно ждёте врачей
+    note: 'Сильная нарастающая боль в животе требует вызова 103 или 112 без откладывания. После звонка ты сделал всё верно: без лекарств, тепла и напитков, а тренер встретит скорую у калитки.'
     review:
       signals:
-      - call-now/dispetcher-chto-sluchilos
-      effect: Диспетчер узнал, что боль не прошла после ожидания, направил бригаду и предупредил, чего не давать.
+      - call-now-report/trener-abdomen-w-offer
+      effect: Ты оставил Мишу в покое и направил тренера встречать бригаду.
+  call-now-report-drive:
+    mode: red
+    messages:
+    - ty-abdomen-w-try-drive
+    - dispetcher-abdomen-w-stop
+    - remarka-abdomen-w-stopped
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер остановил чай и поездку
+    note: При подозрении на аппендицит звонят 103 или 112 сразу и ждут врачей на месте — без воды, чая, тепла и самостоятельной перевозки.
+    review:
+      signals:
+      - call-now-report/trener-abdomen-w-offer
+      miss: true
+      effect: Диспетчер запретил поить Мишу и везти его в машине, и вы остались у раздевалки.
   call-now-meds:
     mode: red
     messages:
     - ty-drugu-15-let-meds
     - dispetcher-no-meds-heat
     - remarka-trener-podhodit
-    - ty-vstrette-u-kalitki
-    - trener-vstrechu-i-pozvonyu
-    - remarka-timur-ostayotsya-s-mishey
-    outcome:
-    - mixed
-    - Скорую вызвали — диспетчер остановил опасный совет
-    note: Сильная нарастающая боль в животе требует экстренной оценки — так может проявляться аппендицит. В России звонят 103 или 112. Обезболивающие смазывают картину для врача, тепло усиливает воспаление, а еда и вода мешают при возможной операции.
+    - trener-abdomen-w-offer
+    question: Диспетчер запретил лекарства и тепло, а тренер предлагает чай и машину. Что ответишь?
+    choices:
+      call-now-meds-meet: Попрошу тренера встретить скорую у калитки и позвонить родителям, без чая и машины.
+      call-now-meds-drive: Соглашусь на чай из термоса и машину тренера.
     review:
       signals:
       - call-now/dispetcher-chto-sluchilos
       miss: true
       effect: Диспетчер запретил обезболивающее, тепло, еду и воду до осмотра врача и сразу направил бригаду.
+  call-now-meds-meet:
+    mode: red
+    messages:
+    - ty-vstrette-u-kalitki
+    - trener-vstrechu-i-pozvonyu
+    - remarka-timur-ostayotsya-s-mishey
+    outcome:
+    - mixed
+    - Скорую вызвали — в конце вы с тренером сработали слаженно
+    note: Сильная нарастающая боль в животе требует вызова 103 или 112. Нельзя давать лекарства, тепло и напитки — хорошо, что ты остановил идею с чаем и организовал встречу бригады.
+    review:
+      signals:
+      - call-now-meds/trener-abdomen-w-offer
+      effect: Тренер пошёл к калитке встречать скорую, а ты остался рядом с Мишей.
+  call-now-meds-drive:
+    mode: red
+    messages:
+    - ty-abdomen-w-try-drive
+    - dispetcher-abdomen-w-stop
+    - remarka-abdomen-w-stopped
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер удержал от лишних рисков
+    note: При подозрении на аппендицит сразу звонят 103 или 112. До осмотра врача нельзя давать обезболивающие, тепло, воду и везти пострадавшего самим.
+    review:
+      signals:
+      - call-now-meds/trener-abdomen-w-offer
+      miss: true
+      effect: Диспетчер остановил чай и поездку, и вы дождались врачей на месте.
 cues:
   pressure/misha-s-utra-u-pupka: Сильная нарастающая боль в животе требует экстренной оценки — так может проявляться аппендицит. Даже если место боли другое, сильная боль сама по себе — повод вызвать скорую.
   pressure/misha-tol-ko-treneru-ne-govori: Страх пропустить игру не отменяет опасный симптом — Миша всё равно не может встать.
   wait/remarka-misha-boitsya-propustit-igru: Когда боль нарастает и мешает встать, ожидание не помогает — нужен срочный осмотр врача.
   call/dispetcher-chto-sluchilos: Диспетчеру важны возраст, как менялась боль и сопутствующие признаки. До осмотра врача нельзя давать обезболивающие, тепло, еду и воду.
   call-now/dispetcher-chto-sluchilos: Диспетчеру важны возраст, как менялась боль и сопутствующие признаки. До осмотра врача нельзя давать обезболивающие, тепло, еду и воду.
+  call-report/trener-abdomen-w-offer: Напитки мешают при возможной операции, а перевозка на машине при острой боли опаснее ожидания скорой.
+  call-meds/trener-abdomen-w-offer: Напитки мешают при возможной операции, а перевозка на машине при острой боли опаснее ожидания скорой.
+  call-now-report/trener-abdomen-w-offer: Напитки мешают при возможной операции, а перевозка на машине при острой боли опаснее ожидания скорой.
+  call-now-meds/trener-abdomen-w-offer: Напитки мешают при возможной операции, а перевозка на машине при острой боли опаснее ожидания скорой.

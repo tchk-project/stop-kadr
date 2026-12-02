@@ -71,14 +71,44 @@ scenes:
     messages:
     - ty-v-12-25-my-veshali
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - positive
-    - Скорую вызвали, время передали
-    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. В России сразу звонят 103 или 112. Назови адрес и время, когда человек в последний раз был в обычном состоянии. До приезда врачей не давай воду, еду и таблетки.
+    - marina-vision-w-cancel-offer
+    question: Марина Сергеевна просит отменить скорую и проводить её до учительской. Как ответишь?
+    choices:
+      call-time-stay: Спокойно отговорю — останемся на скамье, а Вера встретит врачей у входа.
+      call-time-cancel: Спрошу диспетчера, можно ли отменить вызов и дойти до учительской.
     review:
       signals:
       - call/dispetcher-zapisal-adres-shkoly-i
       effect: Диспетчер узнал, что в 12:25 вы ещё вешали афишу, и направил бригаду.
+  call-time-stay:
+    mode: red
+    messages:
+    - ty-vision-w-keep-wait
+    - vera-vision-w-door
+    - dispetcher-vision-w-keep-confirm
+    outcome:
+    - positive
+    - Скорую вызвали, время передали, и вызов не отменили
+    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. В России звонят 103 или 112, называют время начала и не отменяют скорую, даже если симптомы ослабли.
+    review:
+      signals:
+      - call-time/marina-vision-w-cancel-offer
+      effect: Ты удержал учительницу на скамье, а Вера побежала встречать бригаду у двери.
+  call-time-cancel:
+    mode: red
+    messages:
+    - ty-vision-w-try-cancel
+    - dispetcher-vision-w-stop-cancel
+    - remarka-vision-w-stayed
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер запретил отменять вызов
+    note: Внезапное двоение и потеря равновесия требуют вызова 103 или 112. Даже если стало легче, это может быть преходящее нарушение с высоким риском инсульта — отменять бригаду и вести человека пешком опасно.
+    review:
+      signals:
+      - call-time/marina-vision-w-cancel-offer
+      miss: true
+      effect: Диспетчер остановил попытку отменить вызов и велел ждать врачей на скамье.
   call-water:
     mode: red
     messages:
@@ -86,15 +116,45 @@ scenes:
     - dispetcher-no-water-need-time
     - ty-v-12-25-my-veshali
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - mixed
-    - Скорую вызвали — диспетчер поправил
-    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. В России звонят 103 или 112. Точное время начала важно для выбора лечения, а воду, еду и таблетки до приезда врачей давать нельзя — человек может поперхнуться.
+    - marina-vision-w-cancel-offer
+    question: Диспетчер запретил воду, а теперь учительница просит отменить скорую и пойти в учительскую. Как поступишь?
+    choices:
+      call-water-stay: Отговорю — останемся сидеть, а Вера откроет дверь бригаде.
+      call-water-cancel: Спрошу диспетчера, можно ли отменить вызов и уйти в учительскую.
     review:
       signals:
       - call/dispetcher-zapisal-adres-shkoly-i
       miss: true
       effect: Диспетчер остановил попытку принести воды и попросил точное время, когда всё было как обычно.
+  call-water-stay:
+    mode: red
+    messages:
+    - ty-vision-w-keep-wait
+    - vera-vision-w-door
+    - dispetcher-vision-w-keep-confirm
+    outcome:
+    - mixed
+    - Скорую вызвали — после поправки про воду ты не дал отменить бригаду
+    note: При внезапном двоении и потере равновесия звонят 103 или 112. Воду и таблетки не дают, а вызов не отменяют даже при улучшении — хорошо, что вы дождались врачей на скамье.
+    review:
+      signals:
+      - call-water/marina-vision-w-cancel-offer
+      effect: Ты спокойно оставил учительницу на скамье, и Вера пошла встречать скорую.
+  call-water-cancel:
+    mode: red
+    messages:
+    - ty-vision-w-try-cancel
+    - dispetcher-vision-w-stop-cancel
+    - remarka-vision-w-stayed
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер дважды остановил рискованные решения
+    note: Внезапное двоение и шаткость требуют вызова 103 или 112. До осмотра врача нельзя давать воду, уводить человека пешком и отменять бригаду из-за неловкости.
+    review:
+      signals:
+      - call-water/marina-vision-w-cancel-offer
+      miss: true
+      effect: Диспетчер снова вмешался и запретил отменять вызов.
   delegate:
     mode: red
     messages:
@@ -117,14 +177,44 @@ scenes:
     - timur-tells-vera-time
     - vera-v-12-25-my-veshali
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - positive
-    - Скорую вызвали, время передали
-    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. В России сразу звонят 103 или 112. Назови адрес и время, когда человек в последний раз был в обычном состоянии. До приезда врачей не давай воду, еду и таблетки.
+    - marina-vision-w-cancel-offer
+    question: Бригада уже в пути, но Марина Сергеевна просит отменить скорую и пойти в учительскую. Как ответишь?
+    choices:
+      delegate-time-stay: Спокойно отговорю — останемся у скамьи, а Вера встретит врачей у входа.
+      delegate-time-cancel: Спрошу диспетчера, можно ли отменить вызов и довести её до учительской.
     review:
       signals:
       - delegate/dispetcher-zapisal-adres-shkoly-i
       effect: Вера передала диспетчеру время с твоих слов, и диспетчер направил бригаду.
+  delegate-time-stay:
+    mode: red
+    messages:
+    - ty-vision-w-keep-wait
+    - vera-vision-w-door
+    - dispetcher-vision-w-keep-confirm
+    outcome:
+    - positive
+    - Скорую вызвали, время передали, и бригаду встретят у входа
+    note: Внезапное двоение и потеря равновесия требуют вызова 103 или 112. Вы с Верой чётко передали время, не отменили вызов при улучшении и распределили роли до приезда врачей.
+    review:
+      signals:
+      - delegate-time/marina-vision-w-cancel-offer
+      effect: Ты остался рядом с учительницей, а Вера побежала открывать дверь бригаде.
+  delegate-time-cancel:
+    mode: red
+    messages:
+    - ty-vision-w-try-cancel
+    - dispetcher-vision-w-stop-cancel
+    - remarka-vision-w-stayed
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер запретил отменять бригаду
+    note: Внезапное двоение и потеря равновесия требуют звонка 103 или 112. Даже если зрение прояснилось, отменять скорую и уходить пешком опасно.
+    review:
+      signals:
+      - delegate-time/marina-vision-w-cancel-offer
+      miss: true
+      effect: Диспетчер не дал отменить вызов и велел ждать врачей в вестибюле.
   delegate-water:
     mode: red
     messages:
@@ -134,15 +224,45 @@ scenes:
     - timur-tells-vera-time
     - vera-v-12-25-my-veshali
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - mixed
-    - Скорую вызвали — диспетчер поправил
-    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. В России звонят 103 или 112. Точное время начала важно для выбора лечения, а воду, еду и таблетки до приезда врачей давать нельзя — человек может поперхнуться.
+    - marina-vision-w-cancel-offer
+    question: Диспетчер запретил воду, а учительница просит отменить скорую и пойти в учительскую. Как поступишь?
+    choices:
+      delegate-water-stay: Отговорю — останемся у скамьи, а Вера встретит бригаду.
+      delegate-water-cancel: Спрошу диспетчера, можно ли отменить вызов.
     review:
       signals:
       - delegate/dispetcher-zapisal-adres-shkoly-i
       miss: true
       effect: По громкой связи диспетчер запретил давать воду и попросил точное время, когда учительница чувствовала себя обычно.
+  delegate-water-stay:
+    mode: red
+    messages:
+    - ty-vision-w-keep-wait
+    - vera-vision-w-door
+    - dispetcher-vision-w-keep-confirm
+    outcome:
+    - mixed
+    - Скорую вызвали — после поправки про воду ты удержал верный план
+    note: При подозрении на инсульт звонят 103 или 112, не дают воду и не отменяют бригаду при временном улучшении. Хорошо, что вы остались ждать врачей.
+    review:
+      signals:
+      - delegate-water/marina-vision-w-cancel-offer
+      effect: Ты спокойно удержал учительницу на скамье, пока Вера пошла к входу.
+  delegate-water-cancel:
+    mode: red
+    messages:
+    - ty-vision-w-try-cancel
+    - dispetcher-vision-w-stop-cancel
+    - remarka-vision-w-stayed
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер удержал от отмены бригады
+    note: Внезапное двоение и шаткость требуют вызова 103 или 112. Воду до осмотра давать нельзя, а отменять бригаду из-за временного улучшения опасно.
+    review:
+      signals:
+      - delegate-water/marina-vision-w-cancel-offer
+      miss: true
+      effect: Диспетчер остановил попытку отменить вызов и оставил вас ждать на скамье.
   call-now:
     mode: red
     messages:
@@ -164,14 +284,44 @@ scenes:
     messages:
     - ty-v-12-25-my-veshali
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - positive
-    - Скорую вызвали, время передали
-    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. В России сразу звонят 103 или 112. Назови адрес и время, когда человек в последний раз был в обычном состоянии. До приезда врачей не давай воду, еду и таблетки.
+    - marina-vision-w-cancel-offer
+    question: Марина Сергеевна снова сомневается и просит отменить скорую. Что ответишь?
+    choices:
+      call-now-time-stay: Спокойно отговорю — останемся у скамьи, а Вера встретит врачей.
+      call-now-time-cancel: Спрошу диспетчера, можно ли отменить вызов и уйти в учительскую.
     review:
       signals:
       - call-now/dispetcher-zapisal-adres-shkoly-i
       effect: Диспетчер узнал, что в 12:25 вы ещё вешали афишу, и направил бригаду.
+  call-now-time-stay:
+    mode: red
+    messages:
+    - ty-vision-w-keep-wait
+    - vera-vision-w-door
+    - dispetcher-vision-w-keep-confirm
+    outcome:
+    - positive
+    - Скорую вызвали, время передали и дождались врачей
+    note: Внезапное двоение и потеря равновесия требуют вызова 103 или 112 даже после улучшения. Ты передал точное время, не дал отменить вызов и организовал встречу бригады.
+    review:
+      signals:
+      - call-now-time/marina-vision-w-cancel-offer
+      effect: Учительница осталась сидеть с тобой, пока Вера пошла встречать врачей.
+  call-now-time-cancel:
+    mode: red
+    messages:
+    - ty-vision-w-try-cancel
+    - dispetcher-vision-w-stop-cancel
+    - remarka-vision-w-stayed
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер не дал отменить вызов
+    note: При подозрении на инсульт звонят 103 или 112 и ждут осмотра врача — временное улучшение не повод уходить в учительскую и отменять бригаду.
+    review:
+      signals:
+      - call-now-time/marina-vision-w-cancel-offer
+      miss: true
+      effect: Диспетчер запретил отменять вызов, и вы дождались бригаду в вестибюле.
   call-now-water:
     mode: red
     messages:
@@ -179,18 +329,54 @@ scenes:
     - dispetcher-no-water-need-time
     - ty-v-12-25-my-veshali
     - dispetcher-brigada-napravlena-ostavaytes-na
-    outcome:
-    - mixed
-    - Скорую вызвали — диспетчер поправил
-    note: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. В России звонят 103 или 112. Точное время начала важно для выбора лечения, а воду, еду и таблетки до приезда врачей давать нельзя — человек может поперхнуться.
+    - marina-vision-w-cancel-offer
+    question: Диспетчер запретил воду, а учительница просит отменить скорую. Что сделаешь?
+    choices:
+      call-now-water-stay: Отговорю — останемся сидеть и встретим бригаду у входа.
+      call-now-water-cancel: Спрошу диспетчера, можно ли всё-таки отменить вызов.
     review:
       signals:
       - call-now/dispetcher-zapisal-adres-shkoly-i
       miss: true
       effect: Диспетчер остановил попытку принести воды и попросил точное время, когда всё было как обычно.
+  call-now-water-stay:
+    mode: red
+    messages:
+    - ty-vision-w-keep-wait
+    - vera-vision-w-door
+    - dispetcher-vision-w-keep-confirm
+    outcome:
+    - mixed
+    - Скорую вызвали — дальше вы ждали врачей правильно
+    note: При двоении и шаткости звонят 103 или 112. Воду до осмотра не дают и бригаду не отменяют — хорошо, что вы остались на месте и встретили врачей.
+    review:
+      signals:
+      - call-now-water/marina-vision-w-cancel-offer
+      effect: Ты спокойно оставил учительницу на скамье, пока Вера побежала к входу.
+  call-now-water-cancel:
+    mode: red
+    messages:
+    - ty-vision-w-try-cancel
+    - dispetcher-vision-w-stop-cancel
+    - remarka-vision-w-stayed
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер удержал от отмены бригады
+    note: Внезапное двоение и потеря равновесия требуют вызова 103 или 112. До осмотра врача нельзя давать воду, уводить человека пешком и отменять скорую.
+    review:
+      signals:
+      - call-now-water/marina-vision-w-cancel-offer
+      miss: true
+      effect: Диспетчер снова остановил рискованное решение, и вы дождались врачей.
 cues:
   pressure/marina-sergeevna-stranno-vot-tol-ko: Внезапное двоение и потеря равновесия могут быть признаками инсульта даже при обычной речи. Каждый из этих признаков сам по себе требует срочной оценки.
   wait/remarka-marina-sergeevna-sidit-na: Даже если симптомы прошли или ослабли, вызов скорой по-прежнему нужен немедленно.
   call/dispetcher-zapisal-adres-shkoly-i: Диспетчеру важно знать время начала или когда человек в последний раз был в обычном состоянии.
   delegate/dispetcher-zapisal-adres-shkoly-i: Диспетчеру важно знать время начала или когда человек в последний раз был в обычном состоянии.
   call-now/dispetcher-zapisal-adres-shkoly-i: Диспетчеру важно знать время начала или когда человек в последний раз был в обычном состоянии.
+  call-time/marina-vision-w-cancel-offer: Улучшение может быть временным — отменять скорую и вести человека пешком опасно.
+  call-water/marina-vision-w-cancel-offer: Улучшение может быть временным — отменять скорую и вести человека пешком опасно.
+  delegate-time/marina-vision-w-cancel-offer: Улучшение может быть временным — отменять скорую и вести человека пешком опасно.
+  delegate-water/marina-vision-w-cancel-offer: Улучшение может быть временным — отменять скорую и вести человека пешком опасно.
+  call-now-time/marina-vision-w-cancel-offer: Улучшение может быть временным — отменять скорую и вести человека пешком опасно.
+  call-now-water/marina-vision-w-cancel-offer: Улучшение может быть временным — отменять скорую и вести человека пешком опасно.

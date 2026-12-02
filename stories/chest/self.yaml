@@ -73,31 +73,87 @@ scenes:
     - ty-ler-skazhi-chto-v
     - lera-u-papy-tol-ko-chto
     - dispetcher-brigada-napravlena-ostavaytes-na
-    - remarka-lera-ostayotsya-ryadom-self
-    outcome:
-    - positive
-    - Скорую вызвали
-    note: Сдавление в груди с отдачей в руку, одышкой и холодным потом может означать сердечный приступ. В России сразу звонят 103 или 112. За руль садиться и принимать чужие лекарства нельзя — сиди с опорой под спину рядом с тем, кто держит связь с диспетчером.
+    - remarka-chest-s-tempt
+    question: Дышать тяжело, хочется лечь плашмя на лавку или сходить к машине за полисом. Как поступишь?
+    choices:
+      call-report-semisit: Останусь полусидя с опорой под спину, попрошу расстегнуть воротник и не встану.
+      call-report-flat: Попробую лечь ровно на скамейку или дойти два шага до машины за полисом.
     review:
       signals:
       - call/dispetcher-chto-sluchilos
       effect: Лера описала диспетчеру симптомы и время начала, бригаду направили, а тебе подсказали устроиться полусидя.
+  call-report-semisit:
+    mode: red
+    messages:
+    - ty-chest-s-semisit
+    - remarka-lera-ostayotsya-ryadom-self
+    outcome:
+    - positive
+    - Скорую вызвали, и ты ждёшь врачей в безопасной позе
+    note: Сдавление в груди с отдачей в руку, одышкой и холодным потом может означать сердечный приступ. В России сразу звонят 103 или 112. Не вставай за документами, не ложись плашмя и не принимай чужие лекарства — оставайся полусидя с опорой под спину.
+    review:
+      signals:
+      - call-report/remarka-chest-s-tempt
+      effect: Ты устроился полусидя с опорой под спину и расстёгнутым воротником рядом с Лерой.
+  call-report-flat:
+    mode: red
+    messages:
+    - ty-chest-s-try-flat
+    - dispetcher-chest-s-stop
+    - remarka-chest-s-stopped
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер остановил попытку встать и лечь плашмя
+    note: При подозрении на сердечный приступ сразу звонят 103 или 112. Полис не нужен для экстренной помощи, а ходьба и положение лёжа увеличивают нагрузку на сердце — жди бригаду полусидя.
+    review:
+      signals:
+      - call-report/remarka-chest-s-tempt
+      miss: true
+      effect: Диспетчер по громкой связи запретил вставать и ложиться горизонтально, и ты остался полусидя.
   call-risk:
     mode: red
     messages:
     - ty-ler-skazhi-risk
     - lera-u-papy-risk
     - dispetcher-no-meds-drive
-    - remarka-lera-ostayotsya-ryadom-self
-    outcome:
-    - mixed
-    - Скорую вызвали — диспетчер остановил рискованный шаг
-    note: При подозрении на сердечный приступ в России сразу звонят 103 или 112. Ехать самому опасно, а чужие таблетки без назначения врача могут резко уронить давление. Сиди с опорой под спину, расстегни воротник и жди бригаду.
+    - remarka-chest-s-tempt
+    question: Диспетчер запретил лекарства и поездку, но хочется лечь ровно или дойти за полисом. Что сделаешь?
+    choices:
+      call-risk-semisit: Останусь полусидя с опорой под спину и расстегну воротник.
+      call-risk-flat: Попробую лечь плашмя или дойти до машины за полисом.
     review:
       signals:
       - call/dispetcher-chto-sluchilos
       miss: true
       effect: По громкой связи диспетчер запретил ехать самому и пить чужие таблетки и сразу направил бригаду.
+  call-risk-semisit:
+    mode: red
+    messages:
+    - ty-chest-s-semisit
+    - remarka-lera-ostayotsya-ryadom-self
+    outcome:
+    - mixed
+    - Скорую вызвали — после поправки ты остался в безопасной позе
+    note: При подозрении на сердечный приступ сразу звонят 103 или 112. Ехать самому и пить чужие таблетки опасно — хорошо, что дальше ты остался полусидя с опорой под спину и не пошёл к машине.
+    review:
+      signals:
+      - call-risk/remarka-chest-s-tempt
+      effect: Ты остался полусидя рядом с Лерой до приезда бригады.
+  call-risk-flat:
+    mode: red
+    messages:
+    - ty-chest-s-try-flat
+    - dispetcher-chest-s-stop
+    - remarka-chest-s-stopped
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер дважды удержал от риска
+    note: При подозрении на сердечный приступ звонят 103 или 112. Нельзя пить чужие таблетки, садиться за руль, ходить за полисом и ложиться плашмя — жди врачей полусидя.
+    review:
+      signals:
+      - call-risk/remarka-chest-s-tempt
+      miss: true
+      effect: Диспетчер снова вмешался, и ты остался полусидя с опорой под спину.
   call-now:
     mode: red
     messages:
@@ -119,34 +175,94 @@ scenes:
     - ty-ler-skazhi-chto-v
     - lera-describes-persistent-pain
     - dispetcher-brigada-napravlena-ostavaytes-na
-    - remarka-lera-ostayotsya-ryadom-self
-    outcome:
-    - positive
-    - Скорую вызвали
-    note: Сдавление в груди с отдачей в руку, одышкой и холодным потом может означать сердечный приступ. В России сразу звонят 103 или 112. За руль садиться и принимать чужие лекарства нельзя — сиди с опорой под спину рядом с тем, кто держит связь с диспетчером.
+    - remarka-chest-s-tempt
+    question: Бригада уже едет, но хочется лечь ровно или сходить в машину за полисом. Как поступишь?
+    choices:
+      call-now-report-semisit: Останусь полусидя с опорой под спину и попрошу расстегнуть воротник.
+      call-now-report-flat: Попробую лечь плашмя или дойти до машины за полисом.
     review:
       signals:
       - call-now/dispetcher-chto-sluchilos
       effect: Лера передала диспетчеру, что после отдыха боль осталась, и бригаду сразу направили.
+  call-now-report-semisit:
+    mode: red
+    messages:
+    - ty-chest-s-semisit
+    - remarka-lera-ostayotsya-ryadom-self
+    outcome:
+    - positive
+    - Скорую вызвали, и ты ждёшь бригаду в безопасной позе
+    note: 'Сдавление в груди с отдачей в руку, одышкой и холодным потом требует вызова 103 или 112 сразу. После звонка ты всё сделал правильно: полусидя с опорой, без чужих таблеток и ходьбы.'
+    review:
+      signals:
+      - call-now-report/remarka-chest-s-tempt
+      effect: Ты остался полусидя с опорой под спину рядом с Лерой.
+  call-now-report-flat:
+    mode: red
+    messages:
+    - ty-chest-s-try-flat
+    - dispetcher-chest-s-stop
+    - remarka-chest-s-stopped
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер поправил позу
+    note: При подозрении на сердечный приступ сразу звонят 103 или 112. Ложиться горизонтально и ходить за документами опасно — сиди полусидя с опорой под спину.
+    review:
+      signals:
+      - call-now-report/remarka-chest-s-tempt
+      miss: true
+      effect: Диспетчер запретил ложиться плашмя и вставать, и ты остался полусидя.
   call-now-risk:
     mode: red
     messages:
     - ty-ler-skazhi-risk
     - lera-u-papy-risk
     - dispetcher-no-meds-drive
-    - remarka-lera-ostayotsya-ryadom-self
-    outcome:
-    - mixed
-    - Скорую вызвали — диспетчер остановил рискованный шаг
-    note: При подозрении на сердечный приступ в России сразу звонят 103 или 112. Ехать самому опасно, а чужие таблетки без назначения врача могут резко уронить давление. Сиди с опорой под спину, расстегни воротник и жди бригаду.
+    - remarka-chest-s-tempt
+    question: Диспетчер запретил таблетки и машину, но хочется лечь плашмя или сходить за полисом. Что сделаешь?
+    choices:
+      call-now-risk-semisit: Останусь полусидя с опорой под спину и расстегну воротник.
+      call-now-risk-flat: Попробую лечь ровно или сходить за полисом.
     review:
       signals:
       - call-now/dispetcher-chto-sluchilos
       miss: true
       effect: По громкой связи диспетчер запретил ехать самому и пить чужие таблетки и сразу направил бригаду.
+  call-now-risk-semisit:
+    mode: red
+    messages:
+    - ty-chest-s-semisit
+    - remarka-lera-ostayotsya-ryadom-self
+    outcome:
+    - mixed
+    - Скорую вызвали — в конце ты выбрал безопасную позу
+    note: При подозрении на сердечный приступ сразу звонят 103 или 112. Чужие лекарства и поездка за рулём опасны — хорошо, что ты остался полусидя и дождался бригаду с Лерой.
+    review:
+      signals:
+      - call-now-risk/remarka-chest-s-tempt
+      effect: Ты остался полусидя с расстёгнутым воротником до приезда врачей.
+  call-now-risk-flat:
+    mode: red
+    messages:
+    - ty-chest-s-try-flat
+    - dispetcher-chest-s-stop
+    - remarka-chest-s-stopped
+    outcome:
+    - mixed
+    - Скорую вызвали — диспетчер удержал от лишних рисков
+    note: При подозрении на сердечный приступ сразу звонят 103 или 112. Нельзя пить чужие таблетки, вести машину, ходить за документами и ложиться горизонтально.
+    review:
+      signals:
+      - call-now-risk/remarka-chest-s-tempt
+      miss: true
+      effect: Диспетчер запретил вставать и ложиться плашмя, и ты остался полусидя.
 cues:
   pressure/papa-postav-korobku-u-menya: Сдавление в груди с отдачей в руку, одышкой и холодным потом может означать сердечный приступ — скорую вызывают сразу.
   pressure/lera-pap-skoruyu-vyzvat: Дочка рядом и готова сразу позвонить 103, пока ты сидишь и не садишься за руль.
   wait/remarka-ty-svyazyvaesh-bol-s: Пауза не сняла сдавление в груди — ждать дальше и садиться за руль опасно.
   call/dispetcher-chto-sluchilos: Диспетчеру важны симптомы и время начала. До приезда скорой нельзя садиться за руль и принимать чужие лекарства.
   call-now/dispetcher-chto-sluchilos: Диспетчеру важны симптомы и время начала. До приезда скорой нельзя садиться за руль и принимать чужие лекарства.
+  call-report/remarka-chest-s-tempt: При сдавлении в груди и одышке нужна полусидячая поза с опорой под спину; ходьба и положение лёжа усиливают нагрузку на сердце.
+  call-risk/remarka-chest-s-tempt: При сдавлении в груди и одышке нужна полусидячая поза с опорой под спину; ходьба и положение лёжа усиливают нагрузку на сердце.
+  call-now-report/remarka-chest-s-tempt: При сдавлении в груди и одышке нужна полусидячая поза с опорой под спину; ходьба и положение лёжа усиливают нагрузку на сердце.
+  call-now-risk/remarka-chest-s-tempt: При сдавлении в груди и одышке нужна полусидячая поза с опорой под спину; ходьба и положение лёжа усиливают нагрузку на сердце.
