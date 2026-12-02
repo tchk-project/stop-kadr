@@ -16,10 +16,20 @@ const isCatalogue = !isAttentionPilot && !episode && !originalSelected;
 
 const DONE_STORAGE_KEY = 'stop-kadr.done.v1';
 const QUEUE_STORAGE_KEY = 'stop-kadr.queue.v1';
+const TOUR_STORAGE_KEY = 'stop-kadr.cooper.seen.v1';
 
 function focusLink(id, pointOfView) {
   const page = document.body?.hasAttribute('data-preview') ? './editor-preview.html' : './focus.html';
-  return page+'?case='+encodeURIComponent(id)+'&role='+pointOfView+'&v=release-6';
+  return page+'?case='+encodeURIComponent(id)+'&role='+pointOfView+'&v=release-7';
+}
+
+function hasCompletedTour() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(TOUR_STORAGE_KEY) || '[]');
+    return Array.isArray(saved) && saved.includes('tour-done');
+  } catch {
+    return false;
+  }
 }
 
 function readDone() {
@@ -267,112 +277,62 @@ function messageBubble(message) {
   return bubble;
 }
 
-function makeTakePreview() {
-  const preview = element('section','take-preview');
-  preview.setAttribute('aria-label','Интерактивный пример из игры');
-  function bubble(name, text) {
-    const row = element('div','preview-row');
-    row.append(portrait(name),element('strong','',name),element('p','',text));
-    return row;
+const homeTeasers = [
+  {
+    id:'money', role:'witness', code:'orange', speaker:'Даня',
+    tag:'Чат секции',
+    quote:'«Тогда с тебя двести. После уроков тебя подождём.»',
+    roles:'Миша и Саша'
+  },
+  {
+    id:'voice', role:'witness', code:'orange', speaker:'Миша',
+    tag:'Голосовой чат игры',
+    quote:'«Дань, хватит меня передразнивать. Я играть хочу.»',
+    roles:'Саша и Миша'
+  },
+  {
+    id:'stairs', role:'witness', code:'red', speaker:'Лёша',
+    tag:'Перемена',
+    quote:'«Пропусти, я хочу к учителю.» — «Ещё шаг — ударю.»',
+    roles:'Тимур и Саша'
+  },
+  {
+    id:'chest', role:'witness', code:'red', speaker:'Папа',
+    tag:'Если стало плохо',
+    quote:'«Поставь коробку. У меня в середине груди сдавило. И в руку отдаёт.»',
+    roles:'Лера и папа Леры'
   }
-  const original = bubble('Саша','Я на подарок в этот раз не скидываюсь.');
-  const reply = bubble('Даня','');
-  const words = reply.querySelector('p');
-  const mode = element('p','preview-mode');
-  const note = element('p','preview-note');
-  const change = element('div','preview-change');
-  change.setAttribute('aria-live','polite');
-  change.setAttribute('aria-atomic','true');
-  change.append(reply);
-  const swap = element('button','take-toggle');
-  swap.type = 'button';
-  mode.id = 'example-mode';
-  note.id = 'example-meaning';
-  swap.setAttribute('aria-describedby', 'example-mode example-meaning');
+];
 
-  const trial = element('div','preview-trial');
-  trial.hidden = true;
-
-  function renderTrialChoices() {
-    trial.replaceChildren();
-    trial.append(element('p','preview-stop','II Стоп-кадр · Попробуй выбрать ответ'));
-    const askSasha = element('button','preview-choice');
-    askSasha.type = 'button';
-    askSasha.dataset.code = 'orange';
-    askSasha.append(element('span','','Напишу Саше в личку: «Побыть с тобой?»'), element('small','','Оранжевый · уточнить деталь'));
-    const closeChat = element('button','preview-choice');
-    closeChat.type = 'button';
-    closeChat.dataset.code = 'white';
-    closeChat.append(element('span','','Закрою чат — сами разберутся'), element('small','','Белый · переключиться на своё'));
-
-    function pick(kind) {
-      const supported = kind === 'orange';
-      preview.dataset.code = supported ? 'orange' : 'white';
-      const {name, meaning} = attentionModes[preview.dataset.code];
-      mode.textContent = name+' · '+meaning;
-      note.textContent = supported
-        ? 'Ты заметил давление и спросил Сашу напрямую — в игре история пойдёт по этой ветке.'
-        : 'Ты закрыл чат — в игре Саша останется ждать ответа, а в финале можно всё перемотать.';
-      trial.replaceChildren();
-      const feedback = bubble(supported ? 'Саша' : 'Миша', supported ? 'Да, побудешь со мной после уроков?' : 'Чат закрыт. В финале можно разобрать детали.');
-      feedback.classList.add('preview-outcome');
-      trial.append(feedback);
-      const inspect = element('button','preview-review-btn','Разобрать детали');
-      inspect.type = 'button';
-      inspect.onclick = () => {
-        words.replaceChildren('Тогда с тебя ', element('mark','preview-cue','двести'), '.');
-        trial.replaceChildren(
-          element('p','preview-cue-note','В разборе игра подсвечивает деталь «двести»: после отказа цена удвоилась — это уже давление.'),
-          (() => {
-            const retry = element('button','preview-review-btn','Попробовать другой ответ');
-            retry.type = 'button';
-            retry.onclick = () => {
-              preview.dataset.code = 'orange';
-              mode.textContent = attentionModes.orange.name+' · '+attentionModes.orange.meaning;
-              note.textContent = 'Саша уже отказался. Даня всё равно требует деньги.';
-              words.replaceChildren('Тогда с тебя ', element('mark','','двести'), '.');
-              renderTrialChoices();
-            };
-            return retry;
-          })()
-        );
-      };
-      trial.append(inspect);
+function makeHomeTeasers(done) {
+  const wrap = element('section','hero-teasers');
+  wrap.setAttribute('aria-labelledby','teasers-heading');
+  const kicker = element('h2','teasers-kicker','Четыре истории для старта');
+  kicker.id = 'teasers-heading';
+  const list = element('div','teaser-list');
+  for (const item of homeTeasers) {
+    const meta = allStories.find(entry => entry.id === item.id);
+    if (!meta) continue;
+    const card = element('a','teaser-card');
+    card.href = focusLink(item.id, item.role) + '#pressure';
+    card.dataset.code = item.code;
+    const avatar = portrait(item.speaker);
+    const body = element('span','teaser-body');
+    const top = element('span','teaser-top');
+    top.append(element('span','teaser-tag',item.tag));
+    if (done.has(item.id+':witness') || done.has(item.id+':self')) {
+      top.append(element('span','case-done','✓ Пройдено'));
     }
-
-    askSasha.onclick = () => pick('orange');
-    closeChat.onclick = () => pick('white');
-    trial.append(askSasha, closeChat);
+    const quote = element('span','teaser-quote',item.quote);
+    const foot = element('span','teaser-foot');
+    foot.append(element('strong','teaser-title',meta.title), element('span','teaser-roles',item.roles));
+    body.append(top, quote, foot);
+    if (avatar) card.append(avatar);
+    card.append(body);
+    list.append(card);
   }
-
-  function render(code) {
-    const pressure = code === 'orange';
-    preview.dataset.code = code;
-    const {name,meaning} = attentionModes[code];
-    mode.textContent = name+' · '+meaning;
-    if (pressure) {
-      words.replaceChildren('Тогда с тебя ',element('mark','','двести'),'.');
-      trial.hidden = false;
-      renderTrialChoices();
-    } else {
-      words.textContent = 'Ок, Саш, вычеркнул.';
-      trial.hidden = true;
-      trial.replaceChildren();
-    }
-    note.textContent = pressure ? 'Саша уже отказался. Даня всё равно требует деньги.' : 'Даня принял отказ Саши.';
-    swap.textContent = pressure ? 'Вернуть первый ответ' : 'Сменить ответ Дани';
-  }
-
-  render('yellow');
-  swap.onclick = () => {
-    render(preview.dataset.code === 'yellow' ? 'orange' : 'yellow');
-    if (reply.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches)
-      reply.animate([{opacity:.4,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:200});
-  };
-  const channel = element('header','preview-channel');
-  channel.append(element('small','','Пример из игры · нажми, чтобы попробовать'),element('strong','','Чат секции'));
-  preview.append(channel,original,change,swap,mode,note,trial);
-  return preview;
+  wrap.append(kicker, list);
+  return wrap;
 }
 
 const medicalSelfRoleLabel = {
@@ -392,49 +352,50 @@ function showCatalogue(panel) {
   const home = element('a','wordmark','Стоп-кадр');
   home.href = currentFile;
   masthead.replaceChildren(home);
-  document.title = listOpen ? 'Выбор ситуации · Стоп-кадр' : 'Стоп-кадр · Игра';
+  document.title = listOpen ? 'Выбор ситуации · Стоп-кадр' : 'Стоп-кадр · Интерактивные истории';
   const article = element('a','cooper-link','Цвета в игре');
   article.href = './cooper.html';
   article.target = '_blank';
   article.rel = 'noopener';
+  const adults = element('a','catalog-link','Родителям и учителям');
+  adults.href = './for-adults.html';
+  const done = readDone();
   if (!listOpen) {
     masthead.append(catalogLink('Выбрать историю'));
     const hero = element('div','catalog-hero');
     const copy = element('div','hero-copy');
     roles.remove();
-    const title = element('h1','','Давай ');
-    title.append(element('em','','поиграем?'));
-    const intro = element('p','intro-copy','В школе и в чате бывает по-разному. Кто-то шутит, на кого-то давят, кому-то стало плохо. Что ты заметишь и как поступишь?');
-    const steps = element('ol','how-it-works');
-    for (const text of [
-      'Читай короткую переписку — вверху горит цвет внимания героя.',
-      'На «Стоп-кадре» выбери ответ. Цвет на кнопке — твой фокус, а не оценка.',
-      'В финале перемотай к деталям, попробуй другой ход или вторую роль.'
-    ]) {
-      steps.append(element('li','',text));
-    }
+    const title = element('h1','','Переписка на паузе. ');
+    title.append(element('em','','Твой ход.'));
+    const intro = element('p','intro-copy','Короткие истории про давление в чате, сложный выбор среди своих и ситуации, когда человеку рядом стало плохо.');
+    const metaLine = element('p','hero-meta',allStories.length+' историй · 2–3 минуты · 2 роли · без регистрации и оценок');
     const actionsRow = element('div','hero-actions');
-    const start = element('button','start-game','Играть');
+    const start = element('button','start-game','Начать игру');
     start.type = 'button';
-    start.onclick = () => location.assign(randomStoryUrl(undefined, Math.random() < .5 ? 'witness' : 'self'));
-    const demo = makeTakePreview();
-    const tryDemo = element('button','try-demo','Попробовать на примере');
-    tryDemo.type = 'button';
-    tryDemo.onclick = () => {
-      if (demo.dataset.code === 'yellow') demo.querySelector('.take-toggle').click();
-      demo.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block:'center'});
-      demo.querySelector('.preview-choice')?.focus();
+    start.onclick = () => {
+      if (!hasCompletedTour() && done.size === 0) {
+        location.assign(focusLink('money', 'witness') + '#pressure');
+      } else {
+        location.assign(randomStoryUrl(undefined, Math.random() < .5 ? 'witness' : 'self'));
+      }
     };
-    actionsRow.append(start, tryDemo);
+    const browse = element('a','browse-cases','Все '+allStories.length+' историй');
+    browse.href = currentFile + '?view=cases';
+    actionsRow.append(start, browse);
+    copy.append(title, intro, metaLine, actionsRow);
+    hero.append(copy, makeHomeTeasers(done));
+    const foot = element('footer','catalog-foot');
     article.id = 'home-guide-title';
     article.classList.add('home-colours-link');
-    copy.append(title,intro,steps,actionsRow,article);
-    hero.append(copy,demo);
-    section.append(hero);
+    const howToPlay = element('a','catalog-link','Как играть');
+    howToPlay.href = focusLink('money', 'witness') + '&tour=1#pressure';
+    const editor = element('a','catalog-link','Редактор историй');
+    editor.href = './editor.html';
+    foot.append(article, howToPlay, adults, editor);
+    section.append(hero, foot);
     panel.append(section);
     return;
   }
-  const done = readDone();
   const doneInRole = allStories.filter(item => done.has(item.id + ':' + role)).length;
   const title = element('h1','','Выбери ситуацию');
   const summary = allStories.length+' историй · У каждой две роли' + (doneInRole ? ' · Пройдено: '+doneInRole : '');
@@ -455,7 +416,10 @@ function showCatalogue(panel) {
         ? item.place + ' · ' + (medicalSelfRoleLabel[item.id] || 'Симптомы у меня')
         : item.place;
       card.append(element('span','case-place',context), element('span','case-name',item.title));
-      if (done.has(item.id + ':' + role)) card.append(element('span','case-done','✓ Пройдено'));
+      const doneCurrent = done.has(item.id + ':' + role);
+      const doneOther = done.has(item.id + ':' + (role === 'self' ? 'witness' : 'self'));
+      if (doneCurrent && doneOther) card.append(element('span','case-done','✓ Обе роли'));
+      else if (doneCurrent) card.append(element('span','case-done','✓ Пройдено'));
       cards.append(card);
     });
     section.append(cards);
@@ -467,7 +431,7 @@ function showCatalogue(panel) {
   const foot = element('footer','catalog-foot');
   const editor = element('a','catalog-link','Редактор историй');
   editor.href = './editor.html';
-  foot.append(article,editor);
+  foot.append(article, adults, editor);
   section.append(foot);
   panel.append(section);
 }

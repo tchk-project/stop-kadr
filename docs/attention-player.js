@@ -6,7 +6,13 @@ async function playAttentionPilot(ui) {
   const {story,cues,decisions} = ui.route;
   thread.className = 'chat-transcript';
   const preview = document.body.hasAttribute('data-preview');
-  const guide = attentionGuide(document.querySelector('.panel'), preview ? 'stop-kadr.editor.preview.cooper' : undefined, activeStory, role);
+  const guide = attentionGuide(
+    document.querySelector('.panel'),
+    preview ? 'stop-kadr.editor.preview.cooper' : undefined,
+    activeStory,
+    role,
+    {preview, forceTour: params.get('tour') === '1'}
+  );
   const speed = 3;
   const bar = document.querySelector('.mode-bar');
   const levelBadge = [bar.querySelector('.signal'), bar.querySelector('.level-name')];
@@ -427,46 +433,69 @@ async function playAttentionPilot(ui) {
     return detail;
   }
 
-  function showGame(data, path, stops) {
+  function showGame(data, path, stops, mode) {
     if (data.outcome) {
       markDone(activeStory.id, role);
       ui.showOutcome(data);
       for (const stop of stops) {
         if (stop.recovery) outcome.append(recoveryNote(stop,path));
       }
+      let reviewBtn = null;
       if (path.includes('calm')) {
         choices.append(button('rewind','А если бы всё пошло не так спокойно…',() => {
-          guide.dismissEndingTip();
           navigate('pressure');
         }));
       } else if (stops.length) {
         let label = 'Разобрать мой выбор';
         if (stops[0].miss) label = 'Что можно было сделать иначе?';
         else if (data.outcome.kind === 'positive') label = 'Какие детали мне помогли?';
-        const inspect = button('inspect',label,() => {
-          guide.dismissEndingTip();
+        reviewBtn = button('inspect',label,() => {
+          guide.completeTour();
           navigate(view.id,0);
         });
-        inspect.classList.add('review-primary');
-        choices.append(inspect);
+        reviewBtn.classList.add('review-primary');
+        choices.append(reviewBtn);
       }
-      guide.annotateEndingTip(choices);
+      if (reviewBtn && mode !== 'moment') guide.showEndingStep(reviewBtn);
       choices.append(attentionTrail(path));
       const otherRole = role === 'self' ? 'witness' : 'self';
       const other = activeStory.roles[otherRole];
       const replayUrl = focusLink(activeStory.id,otherRole)+'#'+path[1];
       const name = {Папа:'папа Леры', Тренер:'тренер'}[other.name] || other.name;
-      controls.append(button('dismiss','Посмотреть глазами '+other.viewpoint,() => {
-        guide.dismissEndingTip();
+      controls.append(button('dismiss','А как это выглядело глазами '+other.viewpoint+'?',() => {
+        guide.completeTour();
         leave(replayUrl,'Теперь ты — '+name);
       },'play'));
+      if (!preview) {
+        const share = button('forward', 'Скинуть историю другу', async () => {
+          const link = new URL(focusLink(activeStory.id, role), location.href).href;
+          let copied = false;
+          if (navigator.clipboard?.writeText) {
+            try { await navigator.clipboard.writeText(link); copied = true; } catch { /* Fallback below. */ }
+          }
+          if (!copied) {
+            const box = element('textarea');
+            box.value = link;
+            box.setAttribute('readonly', '');
+            box.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+            document.body.append(box);
+            box.select();
+            try { copied = document.execCommand('copy'); } catch { /* Ignore unsupported copy. */ }
+            box.remove();
+          }
+          share.lastChild.textContent = copied ? 'Ссылка скопирована' : 'Скопируй адрес из строки браузера';
+          status.textContent = copied ? 'Ссылка на эту историю скопирована.' : 'Скопируй адрес из строки браузера.';
+          setTimeout(() => { if (share.isConnected) share.lastChild.textContent = 'Скинуть историю другу'; }, 2600);
+        });
+        share.classList.add('share-story');
+        controls.append(share);
+      }
     } else {
       freeze.hidden = false;
       question.textContent = data.question || (document.body.hasAttribute('data-preview') && !data.links.length ? 'Продолжение ещё не написано.' : '');
       for (const {id, label} of data.links) {
         const option = button('forward', element('span','choice-label',label), () => {
-          guide.dismissIntro();
-          guide.dismissChoiceTip();
+          guide.completeChoiceStep();
           navigate(id, undefined, 'conversation');
         });
         const next = pages.get(id);
@@ -479,7 +508,7 @@ async function playAttentionPilot(ui) {
         option.append(tag);
         choices.append(option);
       }
-      if (data.links.length > 1) guide.annotateChoiceTip(choices);
+      if (data.links.length > 1 && mode !== 'moment') guide.showChoiceStep(question, choices);
       guide.annotate(choices, data.mode);
       if (path.length > 2) controls.append(button('rewind','На шаг назад',() => navigate(data.parent)));
     }
@@ -511,6 +540,7 @@ async function playAttentionPilot(ui) {
     bar.after(jump);
     showActivity();
     outcome.querySelectorAll('.recovery').forEach(section => section.remove());
+    guide.clearTour();
     ui.clearPrompt();
     clearSignals();
     review.replaceChildren();
@@ -585,12 +615,15 @@ async function playAttentionPilot(ui) {
         const pos = items.findIndex(item => item.ref === params.get('from'));
         if (pos > 0) await moveTo(items.slice(0,pos),speed,task,[],true);
       }
+      if (!task.signal.aborted && opening && mode === 'conversation' && !data.outcome) {
+        guide.showPlaybackStep(bar);
+      }
       await moveTo(items,mode === 'conversation' || mode === 'excerpt' ? 1 : speed,task);
     }
     if (run !== task) return;
     direction.textContent = '';
     showActivity();
-    promptTarget = stop ? showReview(stops,next.index) : showGame(data,path,stops);
+    promptTarget = stop ? showReview(stops,next.index) : showGame(data,path,stops,mode);
     appendSceneLinks(stop);
     const canRead = !stop && Boolean(firstNew) && mode !== 'moment' && path.length > 2;
     readNew.hidden = !canRead;

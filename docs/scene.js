@@ -31,7 +31,7 @@ async function launchAttentionScene() {
     const script = document.createElement('script');
     script.onload = resolve;
     script.onerror = () => reject(new Error('Не удалось загрузить историю '+episode.id));
-    script.src = './game/stories/'+episode.id+'.js?v=release-6';
+    script.src = './game/stories/'+episode.id+'.js?v=release-7';
     document.head.append(script);
   });
   if (document.readyState !== 'complete') {

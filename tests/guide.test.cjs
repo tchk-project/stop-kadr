@@ -5,19 +5,27 @@ const vm = require('node:vm');
 const {build,catalog} = require('./game-helper.cjs');
 const source = readFileSync(__dirname+'/../docs/attention-guide.js','utf8');
 
-function lesson(storage, story, perspective) {
+function lesson(storage, story, perspective, guideOptions) {
   const observed = new Set();
-  function node(tag, className, textContent) {
+  function node(tag, className = '', textContent = '') {
     const listeners = new Map();
+    const classes = new Set(className.split(/\s+/).filter(Boolean));
     return {
       tag, className, textContent, children:[], dataset:{}, open:false,
+      classList:{
+        add: c => classes.add(c),
+        remove: c => classes.delete(c),
+        contains: c => classes.has(c)
+      },
+      setAttribute() {},
       append(...parts) { this.children.push(...parts); },
       prepend(...parts) { this.children.unshift(...parts); },
       after(el) { this.following = el; },
+      before(el) { this.preceding = el; },
       remove() { this.removed = true; },
       addEventListener(name, fn) { listeners.set(name, fn); },
       dispatch(name) { listeners.get(name)?.(); },
-      querySelector(tag) { return this.children.find(el => el.tag === tag); },
+      querySelector(tagName) { return this.children.find(el => el.tag === tagName); },
       querySelectorAll(selector) { return this.children.filter(el => '.'+el.className === selector); }
     };
   }
@@ -29,12 +37,11 @@ function lesson(storage, story, perspective) {
     observe(el) { observed.add(el); }
     unobserve(el) { observed.delete(el); }
   }
-  const role = node('p','scene-role');
-  const panel = {querySelector:selector => selector === '.scene-role' && role};
+  const panel = {querySelector:() => null};
   const context = vm.createContext({localStorage:storage,IntersectionObserver:Observer,element:node,
     attentionModes:{white:{name:'Белый'},yellow:{name:'Жёлтый'},orange:{name:'Оранжевый'},red:{name:'Красный'},black:{name:'Чёрный'}}});
   vm.runInContext(source,context);
-  const guide = context.attentionGuide(panel, undefined, story, perspective);
+  const guide = context.attentionGuide(panel, undefined, story, perspective, guideOptions);
   function options(...colours) {
     const el = node('nav','choices');
     for (const colour of colours) {
@@ -44,50 +51,84 @@ function lesson(storage, story, perspective) {
     }
     return el;
   }
-  return {guide,observed,visible,options,role,node};
+  return {guide,observed,visible,options,node};
 }
 
-test('first visit opens the yellow intro after the role and remembers it only when closed or dismissed',() => {
+test('three-step event-driven tour progresses through playback, choice, and ending once',() => {
   const data = new Map();
   const storage = {getItem:k => data.get(k),setItem:(k,v) => data.set(k,v)};
   const first = lesson(storage);
-  const intro = first.role.following;
-  assert.equal(intro.tag,'details');
-  assert.equal(intro.open,true);
-  assert.equal(intro.querySelector('summary').dataset.lesson,'yellow');
-  assert.equal(first.observed.has(intro.querySelector('summary')),false);
-  first.visible(intro.querySelector('summary'));
-  // Merely scrolling past does not hide the intro on a second visit.
-  assert.ok(lesson(storage).role.following);
-  intro.open = false;
-  intro.dispatch('toggle');
-  assert.equal(lesson(storage).role.following,undefined);
+  const bar = first.node('aside','mode-bar');
+  const question = first.node('h2','question');
+  const choices = first.options('yellow','orange');
+  const reviewBtn = first.node('button','review-primary');
+
+  first.guide.showPlaybackStep(bar);
+  assert.equal(bar.classList.contains('tour-target'), true);
+  assert.equal(bar.following.dataset.step, '1');
+  assert.equal(bar.following.children[0].children[0].textContent, 'Шаг 1 из 3');
+
+  first.guide.showChoiceStep(question, choices);
+  assert.equal(bar.classList.contains('tour-target'), false);
+  assert.equal(bar.following.removed, true);
+  assert.equal(choices.classList.contains('tour-target'), true);
+  assert.equal(question.preceding.dataset.step, '2');
+  assert.equal(question.preceding.children[0].children[0].textContent, 'Шаг 2 из 3');
+
+  first.guide.completeChoiceStep();
+  assert.equal(choices.classList.contains('tour-target'), false);
+  assert.equal(question.preceding.removed, true);
+
+  first.guide.showEndingStep(reviewBtn);
+  assert.equal(reviewBtn.classList.contains('tour-target'), true);
+  assert.equal(reviewBtn.following.dataset.step, '3');
+  assert.equal(reviewBtn.following.children[0].children[0].textContent, 'Шаг 3 из 3');
+
+  first.guide.completeTour();
+  assert.equal(reviewBtn.classList.contains('tour-target'), false);
+  assert.equal(reviewBtn.following.removed, true);
+
+  const repeat = lesson(storage);
+  const nextQuestion = repeat.node('h2','question');
+  const nextChoices = repeat.options('yellow','orange');
+  repeat.guide.showChoiceStep(nextQuestion, nextChoices);
+  assert.equal(nextQuestion.preceding, undefined);
 });
 
-test('progressive choice and ending tips show once until dismissed',() => {
+test('reduced-motion tour numbers two steps cleanly and forceTour replays without repeating step 2',() => {
   const data = new Map();
   const storage = {getItem:k => data.get(k),setItem:(k,v) => data.set(k,v)};
-  const first = lesson(storage);
-  const choices = first.options('yellow','orange');
-  first.guide.annotateChoiceTip(choices);
-  assert.equal(choices.children[0].className,'onboarding-tip');
-  first.guide.dismissChoiceTip();
-  const second = lesson(storage);
-  const nextChoices = second.options('yellow','orange');
-  second.guide.annotateChoiceTip(nextChoices);
-  assert.equal(nextChoices.children[0].tag,'button');
-  const ending = second.node('div','ending');
-  second.guide.annotateEndingTip(ending);
-  assert.equal(ending.children[0].className,'onboarding-tip');
-  second.guide.dismissEndingTip();
-  const third = lesson(storage);
-  const nextEnding = third.node('div','ending');
-  third.guide.annotateEndingTip(nextEnding);
-  assert.equal(nextEnding.children.length,0);
+  const reduced = lesson(storage);
+  const q1 = reduced.node('h2','question');
+  const c1 = reduced.options('yellow','orange');
+  reduced.guide.showChoiceStep(q1, c1);
+  assert.equal(q1.preceding.children[0].children[0].textContent, 'Шаг 1 из 2');
+  reduced.guide.completeChoiceStep();
+  const r1 = reduced.node('button','review-primary');
+  reduced.guide.showEndingStep(r1);
+  assert.equal(r1.following.children[0].children[0].textContent, 'Шаг 2 из 2');
+  reduced.guide.completeTour();
+
+  // Explicit ?tour=1 replays even after completion, and does not show step 2 twice.
+  const forced = lesson(storage, null, 'witness', {forceTour:true});
+  const q2 = forced.node('h2','question');
+  const c2 = forced.options('yellow','orange');
+  forced.guide.showChoiceStep(q2, c2);
+  assert.ok(q2.preceding);
+  forced.guide.completeChoiceStep();
+  const q3 = forced.node('h2','question');
+  forced.guide.showChoiceStep(q3, c2);
+  assert.equal(q3.preceding, undefined);
+
+  // Preview mode suppresses the tour entirely.
+  const preview = lesson(new Map(), null, 'witness', {preview:true, forceTour:true});
+  const qp = preview.node('h2','question');
+  preview.guide.showChoiceStep(qp, c2);
+  assert.equal(qp.preceding, undefined);
 });
 
 test('colour explanations stay available in one disclosure after the action buttons on repeat visits',() => {
-  const {guide,options} = lesson({getItem:() => '["yellow","white","orange"]'});
+  const {guide,options} = lesson({getItem:() => '["tour-done"]'});
   const choices = options('white','orange','orange','yellow');
   guide.annotate(choices);
   assert.deepEqual(choices.children.map(el => el.tag),['button','button','button','button','details']);
@@ -96,10 +137,14 @@ test('colour explanations stay available in one disclosure after the action butt
   assert.deepEqual(help.children.slice(1).map(el => el.children[0].textContent),['Белый уровень','Оранжевый уровень','Жёлтый уровень']);
 });
 
-test('blocked storage still permits dismissing the intro and reading a spontaneous reaction',() => {
-  const {guide,node,visible,observed,role} = lesson({getItem(){ throw Error(); },setItem(){ throw Error(); }});
-  guide.dismissIntro();
-  assert.ok(role.following.removed);
+test('blocked storage still permits skipping the tour and reading a spontaneous reaction',() => {
+  const {guide,node,visible,observed,options} = lesson({getItem(){ throw Error(); },setItem(){ throw Error(); }});
+  const q = node('h2','question');
+  const c = options('yellow','orange');
+  guide.showChoiceStep(q, c);
+  assert.ok(q.preceding);
+  guide.skipTour();
+  assert.equal(q.preceding.removed, true);
   const reaction = node();
   guide.explainReaction(reaction);
   const tip = [...observed][0];
@@ -121,7 +166,7 @@ test('medical colour help follows all eight roles before and after the call', ()
     const meta = catalog.find(entry => entry.id === id);
     for (const [role, person] of Object.entries(people)) {
       const {story} = build(id, role);
-      const {guide,options} = lesson({getItem:() => '["yellow"]'}, meta, role);
+      const {guide,options} = lesson({getItem:() => '["tour-done"]'}, meta, role);
       function explanation(step, colour) {
         const node = story[step];
         const container = options(...node.links.map(([next]) => story[next].mode));

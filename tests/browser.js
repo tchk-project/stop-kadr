@@ -55,31 +55,23 @@ async function exercise() {
   check(!find('a.case-card'),'Каталог открыт до выбора истории');
   const catalogLink=find('.catalog-link');
   check(catalogLink?.textContent === 'Выбрать историю' && catalogLink.search === '?view=cases','Доступ к выбору истории');
-  const swap=find('.take-toggle');
-  const phone = find('.take-preview');
+  const teasers = find('.hero-teasers');
   const copy = find('.hero-copy');
   for (const width of [390,720,1024]) {
     frame.style.width = width+'px';
-    const preview = phone.getBoundingClientRect();
+    const preview = teasers.getBoundingClientRect();
     const intro = copy.getBoundingClientRect();
-    if (width <= 720) check(intro.bottom <= preview.top,'Вступление над телефоном при ширине '+width);
-    else check(intro.right <= preview.left,'Вступление слева от телефона на широком экране');
+    if (width <= 720) check(intro.bottom <= preview.top,'Вступление над тизерами при ширине '+width);
+    else check(intro.right <= preview.left,'Вступление слева от тизеров на широком экране');
   }
   frame.style.removeProperty('width');
   report.textContent+='Главная · порядок блоков проверен при 390, 720 и 1024 пикселях\n';
-  const initial = phone.textContent;
-  const background = () => frame.contentWindow.getComputedStyle(phone).backgroundColor;
-  const yellow = background();
-  swap.click();
-  check(phone.dataset.code==='orange' && find('.take-preview mark')?.textContent==='двести','Ответ с давлением');
-  check(find('.preview-mode').textContent.startsWith('Оранжевый') && find('.preview-note').textContent.includes('требует деньги'),'Причина смены цвета');
-  await until(()=>background()!==yellow,'Смена фона телефона');
-  swap.click();
-  check(phone.dataset.code==='yellow' && phone.textContent===initial,'Возврат первого ответа и цвета');
+  check(doc().querySelectorAll('.teaser-card').length === 4,'На главной показаны 4 карточки-тизера');
+  check(find('a[href="./for-adults.html"]'),'На главной есть ссылка для родителей и учителей');
   const article=find('.cooper-link').href;
   const loaded = new Promise(resolve => frame.addEventListener('load',resolve,{once:true}));
   check(!find('.roles') && doc().querySelectorAll('a[href="./cooper.html"]').length === 1 && find('.home-colours-link').textContent === 'Цвета в игре','С главной доступна статья о цветах Купера');
-  named('Играть').click();
+  named('Начать игру').click();
   await loaded;
   check(find('.scene-loader:not([hidden])') && find('.panel[hidden]') && !find('.thread .item'),'Загрузчик до показа сцены');
   await new Promise((resolve,reject) => {
