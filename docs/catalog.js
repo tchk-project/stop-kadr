@@ -20,7 +20,7 @@ const TOUR_STORAGE_KEY = 'stop-kadr.cooper.seen.v1';
 
 function focusLink(id, pointOfView) {
   const page = document.body?.hasAttribute('data-preview') ? './editor-preview.html' : './focus.html';
-  return page+'?case='+encodeURIComponent(id)+'&role='+pointOfView+'&v=release-7';
+  return page+'?case='+encodeURIComponent(id)+'&role='+pointOfView+'&v=release-8';
 }
 
 function hasCompletedTour() {
@@ -279,26 +279,26 @@ function messageBubble(message) {
 
 const homeTeasers = [
   {
-    id:'money', role:'witness', code:'orange', speaker:'Даня',
+    id:'money', role:'witness', kind:'tension', speaker:'Даня',
     tag:'Чат секции',
     quote:'«Тогда с тебя двести. После уроков тебя подождём.»',
     roles:'Миша и Саша'
   },
   {
-    id:'voice', role:'witness', code:'orange', speaker:'Миша',
+    id:'voice', role:'witness', kind:'tension', speaker:'Миша',
     tag:'Голосовой чат игры',
     quote:'«Дань, хватит меня передразнивать. Я играть хочу.»',
     roles:'Саша и Миша'
   },
   {
-    id:'stairs', role:'witness', code:'red', speaker:'Лёша',
+    id:'stairs', role:'witness', kind:'tension', speaker:'Лёша',
     tag:'Перемена',
     quote:'«Пропусти, я хочу к учителю.» — «Ещё шаг — ударю.»',
     roles:'Тимур и Саша'
   },
   {
-    id:'chest', role:'witness', code:'red', speaker:'Папа',
-    tag:'Если стало плохо',
+    id:'chest', role:'witness', kind:'health', speaker:'Папа',
+    tag:'Если стало плохо · 103',
     quote:'«Поставь коробку. У меня в середине груди сдавило. И в руку отдаёт.»',
     roles:'Лера и папа Леры'
   }
@@ -310,16 +310,20 @@ function makeHomeTeasers(done) {
   const kicker = element('h2','teasers-kicker','Четыре истории для старта');
   kicker.id = 'teasers-heading';
   const list = element('div','teaser-list');
+  const boltSvg = '<svg class="teaser-bolt" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.6 1 3.4 9h4.1l-1.1 6L12.6 7H8.5L9.6 1Z" fill="currentColor"/></svg>';
   for (const item of homeTeasers) {
     const meta = allStories.find(entry => entry.id === item.id);
     if (!meta) continue;
     const card = element('a','teaser-card');
     card.href = focusLink(item.id, item.role) + '#pressure';
-    card.dataset.code = item.code;
+    card.dataset.kind = item.kind;
     const avatar = portrait(item.speaker);
     const body = element('span','teaser-body');
     const top = element('span','teaser-top');
-    top.append(element('span','teaser-tag',item.tag));
+    const tag = element('span','teaser-tag');
+    if (item.kind === 'tension') tag.innerHTML = boltSvg;
+    tag.append(item.tag);
+    top.append(tag);
     if (done.has(item.id+':witness') || done.has(item.id+':self')) {
       top.append(element('span','case-done','✓ Пройдено'));
     }
@@ -349,6 +353,7 @@ function showCatalogue(panel) {
   const masthead = panel.querySelector('.top');
   document.body.classList.add('catalog-home');
   const listOpen = params.get('view') === 'cases';
+  document.body.classList.toggle('home-landing', !listOpen);
   const home = element('a','wordmark','Стоп-кадр');
   home.href = currentFile;
   masthead.replaceChildren(home);
