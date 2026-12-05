@@ -113,7 +113,7 @@ for (const id of medicalIds) for (const role of ['witness','self']) {
       if (!node.outcome || path.includes('calm')) return;
       const decisionSteps = path.slice(1, -1).filter(step => story[step].links.length >= 2);
       assert.ok(decisionSteps.length >= 3, `${id}/${role}/${key} has only ${decisionSteps.length} real decision steps`);
-      assert.ok(path.some(k=>['call','delegate','call-now'].includes(k)));
+      assert.ok(path.some(k=>['call','delegate','call-now'].includes(k)) || (id==='seizures' && ((role==='witness' && path.some(k=>['delegate','key','hold'].includes(k))) || (role==='self' && path.some(k=>['stay','leave'].includes(k))))));
       assert.match(node.note,/103 или 112/);
       for(const stop of stops(path,story,decisions)) {
         assert.ok(story[stop.parent].links.length >= 2, stop.id);
@@ -128,8 +128,21 @@ for (const id of medicalIds) for (const role of ['witness','self']) {
     for (const step of ['call','delegate','call-now'].filter(k => story[k])) {
       assert.ok(story[step].links.length >= 2, id+'/'+role+'/'+step+' should have a real choice');
     }
-    assert.ok(decisions.wait.miss && decisions.wait.repair==='call-now');
-    assert.equal(story['call-now'].mode,'red');
+    if (id === 'seizures') {
+      if (role === 'witness') {
+        for (const step of ['delegate', 'key', 'hold']) {
+          assert.equal(story[step].mode, 'red', step);
+          assert.ok(story[step].links.length >= 2, step);
+        }
+        assert.ok(decisions.key.miss && decisions.hold.miss);
+      } else {
+        assert.ok(decisions.leave.miss && decisions.leave.repair === 'leave-tell');
+        assert.equal(story['leave-tell'].mode, 'red');
+      }
+    } else {
+      assert.ok(decisions.wait.miss && decisions.wait.repair==='call-now');
+      assert.equal(story['call-now'].mode,'red');
+    }
     assert.ok(seenCues.size >= 2, id+'/'+role+' cues reached in review');
   });
 }
