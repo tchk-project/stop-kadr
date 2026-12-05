@@ -17,7 +17,7 @@ function readingPause(row) {
   const text = parts.map(part => part.textContent).join(' ');
   const words = text.match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu) || [];
   const visibleMedia = row.querySelector('video, .preview, .sticker img') ? 1200 : row.querySelector('.play-audio') ? 600 : 0;
-  return Math.min(4800, Math.max(1400, 500 + words.length * 240)) + visibleMedia;
+  return Math.min(3200, Math.max(1000, 380 + words.length * 175)) + visibleMedia;
 }
 
 function afterPaint() {
@@ -54,7 +54,8 @@ function playScene() {
     finish: '<rect x="5.5" y="5.5" width="13" height="13" rx="2"/>',
     play: '<path d="m7 4 13 8-13 8z"/>',
     dismiss: '<path d="m6 6 12 12M6 18 18 6"/>',
-    inspect: '<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>'
+    inspect: '<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>',
+    down: '<path d="M12 5v14m0 0-6-6m6 6 6-6"/>'
   };
 
   function button(kind, label, onClick, icon = kind) {

@@ -44,7 +44,13 @@ class PlayerTest(unittest.TestCase):
 
     def test_keyboard_during_playback_can_skip_read_and_rewind(self):
         page = self.page('focus.html?case=money&role=witness#pressure', motion='no-preference')
+        step1 = page.locator('.tour-card[data-step="1"]')
+        expect(step1).to_be_visible()
+        self.assertEqual(page.locator('.mode-bar .tape-skip').count(), 0)
+        step1.press('Enter')
+        expect(step1).to_have_count(0)
         skip = page.locator('.tape-skip')
+        expect(skip).to_have_text('Пропустить анимацию')
         expect(skip).to_be_in_viewport()
         skip.press('Enter')
         expect(skip).to_have_text('К ответам')
@@ -64,11 +70,11 @@ class PlayerTest(unittest.TestCase):
         expect(page.locator('.tape-controls')).to_be_focused()
         page.keyboard.press('Tab')
         expect(skip).to_be_focused()
-        # Deliberately move past the playback controls before the rewind finishes.
-        page.keyboard.press('Tab')
-        expect(page.locator('.story-exit')).to_be_focused()
+        # Deliberately move focus off the playback controls before the rewind finishes.
+        page.keyboard.press('Shift+Tab')
+        expect(page.locator('.mode-bar .cooper-link')).to_be_focused()
         page.wait_for_selector('.scene:not([aria-busy])', timeout=30000)
-        expect(page.locator('.story-exit')).to_be_focused()
+        expect(page.locator('.mode-bar .cooper-link')).to_be_focused()
 
     def test_review_heading_is_visible_at_every_stop_on_narrow_screens(self):
         for height in (568, 180):

@@ -18,8 +18,12 @@ async function until(test,label,skipPlayback=true) {
   const limit=Date.now()+40000;
   do {
     if (test()) return;
-    const skip=find('.tape-skip:not([hidden])');
-    if (skipPlayback && skip) skip.click();
+    if (skipPlayback) {
+      const step1=find('.tour-card[data-step="1"]');
+      if (step1) step1.click();
+      const skip=find('.tape-skip:not([hidden])');
+      if (skip) skip.click();
+    }
     await tick();
   } while (Date.now()<limit);
   throw Error(label+' · '+frame.contentWindow.location.href);
@@ -88,6 +92,12 @@ async function exercise() {
   });
   check(find('.scene-loader[hidden]') && !find('.thread .item'),'Экран до первой реплики');
   if (!frame.contentWindow.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    await until(()=>find('.tour-card[data-step="1"]') || find('.thread .item'),'Первый шаг обучения или первая реплика',false);
+    const step1 = find('.tour-card[data-step="1"]');
+    if (step1) {
+      check(!find('.mode-bar .tape-skip'),'Кнопка пропуска анимации убрана с плашки внимания');
+      step1.click();
+    }
     await until(()=>find('.thread .item'),'Первая реплика',false);
     check(doc().querySelectorAll('.thread .item').length===1,'Поочерёдное появление реплик');
   }
@@ -98,7 +108,8 @@ async function exercise() {
     const bar=find('.mode-bar');
     const height=Math.ceil(bar.getBoundingClientRect().height);
     check(height <= 110 && bar.scrollWidth <= bar.clientWidth,'Размер плашки при ширине '+width);
-    check(bar.querySelector('.story-exit')?.textContent === 'Пропустить историю','Можно выйти из сцены без выбора за героя');
+    check(!bar.querySelector('.tape-skip'),'Плашка внимания без кнопки пропуска анимации');
+    check(find('.panel > .top .story-exit')?.textContent === 'Пропустить историю','Можно выйти из сцены без выбора за героя');
     report.textContent+='Плашка внимания · '+width+' × '+height+' пикселей\n';
   }
   frame.style.removeProperty('width');
@@ -218,6 +229,8 @@ async function exercise() {
             }
             if(take==='pressure') {
               await click(find('button.inspect'));
+              check([...doc().querySelectorAll('.tools button')].some(b=>b.textContent.includes('глазами')),'После разбора доступен переход ко второй роли');
+              check([...doc().querySelectorAll('.tools button')].some(b=>b.textContent.trim()==='Следующая история'),'После разбора доступна следующая история');
               do {
                 const review=find('.decision-review:not([hidden])');
                 check(review && review.querySelector('li') && review.querySelector('.chosen-answer') && !review.querySelector('select'),'Пустой разбор');
