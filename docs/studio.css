@@ -18,13 +18,11 @@
 .catalog-home.home-landing { background:var(--tchk-mint); }
 .catalog-home .panel { max-width:1070px; background:transparent; border:0; border-radius:0; box-shadow:none; overflow:visible; }
 .catalog-home .top { flex-wrap:wrap; background:transparent; border-bottom:2px solid var(--ink-print); padding:10px 0; gap:16px; }
-.wordmark { display:inline-flex; align-items:center; gap:9px; min-height:44px; background:none; border:0; padding:6px 0; border-radius:0;
+.wordmark { display:inline-flex; align-items:center; gap:10px; min-height:44px; background:none; border:0; padding:4px 0; border-radius:0;
   color:var(--ink-print); font:850 1.38rem/1 var(--sans-brand); letter-spacing:-.04em; text-decoration:none; }
-.wordmark::before, [data-attention-pilot] .top::before {
-  content:""; width:7px; height:17px; display:inline-block;
-  border-inline-start:4px solid currentColor; border-inline-end:4px solid var(--tchk-orange);
-  transform:skew(-10deg); flex:none;
-}
+.brand-logo { display:block; flex:none; width:auto; height:36px; }
+.brand-logo-scene { height:26px; filter:drop-shadow(0 1px 1px rgba(0,0,0,.22)); }
+html[data-code=white] .brand-logo-scene { filter:none; }
 .catalog-link { display:inline-flex; align-items:center; min-height:44px; background:transparent; border:0;
   color:inherit; font:650 .9rem/1.35 var(--sans-brand); text-decoration:underline; text-underline-offset:3px; padding:5px 0; }
 .catalog-link:is(:hover,:focus-visible) { background:transparent; text-decoration-thickness:2px; }
@@ -152,7 +150,7 @@
 .pwa-dialog-close:focus-visible { outline:3px solid var(--ink-print); outline-offset:3px; }
 [data-attention-pilot] .panel { border-radius:10px; }
 [data-attention-pilot] .top { gap:8px; justify-content:flex-start; padding-block:8px; }
-.scene-home { display:inline-flex; align-items:center; min-height:44px; border:0; background:transparent; padding:5px 0; color:inherit; font-weight:800; letter-spacing:-.03em; }
+.scene-home { display:inline-flex; align-items:center; gap:8px; min-height:44px; border:0; background:transparent; padding:4px 0; color:inherit; font-weight:800; letter-spacing:-.03em; }
 .scene-home:is(:hover,:focus-visible) { background:transparent; text-decoration:underline; }
 [data-attention-pilot] .scene h1 { font:800 clamp(1.85rem,4.6vw,2.5rem)/1.1 var(--sans-brand); letter-spacing:-.03em; }
 [data-attention-pilot] .tools .catalog-link { color:var(--ink); }
