@@ -406,14 +406,18 @@ class BrowserReliabilityTest(unittest.TestCase):
     def test_homepage_teasers_adults_page_and_starter_launch(self):
         page = self.page
         page.goto(self.base + "index.html")
+        expect(page.locator(".wordmark img.brand-logo")).to_be_visible()
+        self.assertTrue(page.locator(".wordmark img.brand-logo").evaluate("e => e.complete && e.naturalWidth > 0"))
         expect(page.locator(".teaser-card")).to_have_count(4)
         expect(page.locator('a[href="./cooper.html"]')).to_have_count(1)
         expect(page.locator('a[href="./for-adults.html"]')).to_be_visible()
         page.locator('a[href="./for-adults.html"]').click()
         expect(page.locator("h1")).to_have_text("Родителям и учителям")
+        expect(page.locator(".reading-brand img")).to_be_visible()
         page.goto(self.base + "index.html")
         page.get_by_role("button", name="Начать игру").click()
         expect(page).to_have_url(re.compile(r"focus\.html\?case=money&role=witness.*#pressure$"))
+        expect(page.locator(".scene-home img.brand-logo")).to_have_count(1)
         expect(page.locator('.tour-card[data-step="2"]')).to_be_visible()
 
     def test_event_driven_spotlight_tour_and_done_markers(self):

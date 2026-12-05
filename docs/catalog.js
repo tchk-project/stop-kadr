@@ -346,6 +346,16 @@ const medicalSelfRoleLabel = {
   chest:'Симптомы у папы Леры'
 };
 
+function brandLogo(extraClass = '') {
+  const img = element('img', ('brand-logo ' + extraClass).trim());
+  img.src = './assets/tchk-logo.svg';
+  img.alt = '';
+  img.width = 30;
+  img.height = 36;
+  img.decoding = 'async';
+  return img;
+}
+
 function showCatalogue(panel) {
   panel.querySelectorAll('.page').forEach(el => el.remove());
   const section = element('section','catalogue');
@@ -354,8 +364,9 @@ function showCatalogue(panel) {
   document.body.classList.add('catalog-home');
   const listOpen = params.get('view') === 'cases';
   document.body.classList.toggle('home-landing', !listOpen);
-  const home = element('a','wordmark','Стоп-кадр');
+  const home = element('a','wordmark');
   home.href = currentFile;
+  home.append(brandLogo('brand-logo-home'), 'Стоп-кадр');
   masthead.replaceChildren(home);
   document.title = listOpen ? 'Выбор ситуации · Стоп-кадр' : 'Стоп-кадр · Интерактивные истории';
   const article = element('a','cooper-link','Цвета в игре');
@@ -451,7 +462,8 @@ function linkCurrentEpisode() {
     if (a.dataset.role === role) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   });
-  const home = element('a','scene-home','Стоп-кадр');
+  const home = element('a','scene-home');
   home.href = currentFile;
+  home.append(brandLogo('brand-logo-scene'), 'Стоп-кадр');
   document.querySelector('.top').replaceChildren(home);
 }
