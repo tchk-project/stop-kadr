@@ -34,7 +34,7 @@
     title.textContent = 'Как установить «Стоп-кадр» на iPhone или iPad';
 
     const lead = document.createElement('p');
-    lead.textContent = 'Игра откроется на весь экран как обычное приложение, и все 16 историй будут работать без интернета.';
+    lead.textContent = 'Игра откроется на весь экран как обычное приложение, и все 17 историй будут работать без интернета.';
 
     const list = document.createElement('ol');
     for (const step of [

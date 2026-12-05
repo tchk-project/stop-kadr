@@ -84,6 +84,8 @@ const avatarSlots = {
 
 const monogramAvatars = {
   'Папа': {text:'П', bg:'#dce6ec', fg:'#264653'},
+  'Пассажир': {text:'Пс', bg:'#dce6ec', fg:'#264653'},
+  'Прохожий': {text:'Пр', bg:'#e8e5dc', fg:'#4a473f'},
   'Диспетчер': {text:'103', bg:'#f7e0e2', fg:'#7a2531'},
   'Учитель географии': {text:'У', bg:'#e4eadc', fg:'#304d33'}
 };
@@ -343,7 +345,8 @@ const medicalSelfRoleLabel = {
   speech:'Симптомы у тренера',
   vision:'Симптомы у учительницы',
   abdomen:'Симптомы у Миши',
-  chest:'Симптомы у папы Леры'
+  chest:'Симптомы у папы Леры',
+  seizures:'Симптомы у пассажира'
 };
 
 function brandLogo(extraClass = '') {

@@ -1,0 +1,259 @@
+scenes:
+  start:
+    mode: yellow
+    messages:
+    - passazhir-dvadtsat-vtoroy-eschyo
+    - lera-eschyo-net-na-tablo
+    choices:
+      pressure: Продолжить
+      calm: Спокойный дубль
+  calm:
+    mode: yellow
+    messages:
+    - remarka-iz-karmana-passazhira
+    - passazhir-vot-on-chut
+    continuation: true
+    question: Что дальше?
+    choices:
+      calm-end: Дождаться автобуса.
+  calm-end:
+    mode: yellow
+    messages:
+    - remarka-podhodit-avtobus-passazhir
+    outcome:
+    - positive
+    - Обычная поездка
+    note: В этом дубле пассажир только уронил проездной. Признаков приступа не было.
+  pressure:
+    mode: yellow
+    messages:
+    - remarka-sleduyuschiy-otrezok-vremeni
+    - marina-u-vas-byli-self
+    - remarka-postepenno-ty-ponimaesh
+    - remarka-k-ostanovke-pod-ezzhaet
+    continuation: true
+    question: Что ты сделаешь?
+    choices:
+      stay: Остаться с учительницей и рассказать о самочувствии.
+      leave: Попытаться уехать на автобусе, чтобы не задерживаться.
+  stay:
+    mode: red
+    messages:
+    - ty-ya-ostanus-s-vami
+    - marina-horosho-dispetcher-sprashivaet
+    question: Что ответишь?
+    choices:
+      stay-tell: Рассказать, что помнишь, как себя чувствуешь и бывало ли такое раньше.
+      stay-hide: Сказать, что всё нормально, и не обсуждать ощущения.
+    review:
+      signals:
+      - pressure/remarka-postepenno-ty-ponimaesh
+      effect: Ты остался с человеком, который помогает и поддерживает связь с диспетчером.
+  stay-tell:
+    mode: red
+    messages:
+    - ty-nikogda-takogo-ne-bylo
+    - remarka-uchitel-nitsa-peredayot
+    - remarka-u-tebya-zakruzhilas-p4
+    - prohozhiy-voz-mite-mne-ot
+    question: Что ты ответишь?
+    choices:
+      stay-tell-refuse: Отказаться от таблетки и сказать учительнице, что закружилась голова.
+      stay-tell-pill: Взять таблетку и подождать, вдруг полегчает.
+    review:
+      signals:
+      - stay/marina-horosho-dispetcher-sprashivaet
+      effect: К рассказу очевидцев добавились твои воспоминания и описание самочувствия.
+  stay-tell-refuse:
+    mode: red
+    messages:
+    - ty-net-spasibo-marina
+    - marina-da-ya-vas
+    - remarka-prohozhiy-ubiraet-tabletku
+    outcome:
+    - positive
+    - Диспетчер знает, что самочувствие изменилось
+    note: После приступа бывает трудно вспомнить, что произошло. Можно просто сказать, что чувствуешь сейчас. В этой сцене учительница уже вызвала 103 или 112, она передаст твои слова.
+    review:
+      signals:
+      - stay-tell/remarka-u-tebya-zakruzhilas-p4
+      effect: Ты отказался от таблетки прохожего и сразу сказал учительнице о головокружении.
+  stay-tell-pill:
+    mode: yellow
+    messages:
+    - ty-davayte-poprobuyu-mozhet
+    - marina-ne-peyte-chuzhie
+    - ty-da-golova-kruzhitsya
+    - remarka-ty-vozvraschaesh-tabletku
+    outcome:
+    - mixed
+    - Учительница успела остановить тебя
+    note: Прохожий знает, от чего таблетка помогает ему. Причина твоего состояния пока неизвестна. О новом симптоме можно сразу сказать человеку, который говорит со скорой 103 или 112.
+    review:
+      signals:
+      - stay-tell/remarka-u-tebya-zakruzhilas-p4
+      miss: true
+      effect: Учительница остановила тебя с чужой таблеткой и передала диспетчеру новые симптомы.
+  stay-hide:
+    mode: red
+    messages:
+    - ty-da-normal-no-vsyo
+    - marina-ponimayu-mozhno-korotko
+    - remarka-poka-dispetcher-znaet
+    - remarka-u-tebya-zakruzhilas-p5
+    - prohozhiy-voz-mite-mne-ot
+    question: Что ты ответишь?
+    choices:
+      stay-hide-refuse: Отказаться от таблетки и сказать учительнице, что закружилась голова.
+      stay-hide-pill: Взять таблетку и подождать, вдруг полегчает.
+    review:
+      signals:
+      - stay/marina-horosho-dispetcher-sprashivaet
+      miss: true
+      effect: Помощь вызвана, но диспетчер пока не знает о твоих ощущениях и о том, случалось ли такое раньше.
+  stay-hide-refuse:
+    mode: red
+    messages:
+    - ty-net-spasibo-marina
+    - marina-da-ya-vas
+    - remarka-prohozhiy-ubiraet-tabletku
+    outcome:
+    - mixed
+    - Диспетчер знает, что самочувствие изменилось
+    note: После приступа бывает трудно вспомнить, что произошло. Можно просто сказать, что чувствуешь сейчас. В этой сцене учительница уже вызвала 103 или 112, она передаст твои слова.
+    review:
+      signals:
+      - stay-hide/remarka-u-tebya-zakruzhilas-p5
+      effect: Ты отказался от таблетки прохожего и сразу сказал учительнице о головокружении.
+  stay-hide-pill:
+    mode: yellow
+    messages:
+    - ty-davayte-poprobuyu-mozhet
+    - marina-ne-peyte-chuzhie
+    - ty-da-golova-kruzhitsya
+    - remarka-ty-vozvraschaesh-tabletku
+    outcome:
+    - mixed
+    - Учительница успела остановить тебя
+    note: Прохожий знает, от чего таблетка помогает ему. Причина твоего состояния пока неизвестна. О новом симптоме можно сразу сказать человеку, который говорит со скорой 103 или 112.
+    review:
+      signals:
+      - stay-hide/remarka-u-tebya-zakruzhilas-p5
+      miss: true
+      effect: Учительница остановила тебя с чужой таблеткой и передала диспетчеру новые симптомы.
+  leave:
+    mode: yellow
+    messages:
+    - ty-mne-nado-na-etot
+    - marina-skoruyu-uzhe-vyzvali
+    question: Можно изменить решение. Что дальше?
+    choices:
+      leave-tell: Остаться и сказать, что слабость сохраняется.
+      leave-hide: Остаться, но сказать, что всё прошло.
+    review:
+      signals:
+      - pressure/remarka-postepenno-ty-ponimaesh
+      miss: true
+      effect: Ты собрался уехать при сохраняющейся слабости. Учительница предложила дождаться медиков.
+      repair: leave-tell
+      recovery: Ты остался и рассказал, что помнишь и как себя чувствуешь.
+  leave-tell:
+    mode: red
+    messages:
+    - ty-horosho-ostanus-ran-she
+    - remarka-uchitel-nitsa-peredayot
+    - remarka-u-tebya-zakruzhilas-p7
+    - prohozhiy-voz-mite-mne-ot
+    question: Что ты ответишь?
+    choices:
+      leave-tell-refuse: Отказаться от таблетки и сказать учительнице, что закружилась голова.
+      leave-tell-pill: Взять таблетку и подождать, вдруг полегчает.
+    review:
+      signals:
+      - leave/marina-skoruyu-uzhe-vyzvali
+      effect: Ты принял помощь и передал сведения, которых не было у очевидцев.
+  leave-tell-refuse:
+    mode: red
+    messages:
+    - ty-net-spasibo-marina
+    - marina-da-ya-vas
+    - remarka-prohozhiy-ubiraet-tabletku
+    outcome:
+    - mixed
+    - Диспетчер знает, что самочувствие изменилось
+    note: После приступа бывает трудно вспомнить, что произошло. Можно просто сказать, что чувствуешь сейчас. В этой сцене учительница уже вызвала 103 или 112, она передаст твои слова.
+    review:
+      signals:
+      - leave-tell/remarka-u-tebya-zakruzhilas-p7
+      effect: Ты отказался от таблетки прохожего и сразу сказал учительнице о головокружении.
+  leave-tell-pill:
+    mode: yellow
+    messages:
+    - ty-davayte-poprobuyu-mozhet
+    - marina-ne-peyte-chuzhie
+    - ty-da-golova-kruzhitsya
+    - remarka-ty-vozvraschaesh-tabletku
+    outcome:
+    - mixed
+    - Учительница успела остановить тебя
+    note: Прохожий знает, от чего таблетка помогает ему. Причина твоего состояния пока неизвестна. О новом симптоме можно сразу сказать человеку, который говорит со скорой 103 или 112.
+    review:
+      signals:
+      - leave-tell/remarka-u-tebya-zakruzhilas-p7
+      miss: true
+      effect: Учительница остановила тебя с чужой таблеткой и передала диспетчеру новые симптомы.
+  leave-hide:
+    mode: red
+    messages:
+    - ty-da-normal-no-vsyo
+    - marina-ponimayu-mozhno-korotko
+    - remarka-poka-dispetcher-znaet
+    - remarka-u-tebya-zakruzhilas-p5
+    - prohozhiy-voz-mite-mne-ot
+    question: Что ты ответишь?
+    choices:
+      leave-hide-refuse: Отказаться от таблетки и сказать учительнице, что закружилась голова.
+      leave-hide-pill: Взять таблетку и подождать, вдруг полегчает.
+    review:
+      signals:
+      - leave/marina-skoruyu-uzhe-vyzvali
+      miss: true
+      effect: Помощь вызвана, но диспетчер пока не знает о твоих ощущениях и о том, случалось ли такое раньше.
+  leave-hide-refuse:
+    mode: red
+    messages:
+    - ty-net-spasibo-marina
+    - marina-da-ya-vas
+    - remarka-prohozhiy-ubiraet-tabletku
+    outcome:
+    - mixed
+    - Диспетчер знает, что самочувствие изменилось
+    note: После приступа бывает трудно вспомнить, что произошло. Можно просто сказать, что чувствуешь сейчас. В этой сцене учительница уже вызвала 103 или 112, она передаст твои слова.
+    review:
+      signals:
+      - leave-hide/remarka-u-tebya-zakruzhilas-p5
+      effect: Ты отказался от таблетки прохожего и сразу сказал учительнице о головокружении.
+  leave-hide-pill:
+    mode: yellow
+    messages:
+    - ty-davayte-poprobuyu-mozhet
+    - marina-ne-peyte-chuzhie
+    - ty-da-golova-kruzhitsya
+    - remarka-ty-vozvraschaesh-tabletku
+    outcome:
+    - mixed
+    - Учительница успела остановить тебя
+    note: Прохожий знает, от чего таблетка помогает ему. Причина твоего состояния пока неизвестна. О новом симптоме можно сразу сказать человеку, который говорит со скорой 103 или 112.
+    review:
+      signals:
+      - leave-hide/remarka-u-tebya-zakruzhilas-p5
+      miss: true
+      effect: Учительница остановила тебя с чужой таблеткой и передала диспетчеру новые симптомы.
+cues:
+  pressure/remarka-postepenno-ty-ponimaesh: Ты уже можешь отвечать, но слабость, сонливость и пробел в памяти остаются. Они важны для медиков.
+  stay/marina-horosho-dispetcher-sprashivaet: Очевидцы видели приступ со стороны. Твои воспоминания и сведения о прежних эпизодах дополнят их рассказ.
+  leave/marina-skoruyu-uzhe-vyzvali: Рядом есть взрослый, который уже вызвал помощь и может остаться с тобой.
+  stay-tell/remarka-u-tebya-zakruzhilas-p4: Прохожий предлагает чужую таблетку, а тебе важно отказаться от неё и сразу сказать о головокружении учительнице.
+  stay-hide/remarka-u-tebya-zakruzhilas-p5: Прохожий предлагает чужую таблетку, а тебе важно отказаться от неё и сразу сказать о головокружении учительнице.
+  leave-tell/remarka-u-tebya-zakruzhilas-p7: Прохожий предлагает чужую таблетку, а тебе важно отказаться от неё и сразу сказать о головокружении учительнице.
+  leave-hide/remarka-u-tebya-zakruzhilas-p5: Прохожий предлагает чужую таблетку, а тебе важно отказаться от неё и сразу сказать о головокружении учительнице.

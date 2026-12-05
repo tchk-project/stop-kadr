@@ -307,3 +307,22 @@ test('medical waiting arcs introduce helpers before naming them and keep abdomen
     }
   }
 });
+
+test('seizures story matches medical review: immediate 103 confirmation, head protection, and clean self pill flow', () => {
+  const witness = build('seizures', 'witness').story;
+  assert.ok(witness.delegate.lines.some(l => l.speaker === 'Марина Сергеевна' && /Да, звоню 103/.test(l.parts.text)));
+  for (const step of ['key', 'hold']) {
+    const joined = witness[step].lines.map(l => l.parts.text).join(' ');
+    assert.match(joined, /куртк/i, step);
+    assert.match(joined, /103/, step);
+  }
+  const self = build('seizures', 'self').story;
+  for (const step of ['stay-hide', 'leave-hide']) {
+    assert.doesNotMatch(self[step].lines[0].parts.text, /чужие таблетки пить/i, step);
+  }
+  for (const step of ['stay-tell-pill', 'stay-hide-pill', 'leave-tell-pill', 'leave-hide-pill']) {
+    const lastLine = self[step].lines.at(-1).parts.text;
+    assert.match(lastLine, /тошнот/, step);
+    assert.match(lastLine, /вспышки перед глазами/, step);
+  }
+});

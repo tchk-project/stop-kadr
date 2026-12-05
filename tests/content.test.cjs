@@ -51,7 +51,8 @@ test('every medical story links to an on-site first-aid article with official so
   const clinicalSources = {
     './stroke.html':['cr.minzdrav.gov.ru','www.nhs.uk'],
     './heart-attack.html':['www.who.int','www.nhs.uk'],
-    './abdominal-pain.html':['www.nhs.uk']
+    './abdominal-pain.html':['www.nhs.uk'],
+    './seizures.html':['www.nhs.uk']
   };
   for (const {id, article} of catalog.filter(s=>s.article)) {
     assert.match(article, /^\.\/[a-z-]+\.html$/, id);

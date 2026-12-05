@@ -50,9 +50,9 @@ class PwaOfflineTest(unittest.TestCase):
         expect(page.locator(".start-game")).to_be_visible()
         expect(page.locator(".teaser-card")).to_have_count(4)
 
-        # Catalog opens all 16 stories offline.
+        # Catalog opens all 17 stories offline.
         page.goto(self.base + "index.html?view=cases")
-        expect(page.locator(".case-card")).to_have_count(16)
+        expect(page.locator(".case-card")).to_have_count(17)
 
         # Play the full 3-step money pilot offline through to an ending and review.
         page.goto(self.base + "focus.html?case=money&role=witness#pressure")
@@ -77,6 +77,7 @@ class PwaOfflineTest(unittest.TestCase):
             ("cooper.html", "Цветовые коды Купера"),
             ("for-adults.html", "Родителям и учителям"),
             ("stroke.html", "Как распознать инсульт"),
+            ("seizures.html", "Как помочь при судорогах"),
         ]:
             page.goto(self.base + article)
             expect(page.locator("h1")).to_contain_text(heading)
