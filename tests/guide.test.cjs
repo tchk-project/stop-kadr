@@ -24,7 +24,7 @@ function lesson(storage, story, perspective, guideOptions) {
       before(el) { this.preceding = el; },
       remove() { this.removed = true; },
       addEventListener(name, fn) { listeners.set(name, fn); },
-      dispatch(name) { listeners.get(name)?.(); },
+      dispatch(name, event) { listeners.get(name)?.(event); },
       querySelector(tagName) { return this.children.find(el => el.tag === tagName); },
       querySelectorAll(selector) { return this.children.filter(el => '.'+el.className === selector); }
     };
@@ -63,17 +63,28 @@ test('three-step event-driven tour progresses through playback, choice, and endi
   const choices = first.options('yellow','orange');
   const reviewBtn = first.node('button','review-primary');
 
-  first.guide.showPlaybackStep(bar);
+  let dismissedStep1 = 0;
+  assert.equal(first.guide.showPlaybackStep(bar, () => { dismissedStep1++; }), true);
   assert.equal(bar.classList.contains('tour-target'), true);
   assert.equal(bar.following.dataset.step, '1');
   assert.equal(bar.following.children[0].children[0].textContent, 'Шаг 1 из 3');
-
-  first.guide.showChoiceStep(question, choices);
+  const step1Body = bar.following.children[1].children.map(part => typeof part === 'string' ? part : part.textContent).join('');
+  assert.doesNotMatch(step1Body, /Пропустить|Показать сразу/i);
+  assert.equal(bar.following.classList.contains('tour-clickable'), true);
+  bar.following.dispatch('click');
+  assert.equal(dismissedStep1, 1);
   assert.equal(bar.classList.contains('tour-target'), false);
   assert.equal(bar.following.removed, true);
+  assert.equal(first.guide.getActiveCard(), null);
+  // Step 1 does not repeat once dismissed.
+  assert.equal(first.guide.showPlaybackStep(bar), false);
+
+  first.guide.showChoiceStep(question, choices);
   assert.equal(choices.classList.contains('tour-target'), true);
   assert.equal(question.preceding.dataset.step, '2');
   assert.equal(question.preceding.children[0].children[0].textContent, 'Шаг 2 из 3');
+  assert.equal(question.preceding.children[0].children[1].textContent, 'Скрыть подсказки');
+  assert.equal(first.guide.getActiveCard(), question.preceding);
 
   first.guide.completeChoiceStep();
   assert.equal(choices.classList.contains('tour-target'), false);

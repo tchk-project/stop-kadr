@@ -422,16 +422,33 @@ class BrowserReliabilityTest(unittest.TestCase):
         page = ctx.new_page()
         page.on("pageerror", lambda err: self.errors.append(str(err)))
         page.goto(self.base + "focus.html?case=money&role=witness#pressure")
-        # Step 1 appears during live playback below the mode bar with backdrop dimming.
-        expect(page.locator('.tour-card[data-step="1"]')).to_be_visible()
+        # Step 1 explains mood/attention bar with no skip mention, paused until tapped anywhere on the bubble.
+        step1 = page.locator('.tour-card[data-step="1"]')
+        expect(step1).to_be_visible()
         expect(page.locator(".tour-backdrop")).to_be_visible()
-        expect(page.locator('.tour-card[data-step="1"] .tour-badge')).to_have_text("Шаг 1 из 3")
+        expect(step1.locator(".tour-badge")).to_have_text("Шаг 1 из 3")
+        self.assertNotRegex(step1.inner_text(), r"Пропустить|Показать сразу")
+        self.assertEqual(page.locator(".mode-bar .tape-skip").count(), 0)
+        expect(page.locator(".tape-skip")).to_be_hidden()
+        # Tap anywhere inside Step 1 bubble (its body text) to dismiss Step 1 and start playback.
+        step1.locator(".tour-text").click()
+        expect(step1).to_have_count(0)
+        expect(page.locator(".tour-backdrop")).to_have_count(0)
+        expect(page.locator(".tape-skip")).to_have_text("Пропустить анимацию")
         page.locator(".tape-skip").click()
-        # Step 2 appears at Stop-Frame above the question and highlights question + choices.
-        expect(page.locator('.tour-card[data-step="2"]')).to_be_visible()
+        # Step 2 appears at Stop-Frame and smoothly scrolls into mobile viewport along with choices.
+        step2 = page.locator('.tour-card[data-step="2"]')
+        expect(step2).to_be_visible()
         expect(page.locator(".tour-backdrop")).to_be_visible()
-        expect(page.locator('.tour-card[data-step="2"] .tour-badge')).to_have_text("Шаг 2 из 3")
+        expect(step2.locator(".tour-badge")).to_have_text("Шаг 2 из 3")
         expect(page.locator(".choices.tour-target")).to_be_visible()
+        page.wait_for_function("""() => {
+          const bar = document.querySelector('.mode-bar');
+          const topBound = getComputedStyle(bar).position === 'sticky' ? bar.getBoundingClientRect().bottom : 0;
+          const card = document.querySelector('.tour-card[data-step="2"]').getBoundingClientRect();
+          const firstChoice = document.querySelector('.choices .coded').getBoundingClientRect();
+          return card.top >= topBound - 2 && firstChoice.bottom <= window.innerHeight + 2;
+        }""")
         # Clicking a choice completes Step 2; play all 3 decisions of the pay arc to reach an ending.
         page.get_by_role("button", name=re.compile("Предложу заплатить")).click()
         page.locator(".tape-skip").click()
@@ -441,15 +458,23 @@ class BrowserReliabilityTest(unittest.TestCase):
         expect(page.locator(".tour-card")).to_have_count(0)
         page.get_by_role("button", name=re.compile("Позову тренера к раздевалке")).click()
         page.locator(".tape-skip").click()
-        # Step 3 appears under the review button in the ending.
-        expect(page.locator('.tour-card[data-step="3"]')).to_be_visible()
+        # Step 3 appears under the review button in the ending and scrolls into mobile viewport.
+        step3 = page.locator('.tour-card[data-step="3"]')
+        expect(step3).to_be_visible()
         expect(page.locator(".tour-backdrop")).to_be_visible()
-        expect(page.locator('.tour-card[data-step="3"] .tour-badge')).to_have_text("Шаг 3 из 3")
+        expect(step3.locator(".tour-badge")).to_have_text("Шаг 3 из 3")
+        page.wait_for_function("""() => {
+          const card = document.querySelector('.tour-card[data-step="3"]').getBoundingClientRect();
+          const btn = document.querySelector('.review-primary').getBoundingClientRect();
+          return btn.top >= 0 && card.bottom <= window.innerHeight + 2;
+        }""")
         expect(page.locator(".share-story")).to_be_visible()
         page.locator(".review-primary").click()
-        # Clicking review finishes the tour permanently; backdrop and tour cards are removed.
+        # Clicking review finishes the tour permanently; other-role and next-story controls are available in review.
         expect(page.locator(".tour-card")).to_have_count(0)
         expect(page.locator(".tour-backdrop")).to_have_count(0)
+        expect(page.get_by_role("button", name=re.compile("А как это выглядело глазами Саши"))).to_be_visible()
+        expect(page.get_by_role("button", name="Следующая история")).to_be_visible()
         page.goto(self.base + "focus.html?case=money&role=witness#pressure")
         page.locator(".tape-skip").click()
         expect(page.locator(".tour-card")).to_have_count(0)
@@ -457,6 +482,87 @@ class BrowserReliabilityTest(unittest.TestCase):
         page.goto(self.base + "index.html?view=cases")
         card = page.locator('.case-card[href*="case=money&role=witness"]')
         expect(card.locator(".case-done")).to_contain_text("Пройдено")
+
+    def test_choices_arrow_stays_until_last_answer_visible_and_scrolls_smoothly(self):
+        ctx = self.browser.new_context(reduced_motion="no-preference", viewport={"width": 360, "height": 580})
+        self.addCleanup(ctx.close)
+        page = ctx.new_page()
+        page.on("pageerror", lambda err: self.errors.append(str(err)))
+        page.add_init_script('localStorage.setItem("stop-kadr.cooper.seen.v1", JSON.stringify(["tour-1","tour-2","tour-done"]));')
+        page.goto(self.base + "focus.html?case=money&role=witness#pressure")
+        page.locator(".tape-skip").click()
+        expect(page.locator(".scene:not([aria-busy])")).to_be_visible()
+        # Screen does not abruptly jump past the chat; floating arrow appears because last answer is off-screen.
+        jump = page.locator(".prompt-jump")
+        expect(jump).to_be_visible()
+        expect(jump).to_have_text("К ответам")
+        # Scroll so the first choice is visible but the last choice is still partially below viewport.
+        page.evaluate("""() => {
+          const last = [...document.querySelectorAll('.choices .coded')].at(-1);
+          const target = window.scrollY + last.getBoundingClientRect().bottom - window.innerHeight - 35;
+          window.scrollTo(0, Math.max(0, target));
+        }""")
+        page.wait_for_timeout(120)
+        expect(jump).to_be_visible()
+        # Clicking the arrow scrolls smoothly until the last choice is completely visible, then hides the arrow.
+        jump.click()
+        page.wait_for_function("""() => {
+          const last = [...document.querySelectorAll('.choices .coded')].at(-1).getBoundingClientRect();
+          const btn = document.querySelector('.prompt-jump');
+          return last.bottom <= window.innerHeight && btn.hidden;
+        }""")
+
+    def test_review_spotlight_fades_on_scroll_and_fast_rewind_skips_typing(self):
+        ctx = self.browser.new_context(reduced_motion="no-preference", viewport={"width": 390, "height": 660})
+        self.addCleanup(ctx.close)
+        page = ctx.new_page()
+        page.on("pageerror", lambda err: self.errors.append(str(err)))
+        page.add_init_script('localStorage.setItem("stop-kadr.cooper.seen.v1", JSON.stringify(["tour-1","tour-2","tour-done"]));')
+        page.goto(self.base + "focus.html?case=money&role=witness#silence")
+        expect(page.locator("button.inspect")).to_be_visible()
+        # Track if any typing indicator becomes visible during rewind.
+        page.evaluate("""() => {
+          window.__rewindTypingSeen = false;
+          new MutationObserver(() => {
+            const typing = document.querySelector('.typing:not([hidden])');
+            if (typing && document.querySelector('.tape-direction')?.textContent.includes('Назад')) {
+              window.__rewindTypingSeen = true;
+            }
+          }).observe(document.querySelector('#messages'), {subtree: true, childList: true, attributes: true, attributeFilter: ['hidden']});
+        }""")
+        page.locator("button.inspect").click()
+        # Let rewind finish naturally (must complete briskly without typing stalls).
+        page.wait_for_selector(".scene:not([aria-busy])", timeout=10000)
+        self.assertFalse(page.evaluate("() => window.__rewindTypingSeen"))
+        # Spotlight highlights the key clue with dark backdrop and shows "К разбору" arrow without jumping down.
+        backdrop = page.locator(".review-backdrop")
+        expect(backdrop).to_be_visible()
+        expect(page.locator(".item.noticed.review-spotlight").first).to_be_visible()
+        jump = page.locator(".prompt-jump")
+        expect(jump).to_be_visible()
+        expect(jump).to_have_text("К разбору")
+        initial_opacity = float(backdrop.evaluate("e => getComputedStyle(e).opacity"))
+        self.assertGreater(initial_opacity, 0.8)
+        # Scrolling halfway toward the review fades the backdrop smoothly.
+        page.evaluate("""() => {
+          const rev = document.querySelector('.decision-review').getBoundingClientRect();
+          const dist = rev.bottom - window.innerHeight;
+          window.scrollTo(0, window.scrollY + Math.max(20, dist * 0.5));
+        }""")
+        page.wait_for_timeout(150)
+        mid_opacity = float(backdrop.evaluate("e => getComputedStyle(e).opacity"))
+        self.assertLess(mid_opacity, initial_opacity)
+        self.assertGreater(mid_opacity, 0.05)
+        # Clicking "К разбору" smoothly reveals the review and clears both dimming and the arrow.
+        jump.click()
+        page.wait_for_function("""() => {
+          const rev = document.querySelector('.decision-review').getBoundingClientRect();
+          return rev.bottom <= window.innerHeight && !document.querySelector('.review-backdrop')
+            && document.querySelector('.prompt-jump').hidden;
+        }""")
+        expect(page.locator(".item.review-spotlight")).to_have_count(0)
+        expect(page.get_by_role("button", name=re.compile("А как это выглядело глазами Саши"))).to_be_visible()
+        expect(page.get_by_role("button", name="Следующая история")).to_be_visible()
 
 
 if __name__ == "__main__":

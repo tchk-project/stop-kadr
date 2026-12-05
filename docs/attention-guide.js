@@ -11,10 +11,11 @@ function attentionGuide(panel, storageKey = 'stop-kadr.cooper.seen.v1', story, r
   const medical = Boolean(story?.article);
   const preview = Boolean(options.preview);
   const observation = medical ? 'Можно заметить, как человек себя чувствует и что меняется.' : colourHelp.yellow;
-  const validKeys = new Set([...Object.keys(attentionModes), 'tour-2', 'tour-done']);
+  const validKeys = new Set([...Object.keys(attentionModes), 'tour-1', 'tour-2', 'tour-done']);
   const known = new Set();
   let forceTour = Boolean(options.forceTour) && !preview;
   let sessionSkipped = false;
+  let step1Done = false;
   let step2Done = false;
   let sawStep1 = false;
   let activeCard = null;
@@ -82,21 +83,39 @@ function attentionGuide(panel, storageKey = 'stop-kadr.cooper.seen.v1', story, r
   function skipTour() {
     sessionSkipped = true;
     forceTour = false;
+    step1Done = true;
+    step2Done = true;
+    remember('tour-1');
     remember('tour-2');
     remember('tour-done');
     clearTour();
   }
 
-  function makeTourCard(step, badgeText, titleText, bodyText, actionLabel, onAction, placement) {
-    const card = element('aside', 'tour-card ' + placement);
+  function makeTourCard(step, badgeText, titleText, bodyText, actionLabel, onAction, placement, options = {}) {
+    const card = element('aside', 'tour-card ' + placement + (options.clickable ? ' tour-clickable' : ''));
     card.dataset.step = String(step);
     card.setAttribute?.('aria-label', badgeText + ' · ' + titleText);
     const head = element('div', 'tour-head');
     head.append(element('span', 'tour-badge', badgeText));
-    const close = element('button', 'tour-skip', actionLabel);
-    close.type = 'button';
-    if (typeof close.addEventListener === 'function') close.addEventListener('click', onAction);
-    head.append(close);
+    if (options.clickable) {
+      if (actionLabel) head.append(element('span', 'tour-tap-hint', actionLabel));
+      card.tabIndex = 0;
+      card.setAttribute?.('role', 'button');
+      if (typeof card.addEventListener === 'function') {
+        card.addEventListener('click', onAction);
+        card.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault?.();
+            onAction();
+          }
+        });
+      }
+    } else if (actionLabel) {
+      const close = element('button', 'tour-skip', actionLabel);
+      close.type = 'button';
+      if (typeof close.addEventListener === 'function') close.addEventListener('click', onAction);
+      head.append(close);
+    }
     const text = element('p', 'tour-text');
     text.append(element('strong', '', titleText + ' '), bodyText);
     card.append(head, text);
@@ -106,37 +125,51 @@ function attentionGuide(panel, storageKey = 'stop-kadr.cooper.seen.v1', story, r
   return {
     clearTour,
     skipTour,
-    showPlaybackStep(bar) {
+    getActiveCard() {
+      return activeCard;
+    },
+    showPlaybackStep(bar, onDismiss) {
       clearTour();
-      if (!bar || !tourActive()) return;
-      if (step2Done || (!forceTour && known.has('tour-2'))) return;
+      if (!bar || !tourActive()) return false;
+      if (step1Done || step2Done || (!forceTour && (known.has('tour-1') || known.has('tour-2')))) return false;
       sawStep1 = true;
+      let dismissed = false;
+      function dismissStep1() {
+        if (dismissed) return;
+        dismissed = true;
+        step1Done = true;
+        remember('tour-1');
+        clearTour();
+        onDismiss?.();
+      }
       const card = makeTourCard(
         1,
         'Шаг 1 из 3',
-        'Переписка идёт сама.',
-        'Сверху горит цвет внимания героя. Не хочешь ждать — жми «Показать сразу».',
-        'Пропустить',
-        skipTour,
-        'tour-below'
+        'Цвет внимания и настроения.',
+        'Сверху показано, насколько герой спокоен или настороже — цвет меняется по ходу переписки. Нажми в любое место этой подсказки, чтобы начать.',
+        'Нажми, чтобы начать',
+        dismissStep1,
+        'tour-below',
+        {clickable: true}
       );
       showBackdrop();
       bar.classList?.add('tour-target');
       bar.after(card);
       activeCard = card;
       activeTargets = [bar];
+      return true;
     },
     showChoiceStep(question, choices) {
       clearTour();
-      if (!question || !choices || !tourActive()) return;
-      if (step2Done || (!forceTour && known.has('tour-2'))) return;
+      if (!question || !choices || !tourActive()) return false;
+      if (step2Done || (!forceTour && known.has('tour-2'))) return false;
       const badge = sawStep1 ? 'Шаг 2 из 3' : 'Шаг 1 из 2';
       const card = makeTourCard(
         2,
         badge,
         'Стоп-кадр — твой ход.',
         'Выбери любой ответ ниже. Цвет на кнопке показывает фокус внимания, а не «правильный ответ».',
-        'Пропустить',
+        'Скрыть подсказки',
         skipTour,
         'tour-above'
       );
@@ -146,6 +179,7 @@ function attentionGuide(panel, storageKey = 'stop-kadr.cooper.seen.v1', story, r
       question.before(card);
       activeCard = card;
       activeTargets = [question, choices];
+      return true;
     },
     completeChoiceStep() {
       step2Done = true;
@@ -154,7 +188,7 @@ function attentionGuide(panel, storageKey = 'stop-kadr.cooper.seen.v1', story, r
     },
     showEndingStep(reviewBtn) {
       clearTour();
-      if (!reviewBtn || !tourActive()) return;
+      if (!reviewBtn || !tourActive()) return false;
       const badge = sawStep1 ? 'Шаг 3 из 3' : 'Шаг 2 из 2';
       const card = makeTourCard(
         3,
@@ -170,10 +204,14 @@ function attentionGuide(panel, storageKey = 'stop-kadr.cooper.seen.v1', story, r
       reviewBtn.after(card);
       activeCard = card;
       activeTargets = [reviewBtn];
+      return true;
     },
     completeTour() {
       sessionSkipped = true;
       forceTour = false;
+      step1Done = true;
+      step2Done = true;
+      remember('tour-1');
       remember('tour-2');
       remember('tour-done');
       clearTour();
