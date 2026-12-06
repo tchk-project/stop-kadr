@@ -330,6 +330,7 @@ class BrowserReliabilityTest(unittest.TestCase):
             ("index.html?view=cases", ".case-card"),
             ("cooper.html", "#black"),
             ("for-adults.html", "h1"),
+            ("comic-infection.html", "h1"),
             ("focus.html?case=sticker&role=witness#pressure", ".action.coded"),
         ]:
             with self.subTest(path=path):
@@ -567,6 +568,26 @@ class BrowserReliabilityTest(unittest.TestCase):
         expect(page.locator(".item.review-spotlight")).to_have_count(0)
         expect(page.get_by_role("button", name=re.compile("А как это выглядело глазами Саши"))).to_be_visible()
         expect(page.get_by_role("button", name="Следующая история")).to_be_visible()
+
+    def test_comic_infection_renders_panels_and_links_cleanly(self):
+        page = self.page
+        page.goto(self.base + "index.html?view=cases")
+        expect(page.locator(".case-card")).to_have_count(17)
+        card = page.locator('a.comic-card[href="./comic-infection.html"]')
+        expect(card).to_be_visible()
+        expect(card).to_contain_text("Валентины Рэ")
+        card.click()
+        expect(page).to_have_url(re.compile(r"comic-infection\.html$"))
+        expect(page.locator("h1")).to_have_text("Не страшнее лифта")
+        imgs = page.locator(".art-box img")
+        expect(imgs).to_have_count(8)
+        for i in range(8):
+            img = imgs.nth(i)
+            img.scroll_into_view_if_needed()
+            expect(img).to_be_visible()
+            page.wait_for_function("(idx) => { const el = document.querySelectorAll('.art-box img')[idx]; return el && el.complete && el.naturalWidth > 0; }", arg=i)
+        page.goto(self.base + "abdominal-pain.html")
+        expect(page.locator('a[href="./comic-infection.html"]')).to_be_visible()
 
 
 if __name__ == "__main__":

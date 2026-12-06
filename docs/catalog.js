@@ -378,6 +378,8 @@ function showCatalogue(panel) {
   article.rel = 'noopener';
   const adults = element('a','catalog-link','Родителям и учителям');
   adults.href = './for-adults.html';
+  const comicLink = element('a','catalog-link','Комикс «Не страшнее лифта»');
+  comicLink.href = './comic-infection.html';
   const done = readDone();
   if (!listOpen) {
     masthead.append(catalogLink('Выбрать историю'));
@@ -410,7 +412,7 @@ function showCatalogue(panel) {
     howToPlay.href = focusLink('money', 'witness') + '&tour=1#pressure';
     const editor = element('a','catalog-link','Редактор историй');
     editor.href = './editor.html';
-    foot.append(article, howToPlay, adults, editor);
+    foot.append(article, howToPlay, adults, comicLink, editor);
     window.stopKadrPwa?.mountFooter(foot);
     section.append(hero, foot);
     panel.append(section);
@@ -448,10 +450,22 @@ function showCatalogue(panel) {
   addGroup('Границы, давление и поддержка', allStories.filter(item => !item.article));
   addGroup('Если кому-то стало плохо', allStories.filter(item => item.article));
 
+  section.append(element('h2','case-section-title','Комикс'));
+  const comicGrid = element('div','comic-promo-grid');
+  const comicCard = element('a','comic-card');
+  comicCard.href = './comic-infection.html';
+  comicCard.append(
+    element('span','case-place','4 страницы · По идее Валентины Рэ'),
+    element('span','case-name','Не страшнее лифта'),
+    element('span','comic-card-desc','Почему не стоит бояться инфекционной больницы и правило 30 минут при острой боли в животе у ребёнка')
+  );
+  comicGrid.append(comicCard);
+  section.append(comicGrid);
+
   const foot = element('footer','catalog-foot');
   const editor = element('a','catalog-link','Редактор историй');
   editor.href = './editor.html';
-  foot.append(article, adults, editor);
+  foot.append(article, adults, comicLink, editor);
   window.stopKadrPwa?.mountFooter(foot);
   section.append(foot);
   panel.append(section);

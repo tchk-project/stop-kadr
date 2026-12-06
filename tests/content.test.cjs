@@ -1,6 +1,8 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {build,catalog,read} = require('./game-helper.cjs');
+const {readFileSync, existsSync} = require('node:fs');
+const {join} = require('node:path');
+const {build,catalog,read,docs} = require('./game-helper.cjs');
 
 for (const entry of catalog) {
   test(entry.id+' — both playable perspectives and complete media',() => {
@@ -72,5 +74,30 @@ test('every medical story links to an on-site first-aid article with official so
       assert.ok(urls.some(url => url.host === host), id + ': ' + host);
     }
     assert.match(html, /<time datetime="\d{4}-\d{2}-\d{2}">/);
+  }
+});
+
+test('infection comic page is complete, anonymous (Валентина Рэ), and linked across the site', () => {
+  const comicHtml = read('./comic-infection.html');
+  assert.ok(comicHtml.includes('Не страшнее лифта'));
+  assert.ok(comicHtml.includes('Валентины Рэ'));
+  assert.ok(comicHtml.includes('30 минут'));
+  assert.ok(comicHtml.includes('103 или 112'));
+  assert.doesNotMatch(comicHtml, /Рогов|Рожковск/i);
+
+  for (let i = 1; i <= 8; i++) {
+    const rel = `assets/comic-infection/panel-${i}.webp`;
+    assert.ok(comicHtml.includes('./' + rel), rel);
+    const full = join(docs, rel);
+    assert.ok(existsSync(full), rel + ' exists');
+    const bytes = readFileSync(full);
+    assert.equal(bytes.subarray(0, 4).toString('ascii'), 'RIFF', rel + ' RIFF');
+    assert.equal(bytes.subarray(8, 12).toString('ascii'), 'WEBP', rel + ' WEBP');
+  }
+
+  for (const file of ['./catalog.js', './abdominal-pain.html', './for-adults.html']) {
+    const src = read(file);
+    assert.ok(src.includes('./comic-infection.html'), file + ' links to comic-infection.html');
+    assert.doesNotMatch(src, /Рогов|Рожковск/i, file + ' keeps surname anonymous');
   }
 });

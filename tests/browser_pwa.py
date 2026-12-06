@@ -78,6 +78,7 @@ class PwaOfflineTest(unittest.TestCase):
             ("for-adults.html", "Родителям и учителям"),
             ("stroke.html", "Как распознать инсульт"),
             ("seizures.html", "Как помочь при судорогах"),
+            ("comic-infection.html", "Не страшнее лифта"),
         ]:
             page.goto(self.base + article)
             expect(page.locator("h1")).to_contain_text(heading)
