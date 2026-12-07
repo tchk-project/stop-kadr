@@ -81,6 +81,8 @@ test('infection comic page is complete, anonymous (Валентина Рэ), and
   const comicHtml = read('./comic-infection.html');
   assert.ok(comicHtml.includes('Не страшнее лифта'));
   assert.ok(comicHtml.includes('Валентины Рэ'));
+  assert.ok(comicHtml.includes('Комикс проекта «Человек из Кемерова»'));
+  assert.ok(!comicHtml.includes('проекта «Стоп-кадр»'));
   assert.ok(comicHtml.includes('30 минут'));
   assert.ok(comicHtml.includes('103 или 112'));
   assert.doesNotMatch(comicHtml, /Рогов|Рожковск/i);
